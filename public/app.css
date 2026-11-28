@@ -218,3 +218,8 @@ a.src:hover { color: var(--navy-2); }
 .mailer .k { color: var(--sub); font-size: 12.5px; }
 .mail-body { margin: 4px 0 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); white-space: pre-wrap; font: 13px/1.6 ui-monospace, Consolas, monospace; max-height: 320px; overflow: auto; }
 a.btnlike { text-decoration: none; }
+
+/* walk-through video */
+.howto { margin: 6px 0 16px; }
+.howto video { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; border-radius: 10px; background: #0f1a2e; display: block; }
+.howto figcaption { margin-top: 6px; max-width: 720px; }

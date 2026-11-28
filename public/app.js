@@ -1,15 +1,15 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=8';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=8';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=8';
-import { check } from './lib/checks.js?v=8';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=8';
-import { SAMPLE } from './sample.js?v=8';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=8';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=8';
-import { citaMail, DAYS } from './lib/mail.js?v=8';
+import { renderSurface } from './lib/a2ui.js?v=9';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=9';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=9';
+import { check } from './lib/checks.js?v=9';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=9';
+import { SAMPLE } from './sample.js?v=9';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=9';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=9';
+import { citaMail, DAYS } from './lib/mail.js?v=9';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -194,6 +194,10 @@ function renderPlan() {
       if (list && list.length) { meta.append(el('div', 'k', k)); meta.append(lines(list)); }
     }
     sec.append(meta);
+    if (g.video) {
+      const v = el('figure', 'howto'), vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+      v.append(vid, el('figcaption', 'sub', `${g.video.title}。画面は公式サイトの案内をもとに再構成したもので、入力例は架空の学生です。`)); sec.append(v);
+    }
     if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') sec.append(mailer());
     const items = el('div', 'items');
     for (const it of g.items) {

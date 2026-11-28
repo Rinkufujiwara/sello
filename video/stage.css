@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: #0f1a2e; }
+body { font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", Meiryo, system-ui, sans-serif; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: radial-gradient(1200px 700px at 30% 20%, #1d3157 0%, #0f1a2e 70%); }
+
+/* the browser window */
+#browser { position: absolute; left: 80px; top: 48px; width: 1760px; height: 836px; border-radius: 14px; overflow: hidden;
+  background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.chrome { height: 56px; background: #e9edf3; display: flex; align-items: center; gap: 18px; padding: 0 20px; border-bottom: 1px solid #d3d9e2; }
+.dots { display: flex; gap: 8px; } .dots i { width: 13px; height: 13px; border-radius: 50%; background: #c9d0da; display: block; }
+.url { flex: 1; height: 36px; border-radius: 18px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+  font: 17px/1 "Segoe UI", system-ui, sans-serif; color: #3b4452; white-space: nowrap; overflow: hidden; }
+.lock { font-size: 13px; opacity: .6; }
+#viewport { position: absolute; top: 57px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+#page { width: 1280px; transform: scale(1.375); transform-origin: 0 0; }
+
+/* cursor, click ripple, highlight */
+#cursor { position: absolute; left: 0; top: 0; z-index: 20; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+#ripple { position: absolute; z-index: 19; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  border: 4px solid #ffb02e; opacity: 0; pointer-events: none; }
+#hl { position: absolute; z-index: 18; border: 5px solid #ffb02e; border-radius: 10px; box-shadow: 0 0 0 9999px rgba(10, 18, 34, .28); opacity: 0; pointer-events: none; }
+
+/* caption */
+#caption { position: absolute; left: 80px; right: 80px; bottom: 34px; height: 132px; display: flex; align-items: center; gap: 26px; }
+#step { flex: none; min-width: 120px; height: 64px; padding: 0 22px; border-radius: 32px; background: #ffb02e; color: #1a1406;
+  font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+#text { color: #fff; font-size: 36px; font-weight: 700; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+#badge { position: absolute; right: 104px; top: 836px; z-index: 21; background: rgba(15, 26, 46, .82); color: #fff; font-size: 18px;
+  padding: 6px 14px; border-radius: 16px; }
+
+/* title cards */
+#title { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #fff; background: radial-gradient(1200px 700px at 30% 20%, #1d3157 0%, #0f1a2e 70%); }
+#title h1 { margin: 0 0 18px; font-size: 76px; letter-spacing: .02em; }
+#title p { margin: 0; font-size: 34px; color: #c9d6ec; }
+#title .kicker { font-size: 28px; color: #ffb02e; font-weight: 800; margin-bottom: 22px; letter-spacing: .08em; }
+#title ul { list-style: none; margin: 26px 0 0; padding: 0; font-size: 22px; color: #c9d6ec; text-align: left; }
+#title li { margin: 6px 0; }
+
+/* ---------------- redrawn: Cita previa extranjería (icp.administracionelectronica.gob.es) */
+.icp { font-family: "Source Sans Pro", "Segoe UI", Arial, sans-serif; color: #333; background: #fff; min-height: 620px; }
+.icp .top { height: 56px; background: #c33d1c; color: #fff; display: flex; align-items: center; padding: 0 28px; font-size: 20px; font-weight: 600; }
+.icp .top small { font-weight: 400; opacity: .85; margin-left: 12px; font-size: 14px; }
+.icp .box { margin: 22px 36px; padding: 18px 24px; border: 1px solid #e4e4e4; }
+.icp h2 { color: #c33d1c; font-weight: 400; font-size: 26px; margin: 0 0 6px; }
+.icp .lbl { font-size: 13px; text-transform: uppercase; color: #555; margin: 12px 0 6px; }
+.icp .sel { position: relative; display: inline-block; min-width: 340px; padding: 7px 34px 7px 10px; background: #dfeaf4; border: 1px solid #bcd; font-size: 15px; }
+.icp .sel::after { content: '▾'; position: absolute; right: 10px; top: 6px; }
+.icp .sel.wide { min-width: 820px; }
+.icp .btns { margin: 16px 0 4px; display: flex; gap: 10px; }
+.icp .btn { background: #c33d1c; color: #fff; padding: 9px 22px; font-size: 15px; display: inline-block; }
+.icp .warn { color: #c33d1c; font-weight: 700; font-size: 16px; margin: 18px 0 8px; }
+.icp ul { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.7; }
+.icp .drop { position: absolute; left: 0; top: 100%; z-index: 5; background: #fff; border: 1px solid #99a; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  font-size: 15px; min-width: 100%; display: none; }
+.icp .drop div { padding: 5px 10px; white-space: nowrap; } .icp .drop div.on { background: #2b6cd4; color: #fff; }
+.icp .sel.open .drop { display: block; }
+.icp .field { margin: 10px 0; } .icp .field b { display: block; font-size: 14px; margin-bottom: 5px; }
+.icp .inp { display: inline-block; min-width: 360px; height: 34px; border: 1px solid #aaa; padding: 6px 10px; font-size: 16px; background: #fff; }
+.icp .imp { font-size: 13.5px; color: #c33d1c; font-weight: 700; margin: 14px 0; max-width: 980px; line-height: 1.5; }
+.icp .sub2 { font-size: 15px; font-weight: 700; margin: 10px 0; }
+.icp .pres { display: flex; gap: 18px; margin-top: 14px; }
+.icp .pres div { border: 1px solid #ddd; padding: 14px 18px; width: 470px; font-size: 13.5px; line-height: 1.5; }
+.icp .pres div b { display: block; color: #c33d1c; font-size: 17px; margin-bottom: 6px; }
+
+/* ---------------- redrawn: Tasa modelo 790 código 012 (sede.policia.gob.es) */
+.tasa { font-family: Arial, sans-serif; color: #222; background: #fff; padding: 18px 34px; min-height: 620px; font-size: 14px; }
+.tasa h2 { margin: 0 0 4px; font-size: 22px; color: #1d3d6e; }
+.tasa .note { color: #555; font-size: 13px; margin: 2px 0 10px; }
+.tasa .sec { background: #1d3d6e; color: #fff; font-weight: 700; padding: 5px 10px; margin: 14px 0 8px; font-size: 14px; letter-spacing: .04em; }
+.tasa .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+.tasa .f { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: #333; }
+.tasa .box { display: inline-block; min-height: 28px; border: 1px solid #999; padding: 4px 8px; font-size: 15px; background: #fff; }
+.tasa .radio { display: inline-flex; align-items: center; gap: 6px; margin-right: 18px; font-size: 14px; }
+.tasa .radio i { width: 15px; height: 15px; border: 1.5px solid #555; border-radius: 50%; display: inline-block; position: relative; }
+.tasa .radio.on i::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #1d3d6e; }
+.tasa .list div { padding: 3px 6px; font-size: 13.5px; }
+.tasa .list .grp { font-weight: 700; margin-top: 6px; }
+.tasa .btn { display: inline-block; background: #1d3d6e; color: #fff; padding: 8px 16px; font-size: 14px; margin-right: 10px; }
+.tasa .captcha { display: inline-block; width: 170px; height: 46px; background: repeating-linear-gradient(45deg, #ddd 0 6px, #eee 6px 12px); font: italic 26px Georgia; text-align: center; line-height: 46px; letter-spacing: 6px; color: #555; }
