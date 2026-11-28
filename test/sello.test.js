@@ -160,3 +160,7 @@ test('a paper chosen in the overview asks only its own questions', async () => {
   const r = await nextCard(SAMPLE, st, { doc: 'es_tie' });
   assert.deepEqual(r.fields, ['father_name', 'mother_name']);
 });
+test('Spain: the visa is applied for at least two months before the course starts', () => {
+  assert.ok(codes(SAMPLE, done(SAMPLE), new Date(2027, 7, 1)).has('visa_two_months'));   // course starts 2027-09-13
+  assert.ok(!codes(SAMPLE, done(SAMPLE), new Date(2027, 2, 1)).has('visa_two_months'));
+});

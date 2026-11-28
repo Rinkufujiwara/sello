@@ -1,14 +1,14 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=6';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=6';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=6';
-import { check } from './lib/checks.js?v=6';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=6';
-import { SAMPLE } from './sample.js?v=6';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=6';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=6';
+import { renderSurface } from './lib/a2ui.js?v=7';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=7';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=7';
+import { check } from './lib/checks.js?v=7';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=7';
+import { SAMPLE } from './sample.js?v=7';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=7';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=7';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);

@@ -126,6 +126,8 @@ export function check(a, status = {}, today = new Date()) {
   if (r.id === 'es-study') {
     if (months != null && months <= 3) add('warn', '90日以内の留学には留学ビザは要りません。', 'c_stay_months', docs, 'no_visa_needed', SOURCES.esVisa);
     if (months != null && months > 6 && a.c_age !== 'minor') add('info', '180日を超える滞在なので、無犯罪証明書と健康診断書（アポスティーユとスペイン語訳つき）が必要です。取得に時間がかかるので早めに。', null, ['es_visa'], 'certificates', SOURCES.esVisa);
+    if (start && (start - t) / 864e5 < 61) add('error', '留学ビザは、授業が始まる日の2か月前までに申請することになっています。今日からだと間に合いません。大使館に相談してください。', 'course_start', ['es_visa'], 'visa_two_months', 'https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios');
+    else if (start && (start - t) / 864e5 < 90) add('warn', `留学ビザは授業の2か月前（${jp(addMonths(start, -2))}）までに申請します。予約と書類の準備を急いでください。`, 'course_start', ['es_visa'], 'visa_two_months', 'https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios');
     if (entry && (entry - t) / 864e5 < 45) add('warn', '入国まで45日を切っています。審査は申請の翌日から1か月が基本で、延びることもあります。', 'entry_date', ['es_visa'], 'visa_late', SOURCES.esVisa);
     if (docs.includes('es_tie') && entry) add('info', `TIE は入国から1か月以内（予定どおりなら ${jp(addMonths(entry, 1))}ごろまで）に申請します。`, null, ['es_tie'], 'tie_deadline', SOURCES.esVisa);
     if (a.c_age === 'minor') add('info', '未成年なので、親の署名、親の身分証明と親子関係の証明、公証つきの渡航同意書が必要です。', 'guardian_name', ['es_visa'], 'minor_visa', SOURCES.esVisa);
