@@ -1,15 +1,15 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=11';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=11';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=11';
-import { check } from './lib/checks.js?v=11';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=11';
-import { SAMPLE } from './sample.js?v=11';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=11';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=11';
-import { citaMail, DAYS } from './lib/mail.js?v=11';
+import { renderSurface } from './lib/a2ui.js?v=12';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=12';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=12';
+import { check } from './lib/checks.js?v=12';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=12';
+import { SAMPLE } from './sample.js?v=12';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=12';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=12';
+import { citaMail, DAYS } from './lib/mail.js?v=12';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -157,6 +157,11 @@ function renderRoute() {
     for (const [t, src] of items) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(src, '↗')); ol.append(li); }
     box.append(ol);
   };
+  if (r.video) {
+    const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${r.video.title.replace(/^解説動画：/, '動画：')}`);
+    const vid = el('video'); vid.src = r.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+    d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); box.append(d);
+  }
   list('手順', r.steps);
   list('条件と、そろえるもの', r.needs);
   for (const d of v.docs) if (DOCS[d].needs && d !== 'sheet') list(`${DOCS[d].short}で、そろえるもの`, DOCS[d].needs);
