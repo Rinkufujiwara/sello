@@ -128,3 +128,15 @@ test('fills the official Spanish visa form', { skip: !FORM || !existsSync(FORM) 
   assert.ok(form.getCheckBox('8 Female').isChecked() && !form.getCheckBox('8 Male').isChecked());
   assert.ok(form.getCheckBox('20 Studies').isChecked());
 });
+
+// ---------------------------------------------------------------- romaji suggestions (Japan Post data, in the browser)
+test('address romaji from the postcode and the kanji address', async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async u => new Response(readFileSync(new URL(`../public${u}`, import.meta.url)));
+  const { suggestAddress, blockAndBuilding } = await import('../public/lib/romaji.js');
+  assert.equal(await suggestAddress('530-0001', '大阪府大阪市北区梅田1-2-3'), '1-2-3 UMEDA, KITA-KU, OSAKA-SHI, OSAKA');
+  assert.equal(await suggestAddress('1600022', '新宿区新宿2-3-4'), '2-3-4 SHINJUKU, SHINJUKU-KU, TOKYO');
+  assert.deepEqual(blockAndBuilding('３丁目５番地２号'), { block: '3-5-2', building: '' });
+  assert.equal(await suggestAddress('9999999', '東京都'), '');
+  globalThis.fetch = real;
+});

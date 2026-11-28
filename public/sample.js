@@ -19,6 +19,7 @@ export const SAMPLE = {
  "father_name": "TAKESHI",
  "mother_name": "MIKI",
  "postal_jp": "530-0001",
+ "address_jp": "大阪府大阪市北区梅田1-2-3",
  "address_jp_roman": "1-2-3 UMEDA, KITA-KU, OSAKA-SHI, OSAKA",
  "phone": "090-1234-5678",
  "email": "yoko@example.com",

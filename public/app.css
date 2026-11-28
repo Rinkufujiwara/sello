@@ -181,3 +181,6 @@ a.src:hover { color: var(--navy-2); }
 .cb-list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
 .cb-list li.active { background: var(--navy-3); color: var(--navy); }
 .cb-list li.cb-none { color: var(--sub); cursor: default; }
+
+/* a suggested value (romaji) */
+.a-sug { color: var(--ok); font-size: 12.5px; }

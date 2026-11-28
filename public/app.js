@@ -1,12 +1,13 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=4';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=4';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=4';
-import { check } from './lib/checks.js?v=4';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=4';
-import { SAMPLE } from './sample.js?v=4';
+import { renderSurface } from './lib/a2ui.js?v=5';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=5';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=5';
+import { check } from './lib/checks.js?v=5';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=5';
+import { SAMPLE } from './sample.js?v=5';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=5';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -38,10 +39,11 @@ async function nextCard(only) {
   renderAll();
   if (res.done) { editing = null; return finished(); }
   editing = only ? res.fields : null;
-  card.replaceChildren(renderSurface(res.a2ui, { prefill: S.answers, onAction: (name, c) => act(name, c, res.fields) }));
+  card.replaceChildren(renderSurface(res.a2ui, { prefill: S.answers, context: S.answers, suggest: suggestFor, onAction: (name, c) => act(name, c, res.fields) }));
   card.dataset.engine = res.engine || '';
   const first = card.querySelector('input'); if (first && !matchMedia('(pointer: coarse)').matches) first.focus();
 }
+const suggestFor = async (spec, v) => (spec.kind === 'name' ? suggestName(v[spec.from[0]]) : spec.kind === 'address' ? suggestAddress(v.postal_jp, v.address_jp) : '');
 const retryBtn = () => { const b = el('button', '', 'もう一度'); b.type = 'button'; b.onclick = () => nextCard(editing); return b; };
 
 function miss(text) {

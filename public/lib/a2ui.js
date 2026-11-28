@@ -33,7 +33,7 @@ export function readSurface(messages) {
 
 // A long list (e.g. the country): a text box that narrows the candidates as you type (hiragana, katakana or English).
 const kata = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
-export function renderSurface(messages, { onAction, prefill = {} } = {}) {
+export function renderSurface(messages, { onAction, prefill = {}, context = {}, suggest = null } = {}) {
   const s = readSurface(messages), model = s.model;
   for (const [k, v] of Object.entries(prefill)) if (get(model, `/answers/${k}`) !== undefined && v != null) set(model, `/answers/${k}`, structuredClone(v));
   const root = el('div', 'a2ui');
@@ -131,8 +131,17 @@ export function renderSurface(messages, { onAction, prefill = {} } = {}) {
         if (c.textFieldType === 'number') inp.inputMode = 'decimal';
         inp.placeholder = str(c.placeholder); inp.value = get(model, c.value && c.value.path) ?? '';
         inp.autocomplete = 'off';
-        inp.oninput = () => { set(model, c.value && c.value.path, inp.value); wrap.classList.remove('bad'); };
-        wrap.appendChild(inp); return wrap;
+        inp.oninput = () => { set(model, c.value && c.value.path, inp.value); wrap.classList.remove('bad'); if (sug) sug.mine = inp.value !== sug.last; };
+        wrap.appendChild(inp);
+        // Sello extension: a suggested value (romaji from katakana, or from the postcode and kanji address). It never
+        // overwrites what the user typed; the note says it is a suggestion and can be changed.
+        let sug = null;
+        if (c.suggest && suggest) {
+          const note = el('div', 'a-sug'); note.hidden = true; wrap.appendChild(note);
+          sug = { spec: c.suggest, inp, note, path: c.value.path, last: '', mine: !!inp.value };
+          suggesters.push(sug);
+        }
+        return wrap;
       }
       case 'Button': {
         const label = s.components.get(c.child);
@@ -147,7 +156,20 @@ export function renderSurface(messages, { onAction, prefill = {} } = {}) {
       default: return null;
     }
   }
+  const suggesters = [];
+  async function runSuggest() {
+    for (const g of suggesters) {
+      const vals = { ...context, ...(model.answers || {}) };
+      const v = await suggest(g.spec, vals);
+      if (!v || g.mine) continue;
+      g.last = v; g.inp.value = v; set(model, g.path, v);
+      g.note.textContent = g.spec.kind === 'address' ? '郵便番号と住所から提案しました。違っていたら直してください。' : 'カタカナから提案しました（パスポートのヘボン式）。違っていたら直してください。';
+      g.note.hidden = false;
+    }
+  }
+  root.addEventListener('input', e => { if (!suggesters.some(g => g.inp === e.target)) runSuggest(); });
   const tree = draw('root');
   if (tree) root.appendChild(tree);
+  if (suggesters.length) runSuggest();
   return root;
 }
