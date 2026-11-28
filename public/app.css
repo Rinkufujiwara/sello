@@ -223,3 +223,31 @@ a.btnlike { text-decoration: none; }
 .howto { margin: 6px 0 16px; }
 .howto video { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; border-radius: 10px; background: #0f1a2e; display: block; }
 .howto figcaption { margin-top: 6px; max-width: 720px; }
+
+/* less text on screen: one line visible, details on demand */
+details.privacy { margin: 0; padding: 8px clamp(16px, 4vw, 40px); background: var(--soft); color: var(--sub); font-size: 13px; border-bottom: 1px solid var(--line); }
+details.privacy summary { cursor: pointer; list-style: none; }
+details.privacy summary::after { content: ' ⓘ'; }
+details.privacy p { margin: 6px 0 2px; max-width: 760px; }
+.goal-short { margin: 8px 0 4px; font-size: 15px; }
+.goal-more { margin: 4px 0 8px; }
+.goal-more > summary { cursor: pointer; color: var(--navy); font-size: 13.5px; list-style: none; padding: 4px 0; }
+.goal-more > summary::-webkit-details-marker { display: none; }
+.goal-more:not(.mailer) > summary::before { content: '＋ '; }
+.goal-more[open]:not(.mailer) > summary::before { content: '－ '; }
+.goal-more .goal-meta { margin-top: 6px; }
+.mailer > summary { font-weight: 600; }
+.mailer:not([open]) { padding-top: 10px; padding-bottom: 10px; }
+a.src { font-size: 12px; text-decoration: none; padding: 0 2px; }
+.howto video { margin-top: 6px; }
+
+/* header menu */
+.menu { position: relative; }
+.menu > summary { list-style: none; min-width: 40px; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(20,24,31,.12); }
+.menu-list > * { justify-content: flex-start; }
+.top { flex-wrap: nowrap; }
+.mailer:not([open]) { padding: 8px 14px; }
+.actions { flex-wrap: nowrap; align-items: center; }

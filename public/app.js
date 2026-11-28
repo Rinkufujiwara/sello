@@ -1,15 +1,15 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=9';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=9';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=9';
-import { check } from './lib/checks.js?v=9';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=9';
-import { SAMPLE } from './sample.js?v=9';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=9';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=9';
-import { citaMail, DAYS } from './lib/mail.js?v=9';
+import { renderSurface } from './lib/a2ui.js?v=10';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=10';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=10';
+import { check } from './lib/checks.js?v=10';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=10';
+import { SAMPLE } from './sample.js?v=10';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=10';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=10';
+import { citaMail, DAYS } from './lib/mail.js?v=10';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -85,8 +85,8 @@ function act(name, c, fields) {
 // With a plan, the questions wait until a paper is chosen in the overview
 function pickFirst() {
   const box = el('div', 'a-col');
-  box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', 'まず、要る書類の全体を見ましょう'),
-    el('p', 'a-lead', '「全体図」に、目的ごとの書類と、それぞれの取り方・予約・根拠をまとめました。Sello で記入できる書類は、そこから始められます。'));
+  box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', '次は、全体図で書類を確認'),
+    el('p', 'a-lead', '要る書類と取り方を「全体図」にまとめました。'));
   const row = el('div', 'a-row'), b = el('button', '', '全体図を見る'); b.type = 'button'; b.onclick = () => tab('plan');
   row.append(b); box.append(row); $('card').replaceChildren(box);
 }
@@ -154,7 +154,7 @@ function renderRoute() {
     if (!items.length) return;
     box.append(el('h3', 'route-h', title));
     const ol = el('ol', 'steps');
-    for (const [t, src] of items) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(src, '根拠')); ol.append(li); }
+    for (const [t, src] of items) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(src, '↗')); ol.append(li); }
     box.append(ol);
   };
   list('手順', r.steps);
@@ -173,7 +173,7 @@ function renderRoute() {
 // ---------------------------------------------------------------- the overview: goals → documents → how to get each
 function lines(list, cls = 'pl-lines') {
   const ul = el('ul', cls);
-  for (const [t, u] of list || []) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(u, '根拠')); ul.append(li); }
+  for (const [t, u] of list || []) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(u, '↗')); ul.append(li); }
   return ul;
 }
 function renderPlan() {
@@ -183,20 +183,22 @@ function renderPlan() {
     box.append(el('p', 'sub', view(S.answers).route ? 'この行き先の全体図はまだ準備中です。「手順と根拠」を見てください。（いまはスペインの留学から作っています）' : '最初の質問で、行き先と目的を選ぶと、ここに要る書類の全体が出ます。'));
     return;
   }
-  box.append(el('p', 'lead-inline', '目的ごとに、要る書類と、その取り方をまとめました。そろったものにチェックを入れていくと、残りが分かります。'));
   for (const g of goals) {
     const sec = el('section', 'goal'), done = g.items.filter(i => got[i.id]).length;
     const head = el('div', 'goal-head');
     head.append(el('h2', '', g.name), el('span', 'goal-phase', g.phase), el('span', 'sub goal-count', `${done} / ${g.items.length}`));
     sec.append(head);
+    if (g.short) sec.append(el('p', 'goal-short', g.short));
+    const more = el('details', 'goal-more'), ms = el('summary', '', '出す所・期限・予約');
     const meta = el('div', 'goal-meta');
     for (const [k, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
       if (list && list.length) { meta.append(el('div', 'k', k)); meta.append(lines(list)); }
     }
-    sec.append(meta);
+    more.append(ms, meta); sec.append(more);
     if (g.video) {
-      const v = el('figure', 'howto'), vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
-      v.append(vid, el('figcaption', 'sub', `${g.video.title}。画面は公式サイトの案内をもとに再構成したもので、入力例は架空の学生です。`)); sec.append(v);
+      const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${g.video.title.replace(/^解説動画：/, '動画：')}`);
+      const vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+      d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); sec.append(d);
     }
     if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') sec.append(mailer());
     const items = el('div', 'items');
@@ -229,25 +231,27 @@ function renderPlan() {
 
 // The embassy booking e-mail, ready to send from the user's own mail app
 function mailer() {
-  const box = el('div', 'mailer'), days = (S.mail && S.mail.days) || [];
-  box.append(el('div', 'mailer-h', '予約メールを作る（東京の大使館）'));
+  const box = el('details', 'goal-more mailer'), days = (S.mail && S.mail.days) || [];
+  box.open = !!(S.mail && S.mail.open);
+  box.ontoggle = () => { S.mail = { ...(S.mail || {}), open: box.open }; save(); };
+  box.append(el('summary', '', '✉ 予約メールを作る（東京の大使館）'));
   const row = el('div', 'choices'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', '希望の曜日');
   for (const [d, j] of DAYS) {
     const b = el('button', days.includes(d) ? 'on' : '', `${j}曜日`); b.type = 'button'; b.setAttribute('aria-pressed', String(days.includes(d)));
-    b.onclick = () => { const cur = (S.mail && S.mail.days) || []; S.mail = { days: cur.includes(d) ? cur.filter(x => x !== d) : [...cur, d] }; save(); renderPlan(); };
+    b.onclick = () => { const cur = (S.mail && S.mail.days) || []; S.mail = { open: true, days: cur.includes(d) ? cur.filter(x => x !== d) : [...cur, d] }; save(); renderPlan(); };
     row.append(b);
   }
   box.append(el('div', 'k', '希望の曜日（いくつでも）'), row);
   const m = citaMail(S.answers, days);
   const pre = el('pre', 'mail-body'); pre.textContent = `宛先：${m.to}\n件名：${m.subject}\n\n${m.body}`;
   box.append(pre);
-  if (m.missing.length) box.append(el('p', 'a-miss', `まだ入っていないもの：${m.missing.join('、')}（「質問」や「答えの一覧」から入れられます）`));
+  if (m.missing.length) box.append(el('p', 'a-miss', `未入力：${m.missing.join('、')}`));
   const acts = el('div', 'a-row left');
   const open = el('a', 'btnlike', 'メールアプリで開く'); open.href = m.mailto;
   const copy = el('button', 'ghost', '本文をコピー'); copy.type = 'button';
   copy.onclick = async () => { try { await navigator.clipboard.writeText(m.body); copy.textContent = 'コピーしました'; } catch (_) { copy.textContent = 'コピーできませんでした'; } };
   acts.append(open, copy); box.append(acts);
-  box.append(el('p', 'sub', '送るのは、あなたのメールアプリからです。Sello はメールを送りませんし、内容をサーバーにも送りません。予約は手続きごと・人数分です。'));
+  box.append(el('p', 'sub', 'あなたのメールアプリから送ります。予約は1人1通。'));
   return box;
 }
 
@@ -266,7 +270,7 @@ function renderFindings(findings) {
     const body = el('div', 'fbody'); body.append(el('p', '', x.msg));
     const meta = el('span', 'sub');
     if (x.docs.length) meta.append(document.createTextNode(x.docs.map(d => DOCS[d].short).join('・')));
-    if (x.src) { if (x.docs.length) meta.append(document.createTextNode('　')); meta.append(link(x.src, '根拠')); }
+    if (x.src) { if (x.docs.length) meta.append(document.createTextNode('　')); meta.append(link(x.src, '根拠 ↗')); }
     body.append(meta); row.append(body);
     if (x.field && x.level !== 'info' && BY_ID[x.field]) { const b = el('button', 'ghost small', '直す'); b.type = 'button'; b.onclick = () => { tab('ask'); nextCard([x.field]); }; row.append(b); }
     box.append(row);

@@ -6,7 +6,7 @@
 <title>Sello — 留学・ワーホリの書類を、質問に答えるだけで</title>
 <meta name="description" content="行き先と目的を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはブラウザの外に出ません。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/app.css?v=9">
+<link rel="stylesheet" href="/app.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -19,13 +19,16 @@
   </div>
   <div class="actions">
     <button type="button" id="btn-sample" class="ghost">例で試す</button>
-    <button type="button" id="btn-export" class="ghost">書き出す</button>
-    <label class="ghost btnlike">読み込む<input type="file" id="file-import" accept="application/json" hidden></label>
-    <button type="button" id="btn-reset" class="ghost">白紙に戻す</button>
+    <details class="menu"><summary class="ghost btnlike" aria-label="データ">…</summary>
+      <div class="menu-list">
+        <button type="button" id="btn-export" class="ghost">書き出す</button>
+        <label class="ghost btnlike">読み込む<input type="file" id="file-import" accept="application/json" hidden></label>
+        <button type="button" id="btn-reset" class="ghost">白紙に戻す</button>
+      </div></details>
   </div>
 </header>
 
-<p class="privacy">答えはこのブラウザにだけ保存し、<wbr>申請書の記入もチェックも<wbr>このブラウザの中で行います。<wbr>AI（Gemini）に渡すのは<wbr>「行き先」「目的」「18歳以上か」「何か月か」の<wbr>選択だけです。<wbr>住所のローマ字は、<wbr>郵便番号の上3桁で<wbr>日本郵便のデータを読み込んで、<wbr>このブラウザの中で作ります。</p>
+<details class="privacy"><summary>答えはこの端末の中だけで扱います</summary><p>保存も、申請書の記入も、チェックも、このブラウザの中です。<wbr>AI（Gemini）に渡すのは「行き先・目的・18歳以上か・何か月か」だけ。<wbr>住所のローマ字は、郵便番号の上3桁で日本郵便のデータを読み込んで作ります。</p></details>
 
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="plan">全体図</button>
@@ -46,15 +49,12 @@
   <aside>
     <h2>書類</h2>
     <div id="docs"></div>
-    <p class="sub">公式の申請書（PDF）があるものは、<wbr>その様式に直接書き込みます。<wbr>オンライン申請の国は、<wbr>申請画面に写せる記入シートです。</p>
   </aside>
 </div>
 
-<footer class="foot">
-  <p>Sello は公式の道具ではありません。<wbr>手順と条件は、<wbr>それぞれのリンク先（政府・大使館・移民当局などの公式ページ）に<wbr>基づいています。<wbr>変わることがあるので、<wbr>申請前にリンク先で確かめてください。</p>
-</footer>
+<footer class="foot"><p>公式の道具ではありません。手順は各リンク先の公式ページが根拠です。申請前に確かめてください。</p></footer>
 
 <script src="/vendor/fontkit.umd.min.js"></script>
-<script type="module" src="/app.js?v=9"></script>
+<script type="module" src="/app.js?v=10"></script>
 </body>
 </html>
