@@ -73,6 +73,10 @@ export const COUNTRIES = {
   de: 'ドイツ', fr: 'フランス', hu: 'ハンガリー', at: 'オーストリア', ch: 'スイス', se: 'スウェーデン', fi: 'フィンランド',
   sg: 'シンガポール', cn: '中国', hk: '香港', tw: '台湾', kr: '韓国', th: 'タイ', ph: 'フィリピン',
 };
+// English names, so the country box also finds "spain", "france" ...
+export const COUNTRY_EN = { es: 'spain espana', us: 'united states usa america', ca: 'canada', uk: 'united kingdom uk britain england', ie: 'ireland',
+  au: 'australia', nz: 'new zealand', de: 'germany deutschland', fr: 'france', hu: 'hungary', at: 'austria', ch: 'switzerland', se: 'sweden',
+  fi: 'finland', sg: 'singapore', cn: 'china', hk: 'hong kong', tw: 'taiwan', kr: 'korea', th: 'thailand', ph: 'philippines' };
 export const PURPOSES = { study: '留学', wh: 'ワーキングホリデー' };
 
 // Nihon University partner universities (2026), from the university's and the College of Economics' pages

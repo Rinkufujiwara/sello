@@ -3,7 +3,7 @@
 // forms: { doc id: label on that paper }. when(v): a condition on the context (v.docs, v.route, v.age ...).
 // context: a coarse choice the AI may see (country, purpose, 18 or over, months). Nothing else ever leaves the browser,
 // except to nobody: the PDFs are filled here too.
-import { ROUTE, COUNTRIES, PURPOSES } from './catalog.js';
+import { ROUTE, COUNTRIES, COUNTRY_EN, PURPOSES } from './catalog.js';
 
 // The documents for these answers: the route's papers, plus the passport application if asked for
 export function docsFor(a) {
@@ -30,7 +30,7 @@ const F = (id, label, group, type = 'text', o = {}) => ({ id, label, group, type
 
 export const FIELDS = [
   // ---------------------------------------------------------------- where and why (context: the AI may see these)
-  F('c_country', 'どこの国に行きますか', 'start', 'choice', { context: true, options: Object.entries(COUNTRIES).map(([v, l]) => [v, l]) }),
+  F('c_country', 'どこの国に行きますか', 'start', 'choice', { context: true, options: Object.entries(COUNTRIES).map(([v, l]) => [v, l, COUNTRY_EN[v].split(' ')]) }),
   F('c_purpose', '何のために行きますか', 'start', 'choice', { context: true, options: Object.entries(PURPOSES).map(([v, l]) => [v, l]) }),
   F('c_age', '申請する日に、18歳以上ですか', 'start', 'choice', { context: true, options: [['adult', '18歳以上'], ['minor', '18歳未満']] }),
   F('c_passport', 'いまパスポートを持っていますか', 'start', 'choice', { context: true, options: [['valid', '有効なものがある'], ['expired', '期限切れのものがある'], ['none', '持ったことがない']] }),

@@ -172,3 +172,12 @@ a.src:hover { color: var(--navy-2); }
 .links a.src { white-space: normal; word-break: break-all; }
 .note { margin-top: 20px; }
 .choices { max-width: 100%; }
+
+/* combobox: type to narrow a long list (the country) */
+.cb { position: relative; max-width: 340px; }
+.cb-list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  max-height: 260px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: 0 8px 24px rgba(20, 24, 31, .12); }
+.cb-list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.cb-list li.active { background: var(--navy-3); color: var(--navy); }
+.cb-list li.cb-none { color: var(--sub); cursor: default; }

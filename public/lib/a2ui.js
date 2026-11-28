@@ -30,6 +30,9 @@ export function readSurface(messages) {
   return s;
 }
 
+
+// A long list (e.g. the country): a text box that narrows the candidates as you type (hiragana, katakana or English).
+const kata = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
 export function renderSurface(messages, { onAction, prefill = {} } = {}) {
   const s = readSurface(messages), model = s.model;
   for (const [k, v] of Object.entries(prefill)) if (get(model, `/answers/${k}`) !== undefined && v != null) set(model, `/answers/${k}`, structuredClone(v));
@@ -41,6 +44,37 @@ export function renderSurface(messages, { onAction, prefill = {} } = {}) {
     if (path) wrap.dataset.field = path.split('/').pop();
     return wrap;
   };
+  function combo(c, wrap, gid, path) {
+    const lab = el('label', 'lbl', str(c.label)); lab.htmlFor = gid; wrap.appendChild(lab);
+    const box = el('div', 'cb'), inp = el('input', 'in'), list = el('ul', 'cb-list');
+    const lid = `${gid}-list`; list.id = lid; list.setAttribute('role', 'listbox'); list.hidden = true;
+    inp.id = gid; inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = '入力して絞り込む（例：すぺ、spain）';
+    inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-controls', lid); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-autocomplete', 'list');
+    const opts = (c.options || []).map(o => ({ value: o.value, label: str(o.label), keys: kata([str(o.label), o.value, ...(o.keywords || [])].join(' ')) }));
+    const chosen = opts.find(o => o.value === get(model, path)); if (chosen) inp.value = chosen.label;
+    let shown = [], active = -1;
+    const open = on => { list.hidden = !on; inp.setAttribute('aria-expanded', String(on)); };
+    const pick = o => { inp.value = o.label; set(model, path, o.value); wrap.classList.remove('bad'); open(false); };
+    const paint = () => list.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('active', i === active); li.setAttribute('aria-selected', String(i === active)); if (i === active) li.scrollIntoView({ block: 'nearest' }); });
+    const fill = () => {
+      const q = kata(inp.value.trim()), cur = opts.find(o => o.value === get(model, path));
+      const starts = o => o.keys.split(' ').some(k => k.startsWith(q));
+      shown = !q || (cur && cur.label === inp.value) ? opts : [...opts.filter(starts), ...opts.filter(o => !starts(o) && o.keys.includes(q))];
+      list.replaceChildren(); active = shown.length ? 0 : -1;
+      if (!shown.length) list.appendChild(el('li', 'cb-none', '見つかりません'));
+      shown.forEach((o, i) => { const li = el('li', '', o.label); li.setAttribute('role', 'option'); li.id = `${lid}-${i}`; li.onmousedown = e => { e.preventDefault(); pick(o); }; list.appendChild(li); });
+      paint(); open(true);
+    };
+    inp.onfocus = fill; inp.onclick = fill;
+    inp.oninput = () => { set(model, path, ''); fill(); const exact = opts.find(o => o.label === inp.value.trim()); if (exact) set(model, path, exact.value); };
+    inp.onkeydown = e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (list.hidden) fill(); active = Math.max(0, Math.min(shown.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); paint(); }
+      else if (e.key === 'Enter' && !list.hidden && shown[active]) { e.preventDefault(); pick(shown[active]); }
+      else if (e.key === 'Escape') open(false);
+    };
+    inp.onblur = () => { open(false); const cur = opts.find(o => o.value === get(model, path)); inp.value = cur ? cur.label : (shown.length === 1 ? (pick(shown[0]), shown[0].label) : inp.value); };
+    box.append(inp, list); wrap.appendChild(box); return wrap;
+  }
   const labelFor = (wrap, c, id) => { if (c.label) { const l = el('label', 'lbl', str(c.label)); if (id) l.htmlFor = id; wrap.appendChild(l); } };
 
   function draw(id, depth = 0) {
@@ -61,6 +95,7 @@ export function renderSurface(messages, { onAction, prefill = {} } = {}) {
         const wrap = fieldBox(c);
         const multi = c.variant === 'multipleSelection', path = c.value && c.value.path;
         const gid = `a2ui-${++uid}`;
+        if (!multi && c.displayStyle === 'dropdown') return combo(c, wrap, gid, path);
         const head = el('div', 'lbl', str(c.label)); head.id = gid; wrap.appendChild(head);
         const seg = el('div', 'choices'); seg.setAttribute('role', multi ? 'group' : 'radiogroup'); seg.setAttribute('aria-labelledby', gid);
         const cur = () => { const v = get(model, path); return multi ? (Array.isArray(v) ? v : []) : v; };

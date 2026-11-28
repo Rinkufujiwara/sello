@@ -9,7 +9,7 @@ const PLACEHOLDER = { kana: 'カタカナで', roman: 'ローマ字（大文字�
 
 function field(f, tip, v) {
   const value = { path: `/answers/${f.id}` }, label = labelOf(f, v), out = [];
-  if (f.type === 'choice') out.push({ id: `f_${f.id}`, component: 'ChoicePicker', label, variant: 'mutuallyExclusive', options: f.options.map(([value_, l]) => ({ label: l, value: value_ })), value });
+  if (f.type === 'choice') out.push({ id: `f_${f.id}`, component: 'ChoicePicker', label, variant: 'mutuallyExclusive', ...(f.options.length > 6 ? { displayStyle: 'dropdown' } : {}), options: f.options.map(([value_, l, kw]) => ({ label: l, value: value_, ...(kw ? { keywords: kw } : {}) })), value });
   else if (f.type === 'date') out.push({ id: `f_${f.id}`, component: 'DateTimeInput', label, enableDate: true, enableTime: false, value });
   else out.push({ id: `f_${f.id}`, component: 'TextField', label, textFieldType: f.type === 'number' ? 'number' : 'shortText', placeholder: PLACEHOLDER[f.type] || '', value });
   const note = tip || f.hint;
