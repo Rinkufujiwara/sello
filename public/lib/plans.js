@@ -7,7 +7,7 @@
 //
 // The same rule as catalog.js: every line carries an official source, and test/sello.test.js checks the domains.
 // Spain (study) first. Checked in November 2026.
-import { SOURCES as S } from './catalog.js';
+import { SOURCES as S, ROUTE } from './catalog.js';
 
 export const SRC = {
   ...S,
@@ -95,7 +95,7 @@ const ES_STUDY = {
         { id: 'es_funds', name: '滞在費の証明', need: [['滞在中、毎月 IPREM の100%（2026年は月600ユーロ）以上。滞在全期間の住まい代を前払いしていれば、その分は差し引ける', SRC.hoja1], ['IPREM は2026年、月600ユーロ', SRC.iprem]],
           get: [['銀行の残高証明書など。日本の書類なので、アポスティーユとスペイン語訳を付ける', SRC.esVisa]], after: ['apostille_private', 'translation'] },
         { id: 'es_insurance', name: '医療保険の証明', need: [['スペインで営業を認められた保険会社の保険で、スペインの公的医療と同じ範囲を補償するもの', SRC.hoja1]], get: [] },
-        { id: 'es_criminal', name: '無犯罪証明書', when: a => Number(a.c_stay_months) > 6 && a.c_age !== 'minor',
+        { id: 'es_criminal', name: '無犯罪証明書', police: true, when: a => Number(a.c_stay_months) > 6 && a.c_age !== 'minor',
           need: [['180日を超える滞在の成人は、過去5年に住んだ国の証明書（日本では「犯罪経歴証明書」）', SRC.esVisa]],
           get: [
             ['住民登録のある都道府県の警察で申請する。指紋を取るので本人が行く。提出先によってはすぐ受理できないので、事前に電話で確認（東京は警視庁）', SRC.keishicho],
@@ -181,10 +181,29 @@ const HU_STUDY = {
 
 export const PLANS = { 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
 export const planFor = a => PLANS[`${a.c_country}-${a.c_purpose}`] || null;
+// What to get, in order. The passport is always first: to apply for (when asked), or the one already held.
+// Routes without a written plan get one built from catalog.js (its steps and needs, with their sources).
+const PHASE = { form: '出発の前', paper: '出発の前', online: '出発の前', school: '出発の前', after: '着いてから' };
+const POINTER = /の(ページ|案内|FAQ)|(ページ|案内)$/;   // a need that only points to a page goes to the notes
+const shortName = t => String(t).split(/[：、（(。]/)[0].replace(/は$/, '').slice(0, 24);
 export function goalsFor(a) {
+  const r = ROUTE[`${a.c_country}-${a.c_purpose}`];
+  if (!r) return [];
   const p = planFor(a);
-  if (!p) return [];
-  return p.goals.filter(g => !g.when || g.when(a)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) }));
+  let goals = p ? p.goals.filter(g => !g.when || g.when(a)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) })) : [{
+    id: r.id, name: r.visa, short: { form: '申請書を書いて出す', paper: '書類を窓口・郵送で出す', online: 'オンラインで申請', school: '学校を通して手続き', after: '入国してから現地で申請' }[r.method] || '',
+    phase: PHASE[r.method] || '出発の前', where: r.steps, generic: true, video: r.video || null,
+    items: [
+      { id: `${r.id}_sheet`, name: '申請の記入シート', doc: 'sheet', need: [['申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）', r.steps[0][1]]], get: [] },
+      ...r.needs.filter(([t]) => !POINTER.test(t)).map(([t, u], k) => ({ id: `${r.id}_n${k}`, name: shortName(t), need: [[t, u]], get: [] })),
+    ],
+    notes: r.needs.filter(([t]) => POINTER.test(t)),
+  }];
+  if (!goals.some(g => g.id === 'jp_passport')) {
+    goals.unshift({ id: 'jp_passport', name: 'パスポート', held: true, phase: 'いま', short: 'いまのパスポートを使う。有効期限が足りるか確認',
+      where: [], items: [], notes: [['足りなければ「計画」でパスポートの申請も準備する', S.jpPassport]] });
+  }
+  return goals;
 }
 export const allSources = () => {
   const out = [];

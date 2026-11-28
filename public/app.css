@@ -251,3 +251,34 @@ a.src { font-size: 12px; text-decoration: none; padding: 0 2px; }
 .top { flex-wrap: nowrap; }
 .mailer:not([open]) { padding: 8px 14px; }
 .actions { flex-wrap: nowrap; align-items: center; }
+
+/* overview level 1: what to get, in order */
+.plan-h { margin: 0 0 12px; font-size: 15px; color: var(--sub); font-weight: 600; }
+.goals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.gcard { position: relative; padding-bottom: 14px; }
+.gcard:not(:last-child)::after { content: ''; position: absolute; left: 29px; top: 60px; bottom: 0; width: 2px; background: var(--navy-3); }
+.gbtn { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; background: #fff; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 12px; padding: 14px 16px; min-height: 84px; white-space: normal; cursor: pointer; }
+.gbtn:hover { border-color: var(--navy); filter: none; }
+.gnum { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.gnum.small { width: 24px; height: 24px; font-size: 13px; }
+.gcard.done .gnum { background: var(--ok); }
+.gmain { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gtop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gname { font-size: 18px; color: var(--navy); }
+.gshort { font-size: 14px; color: var(--ink); }
+.gmain .bar { margin: 4px 0 0; max-width: 260px; }
+.gchev { flex: none; font-size: 26px; color: var(--sub); }
+.back { background: none; border: 0; color: var(--navy); padding: 0; min-height: 32px; font-size: 14px; margin-bottom: 8px; }
+.back:hover { filter: none; text-decoration: underline; }
+.goal-head .gnum { align-self: center; }
+.items-h { font-size: 14px; color: var(--sub); margin: 18px 0 6px; font-weight: 600; }
+.next-goal { margin-top: 18px; background: #fff; color: var(--navy); border-color: var(--line); }
+
+/* which police: prefecture picker */
+.police { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; padding: 12px 14px; background: var(--soft); border-radius: var(--r); }
+.police select.in { max-width: 240px; }
+.police .k { margin-top: 0; }
+a.src.big { font-size: 15px; font-weight: 600; }
+.police p { margin: 0; }

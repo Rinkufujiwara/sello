@@ -148,8 +148,10 @@ test('every line of the Spain overview links to an official page', async () => {
   const all = allSources();
   assert.ok(all.length > 40);
   for (const [t, u] of all) assert.ok(official(u), `"${t}" → ${u}`);
-  assert.deepEqual(goalsFor(SAMPLE).map(x => x.id), ['es_visa', 'es_tie']);
+  assert.deepEqual(goalsFor(SAMPLE).map(x => x.id), ['jp_passport', 'es_visa', 'es_tie']);
+  assert.ok(goalsFor(SAMPLE)[0].held);
   assert.equal(goalsFor({ ...SAMPLE, c_need_passport: 'yes' })[0].id, 'jp_passport');
+  assert.ok(!goalsFor({ ...SAMPLE, c_need_passport: 'yes' })[0].held);
   const items = a => goalsFor(a).find(x => x.id === 'es_visa').items.map(i => i.id);
   assert.ok(items(SAMPLE).includes('es_criminal') && !items({ ...SAMPLE, c_stay_months: 5 }).includes('es_criminal'));
 });
@@ -172,4 +174,11 @@ test('the embassy booking e-mail carries what the embassy asks for', async () =>
   assert.deepEqual(m.missing, []);
   assert.ok(m.mailto.startsWith('mailto:emb.tokio.sc@maec.es?subject='));
   assert.deepEqual(citaMail({}, []).missing, ['名前（ローマ字）', 'パスポート番号', '希望の曜日']);
+});
+test('the prefectural police list has all 47 and reads the prefecture from an address', async () => {
+  const { POLICE, prefOf, policeFor } = await import('../public/lib/police.js');
+  assert.equal(POLICE.length, 47);
+  assert.equal(prefOf('大阪府大阪市北区梅田1-2-3'), '大阪府');
+  assert.equal(policeFor('東京都')[1], '警視庁');
+  for (const [, , u] of POLICE) assert.match(new URL(u).hostname, /(pref\.[a-z]+\.(lg\.)?jp|metro\.tokyo\.lg\.jp)$/);
 });

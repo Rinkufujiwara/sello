@@ -1,15 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=13';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=13';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=13';
-import { check } from './lib/checks.js?v=13';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=13';
-import { SAMPLE } from './sample.js?v=13';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=13';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=13';
-import { citaMail, DAYS } from './lib/mail.js?v=13';
+import { renderSurface } from './lib/a2ui.js?v=14';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=14';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=14';
+import { check } from './lib/checks.js?v=14';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=14';
+import { SAMPLE } from './sample.js?v=14';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=14';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=14';
+import { citaMail, DAYS } from './lib/mail.js?v=14';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=14';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -65,6 +66,7 @@ function act(name, c, fields) {
         return miss(`${COUNTRIES[country]}の${PURPOSES[purpose]}は、まだ入っていません。${ok.length ? `${COUNTRIES[country]}は「${ok.join('・')}」を選べます。` : ''}`);
       }
     }
+    if (fields.includes('c_country') || fields.includes('c_purpose')) S.goal = null;
     for (const id of fields) {
       const v = vals[id];
       S.answers[id] = typeof v === 'string' ? v.trim() : v;
@@ -181,57 +183,103 @@ function lines(list, cls = 'pl-lines') {
   for (const [t, u] of list || []) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(u, '↗')); ul.append(li); }
   return ul;
 }
+// Level 1: what to get, in order (cards). Level 2: one of them, with the documents it needs and how to get each.
 function renderPlan() {
   const box = $('plan'); box.replaceChildren();
   const goals = goalsFor(S.answers), got = S.got || {};
-  if (!goals.length) {
-    box.append(el('p', 'sub', view(S.answers).route ? 'この行き先の全体図はまだ準備中です。「手順と根拠」を見てください。（いまはスペインの留学から作っています）' : '最初の質問で、行き先と目的を選ぶと、ここに要る書類の全体が出ます。'));
-    return;
+  if (!goals.length) { box.append(el('p', 'sub', '最初の質問で、行き先と目的を選ぶと、ここに要る書類の全体が出ます。')); return; }
+  const k = goals.findIndex(g => g.id === S.goal);
+  if (k >= 0) return renderGoal(box, goals, k, got);
+  box.append(el('h2', 'plan-h', '手に入れるもの'));
+  const list = el('ol', 'goals');
+  const ppBad = check(S.answers, S.status).find(x => ['pp_short', 'pp_expired', 'pp_old'].includes(x.code));
+  goals.forEach((g, n) => {
+    if (g.held && ppBad) g = { ...g, held: false, short: '⚠ いまのパスポートでは足りません。切替が必要です' };
+    const done = g.items.filter(i => got[i.id]).length, all = g.items.length, complete = g.held || (all && done === all);
+    const li = el('li', `gcard${complete ? ' done' : ''}`), b = el('button', 'gbtn'); b.type = 'button';
+    const num = el('span', 'gnum', complete ? '✓' : String(n + 1));
+    const main = el('span', 'gmain');
+    const top = el('span', 'gtop'); top.append(el('b', 'gname', g.name), el('span', 'goal-phase', g.phase));
+    main.append(top, el('span', 'gshort', g.short || ''));
+    if (all) { const bar = el('span', 'bar'), f = el('i'); f.style.width = `${Math.round(done / all * 100)}%`; bar.append(f); main.append(bar, el('span', 'sub', `書類 ${done} / ${all}`)); }
+    b.append(num, main, el('span', 'gchev', '›'));
+    b.onclick = () => { S.goal = g.id; save(); renderPlan(); window.scrollTo({ top: 0 }); };
+    li.append(b); list.append(li);
+  });
+  box.append(list);
+}
+function renderGoal(box, goals, k, got) {
+  const g = goals[k];
+  const back = el('button', 'back', '‹ 手に入れるもの'); back.type = 'button';
+  back.onclick = () => { S.goal = null; save(); renderPlan(); window.scrollTo({ top: 0 }); };
+  box.append(back);
+  const head = el('div', 'goal-head');
+  head.append(el('span', 'gnum small', String(k + 1)), el('h2', '', g.name), el('span', 'goal-phase', g.phase));
+  if (g.items.length) head.append(el('span', 'sub goal-count', `${g.items.filter(i => got[i.id]).length} / ${g.items.length}`));
+  box.append(head);
+  if (g.short) box.append(el('p', 'goal-short', g.short));
+  const meta = el('div', 'goal-meta');
+  for (const [t, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
+    if (list && list.length) { meta.append(el('div', 'k', t)); meta.append(lines(list)); }
   }
-  for (const g of goals) {
-    const sec = el('section', 'goal'), done = g.items.filter(i => got[i.id]).length;
-    const head = el('div', 'goal-head');
-    head.append(el('h2', '', g.name), el('span', 'goal-phase', g.phase), el('span', 'sub goal-count', `${done} / ${g.items.length}`));
-    sec.append(head);
-    if (g.short) sec.append(el('p', 'goal-short', g.short));
-    const more = el('details', 'goal-more'), ms = el('summary', '', '出す所・期限・予約');
-    const meta = el('div', 'goal-meta');
-    for (const [k, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
-      if (list && list.length) { meta.append(el('div', 'k', k)); meta.append(lines(list)); }
-    }
-    more.append(ms, meta); sec.append(more);
-    if (g.video) {
-      const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${g.video.title.replace(/^解説動画：/, '動画：')}`);
-      const vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
-      d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); sec.append(d);
-    }
-    if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') sec.append(mailer());
-    const items = el('div', 'items');
-    for (const it of g.items) {
-      const row = el('details', `item${got[it.id] ? ' got' : ''}`), sum = el('summary');
-      const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!got[it.id]; cb.title = 'そろった';
-      cb.onclick = e => e.stopPropagation();
-      cb.onchange = () => { S.got = { ...(S.got || {}), [it.id]: cb.checked }; save(); renderPlan(); };
-      sum.append(cb, el('span', 'item-name', it.name));
-      const tags = el('span', 'item-tags');
-      if (it.doc) tags.append(el('span', 'chip fill', 'Sello で記入'));
-      if (it.booking) tags.append(el('span', 'chip', '予約'));
-      for (const p of it.after || []) tags.append(el('span', 'chip', PROCESSES[p].short));
-      sum.append(tags); row.append(sum);
-      const body = el('div', 'item-body');
-      for (const [k, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
-        if (list && list.length) { body.append(el('div', 'k', k)); body.append(lines(list)); }
-      }
-      for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
-      if (it.doc) {
-        const b = el('button', '', 'Sello で記入する'); b.type = 'button';
-        b.onclick = () => { S.focus = it.doc; save(); tab('ask'); nextCard(); };
-        const r = el('div', 'a-row left'); r.append(b); body.append(r);
-      }
-      row.append(body); items.append(row);
-    }
-    sec.append(items); box.append(sec);
+  if (meta.childNodes.length) { const more = el('details', 'goal-more'); more.append(el('summary', '', '出す所・期限・予約'), meta); box.append(more); }
+  if (g.video) {
+    const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${g.video.title.replace(/^解説動画：/, '動画：')}`);
+    const vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+    d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); box.append(d);
   }
+  if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') box.append(mailer());
+  if (g.items.length) box.append(el('h3', 'items-h', 'そろえるもの'));
+  const items = el('div', 'items');
+  for (const it of g.items) {
+    const row = el('details', `item${got[it.id] ? ' got' : ''}`), sum = el('summary');
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!got[it.id]; cb.title = 'そろった';
+    cb.onclick = e => e.stopPropagation();
+    cb.onchange = () => { S.got = { ...(S.got || {}), [it.id]: cb.checked }; save(); renderPlan(); };
+    sum.append(cb, el('span', 'item-name', it.name));
+    const tags = el('span', 'item-tags');
+    if (it.doc) tags.append(el('span', 'chip fill', 'Sello で記入'));
+    if (it.booking) tags.append(el('span', 'chip', '予約'));
+    for (const p of it.after || []) tags.append(el('span', 'chip', PROCESSES[p].short));
+    sum.append(tags); row.append(sum);
+    const body = el('div', 'item-body');
+    for (const [t, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
+      if (list && list.length) { body.append(el('div', 'k', t)); body.append(lines(list)); }
+    }
+    if (it.police) body.append(policeBox());
+    for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
+    if (it.doc) {
+      const b = el('button', '', 'Sello で記入する'); b.type = 'button';
+      b.onclick = () => { S.focus = it.doc; save(); tab('ask'); nextCard(); };
+      const r = el('div', 'a-row left'); r.append(b); body.append(r);
+    }
+    row.append(body); items.append(row);
+  }
+  box.append(items);
+  if (goals[k + 1]) {
+    const nx = el('button', 'next-goal', `次：${goals[k + 1].name} ›`); nx.type = 'button';
+    nx.onclick = () => { S.goal = goals[k + 1].id; save(); renderPlan(); window.scrollTo({ top: 0 }); };
+    box.append(nx);
+  }
+}
+
+// Which police to go to: the prefecture where you are registered (from the address, or chosen here)
+function policeBox() {
+  const box = el('div', 'police');
+  const pref = S.pref || prefOf(S.answers.address_jp) || '';
+  const sel = el('select', 'in'); sel.setAttribute('aria-label', '住民登録のある都道府県');
+  sel.append(Object.assign(el('option', '', '都道府県を選ぶ'), { value: '' }));
+  for (const [p] of POLICE) { const o = el('option', '', p); o.value = p; sel.append(o); }
+  sel.value = pref;
+  sel.onchange = () => { S.pref = sel.value; save(); renderPlan(); };
+  box.append(el('div', 'k', '申請する警察（住民登録のある都道府県）'), sel);
+  const hit = policeFor(pref);
+  if (hit) {
+    const a = link(hit[2], `${hit[1]}のサイトを開く ↗`); a.className = 'src big';
+    box.append(a, el('p', 'sub', 'サイト内の「犯罪経歴証明」のページに、受付の場所と電話番号があります。'));
+  }
+  const n = el('p', 'sub'); n.append(document.createTextNode('一覧の出典：'), link(NPA_LIST, '警察庁「都道府県警察本部リンク」 ↗')); box.append(n);
+  return box;
 }
 
 // The embassy booking e-mail, ready to send from the user's own mail app
