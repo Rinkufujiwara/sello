@@ -1,0 +1,200 @@
+{
+  "id": "sello-intro",
+  "scenes": "scenes-intro.js",
+  "voice": {
+    "tts": "elevenlabs",
+    "voice_id": "T7yYq3WpB94yAuOXraRi",
+    "speed": 1.2,
+    "model": "eleven_multilingual_v2"
+  },
+  "gap": 0.45,
+  "title": {
+    "kicker": "紹介",
+    "h1": "Sello",
+    "p": "留学・ワーホリの書類を、質問に答えるだけで",
+    "say": "Sello は、留学とワーキングホリデーの書類を、質問に答えるだけで準備するサイトです。"
+  },
+  "steps": [
+    {
+      "scene": "intro_start",
+      "label": "はじめに",
+      "say": "外国へ行く前には、外国語の書類と、あちこちのページに散らばった決まりが待っています。",
+      "actions": [
+        {
+          "do": "wait",
+          "s": 1.2
+        }
+      ]
+    },
+    {
+      "scene": "intro_typed",
+      "label": "行き先",
+      "say": "Sello は、まず行き先を聞きます。国の名前は、ひらがなでも絞り込めます。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#country"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "hl",
+          "on": "#spain"
+        }
+      ]
+    },
+    {
+      "scene": "intro_answered",
+      "label": "目的",
+      "say": "留学か、ワーキングホリデーか。行き先と目的で、要る書類と、聞くことが決まります。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#study"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "move",
+          "to": "#next"
+        },
+        {
+          "do": "click"
+        }
+      ]
+    },
+    {
+      "scene": "intro_plan",
+      "label": "質問",
+      "say": "質問は、カードで少しずつ届きます。分からないところは、あとで書けます。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#months"
+        },
+        {
+          "do": "hl",
+          "on": "#months"
+        },
+        {
+          "do": "unhl"
+        },
+        {
+          "do": "move",
+          "to": "#tokyo"
+        },
+        {
+          "do": "click"
+        }
+      ]
+    },
+    {
+      "scene": "intro_overview",
+      "label": "全体図",
+      "say": "全体図には、出発の前と、着いてからに分けて、要る書類と、その取り方が並びます。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#visa_short"
+        },
+        {
+          "do": "wait",
+          "s": 0.8
+        },
+        {
+          "do": "unhl"
+        },
+        {
+          "do": "move",
+          "to": "#form_row"
+        }
+      ]
+    },
+    {
+      "scene": "intro_overview",
+      "label": "書類",
+      "say": "答えは、スペインの公式のビザ申請書に、そのまま書き込まれます。PDF にして、印刷できます。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#docs"
+        },
+        {
+          "do": "move",
+          "to": "#pdf"
+        },
+        {
+          "do": "click"
+        }
+      ]
+    },
+    {
+      "scene": "intro_sources",
+      "label": "根拠",
+      "say": "手順と条件には、すべて、大使館などの公式ページへのリンクがついています。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#steps"
+        },
+        {
+          "do": "move",
+          "to": "#link1"
+        },
+        {
+          "do": "click"
+        }
+      ]
+    },
+    {
+      "scene": "intro_check",
+      "label": "チェック",
+      "say": "出す前に、決まりに沿ってチェックします。パスポートの期限が足りないことも、ここで分かります。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#finding"
+        },
+        {
+          "do": "wait",
+          "s": 0.6
+        },
+        {
+          "do": "move",
+          "to": "#fix"
+        },
+        {
+          "do": "click"
+        }
+      ]
+    },
+    {
+      "scene": "intro_private",
+      "label": "安心",
+      "say": "答えは、この端末の中だけで扱います。名前や番号を、AI や外に送ることはありません。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#note"
+        },
+        {
+          "do": "wait",
+          "s": 1.0
+        }
+      ]
+    }
+  ],
+  "end": {
+    "h1": "Sello",
+    "p": "sello-b1z.pages.dev",
+    "items": [
+      "留学 20か国・ワーキングホリデー 9か国",
+      "手順と条件は、すべて公式ページが根拠",
+      "公式の道具ではありません。申請の前に、公式ページで確かめてください",
+      "Voice: ElevenLabs"
+    ],
+    "say": "留学は20か国、ワーキングホリデーは9か国に対応しています。Sello で、書類の準備を始めてみてください。"
+  }
+}

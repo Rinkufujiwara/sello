@@ -109,7 +109,7 @@ const ES_STUDY = {
       ],
     },
     {
-      id: 'es_tie', name: '外国人カード（TIE）', short: '入国から1か月以内に、住む県の警察で（予約制）', video: { src: '/videos/es-tie.mp4', title: '解説動画：TIE の予約と、手数料の払込書（約3分）' }, when: a => !(Number(a.c_stay_months) > 0 && Number(a.c_stay_months) <= 6), phase: 'スペインに着いてから',
+      id: 'es_tie', name: '外国人カード（TIE）', short: '入国から1か月以内に、住む県の警察で（予約制）', video: { src: '/videos/es-tie.mp4', title: '解説動画：TIE の予約と、手数料の払込書（約2分20秒）' }, when: a => !(Number(a.c_stay_months) > 0 && Number(a.c_stay_months) <= 6), phase: 'スペインに着いてから',
       where: [['住む地域の外国人事務所（Oficina de Extranjería）または警察署に、本人が出す', S.esTie]],
       deadline: [['入国から1か月以内に申請する', SRC.hoja1]],
       booking: [

@@ -31,22 +31,47 @@ def duration(path):
     return float(r.stdout.strip())
 
 
-async def tts(text, voice, rate="-4%"):
+def eleven(text, path, voice_id, speed, model):
+    """ElevenLabs text-to-speech. The key comes from ELEVENLABS_API_KEY (set by the user; never printed)."""
+    import urllib.request
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        raise SystemExit("ELEVENLABS_API_KEY is not set")
+    body = json.dumps({"text": text, "model_id": model,
+                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "speed": speed}}).encode()
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
+                                 data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        open(path, "wb").write(r.read())
+
+
+async def tts(text, cfg):
+    """cfg: {"tts": "elevenlabs", "voice_id", "speed", "model"} or {"tts": "edge", "voice", "rate"}."""
     os.makedirs(os.path.join(OUT, "tts"), exist_ok=True)
-    key = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()[:16]
+    tag = json.dumps(cfg, sort_keys=True)
+    key = hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:16]
     path = os.path.join(OUT, "tts", f"{key}.mp3")
     if not os.path.exists(path):
-        await edge_tts.Communicate(text, voice, rate=rate).save(path)
-    return path, duration(path)
+        if cfg.get("tts") == "elevenlabs":
+            await asyncio.to_thread(eleven, text, path, cfg["voice_id"], cfg.get("speed", 1.15), cfg.get("model", "eleven_multilingual_v2"))
+        else:
+            await edge_tts.Communicate(text, cfg.get("voice", "ja-JP-NanamiNeural"), rate=cfg.get("rate", "+12%")).save(path)
+    # trim leading and trailing silence, so the pauses are ours to set
+    trimmed = path.replace(".mp3", ".trim.mp3")
+    if not os.path.exists(trimmed):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-af",
+                        "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse",
+                        trimmed], check=True)
+    return trimmed, duration(trimmed)
 
 
 async def main(script_path, still=None):
     script = json.load(open(script_path, encoding="utf-8"))
-    voice = script.get("voice", "ja-JP-NanamiNeural")
+    cfg = script.get("voice", {"tts": "edge"})
     # 1. narration and timing
     clips, t = [], 0.0
     for seg in [script["title"], *script["steps"], script["end"]]:
-        path, d = await tts(seg["say"], voice)
+        path, d = await tts(seg["say"], cfg)
         seg["_audio"], seg["_adur"] = path, d
     srv = serve()
     async with async_playwright() as p:
@@ -57,12 +82,13 @@ async def main(script_path, still=None):
         await page.evaluate("document.fonts.ready")
         # step length = narration + breathing room, or the actions if they take longer
         lens = await page.evaluate("""steps => import('./stage.js').then(m => steps.map(s => m.actionsLength(s.actions)))""", script["steps"])
-        script["title"]["dur"] = script["title"]["_adur"] + 1.2
+        GAP = script.get("gap", 0.45)          # silence after each sentence
+        script["title"]["dur"] = script["title"]["_adur"] + 0.25 + 0.8
         for s, L in zip(script["steps"], lens):
-            s["dur"] = max(s["_adur"] + 0.8, L + 0.9)
+            s["dur"] = max(s["_adur"] + 0.25 + GAP, L + 0.6)
             s["text"] = s["say"]
-        script["end"]["dur"] = script["end"]["_adur"] + 2.0
-        await page.evaluate("s => window.load(s)", script)
+        script["end"]["dur"] = script["end"]["_adur"] + 1.5
+        await page.evaluate("s => window.load(s)", script)  # awaits the extra scenes file, if any
         total = script["title"]["dur"] + sum(s["dur"] for s in script["steps"]) + script["end"]["dur"]
         name = script["id"]
         if still is not None:
@@ -85,7 +111,7 @@ async def main(script_path, still=None):
     # 3. audio track: each narration at its segment start
     starts, at = [], 0.0
     for seg in [script["title"], *script["steps"], script["end"]]:
-        starts.append((seg["_audio"], at + 0.35)); at += seg["dur"]
+        starts.append((seg["_audio"], at + 0.25)); at += seg["dur"]
     inputs, filt = [], []
     for k, (a, s) in enumerate(starts):
         inputs += ["-i", a]

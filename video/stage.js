@@ -3,7 +3,8 @@
 //
 // script = { title: {kicker, h1, p, dur}, steps: [{ scene, label, text, dur, actions: [...] }], end: {h1, items, dur} }
 // actions: move{to} · click · open{on} · pick{on, text} · type{on, text} · check{on} · hl{on} · unhl · scroll{to} · wait{s}
-import { SCENES } from './scenes.js';
+import { SCENES as BASE } from './scenes.js';
+let SCENES = BASE;  // a script may add its own scenes file: "scenes": "scenes-fr.js"
 
 const $ = id => document.getElementById(id);
 const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
@@ -12,7 +13,11 @@ const LEN = { move: () => 0.9, click: () => 0.35, open: () => 0.45, pick: () => 
 export const actionsLength = acts => acts.reduce((s, a) => s + LEN[a.do](a), 0);
 
 let S = null;
-window.load = script => { S = script; };
+window.load = async script => {
+  S = script;
+  SCENES = BASE;
+  if (script.scenes) { const m = await import(`./${script.scenes}`); SCENES = { ...BASE, ...m.SCENES }; }
+};
 
 function rectOf(sel) {
   const e = document.querySelector(sel); if (!e) return null;

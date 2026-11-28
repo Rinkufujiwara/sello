@@ -1,0 +1,360 @@
+{
+  "id": "fr-campus",
+  "scenes": "scenes-fr.js",
+  "voice": {
+    "tts": "elevenlabs",
+    "voice_id": "T7yYq3WpB94yAuOXraRi",
+    "speed": 1.2,
+    "model": "eleven_multilingual_v2"
+  },
+  "gap": 0.45,
+  "title": {
+    "kicker": "フランス留学（交換留学） ｜ 出発前",
+    "h1": "Études en France の登録",
+    "p": "Sello の解説",
+    "say": "フランスへ交換留学する人が、ビザの前にする、エチュード・アン・フランスの手続きです。"
+  },
+  "steps": [
+    {
+      "scene": "cf_exchange",
+      "label": "準備 1",
+      "say": "フランスへ留学する人は、ビザを申請する前に、キャンパスフランスの、エチュード・アン・フランスという手続きをします。",
+      "actions": [
+        {
+          "do": "wait",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "scene": "cf_exchange",
+      "label": "準備 2",
+      "say": "交換留学生は、手続きが一部軽くなります。キャンパスフランスの面接がなく、手続き料金は、1万5600円です。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#cf_red"
+        },
+        {
+          "do": "hl",
+          "on": "#cf_red"
+        },
+        {
+          "do": "wait",
+          "s": 2.5
+        },
+        {
+          "do": "unhl"
+        }
+      ]
+    },
+    {
+      "scene": "cf_exchange",
+      "label": "準備 3",
+      "say": "料金は、オンラインのフォームを入れたあとに、銀行振り込みで払います。金額を間違えても返金されないので、留学タイプと金額を確かめてから払います。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#cf_pay"
+        },
+        {
+          "do": "hl",
+          "on": "#cf_pay"
+        },
+        {
+          "do": "wait",
+          "s": 4
+        },
+        {
+          "do": "unhl"
+        }
+      ]
+    },
+    {
+      "scene": "cf_exchange",
+      "label": "準備 4",
+      "say": "交換留学になるのは、大学どうしの協定で行く場合などです。認定留学や、休学しての留学は、個人留学の手続きになります。",
+      "actions": [
+        {
+          "do": "scroll",
+          "to": 440
+        },
+        {
+          "do": "move",
+          "to": "#cf_who"
+        },
+        {
+          "do": "hl",
+          "on": "#cf_who"
+        },
+        {
+          "do": "wait",
+          "s": 2.5
+        },
+        {
+          "do": "hl",
+          "on": "#cf_not"
+        },
+        {
+          "do": "wait",
+          "s": 1.5
+        },
+        {
+          "do": "unhl"
+        }
+      ]
+    },
+    {
+      "scene": "eef_home",
+      "label": "登録 1",
+      "say": "では、エチュード・アン・フランスのサイトを開きます。住んでいる国に、日本を選びます。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#res"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "open",
+          "on": "#res"
+        },
+        {
+          "do": "pick",
+          "on": "#res",
+          "text": "Japon"
+        }
+      ]
+    },
+    {
+      "scene": "eef_home",
+      "label": "登録 2",
+      "say": "国籍は、リストにない、を選びます。フランスのバカロレアと、選抜制の課程は、どちらも、いいえ、です。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#nat"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "open",
+          "on": "#nat"
+        },
+        {
+          "do": "pick",
+          "on": "#nat",
+          "text": "Aucun des pays et territoires listés ci-dessous"
+        },
+        {
+          "do": "move",
+          "to": "#bac_n"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "check",
+          "on": "#bac_n"
+        },
+        {
+          "do": "move",
+          "to": "#sel_n"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "check",
+          "on": "#sel_n"
+        }
+      ]
+    },
+    {
+      "scene": "eef_signup",
+      "label": "登録 3",
+      "say": "上のサンスクリールから、アカウントを作ります。名前を入れて、キャンパスフランスは日本、地域は、住んでいる都道府県を選びます。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#inscr"
+        },
+        {
+          "do": "hl",
+          "on": "#inscr"
+        },
+        {
+          "do": "wait",
+          "s": 0.6
+        },
+        {
+          "do": "unhl"
+        },
+        {
+          "do": "move",
+          "to": "#prenom"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#prenom",
+          "text": "Sakura"
+        },
+        {
+          "do": "move",
+          "to": "#nom"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#nom",
+          "text": "YAMADA"
+        },
+        {
+          "do": "move",
+          "to": "#ecf"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "open",
+          "on": "#ecf"
+        },
+        {
+          "do": "pick",
+          "on": "#ecf",
+          "text": "Espace Campus France Japon"
+        },
+        {
+          "do": "move",
+          "to": "#reg"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "open",
+          "on": "#reg"
+        },
+        {
+          "do": "pick",
+          "on": "#reg",
+          "text": "13.Tokyo"
+        }
+      ]
+    },
+    {
+      "scene": "eef_signup",
+      "label": "登録 4",
+      "say": "メールアドレスと、パスワードを入れます。パスワードは12文字以上で、小文字、大文字、数字、記号を、ひとつずつ入れます。",
+      "actions": [
+        {
+          "do": "scroll",
+          "to": 250
+        },
+        {
+          "do": "move",
+          "to": "#mail"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#mail",
+          "text": "sakura.yamada@example.com"
+        },
+        {
+          "do": "move",
+          "to": "#pwd"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#pwd",
+          "text": "••••••••••••••"
+        },
+        {
+          "do": "move",
+          "to": "#pwd2"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#pwd2",
+          "text": "••••••••••••••"
+        },
+        {
+          "do": "hl",
+          "on": "#rules"
+        },
+        {
+          "do": "wait",
+          "s": 2
+        },
+        {
+          "do": "unhl"
+        }
+      ]
+    },
+    {
+      "scene": "eef_signup",
+      "label": "登録 5",
+      "say": "同意にチェックを入れて、登録します。このあと、フォームの入力と、料金の振り込みに進みます。",
+      "actions": [
+        {
+          "do": "scroll",
+          "to": 560
+        },
+        {
+          "do": "move",
+          "to": "#cons"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "check",
+          "on": "#cons"
+        },
+        {
+          "do": "move",
+          "to": "#go"
+        },
+        {
+          "do": "hl",
+          "on": "#go"
+        },
+        {
+          "do": "wait",
+          "s": 1.2
+        },
+        {
+          "do": "unhl"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "エチュード・アン・フランスが終わったら、フランスビザのサイトで、ビザを申請し、予約を取ります。手順は、キャンパスフランス日本の、公式ページにもとづいています。",
+    "items": [
+      "ビザ：France-Visas（france-visas.gouv.fr）で確かめて、予約ページから予約",
+      "交換留学の手続き：japon.campusfrance.org（ビザ申請前手続き：交換留学）",
+      "登録：etudesenfrance.diplomatie.gouv.fr",
+      "画面は公式サイトの案内をもとに再構成しています。入力例は架空の学生です。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}
