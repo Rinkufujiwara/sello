@@ -1,14 +1,15 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=7';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=7';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=7';
-import { check } from './lib/checks.js?v=7';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=7';
-import { SAMPLE } from './sample.js?v=7';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=7';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=7';
+import { renderSurface } from './lib/a2ui.js?v=8';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=8';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=8';
+import { check } from './lib/checks.js?v=8';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=8';
+import { SAMPLE } from './sample.js?v=8';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=8';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=8';
+import { citaMail, DAYS } from './lib/mail.js?v=8';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -193,6 +194,7 @@ function renderPlan() {
       if (list && list.length) { meta.append(el('div', 'k', k)); meta.append(lines(list)); }
     }
     sec.append(meta);
+    if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') sec.append(mailer());
     const items = el('div', 'items');
     for (const it of g.items) {
       const row = el('details', `item${got[it.id] ? ' got' : ''}`), sum = el('summary');
@@ -219,6 +221,30 @@ function renderPlan() {
     }
     sec.append(items); box.append(sec);
   }
+}
+
+// The embassy booking e-mail, ready to send from the user's own mail app
+function mailer() {
+  const box = el('div', 'mailer'), days = (S.mail && S.mail.days) || [];
+  box.append(el('div', 'mailer-h', '予約メールを作る（東京の大使館）'));
+  const row = el('div', 'choices'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', '希望の曜日');
+  for (const [d, j] of DAYS) {
+    const b = el('button', days.includes(d) ? 'on' : '', `${j}曜日`); b.type = 'button'; b.setAttribute('aria-pressed', String(days.includes(d)));
+    b.onclick = () => { const cur = (S.mail && S.mail.days) || []; S.mail = { days: cur.includes(d) ? cur.filter(x => x !== d) : [...cur, d] }; save(); renderPlan(); };
+    row.append(b);
+  }
+  box.append(el('div', 'k', '希望の曜日（いくつでも）'), row);
+  const m = citaMail(S.answers, days);
+  const pre = el('pre', 'mail-body'); pre.textContent = `宛先：${m.to}\n件名：${m.subject}\n\n${m.body}`;
+  box.append(pre);
+  if (m.missing.length) box.append(el('p', 'a-miss', `まだ入っていないもの：${m.missing.join('、')}（「質問」や「答えの一覧」から入れられます）`));
+  const acts = el('div', 'a-row left');
+  const open = el('a', 'btnlike', 'メールアプリで開く'); open.href = m.mailto;
+  const copy = el('button', 'ghost', '本文をコピー'); copy.type = 'button';
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(m.body); copy.textContent = 'コピーしました'; } catch (_) { copy.textContent = 'コピーできませんでした'; } };
+  acts.append(open, copy); box.append(acts);
+  box.append(el('p', 'sub', '送るのは、あなたのメールアプリからです。Sello はメールを送りませんし、内容をサーバーにも送りません。予約は手続きごと・人数分です。'));
+  return box;
 }
 
 // ---------------------------------------------------------------- the check

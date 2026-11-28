@@ -164,3 +164,12 @@ test('Spain: the visa is applied for at least two months before the course start
   assert.ok(codes(SAMPLE, done(SAMPLE), new Date(2027, 7, 1)).has('visa_two_months'));   // course starts 2027-09-13
   assert.ok(!codes(SAMPLE, done(SAMPLE), new Date(2027, 2, 1)).has('visa_two_months'));
 });
+test('the embassy booking e-mail carries what the embassy asks for', async () => {
+  const { citaMail } = await import('../public/lib/mail.js');
+  const m = citaMail(SAMPLE, ['martes', 'jueves']);
+  assert.equal(m.to, 'emb.tokio.sc@maec.es');
+  assert.match(m.body, /YOKO SATO/); assert.match(m.body, /TR1234567/); assert.match(m.body, /Visado nacional/); assert.match(m.body, /martes, jueves/); assert.match(m.body, /火曜日、木曜日/);
+  assert.deepEqual(m.missing, []);
+  assert.ok(m.mailto.startsWith('mailto:emb.tokio.sc@maec.es?subject='));
+  assert.deepEqual(citaMail({}, []).missing, ['名前（ローマ字）', 'パスポート番号', '希望の曜日']);
+});
