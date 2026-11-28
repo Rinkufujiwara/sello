@@ -1,0 +1,138 @@
+// Everything a trip needs, before any form is filled: goals → the documents each goal needs → how to get each one.
+//
+//   goal      what you finally hold (a passport, a visa, a residence card), where and when you apply, how you book
+//   item      one document for that goal: why it is needed, where it comes from, the steps (and booking) to get it,
+//             what has to happen to it afterwards (apostille, sworn translation), and whether Sello fills it in
+//   process   a step shared by several documents (apostille of a public or a private document, sworn translation)
+//
+// The same rule as catalog.js: every line carries an official source, and test/sello.test.js checks the domains.
+// Spain (study) first. Checked in November 2026.
+import { SOURCES as S } from './catalog.js';
+
+export const SRC = {
+  ...S,
+  hoja1: 'https://www.inclusion.gob.es/web/migraciones/w/estancia-por-estudios',
+  stij: 'https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Buscador-STIJ.aspx',
+  legalTrad: 'https://www.inclusion.gob.es/en/web/migraciones/w/61.-legalizacion-y-traduccion-de-documentos-para-la-tramitacion-de-procedimientos-en-materia-de-extranjeria-e-inmigracion',
+  esCita: 'https://www.exteriores.gob.es/Embajadas/tokio/ja/Comunicacion/Noticias/Paginas/Articulos/20240708_NOT03.aspx',
+  esOsaka: 'https://www.exteriores.gob.es/Embajadas/tokio/ja/Embajada/Paginas/Consulado-Osaka.aspx',
+  esApost: 'https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Legalizacion-y-Apostilla-de-La-Haya.aspx',
+  icp: 'https://icp.administracionelectronica.gob.es/icpplus/index.html',
+  tasa012: 'https://sede.policia.gob.es/Tasa790_012/ImpresoRellenar',
+  tieDocs: 'https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/34',
+  mofaApost: 'https://www.mofa.go.jp/mofaj/toko/page22_000548.html',
+  mofaWhich: 'https://www.mofa.go.jp/mofaj/toko/page22_000549.html',
+  mofaHow: 'https://www.mofa.go.jp/mofaj/toko/page22_000550.html',
+  keishicho: 'https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/toko.html',
+  osakaPolice: 'https://www.police.pref.osaka.lg.jp/tetsuduki/hanzaikeireki/index.html',
+  koseki: 'https://www.moj.go.jp/MINJI/minji04_00082.html',
+  conbini: 'https://www.lg-waps.go.jp/',
+  jpDownload: 'https://www.mofa.go.jp/mofaj/toko/passport/download/top.html',
+};
+
+// ---------------------------------------------------------------- shared steps
+export const PROCESSES = {
+  apostille_public: {
+    name: 'アポスティーユ（公文書）', short: 'アポスティーユ',
+    what: [['日本の役所・警察などが出した公文書に、外務省が付ける証明。スペインはハーグ条約の締約国なので、これがあれば大使館の領事認証は要らない', SRC.esApost]],
+    steps: [
+      ['外務省（東京の本省か大阪分室）に申請する。できるだけ郵送で、と案内されている', SRC.mofaHow],
+      ['証明できるのは原本だけ（コピーは不可）。発行から日が経ったものは受け付けられないことがあるので、取ったら早めに', SRC.mofaWhich],
+    ],
+  },
+  apostille_private: {
+    name: '公証＋アポスティーユ（私文書）', short: '公証→アポスティーユ',
+    what: [['病院や銀行が出した書類は私文書で、外務省は直接証明できない。公証役場で公証人の認証を受け、法務局長の押印証明を付けてから、外務省のアポスティーユを受ける', SRC.mofaWhich]],
+    steps: [
+      ['公証役場で公証人の認証を受ける（本人確認書類を持って行く）', SRC.mofaWhich],
+      ['東京都・神奈川県・静岡県・愛知県・大阪府の公証役場では、法務局と外務省の証明まで一度に付けられる（ワンストップ）。それ以外の地域は法務局→外務省の順に申請', SRC.mofaWhich],
+    ],
+  },
+  translation: {
+    name: 'スペイン語訳（宣誓翻訳）', short: 'スペイン語訳',
+    what: [['日本の書類は、スペイン政府が認めた宣誓翻訳者（traductor jurado）がスペイン語に訳したものを付ける', SRC.hoja1]],
+    steps: [['翻訳者はスペイン外務省の検索ページで探せる（言語：japonés）', SRC.stij]],
+  },
+};
+
+// ---------------------------------------------------------------- Spain, study
+const ES_STUDY = {
+  route: 'es-study',
+  goals: [
+    {
+      id: 'jp_passport', name: 'パスポート', when: a => a.c_need_passport === 'yes', phase: '出発の前（最初に）',
+      where: [['住民登録のある都道府県のパスポート窓口。マイナポータルの電子申請もある', SRC.jpPassport]],
+      notes: [['犯罪経歴証明書にはパスポート番号が載るので、パスポートの切替は先に済ませる', SRC.osakaPolice]],
+      items: [
+        { id: 'jp_form', name: '一般旅券発給申請書', doc: 'jp_passport', need: [['18歳以上は10年用、18歳未満は5年用（2026年7月1日の申請から）', SRC.jpPassportForm]],
+          get: [['窓口でもらうか、外務省のサイトで入力してダウンロードする（ダウンロード申請書）。Sello の記入シートを見ながら書ける', SRC.jpDownload]] },
+        { id: 'koseki', name: '戸籍謄本（戸籍全部事項証明書）', need: [['新規・切替の申請に必要', SRC.jpPassport]],
+          get: [['本籍地の市区町村、または広域交付で最寄りの市区町村の窓口。本人が顔写真つきの身分証明書を持って行く（郵送・代理は不可）', SRC.koseki]] },
+        { id: 'jp_photo', name: 'パスポート用写真', need: [['加工・修正した写真は使えない', SRC.jpPassportForm]], get: [['規格は外務省の「パスポート申請用写真の規格」', SRC.jpPassportForm]] },
+        { id: 'jp_id', name: '本人確認書類 ／ いまのパスポート', need: [['切替のときは持っているパスポートを出す', SRC.jpPassport]], get: [] },
+      ],
+    },
+    {
+      id: 'es_visa', name: '留学ビザ', phase: '出発の前',
+      where: [['住む地域を担当する在日スペイン大使館（東京）または総領事館（大阪）に、本人が出す', SRC.hoja1]],
+      deadline: [['授業が始まる日の2か月前までに申請する', SRC.hoja1], ['審査は申請の翌日から1か月が基本。ビザは通知から2か月以内に受け取る', SRC.hoja1]],
+      booking: [
+        ['東京の大使館は予約制。氏名、パスポート番号、手続き（visado nacional）、希望の曜日を書いて emb.tokio.sc@maec.es にメールする', SRC.esCita],
+        ['予約は手続きごと・人数分。大阪の総領事館は総領事館のページの案内に従う', SRC.esOsaka],
+      ],
+      items: [
+        { id: 'es_form', name: 'ビザ申請書（Solicitud de visado nacional）', doc: 'es_visa', need: [['全項目を書いて署名する。未成年は親が署名', SRC.esVisa]],
+          get: [['Sello が公式の様式（PDF）に直接書き込む。印刷して署名する', SRC.esVisa]] },
+        { id: 'es_photo', name: '写真', need: [['最近の、パスポートサイズのカラー写真。明るい背景・正面・顔を隠さない', SRC.esVisa]], get: [] },
+        { id: 'es_passport', name: 'パスポート（原本と、顔写真ページのコピー）', need: [
+          ['滞在期間中有効で、空白ページが2つ以上。発行から10年を超えたものは不可', SRC.esVisa], ['有効期間は1年以上', SRC.hoja1]], get: [] },
+        { id: 'es_admission', name: '入学許可（受け入れ証明）', need: [['受け入れ校の入学許可の原本とコピー。登録料・授業料を払ったことの証明も', SRC.hoja1]],
+          get: [['受け入れ校（スペインの大学など）が出す', SRC.esVisa]] },
+        { id: 'es_funds', name: '滞在費の証明（残高証明など）', need: [['滞在中、毎月 IPREM の100%（2026年は月600ユーロ）以上。滞在全期間の住まい代を前払いしていれば、その分は差し引ける', SRC.hoja1], ['IPREM は2026年、月600ユーロ', SRC.iprem]],
+          get: [['銀行の残高証明書など。日本の書類なので、アポスティーユとスペイン語訳を付ける', SRC.esVisa]], after: ['apostille_private', 'translation'] },
+        { id: 'es_insurance', name: '医療保険の証明', need: [['スペインで営業を認められた保険会社の保険で、スペインの公的医療と同じ範囲を補償するもの', SRC.hoja1]], get: [] },
+        { id: 'es_criminal', name: '無犯罪証明書（犯罪経歴証明書）', when: a => Number(a.c_stay_months) > 6 && a.c_age !== 'minor',
+          need: [['180日を超える滞在の成人は、過去5年に住んだ国の証明書', SRC.esVisa]],
+          get: [
+            ['住民登録のある都道府県の警察で申請する。指紋を取るので本人が行く。提出先によってはすぐ受理できないので、事前に電話で確認（東京は警視庁）', SRC.keishicho],
+            ['証明書にパスポート番号が載る。パスポートを切り替えると使えなくなることがある', SRC.osakaPolice],
+          ], booking: [['事前に電話で問い合わせる（警視庁の案内）。ほかの道府県は各警察のページ', SRC.keishicho]],
+          after: ['apostille_public', 'translation'] },
+        { id: 'es_medical', name: '健康診断書', when: a => Number(a.c_stay_months) > 6,
+          need: [['180日を超える滞在は、国際保健規則（2005）の重大な疾病がないことを証明する医師の診断書', SRC.esVisa]],
+          get: [['病院で書いてもらう。病院の書類は私文書なので、公証役場の認証を経てアポスティーユを付ける', SRC.mofaWhich]], after: ['apostille_private', 'translation'] },
+        { id: 'es_residence', name: '管轄区域に住んでいることの証明（住民票など）', need: [['大使館（総領事館）の管轄区域に住んでいるか、通学していることの証明', SRC.esVisa]],
+          get: [['住民票は市区町村の窓口、またはマイナンバーカードでコンビニ交付', SRC.conbini]] },
+        { id: 'es_fee', name: '申請料', need: [['80ユーロ相当', SRC.esVisa]], get: [] },
+        { id: 'es_minor', name: '親の渡航同意書と、親子関係の証明', when: a => a.c_age === 'minor',
+          need: [['公証つきの親の同意書（スペインでの責任者を記載）、親の身分証明、親子関係の証明', SRC.esVisa]], get: [], after: ['apostille_public', 'translation'] },
+      ],
+    },
+    {
+      id: 'es_tie', name: '外国人カード（TIE）', when: a => !(Number(a.c_stay_months) > 0 && Number(a.c_stay_months) <= 6), phase: 'スペインに着いてから',
+      where: [['住む地域の外国人事務所（Oficina de Extranjería）または警察署に、本人が出す', S.esTie]],
+      deadline: [['入国から1か月以内に申請する', SRC.hoja1]],
+      booking: [['オンラインの予約（Cita previa Extranjería）で、県（provincia）→ 手続きの順に選んで予約する', SRC.icp]],
+      notes: [['持ち物の一覧は、スペイン政府の手続き案内のページにもある', SRC.tieDocs]],
+      items: [
+        { id: 'tie_form', name: 'EX-17（TIE の申請書）', doc: 'es_tie', need: [['TIE の申請書は EX-17', S.esTie]], get: [['Sello の記入シートを見ながら、公式の EX-17 に書き写す', S.esTie]] },
+        { id: 'tie_fee', name: '手数料の払込書（Modelo 790 código 012）', need: [['手数料を払ったことの証明が要る', S.esTie]],
+          get: [['警察のサイトで払込書（Modelo 790 código 012）を作って印刷する', SRC.tasa012], ['銀行・貯蓄銀行・信用組合で払う。口座がなくても払える', S.esTie]] },
+      ],
+    },
+  ],
+};
+
+export const PLANS = { 'es-study': ES_STUDY };
+export const planFor = a => PLANS[`${a.c_country}-${a.c_purpose}`] || null;
+export function goalsFor(a) {
+  const p = planFor(a);
+  if (!p) return [];
+  return p.goals.filter(g => !g.when || g.when(a)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) }));
+}
+export const allSources = () => {
+  const out = [];
+  const walk = x => { if (Array.isArray(x)) { if (x.length === 2 && typeof x[0] === 'string' && typeof x[1] === 'string' && /^https?:/.test(x[1])) out.push(x); else x.forEach(walk); } else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+  walk(PLANS); walk(PROCESSES);
+  return out;
+};

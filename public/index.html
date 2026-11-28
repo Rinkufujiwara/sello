@@ -6,7 +6,7 @@
 <title>Sello — 留学・ワーホリの書類を、質問に答えるだけで</title>
 <meta name="description" content="行き先と目的を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはブラウザの外に出ません。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/app.css?v=5">
+<link rel="stylesheet" href="/app.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -28,6 +28,7 @@
 <p class="privacy">答えはこのブラウザにだけ保存し、<wbr>申請書の記入もチェックも<wbr>このブラウザの中で行います。<wbr>AI（Gemini）に渡すのは<wbr>「行き先」「目的」「18歳以上か」「何か月か」の<wbr>選択だけです。<wbr>住所のローマ字は、<wbr>郵便番号の上3桁で<wbr>日本郵便のデータを読み込んで、<wbr>このブラウザの中で作ります。</p>
 
 <nav class="tabs" role="tablist">
+  <button role="tab" data-tab="plan">全体図</button>
   <button role="tab" data-tab="ask" aria-selected="true">質問</button>
   <button role="tab" data-tab="route">手順と根拠</button>
   <button role="tab" data-tab="check">チェック<span id="badge" class="badge" hidden></span></button>
@@ -36,6 +37,7 @@
 
 <div class="layout">
   <main>
+    <section data-panel="plan" hidden><div id="plan"></div></section>
     <section data-panel="ask"><div id="card" class="card" aria-live="polite"></div></section>
     <section data-panel="route" hidden><div id="route"></div></section>
     <section data-panel="check" hidden><div id="findings"></div></section>
@@ -53,6 +55,6 @@
 </footer>
 
 <script src="/vendor/fontkit.umd.min.js"></script>
-<script type="module" src="/app.js?v=5"></script>
+<script type="module" src="/app.js?v=6"></script>
 </body>
 </html>

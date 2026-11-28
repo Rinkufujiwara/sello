@@ -65,8 +65,8 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- Japan: registry, address, contact
   F('honseki_pref', '本籍の都道府県', 'home', 'text', { when: has('jp_passport'), forms: { jp_passport: '本籍（都道府県）' }, hint: '住所ではなく本籍。分からなければ戸籍謄本で確認' }),
-  F('postal_jp', '日本の住所の郵便番号', 'home', 'zip_jp', { when: routeSet, forms: { jp_passport: '現住所（郵便番号）', sheet: 'Postcode (Japan)' } }),
-  F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet'), forms: { jp_passport: '現住所' }, hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
+  F('postal_jp', '日本の住所の郵便番号', 'home', 'zip_jp', { when: routeSet, helps: ['es_visa'], forms: { jp_passport: '現住所（郵便番号）', sheet: 'Postcode (Japan)' } }),
+  F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet'), forms: { jp_passport: '現住所' }, helps: ['es_visa', 'sheet'], hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
   F('address_jp_roman', '日本の住所（ローマ字）', 'home', 'roman', { when: any('es_visa', 'sheet'), suggest: { kind: 'address', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 HONCHO, NAKA-KU, YOKOHAMA-SHI, KANAGAWA',
     forms: { es_visa: '17 Domicilio postal', sheet: 'Home address' } }),
   F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone' } }),

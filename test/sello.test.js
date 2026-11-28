@@ -140,3 +140,23 @@ test('address romaji from the postcode and the kanji address', async () => {
   assert.equal(await suggestAddress('9999999', '東京都'), '');
   globalThis.fetch = real;
 });
+
+// ---------------------------------------------------------------- the overview (goals → documents → how to get them)
+test('every line of the Spain overview links to an official page', async () => {
+  const { allSources, goalsFor } = await import('../public/lib/plans.js');
+  const official = u => { const h = new URL(u).hostname; return OFFICIAL.some(d => h === d || h.endsWith(`.${d}`)); };
+  const all = allSources();
+  assert.ok(all.length > 40);
+  for (const [t, u] of all) assert.ok(official(u), `"${t}" → ${u}`);
+  assert.deepEqual(goalsFor(SAMPLE).map(x => x.id), ['es_visa', 'es_tie']);
+  assert.equal(goalsFor({ ...SAMPLE, c_need_passport: 'yes' })[0].id, 'jp_passport');
+  const items = a => goalsFor(a).find(x => x.id === 'es_visa').items.map(i => i.id);
+  assert.ok(items(SAMPLE).includes('es_criminal') && !items({ ...SAMPLE, c_stay_months: 5 }).includes('es_criminal'));
+});
+test('a paper chosen in the overview asks only its own questions', async () => {
+  const st = {};
+  for (const k of ['c_country', 'c_purpose', 'c_age', 'c_passport', 'c_need_passport', 'c_stay_months', 'c_consulate', 'surname_kana', 'given_kana',
+    'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital']) st[k] = 'done';
+  const r = await nextCard(SAMPLE, st, { doc: 'es_tie' });
+  assert.deepEqual(r.fields, ['father_name', 'mother_name']);
+});

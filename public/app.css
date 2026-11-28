@@ -184,3 +184,30 @@ a.src:hover { color: var(--navy-2); }
 
 /* a suggested value (romaji) */
 .a-sug { color: var(--ok); font-size: 12.5px; }
+
+/* overview: goals and their documents */
+.goal { margin: 0 0 28px; }
+.goal-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--navy); padding-bottom: 6px; }
+.goal-head h2 { margin: 0; font-size: 19px; color: var(--navy); }
+.goal-phase { font-size: 12.5px; color: var(--navy); background: var(--navy-3); border-radius: 10px; padding: 1px 9px; }
+.goal-count { margin-left: auto; }
+.goal-meta { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; margin: 12px 0 10px; font-size: 14px; }
+.goal-meta .k, .item-body .k { color: var(--sub); font-size: 12.5px; padding-top: 2px; }
+.pl-lines { margin: 0; padding-left: 1.1em; }
+.pl-lines li { margin: 0 0 4px; }
+.items { border-top: 1px solid var(--line); }
+.item { border-bottom: 1px solid var(--line); }
+.item summary { display: flex; align-items: center; gap: 10px; padding: 11px 4px; cursor: pointer; list-style: none; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after { content: '＋'; margin-left: auto; color: var(--sub); font-size: 13px; }
+.item[open] summary::after { content: '－'; }
+.item input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--navy); flex: none; }
+.item-name { font-weight: 600; }
+.item.got .item-name { color: var(--sub); text-decoration: line-through; text-decoration-color: var(--line); }
+.item-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 11.5px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; color: var(--sub); white-space: nowrap; }
+.chip.fill { border-color: var(--navy); color: var(--navy); }
+.item-body { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 0 4px 14px 32px; font-size: 14px; }
+.item-body .k { margin-top: 8px; }
+.a-row.left { justify-content: flex-start; }
+@media (max-width: 520px) { .goal-meta { grid-template-columns: 1fr; } .item-body { padding-left: 4px; } .item-tags { display: none; } }

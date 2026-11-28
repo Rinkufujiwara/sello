@@ -1,13 +1,14 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=5';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=5';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=5';
-import { check } from './lib/checks.js?v=5';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=5';
-import { SAMPLE } from './sample.js?v=5';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=5';
+import { renderSurface } from './lib/a2ui.js?v=6';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=6';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=6';
+import { check } from './lib/checks.js?v=6';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=6';
+import { SAMPLE } from './sample.js?v=6';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=6';
+import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=6';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -34,7 +35,7 @@ async function nextCard(only) {
   const card = $('card');
   card.replaceChildren(el('div', 'a-who', 'Sello · 案内役'), el('p', 'a-lead thinking', only ? '質問を開いています…' : '次に聞くことを選んでいます…'));
   let res;
-  try { res = await api('/api/next', { context: ctx(), status: S.status, only }); }
+  try { res = await api('/api/next', { context: ctx(), status: S.status, only, doc: S.focus || null }); }
   catch (_) { card.replaceChildren(el('p', 'a-lead', 'つながりませんでした。少し待ってから、もう一度。'), retryBtn()); return; }
   renderAll();
   if (res.done) { editing = null; return finished(); }
@@ -76,10 +77,30 @@ function act(name, c, fields) {
   save();
   const was = editing; editing = null;
   if (was) renderAll();
+  const planned = () => FIELDS.filter(f => (f.group === 'start' || f.group === 'plan') && f.when(view(S.answers))).every(f => S.status[f.id]);
+  if (!was && planFor(S.answers) && !S.focus && fields.some(id => ['start', 'plan'].includes(BY_ID[id].group)) && planned()) { renderAll(); pickFirst(); return tab('plan'); }
   nextCard();
+}
+// With a plan, the questions wait until a paper is chosen in the overview
+function pickFirst() {
+  const box = el('div', 'a-col');
+  box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', 'まず、要る書類の全体を見ましょう'),
+    el('p', 'a-lead', '「全体図」に、目的ごとの書類と、それぞれの取り方・予約・根拠をまとめました。Sello で記入できる書類は、そこから始められます。'));
+  const row = el('div', 'a-row'), b = el('button', '', '全体図を見る'); b.type = 'button'; b.onclick = () => tab('plan');
+  row.append(b); box.append(row); $('card').replaceChildren(box);
 }
 
 function finished() {
+  if (S.focus) {
+    const d = S.focus, box = el('div', 'a-col');
+    box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', `${DOCS[d].short}の質問は終わりです`),
+      el('p', 'a-lead', 'PDF をダウンロードして、内容を確かめてください。ほかの書類は全体図から。'));
+    const row = el('div', 'a-row');
+    const back = el('button', 'ghost', '全体図に戻る'); back.type = 'button'; back.onclick = () => { S.focus = null; save(); tab('plan'); };
+    const dl = el('button', '', 'PDF をダウンロード'); dl.type = 'button'; dl.onclick = () => download(d, dl);
+    row.append(back, dl); box.append(row); $('card').replaceChildren(box); return;
+  }
+  if (planFor(S.answers)) return pickFirst();
   const box = el('div', 'a-col');
   box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', '質問はここまでです'),
     el('p', 'a-lead', '右の「PDF」で書類をダウンロードできます。先に「チェック」で、まちがいがないか見てください。'));
@@ -148,6 +169,58 @@ function renderRoute() {
   box.append(el('p', 'sub note', '手順と条件は、公式ページに書いてあることだけを載せています。書いていないこと（金額など）は載せず、リンク先で確かめてもらう形にしています。'));
 }
 
+// ---------------------------------------------------------------- the overview: goals → documents → how to get each
+function lines(list, cls = 'pl-lines') {
+  const ul = el('ul', cls);
+  for (const [t, u] of list || []) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(u, '根拠')); ul.append(li); }
+  return ul;
+}
+function renderPlan() {
+  const box = $('plan'); box.replaceChildren();
+  const goals = goalsFor(S.answers), got = S.got || {};
+  if (!goals.length) {
+    box.append(el('p', 'sub', view(S.answers).route ? 'この行き先の全体図はまだ準備中です。「手順と根拠」を見てください。（いまはスペインの留学から作っています）' : '最初の質問で、行き先と目的を選ぶと、ここに要る書類の全体が出ます。'));
+    return;
+  }
+  box.append(el('p', 'lead-inline', '目的ごとに、要る書類と、その取り方をまとめました。そろったものにチェックを入れていくと、残りが分かります。'));
+  for (const g of goals) {
+    const sec = el('section', 'goal'), done = g.items.filter(i => got[i.id]).length;
+    const head = el('div', 'goal-head');
+    head.append(el('h2', '', g.name), el('span', 'goal-phase', g.phase), el('span', 'sub goal-count', `${done} / ${g.items.length}`));
+    sec.append(head);
+    const meta = el('div', 'goal-meta');
+    for (const [k, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
+      if (list && list.length) { meta.append(el('div', 'k', k)); meta.append(lines(list)); }
+    }
+    sec.append(meta);
+    const items = el('div', 'items');
+    for (const it of g.items) {
+      const row = el('details', `item${got[it.id] ? ' got' : ''}`), sum = el('summary');
+      const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!got[it.id]; cb.title = 'そろった';
+      cb.onclick = e => e.stopPropagation();
+      cb.onchange = () => { S.got = { ...(S.got || {}), [it.id]: cb.checked }; save(); renderPlan(); };
+      sum.append(cb, el('span', 'item-name', it.name));
+      const tags = el('span', 'item-tags');
+      if (it.doc) tags.append(el('span', 'chip fill', 'Sello で記入'));
+      if (it.booking) tags.append(el('span', 'chip', '予約'));
+      for (const p of it.after || []) tags.append(el('span', 'chip', PROCESSES[p].short));
+      sum.append(tags); row.append(sum);
+      const body = el('div', 'item-body');
+      for (const [k, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
+        if (list && list.length) { body.append(el('div', 'k', k)); body.append(lines(list)); }
+      }
+      for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
+      if (it.doc) {
+        const b = el('button', '', 'Sello で記入する'); b.type = 'button';
+        b.onclick = () => { S.focus = it.doc; save(); tab('ask'); nextCard(); };
+        const r = el('div', 'a-row left'); r.append(b); body.append(r);
+      }
+      row.append(body); items.append(row);
+    }
+    sec.append(items); box.append(sec);
+  }
+}
+
 // ---------------------------------------------------------------- the check
 const LEVEL = { error: ['要修正', 'bad'], warn: ['確認', 'warn'], info: ['参考', 'info'] };
 function renderFindings(findings) {
@@ -198,7 +271,7 @@ function renderAnswers() {
 
 function renderAll() {
   const findings = view(S.answers).route ? check(S.answers, S.status) : [];
-  renderDocs(findings); renderRoute(); renderFindings(findings); renderAnswers();
+  renderDocs(findings); renderRoute(); renderPlan(); renderFindings(findings); renderAnswers();
 }
 
 // ---------------------------------------------------------------- tabs and buttons

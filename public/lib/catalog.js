@@ -11,7 +11,7 @@ export const OFFICIAL = [
   'irishimmigration.ie', 'dfa.ie', 'diplo.de', 'auswaertiges-amt.de', 'berlin.de', 'muenchen.de', 'gouv.fr',
   'campusfrance.org', 'oif.gov.hu', 'europa.eu', 'oead.at', 'bmi.gv.at', 'admin.ch', 'migrationsverket.se', 'migri.fi',
   'ica.gov.sg', 'visaforchina.cn', 'immd.gov.hk', 'roc-taiwan.org', 'mofa.go.kr', 'mfa.go.th', 'thaievisa.go.th',
-  'philembassy.net', 'nihon-u.ac.jp', 'pref.aichi.jp', 'gov.cn', 'sepe.es',
+  'philembassy.net', 'nihon-u.ac.jp', 'pref.aichi.jp', 'gov.cn', 'sepe.es', 'lg.jp',
 ];
 
 const S = {

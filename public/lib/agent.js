@@ -4,7 +4,7 @@ import { FIELDS, BY_ID, GROUPS, pending, progress, view, labelOf } from './field
 import { COUNTRIES, PURPOSES, ROUTE } from './catalog.js';
 import { cardMessages } from './cards.js';
 
-export const MAX_ASK = 5;
+export const MAX_ASK = 6;
 export const CONTEXT_IDS = FIELDS.filter(f => f.context).map(f => f.id);
 
 export const INSTRUCTION = `You are the guide of Sello, an app that helps Japanese students and young people prepare the papers
@@ -12,7 +12,7 @@ for going abroad (study or working holiday): the Japanese passport application a
 The app fills the papers from the user's answers.
 
 You get the user's coarse situation (destination, purpose, 18 or over, months) and the questions still open.
-Choose the next questions to ask, 1 to 5 of them.
+Choose the next questions to ask, 1 to 6 of them.
 - Ask first what decides other answers or deadlines (dates before addresses).
 - Keep questions that belong together on one card (surname and given name; father's and mother's names; the passport's number and dates). Never split a section across two cards if it fits on one.
 - Prefer the order of the list when nothing else matters. Never invent a question id.
@@ -50,7 +50,9 @@ export function situation(ctx) {
 // answers seen by the planner: the context values, and a placeholder for every other done question
 const asAnswers = (ctx, status) => ({ ...ctx, ...Object.fromEntries(Object.entries(status).filter(([k, s]) => s === 'done' && !(k in ctx)).map(([k]) => [k, 'x'])) });
 
-export async function nextCard(ctx, status, { only = null, ask = null } = {}) {
+// doc: ask only the questions for one paper (the overview's "Sello で記入する"), plus helper questions without a paper
+const forDoc = (f, doc) => !doc || f.group === 'start' || f.group === 'plan' || !!f.forms[doc] || (f.helps || []).includes(doc) || !Object.keys(f.forms).length;
+export async function nextCard(ctx, status, { only = null, ask = null, doc = null } = {}) {
   ctx = cleanContext(ctx); status = cleanStatus(status);
   const a = asAnswers(ctx, status), v = view(a), prog = progress(a, status);
   if (only && only.length) {
@@ -59,7 +61,8 @@ export async function nextCard(ctx, status, { only = null, ask = null } = {}) {
     return { done: false, engine: 'edit', fields: fs.map(f => f.id), progress: prog,
       a2ui: cardMessages(fs, { title: fs.length === 1 ? '直す' : GROUPS[fs[0].group], who: 'Sello · 回答を直す', editing: true, view: v }) };
   }
-  const pend = pending(a, status);
+  if (doc && !v.docs.includes(doc)) doc = null;
+  const pend = pending(a, status).filter(f => forDoc(f, doc));
   if (!pend.length) return { done: true, progress: prog };
   if (pend[0].group === 'start') {
     const fs = FIELDS.filter(f => f.group === 'start');
