@@ -14,7 +14,7 @@ The app fills the papers from the user's answers.
 You get the user's coarse situation (destination, purpose, 18 or over, months) and the questions still open.
 Choose the next questions to ask, 1 to 5 of them.
 - Ask first what decides other answers or deadlines (dates before addresses).
-- Keep questions that belong together on one card (surname and given name; the passport's number and dates).
+- Keep questions that belong together on one card (surname and given name; father's and mother's names; the passport's number and dates). Never split a section across two cards if it fits on one.
 - Prefer the order of the list when nothing else matters. Never invent a question id.
 Write in Japanese, plain and calm, for a 20-year-old:
 - "title": 8 to 20 characters. "lead": one sentence (max 60 characters) on why these are asked now.

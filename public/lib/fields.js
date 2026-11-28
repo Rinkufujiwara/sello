@@ -60,8 +60,8 @@ export const FIELDS = [
     forms: { es_visa: '5 Lugar de nacimiento', es_tie: 'Lugar de nacimiento', sheet: 'Place of birth' } }),
   F('marital', '婚姻の状況', 'birth', 'choice', { when: any('es_visa', 'es_tie', 'sheet'), options: [['S', '独身'], ['C', '既婚'], ['V', '死別'], ['D', '離婚'], ['Sp', '別居']],
     forms: { es_visa: '9 Estado civil', es_tie: 'Estado civil', sheet: 'Marital status' } }),
-  F('father_name', '父の名（ローマ字・名だけ）', 'birth', 'roman', { when: has('es_tie'), optional: true, forms: { es_tie: 'Nombre del padre' } }),
-  F('mother_name', '母の名（ローマ字・名だけ）', 'birth', 'roman', { when: has('es_tie'), optional: true, forms: { es_tie: 'Nombre de la madre' } }),
+  F('father_name', '父の名（ローマ字・名だけ）', 'parents', 'roman', { when: has('es_tie'), optional: true, forms: { es_tie: 'Nombre del padre' } }),
+  F('mother_name', '母の名（ローマ字・名だけ）', 'parents', 'roman', { when: has('es_tie'), optional: true, forms: { es_tie: 'Nombre de la madre' } }),
 
   // ---------------------------------------------------------------- Japan: registry, address, contact
   F('honseki_pref', '本籍の都道府県', 'home', 'text', { when: has('jp_passport'), forms: { jp_passport: '本籍（都道府県）' }, hint: '住所ではなく本籍。分からなければ戸籍謄本で確認' }),
@@ -120,7 +120,7 @@ export const FIELDS = [
 ];
 
 export const BY_ID = Object.fromEntries(FIELDS.map(f => [f.id, f]));
-export const GROUPS = { start: 'はじめに', plan: '計画', name: '名前', birth: '生まれと身分', home: '日本の住所と連絡先', emergency: '緊急連絡先',
+export const GROUPS = { start: 'はじめに', plan: '計画', name: '名前', birth: '生まれと身分', parents: '両親の名前', home: '日本の住所と連絡先', emergency: '緊急連絡先',
   passport: 'パスポート', guardian: '法定代理人', school: '学校と日程', abroad: '現地の住所', money: 'お金と保険' };
 export const labelOf = (f, v) => (f.label2 && v && v.route ? f.label2(v) : f.label);
 
