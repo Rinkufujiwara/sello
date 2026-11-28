@@ -1,93 +1,91 @@
 # Sello
 
-**Study-abroad paperwork, by answering questions.**
-Sello asks a Japanese student going to Spain a few questions at a time, fills in the papers they need, and checks them for mistakes: the **Japanese passport application**, the **Spanish student visa application** (Solicitud de visado nacional) and, after arrival, the **TIE application** (EX-17).
+**Study-abroad and working-holiday paperwork, by answering questions.**
+Pick where you are going and why. Sello asks a few questions at a time, fills in the papers you need, checks them for mistakes, and shows every step of the procedure with a link to the official page it comes from.
 
-**Live:** https://sello-1048912442846.europe-west1.run.app
-**API docs:** https://sello-1048912442846.europe-west1.run.app/docs
+**Live:** https://sello-b1z.pages.dev
 
-![Question card, documents and check](docs/img/overview.png)
+- **Destinations:** 20 for study (every country in Nihon University's university-wide and College of Economics exchanges) and 9 for working holiday (Australia, New Zealand, Canada, UK, Ireland, Germany, France, Korea, Taiwan).
+- **Papers:** the Japanese passport application, the official Spanish visa form (filled field by field), the EX-17 for the Spanish TIE, and an answer sheet for online applications.
 
 ---
 
 ## Why
 
-Before an exchange year in Spain, the paperwork is three forms in two languages and a list of rules spread over an embassy page, a prefecture's notes and a police site. The same name goes into all three forms, but in romaji by the passport's Hepburn rules; the passport must cover the whole stay and be under ten years old; the money must reach the IPREM; the postcode must belong to the province you wrote; the TIE must be requested within a month of arrival. Each mistake costs a trip to the counter or a week.
+Before going abroad, the paperwork is a passport form, a visa or permit in another language, and rules scattered over embassy pages, prefecture notes and immigration sites. The same name goes into every paper, in the passport's Hepburn romaji. The passport must outlast the stay, by a margin that differs per country. The money must reach a threshold that only some countries state. Each mistake costs a trip to the counter.
 
-Sello asks each thing once, fills every form that needs it, and checks the rules before you go.
+Sello asks each thing once, fills every paper that needs it, and checks the rules before you go. It also shows where each rule comes from, so you can confirm it yourself.
 
 ## What it does
 
 | | |
 |---|---|
-| **Question cards (A2UI)** | The questions come as [A2UI](https://a2ui.org) v0.9 cards: the server sends components (TextField, DateTimeInput, ChoicePicker, Button) and the browser draws them with its own parts. A minor gets the guardian questions; a 5-month stay does not get the TIE ones. |
-| **A guide that never sees your data** | Gemini decides which questions to ask next and how to say them, from the coarse choices only (which documents, 18 or over, months of stay, kind of study). It never receives a name, a date, a number or an address. If it is slow or off, the next questions come in the forms' order. |
-| **Fill-in sheets (PDF)** | For each document, every item of the official form in the form's order with your answer (capitals for the Spanish forms), the documents to bring, and the check's findings. You copy them onto the official form. |
-| **The check** | Rules, not AI. Errors, things to check, and things to know, each with a "fix" button that reopens the question. |
-| **Private by design** | Answers stay in the browser's localStorage. The server keeps nothing. JSON export/import moves them between devices. |
+| **Where and why first** | The first card asks the destination and the purpose (study or working holiday). That decides the papers, the questions and the rules. |
+| **Question cards (A2UI)** | Questions arrive as [A2UI](https://a2ui.org) v0.9 cards: the server sends components (TextField, DateTimeInput, ChoicePicker, Button) and the browser draws them with its own parts. |
+| **A guide that never sees your data** | Gemini picks and words the next questions from the coarse choices only (destination, purpose, 18 or over, months). It never receives a name, a date, a number or an address. Without it, the questions come in order. |
+| **Official form, filled in the browser** | The Spanish national visa form (Embassy of Spain in Tokyo) is filled field by field with pdf-lib, checkboxes included. Other papers get an A4 answer sheet in the form's terms. |
+| **Steps and sources** | Every step and requirement links to an official page: a government, an embassy, an immigration authority, or a public agency. What no official page states is not written; the route links to the page instead. A test enforces this. |
+| **The check** | Rules, not AI. Each finding can link to the rule's source and has a "fix" button that reopens the question. |
+| **Private by design** | Answers stay in localStorage. Checks and PDFs run in the browser. The server keeps nothing about anyone. |
 
 ### What the check catches
 
-- Romaji that is not passport Hepburn (サンポ → SAMPO, サトウ → SATO; OH/OO/OU accepted as the allowed long-vowel spellings). An error before the first passport, a warning when the existing passport spells it otherwise.
-- Japanese characters in a Spanish form; e-mail, phone and postcode formats.
-- A passport that expires before the course ends, or was issued more than ten years ago (both refused for the visa).
-- Money below 100% of the IPREM (600 € a month in 2026).
-- A Spanish postcode whose first two digits are another province.
-- An NIE whose check letter does not match its number.
-- Dates in the wrong order, an age that contradicts "18 or over", entry after the course starts, less than 45 days before entry.
-- Stay length rules: no study visa for 90 days or less; criminal record and medical certificates above 6 months; TIE needed above 6 months and not below.
-- Missing answers and answers left for later.
+- Romaji that is not passport Hepburn (サンポ → SAMPO, サトウ → SATO; OH/OO/OU accepted for long O).
+- A passport that will not last: "for the whole stay" (Spain), "3 months beyond the visa" (New Zealand), "6 months when leaving" (Ireland working holiday), "6 months at application" (Taiwan). Also passports older than 10 years (Spain).
+- Money below the official threshold where one is stated: Spain (IPREM, €600 a month in 2026), New Zealand (NZD 4,200), UK Youth Mobility (£2,530), Ireland working holiday (¥500,000).
+- Age outside 18–30 for working holidays that state it.
+- Japanese characters in a foreign form; e-mail, phone and postcode formats; a Spanish postcode from another province; an NIE whose check letter does not match.
+- Dates in the wrong order, an age that contradicts "18 or over", missing answers and answers left for later.
 
 ## How it works
 
 ```
-Browser (static/, no build)                       Cloud Run (app/, FastAPI)
+Browser (public/, no build)                          Cloudflare Pages
   answers in localStorage
-  ── POST /api/next  {context, which are done} ─▶  agent.py   Gemini picks and words the next questions
-  ◀─ A2UI card ──────────────────────────────────  a2ui.py    card built from fixed field types
-  ── POST /api/check {answers} ──────────────────▶  checks.py  rules (hepburn.py, NIE, provinces, visa rules)
-  ── POST /api/pdf   {doc, answers} ─────────────▶  pdf.py     reportlab, IPAex Gothic embedded
-                                                    forms.py   the three forms and every question, as data
+  lib/fields.js    every question, once
+  lib/catalog.js   routes, steps, official sources
+  lib/checks.js    the rules                        functions/api/next.js   next A2UI card
+  lib/fill.js      pdf-lib: official form + sheet     ← { context, which are done }      Gemini (optional)
+  ── POST /api/next ───────────────────────────────▶
+  ── GET  /api/forms/es-visado-nacional ───────────▶ functions/api/forms/[id].js
+                                                       D1  sello-catalog: register of forms (source URL, date, sha256)
+                                                       KV  sello-forms:   the blank official PDFs
 ```
 
-- **One answer, every form.** `forms.py` lists each question once with the documents and form items it fills, and when it applies (a condition on the context answers). The romaji surname goes to the passport form, the visa form and the EX-17.
-- **What the AI may see is decided in code.** `/api/next` drops anything that is not a context answer before the agent runs, and a test checks that a name and a passport number never reach it. The agent's answer is only a list of question ids, a title, a lead sentence and tips; unknown ids are dropped, and the card is built by `a2ui.py`, so the model never writes UI.
-- **Stateless.** No database, no logs of requests. Body size limit 64 KB, strict CSP, `no-store` on the API.
-- **Tests.** 41 pytest cases: Hepburn (ン before B/M/P, ッ, long vowels), NIE check letters, each check rule, the agent's input and output filtering, the fallback, the PDF endpoint.
+- **What can leave the browser is decided in code.** `/api/next` keeps only the context answers with allowed values (`cleanContext`) before the agent runs; a test checks that a name and a passport number never reach it. The agent returns question ids, a title, a lead and tips; unknown ids are dropped, and the card is built by `lib/cards.js`.
+- **Official forms are public documents.** They are kept in Cloudflare (KV, with a register in D1 saying where and when each was downloaded and its hash). Only registered ids are served; nothing can be listed or uploaded through the site. Filled-in forms are made in the browser and never sent anywhere.
+- **Headers.** Strict CSP (`connect-src 'self'`), no framing, no referrer.
+- **Tests.** `npm test`: the official-sources rule for every route, Hepburn, NIE letters, Spain and New Zealand rules, money only where an official amount exists, the agent's input filtering and fallback, and filling the real Spanish form (with `SELLO_ES_FORM` pointing at the PDF).
 
 ## Sources
 
-- Embassy of Spain in Tokyo, [study visa](https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx) (documents, passport validity, IPREM, certificates above 180 days, fee, TIE within a month).
-- Aichi Prefecture, [notes on the passport application form](https://www.pref.aichi.jp/site/passport/kinyurei.html) (10-year form for 18 and over, 5-year below, from 1 July 2026; Hepburn and long vowels; legal representative).
-- Policía Nacional, [TIE for students](https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tramite_tarjetaestudiantesextranjeros_inicial_renovacion.php).
-- IPREM 2026: 600 € a month (unchanged since 2023).
-
-Labels on the sheets follow the forms' headings. Item numbers change between editions, so they are not printed.
+Each route's steps carry their own links in the app ("手順と根拠"). The main ones:
+Embassy of Spain in Tokyo (study visa), SEPE (IPREM), Policía Nacional (TIE), U.S. Department of State, IRCC (Canada), GOV.UK, Home Affairs and Study Australia, Irish Immigration Service and the Embassy of Ireland in Japan, Auswärtiges Amt and city immigration offices, Campus France Japon and France-Visas, Hungary's OIF, OeAD and BMI (Austria), the Swiss FDFA, Migrationsverket, Migri, ICA Singapore, the Chinese Visa Application Service Center in Tokyo, Hong Kong ImmD, TECO in Japan, the Korean Embassy in Japan, the Thai MFA, the Philippine Embassy in Tokyo, Immigration New Zealand, Japan's Ministry of Foreign Affairs, and Nihon University's exchange pages for its partner lists.
 
 ## Run locally
 
 ```bash
-pip install -r requirements.txt pytest
-python -m pytest -q
-python -m uvicorn app.main:app --port 8850
-# open http://localhost:8850  (without GEMINI_API_KEY the questions come in the forms' order)
+npm install
+npm test
+npx wrangler pages dev public --port 8851
 ```
 
 ## Deploy
 
 ```bash
-gcloud run deploy sello --source . --region europe-west1 \
-  --allow-unauthenticated --min-instances 0 --max-instances 2 --memory 512Mi \
-  --set-secrets GEMINI_API_KEY=<secret>:latest
+npx wrangler d1 migrations apply sello-catalog --remote
+npx wrangler kv key put forms/es/solicitud-de-visado-nacional.pdf --path <pdf> --namespace-id <id> --remote
+npx wrangler pages deploy public --project-name sello --branch main
+npx wrangler pages secret put GEMINI_API_KEY --project-name sello   # optional
 ```
 
 ## Limits and next steps
 
-- The sheets are copied onto the official forms by hand. Filling the official PDFs directly is the next step.
-- Spain only, and Japanese nationals only. Other countries would be more entries in `forms.py` and their rules in `checks.py`.
-- Whether you apply in Tokyo or Osaka depends on where you live; Sello asks, but does not decide it.
+- Filling the official PDF directly is done for the Spanish visa. The EX-17, Ireland's and France's working-holiday forms refused automated download, so they are answer sheets for now.
+- Countries without an official amount for money are not checked for it; the app links to the page.
+- Video walk-throughs of online booking steps for selected countries.
 
 ---
 
 Built by Rinku Fujiwara. Design, implementation, tests and deployment were done with Claude Code.
-The font is IPAex Gothic (IPA Font License v1.0, see `app/fonts/`).
+The font in the answer sheets is IPAex Gothic (IPA Font License v1.0, `public/fonts/`).

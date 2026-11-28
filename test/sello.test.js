@@ -1,0 +1,130 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { romanize, accepted } from '../public/lib/hepburn.js';
+import { check, nieOk } from '../public/lib/checks.js';
+import { ROUTES, DOCS, OFFICIAL, NU } from '../public/lib/catalog.js';
+import { FIELDS, relevant, docsFor } from '../public/lib/fields.js';
+import { nextCard, cleanContext } from '../public/lib/agent.js';
+import { SAMPLE } from '../public/sample.js';
+
+const TODAY = new Date(2027, 5, 1);
+const codes = (a, st = {}, t = TODAY) => new Set(check(a, st, t).map(x => x.code));
+const done = a => Object.fromEntries(Object.keys(a).map(k => [k, a[k] === '' ? 'skipped' : 'done']));
+
+// ---------------------------------------------------------------- the catalog: official sources only
+test('every step and requirement links to an official page', () => {
+  const official = u => { const h = new URL(u).hostname; return OFFICIAL.some(d => h === d || h.endsWith(`.${d}`)); };
+  for (const r of ROUTES) {
+    assert.ok(r.steps.length, `${r.id} has steps`);
+    for (const [t, src] of [...r.steps, ...r.needs]) assert.ok(official(src), `${r.id}: "${t}" → ${src}`);
+    for (const k of ['funds', 'passport']) if (r.rules[k]) assert.ok(official(r.rules[k].src), `${r.id} ${k} rule source`);
+    for (const d of r.docs) assert.ok(DOCS[d], `${r.id}: unknown doc ${d}`);
+  }
+  for (const d of Object.values(DOCS)) for (const [, s] of d.needs || []) assert.ok(official(s));
+  for (const list of Object.values(NU)) for (const [, s] of list) assert.ok(official(s));
+});
+
+test('every Nihon University exchange country and every working-holiday country has a route', () => {
+  for (const c of ['us', 'ca', 'uk', 'ie', 'au', 'de', 'fr', 'es', 'hu', 'at', 'ch', 'se', 'fi', 'sg', 'cn', 'hk', 'tw', 'kr', 'th', 'ph'])
+    assert.ok(ROUTES.some(r => r.id === `${c}-study`), c);
+  for (const c of ['au', 'nz', 'ca', 'uk', 'ie', 'de', 'fr', 'kr', 'tw']) assert.ok(ROUTES.some(r => r.id === `${c}-wh`), c);
+});
+
+// ---------------------------------------------------------------- Hepburn and NIE
+test('passport Hepburn', () => {
+  const cases = { サトウ: 'SATO', オオノ: 'ONO', ユウコ: 'YUKO', サンポ: 'SAMPO', シンバシ: 'SHIMBASHI', ナンバ: 'NAMBA', ケンタ: 'KENTA',
+    ハッチ: 'HATCHI', ハットリ: 'HATTORI', イッペイ: 'IPPEI', ジュンイチロウ: 'JUNICHIRO', キョウコ: 'KYOKO', ちひろ: 'CHIHIRO', メーコ: 'MEKO' };
+  for (const [k, r] of Object.entries(cases)) assert.equal(romanize(k), r, k);
+  assert.deepEqual([...accepted('サトウ')].sort(), ['SATO', 'SATOH', 'SATOU']);
+  assert.ok(!accepted('ユウコ').has('YUHKO'));
+});
+test('NIE check letter', () => {
+  assert.ok(nieOk('X1234567L') && nieOk('Y1234567X') && nieOk('y-1234567-x'));
+  assert.ok(!nieOk('Y1234567A') && !nieOk('A1234567L'));
+});
+
+// ---------------------------------------------------------------- checks
+test('the sample has no errors', () => {
+  assert.deepEqual(check(SAMPLE, done(SAMPLE), TODAY).filter(x => x.level === 'error'), []);
+});
+test('romaji not in passport Hepburn', () => {
+  const a = { ...SAMPLE, c_passport: 'none', c_need_passport: 'yes', surname_roman: 'SATTO' };
+  const f = check(a, done(a), TODAY).find(x => x.code === 'hepburn');
+  assert.equal(f.level, 'error'); assert.match(f.msg, /SATO/);
+  assert.equal(check({ ...SAMPLE, surname_roman: 'SATTO' }, done(SAMPLE), TODAY).find(x => x.code === 'hepburn').level, 'warn');
+});
+test('Spain: passport, money, postcode', () => {
+  assert.ok(codes({ ...SAMPLE, pp_expiry: '2028-01-01' }, done(SAMPLE)).has('pp_short'));
+  assert.ok(codes({ ...SAMPLE, pp_issue: '2017-01-01', pp_expiry: '2029-01-01' }, done(SAMPLE)).has('pp_old'));
+  assert.ok(codes({ ...SAMPLE, funds: 450 }, done(SAMPLE)).has('funds'));
+  assert.ok(!codes({ ...SAMPLE, funds: 600 }, done(SAMPLE)).has('funds'));
+  assert.ok(codes({ ...SAMPLE, es_zip: '28013' }, done(SAMPLE)).has('zip_province'));
+  assert.ok(!codes({ ...SAMPLE, es_zip: '14003', es_province: 'Córdoba' }, done(SAMPLE)).has('zip_province'));
+  assert.ok(codes({ ...SAMPLE, es_city: 'コルドバ' }, done(SAMPLE)).has('not_latin'));
+});
+test('New Zealand working holiday: age, money, passport 3 months beyond', () => {
+  const nz = { ...SAMPLE, c_country: 'nz', c_purpose: 'wh', funds: 5000, entry_date: '2027-09-01', leave_date: '2028-08-31', pp_expiry: '2028-10-01' };
+  const st = done(nz);
+  assert.ok(codes(nz, st).has('pp_short'));                                        // needs 2028-11-30 or later
+  assert.ok(!codes({ ...nz, pp_expiry: '2029-01-01' }, st).has('pp_short'));
+  assert.ok(codes({ ...nz, funds: 3000 }, st).has('funds'));
+  assert.ok(codes({ ...nz, birth_date: '1995-01-01' }, st).has('age_range'));
+  assert.ok(!codes(nz, st).has('age_range'));
+});
+test('a route without an official amount does not check money', () => {
+  const au = { ...SAMPLE, c_country: 'au', c_purpose: 'wh', funds: 1 };
+  assert.ok(!relevant(au).some(f => f.id === 'funds'));
+  assert.ok(!codes(au, done(au)).has('funds'));
+});
+test('missing and skipped answers', () => {
+  const a = { ...SAMPLE }; delete a.email;
+  assert.ok(codes(a, done(a)).has('missing'));
+  const c = codes(a, { ...done(a), email: 'skipped' });
+  assert.ok(!c.has('missing') && c.has('skipped'));
+});
+test('documents follow the route', () => {
+  assert.deepEqual(docsFor(SAMPLE), ['es_visa', 'es_tie']);
+  assert.deepEqual(docsFor({ ...SAMPLE, c_stay_months: 5 }), ['es_visa']);
+  assert.deepEqual(docsFor({ ...SAMPLE, c_country: 'ca', c_purpose: 'wh', c_need_passport: 'yes' }), ['jp_passport', 'sheet']);
+  assert.ok(relevant({ ...SAMPLE, c_age: 'minor' }).some(f => f.id === 'guardian_name'));
+});
+
+// ---------------------------------------------------------------- the agent sees only the context
+test('only coarse context reaches the AI, unknown ids are dropped', async () => {
+  let seen = null;
+  const ask = async (instruction, payload) => { seen = payload; return { ask: ['course_start', 'course_end', 'nope'], title: '日程', lead: '先に日程を。', tips: { course_start: '合格通知に' } }; };
+  const context = { ...cleanContext(SAMPLE), surname_roman: 'SATO', pp_number: 'TR1234567' };
+  const status = { c_country: 'done', c_purpose: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done', c_consulate: 'done' };
+  for (const id of ['surname_kana', 'given_kana', 'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital', 'father_name', 'mother_name',
+    'postal_jp', 'address_jp_roman', 'phone', 'email', 'occupation', 'school_jp', 'pp_number', 'pp_issue', 'pp_expiry']) status[id] = 'done';
+  const r = await nextCard(context, status, { ask });
+  assert.ok(!JSON.stringify(seen).includes('SATO') && !JSON.stringify(seen).includes('TR1234567'));
+  assert.equal(r.engine, 'gemini'); assert.deepEqual(r.fields, ['course_start', 'course_end']);
+  const comps = r.a2ui[1].updateComponents.components;
+  assert.ok(comps.every(c => ['Column', 'Row', 'Text', 'TextField', 'DateTimeInput', 'ChoicePicker', 'Button'].includes(c.component)));
+  assert.ok(comps.some(c => c.text === '合格通知に'));
+});
+test('rules when the AI fails; the first card asks where and why', async () => {
+  const first = await nextCard({}, {});
+  assert.deepEqual(first.fields, FIELDS.filter(f => f.group === 'start').map(f => f.id));
+  const r = await nextCard({ c_country: 'ie', c_purpose: 'wh', c_age: 'adult', c_passport: 'valid' }, { c_country: 'done', c_purpose: 'done', c_age: 'done', c_passport: 'done' },
+    { ask: async () => { throw new Error('down'); } });
+  assert.equal(r.engine, 'rules'); assert.equal(r.fields[0], 'c_need_passport');
+});
+
+// ---------------------------------------------------------------- the official Spanish form, filled in the browser's code
+const FORM = process.env.SELLO_ES_FORM;
+test('fills the official Spanish visa form', { skip: !FORM || !existsSync(FORM) }, async () => {
+  const { PDFDocument } = await import('../public/vendor/pdf-lib.esm.min.js');
+  globalThis.fetch = async () => new Response(readFileSync(FORM));
+  const { fillSpanishVisa } = await import('../public/lib/fill.js');
+  const out = await PDFDocument.load(await fillSpanishVisa(SAMPLE, done(SAMPLE)));
+  const form = out.getForm();
+  assert.equal(form.getTextField('1 Surnames 1').getText(), 'SATO');
+  assert.equal(form.getTextField('4 Date of birth daymonthyear').getText(), '12/04/2005');
+  assert.equal(form.getTextField('21 Date of intended entry into Spain').getText(), '01/09/2027');
+  assert.match(form.getTextField('23 Postal address of applicant in Spain').getText(), /14001, CORDOBA/);
+  assert.ok(form.getCheckBox('8 Female').isChecked() && !form.getCheckBox('8 Male').isChecked());
+  assert.ok(form.getCheckBox('20 Studies').isChecked());
+});

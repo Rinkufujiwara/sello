@@ -68,7 +68,7 @@ export function renderSurface(messages, { onAction, prefill = {} } = {}) {
           const on = multi ? cur().includes(b.dataset.value) : cur() === b.dataset.value;
           b.classList.toggle('on', on); b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
         });
-        for (const o of (c.options || []).slice(0, 8)) {
+        for (const o of (c.options || []).slice(0, 40)) {
           const b = el('button', '', str(o.label)); b.type = 'button'; b.dataset.value = o.value;
           if (!multi) b.setAttribute('role', 'radio');
           b.onclick = () => {

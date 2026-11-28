@@ -1,8 +1,0 @@
-.git
-.claude
-__pycache__/
-**/__pycache__/
-.pytest_cache/
-tests/
-docs/
-*.md

@@ -1,0 +1,360 @@
+// Where you go and why → which papers, how to apply, and what the rules are.
+//
+// Rule for this file: every step and every requirement carries the URL of an official source (a government,
+// an embassy or consulate, an immigration authority, or a public agency such as Campus France or OeAD).
+// What no official page states is not written here; the route links to the official page instead.
+// test/catalog.test.js checks that every source is on an official domain.
+// Checked in November 2026. Rules change: the app tells the user to confirm on the linked page.
+
+export const OFFICIAL = [
+  'gob.es', 'go.jp', 'state.gov', 'usembassy.gov', 'canada.ca', 'gov.uk', 'gov.au', 'govt.nz', 'ireland.ie',
+  'irishimmigration.ie', 'dfa.ie', 'diplo.de', 'auswaertiges-amt.de', 'berlin.de', 'muenchen.de', 'gouv.fr',
+  'campusfrance.org', 'oif.gov.hu', 'europa.eu', 'oead.at', 'bmi.gv.at', 'admin.ch', 'migrationsverket.se', 'migri.fi',
+  'ica.gov.sg', 'visaforchina.cn', 'immd.gov.hk', 'roc-taiwan.org', 'mofa.go.kr', 'mfa.go.th', 'thaievisa.go.th',
+  'philembassy.net', 'nihon-u.ac.jp', 'pref.aichi.jp', 'gov.cn', 'sepe.es',
+];
+
+const S = {
+  esVisa: 'https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx',
+  iprem: 'https://www.sepe.es/HomeSepe/en/prestaciones-desempleo/Cuantias-anuales.html',
+  esTie: 'https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tramite_tarjetaestudiantesextranjeros_inicial_renovacion.php',
+  usVisa: 'https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html',
+  caStudy: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html',
+  ukStudy: 'https://www.gov.uk/student-visa',
+  ukMoney: 'https://www.gov.uk/student-visa/money',
+  auStudyHA: 'https://immi.homeaffairs.gov.au/check-twice-submit-once-subsite/Pages/applying-student-visa.aspx',
+  auStudySA: 'https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500',
+  ieIrp: 'https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/',
+  deAA: 'https://www.auswaertiges-amt.de/de/08-studentenvisum/606218',
+  deMuc: 'https://stadt.muenchen.de/service/info/aufenthaltserlaubnis-studium/1089337/n0/',
+  frCampus: 'https://www.japon.campusfrance.org/',
+  frVisas: 'https://france-visas.gouv.fr/',
+  huOif: 'https://oif.gov.hu/factsheets/residence-of-the-student-pupil',
+  huEu: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en',
+  atOead: 'https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme',
+  atBmi: 'https://bmi.gv.at/312_EN/33/start.aspx',
+  chEda: 'https://www.eda.admin.ch/countries/japan/en/home/visa-entry-to-switzerland/entry-ch/more-90-days/do-i-need-a-national-visa.html',
+  seMig: 'https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/apply.html',
+  fiMigri: 'https://migri.fi/en/residence-permit-application-for-studies',
+  fiIncome: 'https://migri.fi/en/income-requirement-for-students',
+  sgIca: 'https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student\'s-pass',
+  cnCvasc: 'https://pdf.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503640.html',
+  cnBj: 'https://english.beijing.gov.cn/studyinginbeijing/visaapplications/202306/t20230614_3134241.html',
+  hkImmd: 'https://www.immd.gov.hk/eng/services/visas/study.html',
+  twTeco: 'https://www.roc-taiwan.org/jp_ja/post/25157.html',
+  krEmb: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758587',
+  thEd: 'https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf',
+  thEvisa: 'https://www.thaievisa.go.th/',
+  phEmb: 'https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/',
+  mofaWH: 'https://www.mofa.go.jp/mofaj/toko/visa/working_h.html',
+  auWH: 'https://japan.embassy.gov.au/tkyo/info_faq.html',
+  nzWH: 'https://www.immigration.govt.nz/visas/japan-working-holiday-visa/',
+  caIEC: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility/eligibility-by-country.html',
+  ukYMS: 'https://www.gov.uk/youth-mobility',
+  ieWH: 'https://www.ireland.ie/en/japan/tokyo/services/visas/working-holiday-programme/',
+  deWH: 'https://hongkong.diplo.de/resource/blob/2584748/642ce201c469c5aa8e78b8eb827a4b39/working-holiday-data.pdf',
+  frWH: 'https://france-visas.gouv.fr/en/web/france-visas/jeunes-voyageurs',
+  frWHmofa: 'https://www.mofa.go.jp/mofaj/erp/we/fr/page24_000643.html',
+  krWH: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758488',
+  twWH: 'https://www.roc-taiwan.org/jp_ja/post/72781.html',
+  jpPassport: 'https://www.mofa.go.jp/mofaj/toko/passport/index.html',
+  jpPassportForm: 'https://www.pref.aichi.jp/site/passport/kinyurei.html',
+  nuEnglish: 'https://www.nihon-u.ac.jp/international/study_abroad/english/',
+  nuKorea: 'https://www.nihon-u.ac.jp/international/study_abroad/korea/',
+  nuGerman: 'https://www.nihon-u.ac.jp/international/study_abroad/german/',
+  nuFrance: 'https://www.nihon-u.ac.jp/international/study_abroad/france/',
+  nuChinese: 'https://www.nihon-u.ac.jp/international/study_abroad/chinese/',
+  nuEco: 'https://www.eco.nihon-u.ac.jp/studentlife/global/college_list/',
+};
+export const SOURCES = S;
+
+export const COUNTRIES = {
+  es: 'スペイン', us: 'アメリカ', ca: 'カナダ', uk: 'イギリス', ie: 'アイルランド', au: 'オーストラリア', nz: 'ニュージーランド',
+  de: 'ドイツ', fr: 'フランス', hu: 'ハンガリー', at: 'オーストリア', ch: 'スイス', se: 'スウェーデン', fi: 'フィンランド',
+  sg: 'シンガポール', cn: '中国', hk: '香港', tw: '台湾', kr: '韓国', th: 'タイ', ph: 'フィリピン',
+};
+export const PURPOSES = { study: '留学', wh: 'ワーキングホリデー' };
+
+// Nihon University partner universities (2026), from the university's and the College of Economics' pages
+export const NU = {
+  us: [['ワシントン州立大学ほか7校', S.nuEnglish]], ca: [['トロント大学', S.nuEnglish], ['マウントロイヤル大学（経済学部）', S.nuEco]],
+  sg: [['ナンヤン理工大学', S.nuEnglish]], hk: [['香港教育大学', S.nuEnglish]], au: [['ニューカッスル大学', S.nuEnglish]],
+  ie: [['メイヌース大学', S.nuEnglish]], uk: [['ロンドン大学SOAS', S.nuEnglish]], at: [['クレムス応用科学大学', S.nuEnglish]],
+  ch: [['北西スイス応用科学・芸術大学', S.nuEnglish]], se: [['ストックホルム大学', S.nuEnglish]], fi: [['LUT大学', S.nuEnglish]],
+  kr: [['慶熙大学校・延世大学校・高麗大学校', S.nuKorea]], de: [['マインツ大学・ベルリン自由大学', S.nuGerman], ['ボーフム大学（経済学部）', S.nuEco]],
+  fr: [['アヴィニョン大学', S.nuFrance], ['INSEEC・SKEMA（経済学部）', S.nuEco]], cn: [['北京大学・山東大学・鄭州大学', S.nuChinese], ['対外経済貿易大学（経済学部）', S.nuEco]],
+  tw: [['国立台湾大学・国立中興大学・国立政治大学', S.nuChinese]], es: [['コルドバ大学（経済学部）', S.nuEco]],
+  hu: [['ブダペスト・コルビヌス大学（経済学部）', S.nuEco]], th: [['タマサート大学（経済学部）', S.nuEco]], ph: [['フィリピン大学ディリマン校（経済学部）', S.nuEco]],
+};
+
+// method: form = a PDF form filled here · online = the authority's website · school = the school starts it ·
+//         after = enter, then apply in the country
+const R = (country, purpose, o) => ({ id: `${country}-${purpose}`, country, purpose, docs: [], rules: {}, ...o });
+
+export const ROUTES = [
+  // ---------------------------------------------------------------- study
+  R('es', 'study', {
+    visa: '留学ビザ（visado de estudios）＋ 6か月超は TIE', method: 'form',
+    steps: [
+      ['90日を超える留学は、留学ビザが必要。在日スペイン大使館（または大阪の総領事館）に予約して、本人が申請する', S.esVisa],
+      ['6か月を超える留学では、ビザは90日分。入国から1か月以内に、県の外国人事務所か警察で TIE（外国人カード）を申請する', S.esVisa],
+      ['TIE は EX-17 で申請し、手数料は Modelo 790 código 012', S.esTie],
+    ],
+    needs: [
+      ['ビザ申請書（署名）、写真、パスポート（滞在期間中有効・空白2ページ・発行10年以内）', S.esVisa],
+      ['受け入れ校の入学許可（原本とコピー）', S.esVisa],
+      ['滞在費の証明：月額 IPREM の100%以上（留学期間の月数分）', S.esVisa],
+      ['IPREM は2026年、月600ユーロ', S.iprem],
+      ['スペインで認められた医療保険（自己負担なし・全リスク）', S.esVisa],
+      ['180日を超える成人：無犯罪証明書、健康診断書（アポスティーユ＋スペイン語訳）', S.esVisa],
+      ['申請料（80ユーロ相当）', S.esVisa],
+    ],
+    rules: { passport: { rule: 'cover', maxAgeYears: 10, src: S.esVisa }, funds: { amount: 600, cur: 'EUR', per: 'month', src: S.esVisa }, visaFreeDays: 90 },
+    docs: ['es_visa', 'es_tie'],
+  }),
+  R('us', 'study', {
+    visa: '学生ビザ（F-1 / J-1）', method: 'online',
+    steps: [
+      ['学校から I-20（F-1）または DS-2019（J-1）を受け取る', S.usVisa],
+      ['SEVIS 費（I-901）を払う', S.usVisa],
+      ['オンラインの DS-160 を出し、申請料を払って、大使館・領事館の面接を受ける', S.usVisa],
+    ],
+    needs: [['I-20 または DS-2019、パスポート、DS-160 の確認ページ、SEVIS の支払い証明、資金の証明', S.usVisa]],
+    docs: ['sheet'],
+  }),
+  R('ca', 'study', {
+    visa: '学生許可（Study permit）', method: 'online',
+    steps: [
+      ['カナダの指定教育機関（DLI）の入学許可を受けてから申請する', S.caStudy],
+      ['カナダ国外からの申請は、オンラインのアカウントで行う（申請・支払い・状況確認）', S.caStudy],
+      ['許可が出ると、入国用の eTA またはビザも一緒に出る', S.caStudy],
+    ],
+    needs: [['入学許可書（Letter of acceptance）。学部生は州の証明書（PAL）が要る場合がある', S.caStudy]],
+    docs: ['sheet'],
+  }),
+  R('uk', 'study', {
+    visa: 'Student visa', method: 'online',
+    steps: [
+      ['学校から CAS を受け取ってから、gov.uk でオンライン申請する（授業開始の6か月前から）', S.ukStudy],
+      ['申請後、ビザ申請センターで本人確認（アプリで済む場合もある）', S.ukStudy],
+    ],
+    needs: [['学費と生活費の資金証明（金額と条件は gov.uk の「Money you need」）', S.ukMoney]],
+    docs: ['sheet'],
+  }),
+  R('au', 'study', {
+    visa: 'Student visa（subclass 500）', method: 'online',
+    steps: [
+      ['学校に入学し、CoE（入学確認書）を受け取ってから申請する', S.auStudySA],
+      ['ImmiAccount を作り、オンラインで申請する。CoE をアップロードする', S.auStudyHA],
+    ],
+    needs: [['CoE。18歳未満は保護者の指名（Form 157N）が要る', S.auStudySA]],
+    docs: ['sheet'],
+  }),
+  R('ie', 'study', {
+    visa: '入国後の在留登録（IRP）', method: 'after',
+    steps: [['90日を超えて滞在するときは、入国後に移民局で登録し、在留許可（IRP）を受ける', S.ieIrp]],
+    needs: [['登録に要る書類は移民局のページの一覧', S.ieIrp]],
+    docs: ['sheet'],
+  }),
+  R('de', 'study', {
+    visa: '入国後の滞在許可（Aufenthaltserlaubnis）', method: 'after',
+    steps: [
+      ['日本国籍は、留学でもビザなしで入国できる', S.deAA],
+      ['3か月を超える滞在は、入国後に住む町の外国人局で滞在許可を申請する。大学などの入学許可が要る', S.deMuc],
+    ],
+    needs: [['要る書類は町ごとに違う（例：ミュンヘン市のページ）', S.deMuc]],
+    docs: ['sheet'],
+  }),
+  R('fr', 'study', {
+    visa: '長期学生ビザ', method: 'online',
+    steps: [
+      ['91日以上の留学は、ビザ申請の前に Campus France の「Études en France」でオンライン手続きをする', S.frCampus],
+      ['その後、France-Visas でビザを申請し、大使館で手続きする', S.frVisas],
+    ],
+    needs: [['要る書類は Campus France 日本の案内（交換留学は個人留学と別の手続き）', S.frCampus]],
+    docs: ['sheet'],
+  }),
+  R('hu', 'study', {
+    visa: '留学の滞在許可', method: 'after',
+    steps: [
+      ['ビザ免除の国籍の人は入国してから、滞在の期間内にハンガリー国内で留学の滞在許可を申請できる', S.huEu],
+      ['申請と延長はオンラインの Enter Hungary で行う', S.huOif],
+    ],
+    needs: [['要る書類と期限は外国人警察（OIF）のページ', S.huOif]],
+    docs: ['sheet'],
+  }),
+  R('at', 'study', {
+    visa: '滞在許可「Student」', method: 'online',
+    steps: [['第三国の学生は、原則として入国前にオーストリアの在外公館に滞在許可を申請する。日本国籍の扱いは在日オーストリア大使館に確認を', S.atOead]],
+    needs: [['要る書類は内務省（BMI）の案内', S.atBmi]],
+    docs: ['sheet'],
+  }),
+  R('ch', 'study', {
+    visa: '滞在許可（州）', method: 'school',
+    steps: [
+      ['日本国籍はビザなしで入国できる（日瑞の通商航海条約）', S.chEda],
+      ['滞在許可の保証は、スイスの大学が州の移民局に申請する。在日大使館は関わらない', S.chEda],
+      ['到着後14日以内に、住む州の役所で登録する', S.chEda],
+    ],
+    needs: [], docs: ['sheet'],
+  }),
+  R('se', 'study', {
+    visa: '在留許可（高等教育）', method: 'online',
+    steps: [['交換留学も「高等教育」の在留許可で、移民庁の e-service からオンライン申請する', S.seMig]],
+    needs: [['全期間の生活費の証明（残高証明は許可開始日の4か月以内に発行されたもの）', S.seMig]],
+    docs: ['sheet'],
+  }),
+  R('fi', 'study', {
+    visa: '在留許可（学業）', method: 'online',
+    steps: [['フィンランドの学校の受け入れを受けてから、Enter Finland でオンライン申請する', S.fiMigri]],
+    needs: [['生活費（学費があれば1年目の学費も）を申請時に口座に持っていること。金額は移民局のページ', S.fiIncome]],
+    docs: ['sheet'],
+  }),
+  R('sg', 'study', {
+    visa: 'Student\'s Pass', method: 'school',
+    steps: [
+      ['学校が SOLAR に登録し、本人がオンラインで申請する。承認後に IPA レターをダウンロードする', S.sgIca],
+      ['IPA は在留許可ではない。到着後に ICA で手続きを済ませて Student\'s Pass を受け取る', S.sgIca],
+    ],
+    needs: [], docs: ['sheet'],
+  }),
+  R('cn', 'study', {
+    visa: '留学ビザ（180日超は X1、以内は X2）', method: 'online',
+    steps: [
+      ['2025年6月30日から、東京の中国ビザ申請サービスセンターのサイトでオンライン申請書を作り、書類をアップロードする', S.cnCvasc],
+      ['審査が通ったら「Visa Application Certificate」を持ってセンターへ行き、パスポートを出して支払う（予約不要）', S.cnCvasc],
+      ['X1 は入国後30日以内に居留許可へ切り替える', S.cnBj],
+    ],
+    needs: [['X1：入学通知書と JW201 または JW202 の原本とコピー', S.cnBj]],
+    docs: ['sheet'],
+  }),
+  R('hk', 'study', {
+    visa: '学生ビザ／エントリーパーミット', method: 'school',
+    steps: [['香港での留学には学生ビザ（エントリーパーミット）が必要。手続きは入学先を通して入境事務処に申請する', S.hkImmd]],
+    needs: [], docs: ['sheet'],
+  }),
+  R('tw', 'study', {
+    visa: '停留ビザ（180日以下）／居留ビザ', method: 'online',
+    steps: [['ビザ申請書はウェブで作り、現住所を担当する代表処・弁事処に出す', S.twTeco]],
+    needs: [['要る書類は台北駐日経済文化代表処のページ（交換留学・正規留学で違う）', S.twTeco]],
+    rules: { passport: { rule: 'six_at_apply', src: S.twTeco } },
+    docs: ['sheet'],
+  }),
+  R('kr', 'study', {
+    visa: '留学ビザ（D-2）', method: 'online',
+    steps: [['申請先と予約は駐日韓国大使館の領事部の案内による', S.krEmb]],
+    needs: [], docs: ['sheet'],
+  }),
+  R('th', 'study', {
+    visa: 'Non-Immigrant ED', method: 'online',
+    steps: [['タイの e-Visa サイトでオンライン申請し、手数料はクレジットカードで払う', S.thEd]],
+    needs: [['手数料11,000円、パスポート、写真（6か月以内）、住所の証明。20歳未満は親の保証書', S.thEd]],
+    docs: ['sheet'],
+  }),
+  R('ph', 'study', {
+    visa: '学生ビザ 9(f)', method: 'school',
+    steps: [['フィリピンの学校に入学を申し込み、学校が高等教育委員会（CHED）に送り、外務省を経て大使館がビザを出す', S.phEmb]],
+    needs: [['FA Form No. 2、Undertaking for Visa、学校の入学許可（NOA）の原本とコピー', S.phEmb]],
+    rules: { ageMin: 18 },
+    docs: ['sheet'],
+  }),
+
+  // ---------------------------------------------------------------- working holiday
+  R('au', 'wh', {
+    visa: 'Working Holiday（subclass 417）', method: 'online',
+    steps: [['ImmiAccount の「New Application」から、自分でオンライン申請できる', S.auWH]],
+    needs: [['条件と資金は在日オーストラリア大使館の FAQ と移民局のページ', S.auWH]],
+    docs: ['sheet'],
+  }),
+  R('nz', 'wh', {
+    visa: 'Japan Working Holiday Visa', method: 'online',
+    steps: [['移民局のサイトでオンライン申請する。滞在は最長12か月', S.nzWH]],
+    needs: [
+      ['18〜30歳の日本国籍', S.nzWH],
+      ['生活費として NZD 4,200 以上', S.nzWH],
+      ['パスポートは、ビザの期限の3か月後まで有効', S.nzWH],
+    ],
+    rules: { ageMin: 18, ageMax: 30, funds: { amount: 4200, cur: 'NZD', per: 'total', src: S.nzWH }, passport: { rule: 'plus3m', src: S.nzWH } },
+    docs: ['sheet'],
+  }),
+  R('ca', 'wh', {
+    visa: 'International Experience Canada（Working Holiday）', method: 'online',
+    steps: [['IEC のプールに登録し、招待（ITA）を受けてから申請する。年齢は招待を受けた日で判断', S.caIEC]],
+    needs: [['国ごとの条件は IEC のページ', S.caIEC]],
+    docs: ['sheet'],
+  }),
+  R('uk', 'wh', {
+    visa: 'Youth Mobility Scheme visa', method: 'online',
+    steps: [['gov.uk でオンライン申請する', S.ukYMS]],
+    needs: [['£2,530 の貯金', S.ukYMS]],
+    rules: { funds: { amount: 2530, cur: 'GBP', per: 'total', src: S.ukYMS } },
+    docs: ['sheet'],
+  }),
+  R('ie', 'wh', {
+    visa: 'Working Holiday Authorisation', method: 'form',
+    steps: [
+      ['申請期間に、申請書を大使館のサイトからダウンロードして書き、メールで送る（郵送は不可）', S.ieWH],
+      ['受付のメールが来たら、必要書類を VFS サービシズ・ジャパンに郵送する', S.ieWH],
+      ['入国後、移民局で在留カード（IRP）を受ける', S.ieWH],
+    ],
+    needs: [
+      ['18〜30歳（申請受理の時点）、日本在住の日本国籍', S.ieWH],
+      ['50万円以上の預金（本人名義の残高証明・英文）', S.ieWH],
+      ['パスポートは、アイルランドを出る時点で6か月以上の残り', S.ieWH],
+      ['履歴書（英文）、最終学歴の卒業・在学証明（英文）、医療保険、航空券', S.ieWH],
+    ],
+    rules: { ageMin: 18, ageMax: 30, funds: { amount: 500000, cur: 'JPY', per: 'total', src: S.ieWH }, passport: { rule: 'plus6m', src: S.ieWH } },
+    docs: ['sheet'],
+  }),
+  R('de', 'wh', {
+    visa: 'ワーキングホリデーの滞在許可', method: 'after',
+    steps: [['日本国籍は、ドイツに入国してから住む町の外国人局でワーキングホリデーの滞在許可を申請できる', S.deWH]],
+    needs: [['条件は在外ドイツ公館の案内と外務省のページ', S.mofaWH]],
+    docs: ['sheet'],
+  }),
+  R('fr', 'wh', {
+    visa: 'Visa vacances-travail', method: 'form',
+    steps: [
+      ['日本在住の日本国籍は、在日フランス大使館・総領事館に申請する', S.frWHmofa],
+      ['申請は France-Visas の「Jeunes voyageurs」の案内に沿って行う', S.frWH],
+    ],
+    needs: [['滞在は入国から最長1年。延長・資格の変更はできない', S.frWHmofa]],
+    docs: ['sheet'],
+  }),
+  R('kr', 'wh', {
+    visa: 'ワーキングホリデー（H-1）', method: 'paper',
+    steps: [['相談・書類審査・申請日の予約は、大使館指定のワーキングホリデー相談窓口を通してだけ受け付ける（個人のオンライン予約や旅行会社の代理は不可）', S.krWH]],
+    needs: [['パスポート、犯罪経歴証明書、健康診断書、保険証書、居住予定の証明、観光就業活動計画書、査証発給申請書', S.krWH]],
+    docs: ['sheet'],
+  }),
+  R('tw', 'wh', {
+    visa: 'ワーキングホリデービザ', method: 'paper',
+    steps: [
+      ['申請時に日本在住の日本国籍で、18〜30歳。2026年2月から参加は一生に2回まで', S.twWH],
+      ['現住所を担当する代表処・弁事処に本人が申請する', S.twWH],
+    ],
+    needs: [], rules: { ageMin: 18, ageMax: 30 },
+    docs: ['sheet'],
+  }),
+];
+
+export const ROUTE = Object.fromEntries(ROUTES.map(r => [r.id, r]));
+export const purposesFor = c => Object.keys(PURPOSES).filter(p => ROUTE[`${c}-${p}`]);
+export const countriesFor = p => Object.keys(COUNTRIES).filter(c => ROUTE[`${c}-${p}`]);
+
+// The papers Sello can produce
+export const DOCS = {
+  jp_passport: { name: 'パスポート（一般旅券発給申請書）', short: 'パスポート', kind: 'sheet', lang: 'ja',
+    official: '一般旅券発給申請書（10年用・5年用）', where: '住民登録のある都道府県のパスポート窓口（またはマイナポータル）', src: S.jpPassportForm,
+    needs: [['一般旅券発給申請書（18歳以上は10年用、18歳未満は5年用。2026年7月1日の申請から）', S.jpPassportForm],
+      ['パスポート用写真。修正・加工したものは不可', S.jpPassportForm],
+      ['持っているパスポート（切替のとき）', S.jpPassport],
+      ['未成年は、申請書裏面に法定代理人の署名', S.jpPassportForm]] },
+  es_visa: { name: 'スペイン国ビザ申請書（Solicitud de visado nacional）', short: 'スペインのビザ申請書', kind: 'pdf', lang: 'es',
+    official: 'Solicitud de visado nacional（在日スペイン大使館の様式）', where: '在日スペイン大使館（東京）または在大阪スペイン総領事館。予約制', src: S.esVisa, form: 'es-visado-nacional' },
+  es_tie: { name: '外国人カード TIE（EX-17）', short: 'TIE（EX-17）', kind: 'sheet', lang: 'es',
+    official: 'EX-17 Solicitud de Tarjeta de Identidad de Extranjero', where: '住む県の外国人事務所または警察署。入国から1か月以内、予約制', src: S.esTie,
+    needs: [['EX-17（記入・署名したもの）', S.esTie], ['パスポート', S.esTie], ['手数料の支払い証明（Modelo 790 código 012）', S.esTie]] },
+  sheet: { name: '申請の記入シート', short: '記入シート', kind: 'sheet', lang: 'en',
+    official: '各国のオンライン申請・申請書', where: '行き先の国の案内のとおり' },
+};
