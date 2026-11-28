@@ -1,0 +1,118 @@
+// A small A2UI v0.9 renderer (basic catalog) for Sello's question cards.
+//
+// The server sends A2UI messages (createSurface → updateComponents → updateDataModel), never HTML. Only these
+// components are drawn, each with Sello's own parts; anything else is skipped, and every string goes in as text:
+//   Column · Row · Text (caption | h3 | body) · TextField · DateTimeInput (date) · ChoicePicker (single | multiple) · Button
+// prefill: values to put into the data model before drawing (the user's earlier answers, kept in this browser).
+// onAction(name, context, model) is called when a Button fires; context values with { path } are read from the model.
+
+const get = (obj, path) => String(path || '').split('/').filter(Boolean).reduce((o, k) => (o == null ? o : o[k]), obj);
+function set(obj, path, v) {
+  const keys = String(path || '').split('/').filter(Boolean); let o = obj;
+  for (const k of keys.slice(0, -1)) o = o[k] = (o[k] && typeof o[k] === 'object') ? o[k] : {};
+  if (keys.length) o[keys[keys.length - 1]] = v;
+}
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+const str = v => (v && typeof v === 'object' && 'literalString' in v ? v.literalString : v == null ? '' : String(v));
+let uid = 0;
+
+export function readSurface(messages) {
+  const s = { surfaceId: '', components: new Map(), model: {} };
+  for (const m of messages || []) {
+    if (!m || typeof m !== 'object') continue;
+    if (m.createSurface) s.surfaceId = m.createSurface.surfaceId;
+    if (m.updateComponents) for (const c of m.updateComponents.components || []) if (c && c.id) s.components.set(c.id, c);
+    if (m.updateDataModel) {
+      const { path, value } = m.updateDataModel;
+      if (!path || path === '/') s.model = structuredClone(value || {}); else set(s.model, path, structuredClone(value));
+    }
+  }
+  return s;
+}
+
+export function renderSurface(messages, { onAction, prefill = {} } = {}) {
+  const s = readSurface(messages), model = s.model;
+  for (const [k, v] of Object.entries(prefill)) if (get(model, `/answers/${k}`) !== undefined && v != null) set(model, `/answers/${k}`, structuredClone(v));
+  const root = el('div', 'a2ui');
+
+  const fieldBox = (c, cls) => {
+    const wrap = el('div', 'a-field ' + (cls || ''));
+    const path = c.value && c.value.path;
+    if (path) wrap.dataset.field = path.split('/').pop();
+    return wrap;
+  };
+  const labelFor = (wrap, c, id) => { if (c.label) { const l = el('label', 'lbl', str(c.label)); if (id) l.htmlFor = id; wrap.appendChild(l); } };
+
+  function draw(id, depth = 0) {
+    const c = s.components.get(id); if (!c || depth > 6) return null;
+    switch (c.component) {
+      case 'Column': case 'Row': {
+        const box = el('div', c.component === 'Row' ? 'a-row' : 'a-col');
+        for (const k of c.children || []) { const n = draw(k, depth + 1); if (n) box.appendChild(n); }
+        return box;
+      }
+      case 'Text': {
+        const v = c.variant;
+        if (v === 'h3') return el('h3', 'a-title', str(c.text));
+        if (v === 'caption') return el('div', c.id === 'who' ? 'a-who' : 'a-hint', str(c.text));
+        return el('p', 'a-lead', str(c.text));
+      }
+      case 'ChoicePicker': {
+        const wrap = fieldBox(c);
+        const multi = c.variant === 'multipleSelection', path = c.value && c.value.path;
+        const gid = `a2ui-${++uid}`;
+        const head = el('div', 'lbl', str(c.label)); head.id = gid; wrap.appendChild(head);
+        const seg = el('div', 'choices'); seg.setAttribute('role', multi ? 'group' : 'radiogroup'); seg.setAttribute('aria-labelledby', gid);
+        const cur = () => { const v = get(model, path); return multi ? (Array.isArray(v) ? v : []) : v; };
+        const paint = () => seg.querySelectorAll('button').forEach(b => {
+          const on = multi ? cur().includes(b.dataset.value) : cur() === b.dataset.value;
+          b.classList.toggle('on', on); b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
+        });
+        for (const o of (c.options || []).slice(0, 8)) {
+          const b = el('button', '', str(o.label)); b.type = 'button'; b.dataset.value = o.value;
+          if (!multi) b.setAttribute('role', 'radio');
+          b.onclick = () => {
+            if (multi) { const v = cur(); set(model, path, v.includes(o.value) ? v.filter(x => x !== o.value) : [...v, o.value]); }
+            else set(model, path, o.value);
+            wrap.classList.remove('bad'); paint();
+          };
+          seg.appendChild(b);
+        }
+        paint(); wrap.appendChild(seg); return wrap;
+      }
+      case 'DateTimeInput': {
+        const wrap = fieldBox(c, 'a-date'), iid = `a2ui-${++uid}`;
+        labelFor(wrap, c, iid);
+        const inp = el('input', 'in'); inp.type = 'date'; inp.id = iid; inp.value = get(model, c.value && c.value.path) || '';
+        inp.min = '1920-01-01'; inp.max = '2045-12-31';
+        inp.onchange = () => { set(model, c.value && c.value.path, inp.value); wrap.classList.remove('bad'); };
+        wrap.appendChild(inp); return wrap;
+      }
+      case 'TextField': {
+        const wrap = fieldBox(c), iid = `a2ui-${++uid}`;
+        labelFor(wrap, c, iid);
+        const inp = el('input', 'in'); inp.id = iid; inp.maxLength = 200;
+        inp.type = c.textFieldType === 'number' ? 'number' : 'text';
+        if (c.textFieldType === 'number') inp.inputMode = 'decimal';
+        inp.placeholder = str(c.placeholder); inp.value = get(model, c.value && c.value.path) ?? '';
+        inp.autocomplete = 'off';
+        inp.oninput = () => { set(model, c.value && c.value.path, inp.value); wrap.classList.remove('bad'); };
+        wrap.appendChild(inp); return wrap;
+      }
+      case 'Button': {
+        const label = s.components.get(c.child);
+        const b = el('button', c.variant === 'primary' ? '' : 'ghost', label ? str(label.text) : ''); b.type = 'button';
+        b.onclick = () => {
+          const ev = (c.action && c.action.event) || {}, ctx = {};
+          for (const [k, v] of Object.entries(ev.context || {})) ctx[k] = v && typeof v === 'object' && !Array.isArray(v) && 'path' in v ? structuredClone(get(model, v.path)) : v;
+          onAction && onAction(String(ev.name || ''), ctx, model, root);
+        };
+        return b;
+      }
+      default: return null;
+    }
+  }
+  const tree = draw('root');
+  if (tree) root.appendChild(tree);
+  return root;
+}
