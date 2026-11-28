@@ -1,0 +1,38 @@
+{
+  "id": "hu-booking",
+  "scenes": "scenes-hu.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "speed": 1.2, "model": "eleven_multilingual_v2" },
+  "gap": 0.45,
+  "title": { "kicker": "ハンガリー留学 ｜ 出発の前", "h1": "大使館の予約のしかた", "p": "Sello の解説",
+    "say": "ハンガリーに90日を超えて留学するときの、駐日ハンガリー大使館の予約のしかたです。" },
+  "steps": [
+    { "scene": "kb_home", "label": "予約 1", "say": "長期ビザは、出発の3か月前から5週間前までに、大使館の窓口で申請します。まず、大使館の予約サイトを開きます。",
+      "actions": [{ "do": "wait", "s": 0.8 }] },
+    { "scene": "kb_home", "label": "予約 2", "say": "最初に案内を読みます。確認メールが届き、予約の日の前には、予約の確認を求めるメールも来ます。",
+      "actions": [{ "do": "hl", "on": "#info" }, { "do": "wait", "s": 1.5 }, { "do": "unhl" }] },
+    { "scene": "kb_home", "label": "予約 3", "say": "セレクト・ロケーションを押して、ジャパン・トーキョーを選びます。",
+      "actions": [{ "do": "scroll", "to": 330 }, { "do": "move", "to": "#loc" }, { "do": "click" }, { "do": "open", "on": "#loc" }, { "do": "pick", "on": "#loc", "text": "Japan - Tokyo" }] },
+    { "scene": "kb_home", "label": "予約 4", "say": "手続きは、ビザ・アプリケーション、ロングターム、レジデンス・パーミット・Dです。",
+      "actions": [{ "do": "move", "to": "#app" }, { "do": "click" }, { "do": "open", "on": "#app" }, { "do": "pick", "on": "#app", "text": "Visa application (long term; residence permit -D)" }] },
+    { "scene": "kb_home", "label": "予約 5", "say": "名前、生年月日、電話番号、メールアドレスを入れます。手続きのときに確かめられるので、正確に入れます。",
+      "actions": [{ "do": "move", "to": "#name" }, { "do": "click" }, { "do": "type", "on": "#name", "text": "YOKO SATO" },
+        { "do": "move", "to": "#dob" }, { "do": "type", "on": "#dob", "text": "2005-04-12" },
+        { "do": "scroll", "to": 640 },
+        { "do": "move", "to": "#tel" }, { "do": "type", "on": "#tel", "text": "+81 90 1234 5678" },
+        { "do": "move", "to": "#mail" }, { "do": "type", "on": "#mail", "text": "yoko@example.com" },
+        { "do": "move", "to": "#mail2" }, { "do": "type", "on": "#mail2", "text": "yoko@example.com" }] },
+    { "scene": "kb_home", "label": "予約 6", "say": "2つの確認にチェックを入れて、セレクト・デートへ。このあと、空いている日時を選びます。",
+      "actions": [{ "do": "move", "to": "#c1" }, { "do": "click" }, { "do": "check", "on": "#c1" },
+        { "do": "move", "to": "#c2" }, { "do": "click" }, { "do": "check", "on": "#c2" },
+        { "do": "move", "to": "#date" }, { "do": "click" }] },
+    { "scene": "kb_home", "label": "予約のあと", "say": "変更や取り消しは、確認メールのリンクからできます。入国後30日以内には、移民局で滞在許可証への切り替えが必要です。",
+      "actions": [{ "do": "hl", "on": "#date" }, { "do": "wait", "s": 1 }] }
+  ],
+  "end": { "h1": "根拠（公式ページ）", "say": "手順は、駐日ハンガリー大使館と予約サイトの案内にもとづいています。持ち物は、セージョの全体図で確かめてください。",
+    "items": [
+      "留学ビザの申請：tokio.mfa.gov.hu/ja/ryugaku-visa（駐日ハンガリー大使館）",
+      "予約サイト：konzinfobooking.mfa.gov.hu（ハンガリー外務省）",
+      "画面は公式サイトの案内をもとに再構成しています。入力例は架空の学生です。",
+      "Voice: ElevenLabs"
+    ] }
+}

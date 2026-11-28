@@ -11,7 +11,7 @@ export const OFFICIAL = [
   'irishimmigration.ie', 'dfa.ie', 'diplo.de', 'auswaertiges-amt.de', 'berlin.de', 'muenchen.de', 'gouv.fr',
   'campusfrance.org', 'oif.gov.hu', 'europa.eu', 'oead.at', 'bmi.gv.at', 'admin.ch', 'migrationsverket.se', 'migri.fi',
   'ica.gov.sg', 'visaforchina.cn', 'immd.gov.hk', 'roc-taiwan.org', 'mofa.go.kr', 'mfa.go.th', 'thaievisa.go.th',
-  'philembassy.net', 'nihon-u.ac.jp', 'pref.aichi.jp', 'gov.cn', 'sepe.es', 'lg.jp',
+  'philembassy.net', 'mfa.gov.hu', 'nihon-u.ac.jp', 'pref.aichi.jp', 'gov.cn', 'sepe.es', 'lg.jp',
 ];
 
 const S = {
@@ -184,10 +184,11 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('hu', 'study', {
-    visa: '留学の滞在許可', method: 'after',
+    visa: '長期ビザ（D）→ 滞在許可', method: 'paper',
     steps: [
-      ['ビザ免除の国籍の人は入国してから、滞在の期間内にハンガリー国内で留学の滞在許可を申請できる', S.huEu],
-      ['申請と延長はオンラインの Enter Hungary で行う', S.huOif],
+      ['90日を超える留学は、出発の3か月前〜5週間前に駐日ハンガリー大使館で長期ビザを申請する（予約制）', 'https://tokio.mfa.gov.hu/ja/ryugaku-visa'],
+      ['入国後30日以内に、移民局でビザを滞在許可証に切り替える', 'https://tokio.mfa.gov.hu/ja/ryugaku-visa'],
+      ['ビザ免除の国籍の人は、入国後にハンガリー国内で申請することもできる（Enter Hungary）', S.huEu],
     ],
     needs: [['要る書類と期限は外国人警察（OIF）のページ', S.huOif]],
     docs: ['sheet'],

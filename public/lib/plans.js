@@ -28,6 +28,10 @@ export const SRC = {
   koseki: 'https://www.moj.go.jp/MINJI/minji04_00082.html',
   conbini: 'https://www.lg-waps.go.jp/',
   jpDownload: 'https://www.mofa.go.jp/mofaj/toko/passport/download/top.html',
+  huVisa: 'https://tokio.mfa.gov.hu/ja/ryugaku-visa',
+  huBook: 'https://konzinfobooking.mfa.gov.hu/home',
+  huEu: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en',
+  huMofa: 'https://www.anzen.mofa.go.jp/info/pcsafetymeasure_168.html',
 };
 
 // ---------------------------------------------------------------- shared steps
@@ -131,7 +135,51 @@ const ES_STUDY = {
   ],
 };
 
-export const PLANS = { 'es-study': ES_STUDY };
+// ---------------------------------------------------------------- Hungary, study
+const HU_STUDY = {
+  route: 'hu-study',
+  goals: [
+    {
+      id: 'hu_visa', name: '長期ビザ（D）', short: '出発の3か月前〜5週間前に、大使館で本人が（予約制）', phase: '出発の前',
+      video: { src: '/videos/hu-booking.mp4', title: '解説動画：大使館の予約（Konzinfo Booking）' },
+      where: [['90日を超える留学は長期ビザが必要。駐日ハンガリー大使館の窓口で申請する', SRC.huVisa]],
+      deadline: [['出発の3か月前から5週間前まで（できれば2か月前まで）', SRC.huVisa], ['5週間を切ったら、ハンガリーで直接滞在許可を申請する', SRC.huVisa]],
+      booking: [['大使館の予約サイト（Konzinfo Booking）で予約する。5〜8月は混むので早めに', SRC.huVisa],
+        ['予約すると確認メールが届き、予約の日の前に、予約の確認（validate）を求めるメールが来る。変更・取消はメールのリンクから', SRC.huBook]],
+      notes: [['日本語だけの書類には英訳を付ける（自分で訳してよい）', SRC.huVisa], ['日本国籍は申請料がかからない（かかるのは日本国籍以外）', SRC.huVisa],
+        ['外務省も、90日を超える滞在は入国前に D ビザを取るよう強く勧めている', SRC.huMofa]],
+      items: [
+        { id: 'hu_form', name: '申請用紙', doc: 'sheet', need: [['署名はパスポートと同じに。手書きでも入力でもよい', SRC.huVisa]], get: [['大使館の留学ビザのページからダウンロードする。Sello の記入シートを見ながら書ける', SRC.huVisa]] },
+        { id: 'hu_passport', name: 'パスポート（原本）', need: [['残りの有効期間は、滞在期間＋6か月', SRC.huVisa]], get: [] },
+        { id: 'hu_photo', name: '写真（3.5×4.5cm）', need: [['カラー、背景なし、6か月以内に撮ったもの1枚', SRC.huVisa]], get: [] },
+        { id: 'hu_admission', name: '入学許可・推薦状', need: [['受け入れ校の入学許可証（または在学証明書）', SRC.huVisa], ['交換留学は、日本の大学の推薦状も', SRC.huVisa]], get: [] },
+        { id: 'hu_housing', name: '滞在先の証明', need: [['寮の入寮証明（具体的な住所つき）、賃貸契約書と所有者の登記書類など', SRC.huVisa]], get: [] },
+        { id: 'hu_funds', name: '費用の証明', need: [['銀行残高証明書（英文か英訳つき。円建てでよい）、または奨学金の合格通知', SRC.huVisa],
+          ['保護者名義の口座なら、名義人の英文の保証レターとパスポートのコピー', SRC.huVisa]], get: [] },
+        { id: 'hu_tuition', name: '授業料の送金控え（払っていれば）', need: [['すでに振り込んでいれば、その控え', SRC.huVisa]], get: [] },
+        { id: 'hu_insurance', name: '海外旅行保険の証明', need: [['保険の期間は滞在期間と同じに（1年を超えるなら1年でよい）。短いと滞在許可も短くなる', SRC.huVisa]], get: [] },
+        { id: 'hu_return', name: 'レターパックプラス', need: [['ビザを郵送で受け取るときだけ（宛先を書いたもの）', SRC.huVisa]], get: [] },
+        { id: 'hu_minor', name: '親の渡航同意書', when: a => a.c_age === 'minor', need: [['18歳未満は親の同意書と、申請時の親の同伴', SRC.huVisa]], get: [] },
+      ],
+    },
+    {
+      id: 'hu_rp', name: '滞在許可', short: '入国後30日以内に、移民局で（ビザだけでは長く住めない）', phase: 'ハンガリーに着いてから',
+      where: [['オンラインの Enter Hungary、または住む地域の外国人警察（NDGAP）の地方局', SRC.huEu]],
+      deadline: [['入国後30日以内に、ビザを滞在許可証に切り替える', SRC.huVisa]],
+      notes: [['手数料は Enter Hungary で 24,000 フォリント、窓口で 39,000 フォリント', SRC.huEu]],
+      items: [
+        { id: 'hurp_purpose', name: '在学の証明', need: [['入学許可など、留学が目的であることの証明', SRC.huEu]], get: [] },
+        { id: 'hurp_lang', name: '語学力の証明', need: [['授業を受けるのに必要な語学力の証明（語学の公式証明など）', SRC.huEu]], get: [] },
+        { id: 'hurp_passport', name: 'パスポート', need: [['滞在期間中ずっと有効なもの', SRC.huEu]], get: [] },
+        { id: 'hurp_housing', name: '住まいの証明', need: [['住む所があることの証明', SRC.huEu]], get: [] },
+        { id: 'hurp_insurance', name: '医療保険', need: [['医療保険があることの証明', SRC.huEu]], get: [] },
+        { id: 'hurp_funds', name: '費用の証明', need: [['滞在と帰国の費用をまかなえることの証明', SRC.huEu]], get: [] },
+      ],
+    },
+  ],
+};
+
+export const PLANS = { 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
 export const planFor = a => PLANS[`${a.c_country}-${a.c_purpose}`] || null;
 export function goalsFor(a) {
   const p = planFor(a);
