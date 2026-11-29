@@ -6,7 +6,7 @@
 <title>Sello — 留学・ワーホリの書類を、質問に答えるだけで</title>
 <meta name="description" content="行き先と目的を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはブラウザの外に出ません。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/app.css?v=14">
+<link rel="stylesheet" href="/app.css?v=15">
 </head>
 <body>
 <header class="top">
@@ -31,6 +31,7 @@
 <details class="privacy"><summary>答えはこの端末の中だけで扱います</summary><p>保存も、申請書の記入も、チェックも、このブラウザの中です。<wbr>AI（Gemini）に渡すのは「行き先・目的・18歳以上か・何か月か」だけ。<wbr>住所のローマ字は、郵便番号の上3桁で日本郵便のデータを読み込んで作ります。</p></details>
 
 <nav class="tabs" role="tablist">
+  <button role="tab" data-tab="home">ホーム</button>
   <button role="tab" data-tab="plan">全体図</button>
   <button role="tab" data-tab="ask" aria-selected="true">質問</button>
   <button role="tab" data-tab="route">手順と根拠</button>
@@ -40,6 +41,7 @@
 
 <div class="layout">
   <main>
+    <section data-panel="home" hidden><div id="home"></div></section>
     <section data-panel="plan" hidden><div id="plan"></div></section>
     <section data-panel="ask"><div id="card" class="card" aria-live="polite"></div></section>
     <section data-panel="route" hidden><div id="route"></div></section>
@@ -55,6 +57,6 @@
 <footer class="foot"><p>公式の道具ではありません。手順は各リンク先の公式ページが根拠です。申請前に確かめてください。</p></footer>
 
 <script src="/vendor/fontkit.umd.min.js"></script>
-<script type="module" src="/app.js?v=14"></script>
+<script type="module" src="/app.js?v=15"></script>
 </body>
 </html>

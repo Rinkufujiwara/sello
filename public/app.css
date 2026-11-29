@@ -282,3 +282,50 @@ a.src { font-size: 12px; text-decoration: none; padding: 0 2px; }
 .police .k { margin-top: 0; }
 a.src.big { font-size: 15px; font-weight: 600; }
 .police p { margin: 0; }
+
+/* ---------------- home (dashboard): next task + overall progress */
+.kick { margin: 0 0 4px; color: var(--sub); font-size: 12.5px; }
+.h-next { background: var(--navy); color: #fff; border-radius: 16px; padding: 20px 22px; max-width: 620px; }
+.h-next .kick { color: #c9d6ec; }
+.h-next h3 { margin: 2px 0 6px; font-size: 21px; line-height: 1.4; }
+.h-next p { margin: 0 0 14px; color: #dfe7f4; font-size: 14px; }
+.h-stats { display: flex; gap: 10px; margin-bottom: 14px; }
+.h-stats div { flex: 1; background: rgba(255, 255, 255, .12); border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; color: #c9d6ec; }
+.h-stats b { display: block; font-size: 22px; color: #fff; }
+.btn-w { background: #fff; color: var(--navy); border-color: #fff; font-weight: 700; }
+.btn-w:hover { filter: none; background: #eef3fb; }
+.h-prog { max-width: 620px; margin-top: 22px; }
+.h-prog-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.bar.big { height: 10px; border-radius: 5px; margin: 0 0 12px; }
+.bar.big i { border-radius: 5px; }
+.h-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.h-steps li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.h-steps li:hover .h-name { color: var(--navy); }
+.h-steps li.done .gnum { background: var(--ok); }
+.h-name { font-weight: 600; }
+
+/* ---------------- overview (A): numbered steps, tasks with state */
+.a-step { display: grid; grid-template-columns: 32px 1fr; gap: 0 14px; position: relative; max-width: 760px; }
+.a-step:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+.a-num { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; position: relative; z-index: 1; }
+.a-num.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.a-body { padding-bottom: 22px; min-width: 0; }
+.a-body h3 { font-size: 18px; margin: 4px 0 2px; color: var(--ink); }
+.a-body .when { font-size: 14px; color: var(--ink); margin: 0 0 2px; font-weight: 600; }
+.a-body .a-short { margin: 0 0 4px; }
+.a-tasks { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.a-tasks > li { border-bottom: 1px solid var(--line); }
+.task summary { display: flex; align-items: center; gap: 10px; padding: 10px 2px; cursor: pointer; list-style: none; }
+.task summary::-webkit-details-marker { display: none; }
+.task-name { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--navy-3); font-weight: 600; }
+.task.st-done .task-name { color: var(--sub); text-decoration-color: var(--line); }
+.task .item-tags { margin-left: auto; }
+.chip.st { margin-left: 6px; border: 0; }
+.chip.st.todo { background: var(--soft); color: var(--sub); }
+.chip.st.doing { background: var(--warn-bg); color: var(--warn); }
+.chip.st.done { background: var(--ok-bg); color: var(--ok); }
+.task .item-body { padding: 0 2px 14px; }
+.task-acts { align-items: center; gap: 12px; margin-top: 10px; }
+.st-seg button { min-height: 32px; padding: 3px 12px; font-size: 13px; }
+@media (max-width: 520px) { .task .item-tags { display: none; } .chip.st { margin-left: auto; } .h-next { padding: 18px; } }

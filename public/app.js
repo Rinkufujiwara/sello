@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=14';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=14';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=14';
-import { check } from './lib/checks.js?v=14';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=14';
-import { SAMPLE } from './sample.js?v=14';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=14';
-import { goalsFor, planFor, PROCESSES } from './lib/plans.js?v=14';
-import { citaMail, DAYS } from './lib/mail.js?v=14';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=14';
+import { renderSurface } from './lib/a2ui.js?v=15';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=15';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=15';
+import { check } from './lib/checks.js?v=15';
+import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=15';
+import { SAMPLE } from './sample.js?v=15';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=15';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=15';
+import { citaMail, DAYS } from './lib/mail.js?v=15';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=15';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -81,15 +81,15 @@ function act(name, c, fields) {
   const was = editing; editing = null;
   if (was) renderAll();
   const planned = () => FIELDS.filter(f => (f.group === 'start' || f.group === 'plan') && f.when(view(S.answers))).every(f => S.status[f.id]);
-  if (!was && planFor(S.answers) && !S.focus && fields.some(id => ['start', 'plan'].includes(BY_ID[id].group)) && planned()) { renderAll(); pickFirst(); return tab('plan'); }
+  if (!was && goalsFor(S.answers).length && !S.focus && fields.some(id => ['start', 'plan'].includes(BY_ID[id].group)) && planned()) { renderAll(); pickFirst(); return tab('home'); }
   nextCard();
 }
 // With a plan, the questions wait until a paper is chosen in the overview
 function pickFirst() {
   const box = el('div', 'a-col');
-  box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', '次は、全体図で書類を確認'),
-    el('p', 'a-lead', '要る書類と取り方を「全体図」にまとめました。'));
-  const row = el('div', 'a-row'), b = el('button', '', '全体図を見る'); b.type = 'button'; b.onclick = () => tab('plan');
+  box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', '準備ができました'),
+    el('p', 'a-lead', '「ホーム」に次にやること、「全体図」に道のり全体があります。'));
+  const row = el('div', 'a-row'), b = el('button', '', 'ホームへ'); b.type = 'button'; b.onclick = () => tab('home');
   row.append(b); box.append(row); $('card').replaceChildren(box);
 }
 
@@ -103,7 +103,7 @@ function finished() {
     const dl = el('button', '', 'PDF をダウンロード'); dl.type = 'button'; dl.onclick = () => download(d, dl);
     row.append(back, dl); box.append(row); $('card').replaceChildren(box); return;
   }
-  if (planFor(S.answers)) return pickFirst();
+  if (goalsFor(S.answers).length) return pickFirst();
   const box = el('div', 'a-col');
   box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', '質問はここまでです'),
     el('p', 'a-lead', '右の「PDF」で書類をダウンロードできます。先に「チェック」で、まちがいがないか見てください。'));
@@ -183,84 +183,147 @@ function lines(list, cls = 'pl-lines') {
   for (const [t, u] of list || []) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(u, '↗')); ul.append(li); }
   return ul;
 }
-// Level 1: what to get, in order (cards). Level 2: one of them, with the documents it needs and how to get each.
+// ---------------------------------------------------------------- task state: 未着手 / 進行中 / 完了 (kept in this browser)
+const ST = { todo: '未着手', doing: '進行中', done: '完了' };
+const stOf = id => (S.st && S.st[id]) || (S.got && S.got[id] ? 'done' : 'todo');
+const setSt = (id, v) => { S.st = { ...(S.st || {}), [id]: v }; if (S.got) delete S.got[id]; save(); };
+const jpd = d => `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
+const daysTo = d => Math.ceil((d - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5);
+
+// The goals with their state, deadline and whether the passport still lasts
+function journey() {
+  const goals = goalsFor(S.answers);
+  const ppBad = check(S.answers, S.status).find(x => ['pp_short', 'pp_expired', 'pp_old'].includes(x.code));
+  return goals.map(g => {
+    if (g.held && ppBad) g = { ...g, held: false, short: '⚠ いまのパスポートでは足りません。切替が必要です' };
+    const done = g.items.filter(i => stOf(i.id) === 'done').length;
+    return { ...g, done, all: g.items.length, complete: g.held || (g.items.length > 0 && done === g.items.length), due: dueOf(g, S.answers) };
+  });
+}
+// The next thing to do: the first unfinished step; in it, a task already started, else one that takes long
+// (it needs an apostille or a translation, or a police appointment), else the first one not done
+function nextTask(steps) {
+  for (const g of steps) {
+    if (g.complete) continue;
+    const open = g.items.filter(i => stOf(i.id) !== 'done');
+    const it = open.find(i => stOf(i.id) === 'doing') || open.find(i => (i.after && i.after.length) || i.police) || open[0];
+    if (!it) continue;
+    const slow = (it.after && it.after.length) || it.police;
+    return { g, it, why: stOf(it.id) === 'doing' ? '始めたところから続けましょう。' : slow ? '証明や翻訳まで入れると時間がかかるので、先に始めます。' : `${g.name}に要るものです。` };
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- home: what to do next, and how far along
+function renderHome() {
+  const box = $('home'); box.replaceChildren();
+  const steps = journey();
+  if (!steps.length) {
+    const c = el('div', 'h-next');
+    c.append(el('p', 'kick', 'はじめに'), el('h3', '', '行き先と目的を選びましょう'), el('p', '', '要る書類と、やる順番が分かります。'));
+    const b = el('button', 'btn-w', '質問に答える'); b.type = 'button'; b.onclick = () => tab('ask'); c.append(b); box.append(c); return;
+  }
+  const items = steps.flatMap(g => g.items), done = items.filter(i => stOf(i.id) === 'done').length;
+  const pct = items.length ? Math.round(done / items.length * 100) : 0;
+  const nx = nextTask(steps);
+  const c = el('div', 'h-next');
+  if (nx) {
+    c.append(el('p', 'kick', '次にやること'), el('h3', '', nx.it.name), el('p', '', nx.why));
+    const stats = el('div', 'h-stats');
+    const up = steps.find(g => !g.complete && g.due && daysTo(g.due.date) >= 0);
+    if (up) { const s1 = el('div'); s1.append(el('b', '', `${daysTo(up.due.date)}日`), el('span', '', `${up.name}の締切まで`)); stats.append(s1); }
+    const s2 = el('div'); s2.append(el('b', '', `${nx.g.done} / ${nx.g.all}`), el('span', '', `${nx.g.name}の書類`)); stats.append(s2);
+    c.append(stats);
+    const b = el('button', 'btn-w', 'やり方を見る'); b.type = 'button';
+    b.onclick = () => { S.open = nx.it.id; save(); tab('plan'); };
+    c.append(b);
+  } else {
+    c.append(el('p', 'kick', 'すべて完了'), el('h3', '', 'そろいました'), el('p', '', '出す前に「チェック」で、もう一度確かめましょう。'));
+  }
+  box.append(c);
+  const prog = el('section', 'h-prog');
+  const head = el('div', 'h-prog-head'); head.append(el('b', '', '全体の進み具合'), el('span', 'sub', `${done} / ${items.length}（${pct}%）`));
+  const bar = el('div', 'bar big'), f = el('i'); f.style.width = `${pct}%`; bar.append(f);
+  prog.append(head, bar);
+  const ul = el('ul', 'h-steps');
+  steps.forEach((g, n) => {
+    const li = el('li', g.complete ? 'done' : '');
+    li.append(el('span', 'gnum small', g.complete ? '✓' : String(n + 1)), el('span', 'h-name', g.name),
+      el('span', 'sub', g.due ? `〜${jpd(g.due.date)}` : g.held ? 'OK' : g.all ? `${g.done} / ${g.all}` : ''));
+    li.onclick = () => tab('plan');
+    ul.append(li);
+  });
+  prog.append(ul); box.append(prog);
+}
+
+// ---------------------------------------------------------------- overview: the journey (numbered steps, tasks with state)
 function renderPlan() {
   const box = $('plan'); box.replaceChildren();
-  const goals = goalsFor(S.answers), got = S.got || {};
-  if (!goals.length) { box.append(el('p', 'sub', '最初の質問で、行き先と目的を選ぶと、ここに要る書類の全体が出ます。')); return; }
-  const k = goals.findIndex(g => g.id === S.goal);
-  if (k >= 0) return renderGoal(box, goals, k, got);
-  box.append(el('h2', 'plan-h', '手に入れるもの'));
-  const list = el('ol', 'goals');
-  const ppBad = check(S.answers, S.status).find(x => ['pp_short', 'pp_expired', 'pp_old'].includes(x.code));
-  goals.forEach((g, n) => {
-    if (g.held && ppBad) g = { ...g, held: false, short: '⚠ いまのパスポートでは足りません。切替が必要です' };
-    const done = g.items.filter(i => got[i.id]).length, all = g.items.length, complete = g.held || (all && done === all);
-    const li = el('li', `gcard${complete ? ' done' : ''}`), b = el('button', 'gbtn'); b.type = 'button';
-    const num = el('span', 'gnum', complete ? '✓' : String(n + 1));
-    const main = el('span', 'gmain');
-    const top = el('span', 'gtop'); top.append(el('b', 'gname', g.name), el('span', 'goal-phase', g.phase));
-    main.append(top, el('span', 'gshort', g.short || ''));
-    if (all) { const bar = el('span', 'bar'), f = el('i'); f.style.width = `${Math.round(done / all * 100)}%`; bar.append(f); main.append(bar, el('span', 'sub', `書類 ${done} / ${all}`)); }
-    b.append(num, main, el('span', 'gchev', '›'));
-    b.onclick = () => { S.goal = g.id; save(); renderPlan(); window.scrollTo({ top: 0 }); };
-    li.append(b); list.append(li);
+  const steps = journey();
+  if (!steps.length) { box.append(el('p', 'sub', '最初の質問で、行き先と目的を選ぶと、ここに道のりが出ます。')); return; }
+  const r = view(S.answers).route;
+  box.append(el('p', 'kick', `${r ? `${COUNTRIES[r.country]}・${PURPOSES[r.purpose]}` : ''}までの道のり`));
+  steps.forEach((g, n) => {
+    const st = el('section', 'a-step');
+    st.append(el('span', `a-num${g.complete ? ' done' : ''}`, g.complete ? '✓' : String(n + 1)));
+    const body = el('div', 'a-body');
+    body.append(el('h3', '', g.name), el('p', 'when', g.due ? `${jpd(g.due.date)}までに（${g.due.why}）` : g.short || ''));
+    if (g.due && g.short) body.append(el('p', 'sub a-short', g.short));
+    const meta = el('div', 'goal-meta');
+    for (const [t, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
+      if (list && list.length) { meta.append(el('div', 'k', t)); meta.append(lines(list)); }
+    }
+    if (meta.childNodes.length) { const more = el('details', 'goal-more'); more.append(el('summary', '', '出す所・期限・予約'), meta); body.append(more); }
+    if (g.video) {
+      const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${g.video.title.replace(/^解説動画：/, '動画：')}`);
+      const vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+      d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); body.append(d);
+    }
+    if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') body.append(mailer());
+    if (g.items.length) {
+      const ul = el('ul', 'a-tasks');
+      for (const it of g.items) ul.append(taskRow(it));
+      body.append(ul);
+    }
+    st.append(body); box.append(st);
   });
-  box.append(list);
+  if (S.open) {
+    const t = document.querySelector(`[data-task="${S.open}"]`);
+    if (t) { t.open = true; setTimeout(() => { t.scrollIntoView({ block: 'start' }); window.scrollBy(0, -16); }, 0); }
+    S.open = null; save();
+  }
 }
-function renderGoal(box, goals, k, got) {
-  const g = goals[k];
-  const back = el('button', 'back', '‹ 手に入れるもの'); back.type = 'button';
-  back.onclick = () => { S.goal = null; save(); renderPlan(); window.scrollTo({ top: 0 }); };
-  box.append(back);
-  const head = el('div', 'goal-head');
-  head.append(el('span', 'gnum small', String(k + 1)), el('h2', '', g.name), el('span', 'goal-phase', g.phase));
-  if (g.items.length) head.append(el('span', 'sub goal-count', `${g.items.filter(i => got[i.id]).length} / ${g.items.length}`));
-  box.append(head);
-  if (g.short) box.append(el('p', 'goal-short', g.short));
-  const meta = el('div', 'goal-meta');
-  for (const [t, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
-    if (list && list.length) { meta.append(el('div', 'k', t)); meta.append(lines(list)); }
+function taskRow(it) {
+  const li = el('li'), d = el('details', `task st-${stOf(it.id)}`); d.dataset.task = it.id;
+  const sum = el('summary');
+  sum.append(el('span', 'task-name', it.name));
+  const tags = el('span', 'item-tags');
+  if (it.doc) tags.append(el('span', 'chip fill', 'Sello で記入'));
+  if (it.booking || it.police) tags.append(el('span', 'chip', '予約'));
+  for (const p of it.after || []) tags.append(el('span', 'chip', PROCESSES[p].short));
+  sum.append(tags, el('span', `chip st ${stOf(it.id)}`, ST[stOf(it.id)]));
+  d.append(sum);
+  const body = el('div', 'item-body');
+  for (const [t, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
+    if (list && list.length) { body.append(el('div', 'k', t)); body.append(lines(list)); }
   }
-  if (meta.childNodes.length) { const more = el('details', 'goal-more'); more.append(el('summary', '', '出す所・期限・予約'), meta); box.append(more); }
-  if (g.video) {
-    const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${g.video.title.replace(/^解説動画：/, '動画：')}`);
-    const vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
-    d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); box.append(d);
+  if (it.police) body.append(policeBox());
+  for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
+  const row = el('div', 'a-row left task-acts');
+  if (it.doc) {
+    const b = el('button', '', 'Sello で記入する'); b.type = 'button';
+    b.onclick = () => { S.focus = it.doc; setSt(it.id, stOf(it.id) === 'done' ? 'done' : 'doing'); tab('ask'); nextCard(); };
+    row.append(b);
   }
-  if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') box.append(mailer());
-  if (g.items.length) box.append(el('h3', 'items-h', 'そろえるもの'));
-  const items = el('div', 'items');
-  for (const it of g.items) {
-    const row = el('details', `item${got[it.id] ? ' got' : ''}`), sum = el('summary');
-    const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!got[it.id]; cb.title = 'そろった';
-    cb.onclick = e => e.stopPropagation();
-    cb.onchange = () => { S.got = { ...(S.got || {}), [it.id]: cb.checked }; save(); renderPlan(); };
-    sum.append(cb, el('span', 'item-name', it.name));
-    const tags = el('span', 'item-tags');
-    if (it.doc) tags.append(el('span', 'chip fill', 'Sello で記入'));
-    if (it.booking) tags.append(el('span', 'chip', '予約'));
-    for (const p of it.after || []) tags.append(el('span', 'chip', PROCESSES[p].short));
-    sum.append(tags); row.append(sum);
-    const body = el('div', 'item-body');
-    for (const [t, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
-      if (list && list.length) { body.append(el('div', 'k', t)); body.append(lines(list)); }
-    }
-    if (it.police) body.append(policeBox());
-    for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
-    if (it.doc) {
-      const b = el('button', '', 'Sello で記入する'); b.type = 'button';
-      b.onclick = () => { S.focus = it.doc; save(); tab('ask'); nextCard(); };
-      const r = el('div', 'a-row left'); r.append(b); body.append(r);
-    }
-    row.append(body); items.append(row);
+  const seg = el('div', 'choices st-seg'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', '状態');
+  for (const [v, label] of Object.entries(ST)) {
+    const b = el('button', stOf(it.id) === v ? 'on' : '', label); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(stOf(it.id) === v));
+    b.onclick = () => { setSt(it.id, v); S.open = it.id; renderAll(); };
+    seg.append(b);
   }
-  box.append(items);
-  if (goals[k + 1]) {
-    const nx = el('button', 'next-goal', `次：${goals[k + 1].name} ›`); nx.type = 'button';
-    nx.onclick = () => { S.goal = goals[k + 1].id; save(); renderPlan(); window.scrollTo({ top: 0 }); };
-    box.append(nx);
-  }
+  row.append(seg); body.append(row);
+  d.append(body); li.append(d);
+  return li;
 }
 
 // Which police to go to: the prefecture where you are registered (from the address, or chosen here)
@@ -358,7 +421,7 @@ function renderAnswers() {
 
 function renderAll() {
   const findings = view(S.answers).route ? check(S.answers, S.status) : [];
-  renderDocs(findings); renderRoute(); renderPlan(); renderFindings(findings); renderAnswers();
+  renderDocs(findings); renderRoute(); renderHome(); renderPlan(); renderFindings(findings); renderAnswers();
 }
 
 // ---------------------------------------------------------------- tabs and buttons
@@ -371,7 +434,7 @@ document.querySelectorAll('.tabs [role=tab]').forEach(b => { b.onclick = () => t
 $('btn-sample').onclick = () => {
   if (Object.keys(S.answers).length && !confirm('いまの答えを消して、例（架空の学生）を読み込みますか？')) return;
   S = { answers: structuredClone(SAMPLE), status: Object.fromEntries(Object.entries(SAMPLE).map(([k, x]) => [k, x === '' ? 'skipped' : 'done'])) };
-  save(); renderAll(); nextCard();
+  save(); renderAll(); nextCard(); tab('home');
 };
 $('btn-reset').onclick = () => {
   if (!confirm('答えをすべて消します。よろしいですか？（「書き出す」で保存してからが安全です）')) return;
@@ -392,3 +455,4 @@ $('file-import').onchange = async e => {
 };
 
 renderAll(); nextCard();
+if (view(S.answers).route) tab('home');

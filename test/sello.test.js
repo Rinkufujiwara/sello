@@ -182,3 +182,13 @@ test('the prefectural police list has all 47 and reads the prefecture from an ad
   assert.equal(policeFor('東京都')[1], '警視庁');
   for (const [, , u] of POLICE) assert.match(new URL(u).hostname, /(pref\.[a-z]+\.(lg\.)?jp|metro\.tokyo\.lg\.jp)$/);
 });
+test('each step\'s deadline comes from the user\'s dates and an official rule', async () => {
+  const { goalsFor, dueOf } = await import('../public/lib/plans.js');
+  const due = (a, id) => { const g = goalsFor(a).find(x => x.id === id); const d = dueOf(g, a); return d && d.date.toISOString().slice(0, 10); };
+  assert.equal(due(SAMPLE, 'es_visa'), '2027-07-13');      // course starts 2027-09-13: two months before
+  assert.equal(due(SAMPLE, 'es_tie'), '2027-10-01');       // entry 2027-09-01: one month after
+  const hu = { ...SAMPLE, c_country: 'hu' };
+  assert.equal(due(hu, 'hu_visa'), '2027-07-28');          // five weeks before entry
+  assert.equal(due(hu, 'hu_rp'), '2027-10-01');            // 30 days after entry
+  assert.equal(due({ ...SAMPLE, course_start: '' }, 'es_visa'), null);
+});

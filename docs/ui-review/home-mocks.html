@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sello — 国を選んだあとの画面（3案）</title>
+<style>
+  :root { --ink:#14181f; --sub:#5b6472; --line:#e3e6eb; --soft:#f5f7fa; --navy:#002a6b; --navy3:#c9d6ec; --ok:#1f7a4d; --okbg:#e8f5ee; --warn:#9a5b00; --warnbg:#fdf3e2; --bad:#b3261e;
+    font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,system-ui,sans-serif; color:var(--ink); }
+  body { margin:0; background:#e9edf2; word-break:keep-all; overflow-wrap:anywhere; }
+  .intro { max-width:1180px; margin:0 auto; padding:24px 20px 4px; }
+  .intro h1 { font-size:20px; margin:0 0 6px; } .intro p { margin:0 0 4px; color:var(--sub); font-size:14px; }
+  .row { display:flex; gap:28px; justify-content:center; flex-wrap:wrap; padding:18px 20px 40px; }
+  .col { width:360px; } .col h2 { font-size:15px; margin:0 0 4px; } .col .take { font-size:12.5px; color:var(--sub); margin:0 0 10px; line-height:1.5; }
+  .phone { width:360px; height:740px; background:#fff; border-radius:28px; box-shadow:0 18px 50px rgba(20,24,31,.18); overflow:auto; position:relative; }
+  .bar { height:46px; display:flex; align-items:center; gap:8px; padding:0 16px; border-bottom:1px solid var(--line); font-weight:700; color:var(--navy); position:sticky; top:0; background:#fff; z-index:2; }
+  .bar small { font-weight:400; color:var(--sub); font-size:12px; margin-left:auto; }
+  .pad { padding:14px 16px 24px; }
+  .kick { font-size:12px; color:var(--sub); margin:0 0 4px; }
+  .chip { display:inline-block; font-size:11.5px; border-radius:10px; padding:1px 8px; }
+  .chip.todo { background:var(--soft); color:var(--sub); } .chip.doing { background:var(--warnbg); color:var(--warn); } .chip.done { background:var(--okbg); color:var(--ok); } .chip.due { background:#fbeaea; color:var(--bad); }
+  button, .btn { font:inherit; border:0; background:var(--navy); color:#fff; border-radius:10px; padding:10px 14px; font-weight:600; font-size:14px; width:100%; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--navy); border:1px solid var(--line); }
+
+  /* ---------------- A: GOV.UK step by step + task list */
+  .a-step { display:grid; grid-template-columns:30px 1fr; gap:0 12px; position:relative; }
+  .a-step:not(:last-child)::before { content:''; position:absolute; left:14px; top:30px; bottom:-4px; width:2px; background:var(--line); }
+  .a-num { width:30px; height:30px; border-radius:50%; border:2px solid var(--ink); background:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; position:relative; z-index:1; }
+  .a-num.done { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .a-body { padding-bottom:18px; } .a-body h3 { font-size:16px; margin:4px 0 2px; } .a-body .when { font-size:12.5px; color:var(--sub); margin:0 0 6px; }
+  .a-tasks { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .a-tasks li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .a-tasks li a { color:var(--navy); text-decoration:underline; text-underline-offset:2px; }
+  .a-or { font-size:12px; color:var(--sub); font-weight:700; margin:6px 0; }
+
+  /* ---------------- B: Atlys / Boundless — next task + dated timeline */
+  .b-next { background:var(--navy); color:#fff; border-radius:16px; padding:16px; margin-bottom:16px; }
+  .b-next .kick { color:#c9d6ec; } .b-next h3 { font-size:18px; margin:2px 0 6px; } .b-next p { margin:0 0 12px; font-size:13.5px; color:#dfe7f4; }
+  .b-next .btn { background:#fff; color:var(--navy); }
+  .b-count { display:flex; gap:8px; margin-bottom:12px; } .b-count div { flex:1; background:rgba(255,255,255,.12); border-radius:10px; padding:8px; text-align:center; font-size:11.5px; color:#c9d6ec; }
+  .b-count b { display:block; font-size:20px; color:#fff; }
+  .b-tl { list-style:none; margin:0; padding:0 0 0 14px; border-left:2px solid var(--navy3); }
+  .b-tl li { position:relative; padding:0 0 16px 14px; }
+  .b-tl li::before { content:''; position:absolute; left:-21px; top:3px; width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--navy3); }
+  .b-tl li.now::before { background:var(--navy); border-color:var(--navy); box-shadow:0 0 0 4px var(--navy3); }
+  .b-tl li.done::before { background:var(--ok); border-color:var(--ok); }
+  .b-tl .d { font-size:12px; color:var(--sub); } .b-tl b { display:block; font-size:14.5px; } .b-tl .s { font-size:12.5px; color:var(--sub); }
+  .b-docs { margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; }
+
+  /* ---------------- C: TurboTax — one next step */
+  .c-hero { text-align:center; padding:26px 6px 18px; }
+  .c-ring { width:120px; height:120px; border-radius:50%; margin:0 auto 14px; background:conic-gradient(var(--navy) 0 18%, var(--navy3) 18% 100%); display:flex; align-items:center; justify-content:center; }
+  .c-ring span { width:96px; height:96px; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12px; color:var(--sub); }
+  .c-ring b { font-size:26px; color:var(--navy); }
+  .c-hero h3 { font-size:20px; margin:4px 0 6px; } .c-hero p { margin:0 0 16px; color:var(--sub); font-size:14px; }
+  .c-why { background:var(--soft); border-radius:12px; padding:12px; font-size:13px; color:var(--sub); text-align:left; margin-bottom:14px; }
+  .c-sec { border-top:1px solid var(--line); } .c-sec div { display:flex; justify-content:space-between; padding:11px 2px; border-bottom:1px solid var(--line); font-size:14px; }
+  .c-sec span { color:var(--sub); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>国を選んだあとの画面：3案</h1>
+  <p>同じ内容（スペイン留学・例の学生：授業 2027年9月13日開始、入国 9月1日、大阪在住、今日 2026年11月29日）で、参考ごとに1案ずつ。</p>
+  <p>どの案も「あなたの日付から締切を計算」と「次にやること」を出します。違うのは見せ方です。</p>
+</div>
+<div class="row">
+
+  <!-- A -->
+  <div class="col">
+    <h2>A. GOV.UK「Step by step」＋「Task list」</h2>
+    <p class="take"><b>採る：</b>番号つきの道のり、各ステップの下にやることと状態（未着手・進行中・完了）、「または」の分かれ道。<br><b>採らない：</b>GOV.UK の黒と黄色、太いリンクの見た目。</p>
+    <div class="phone"><div class="bar">Sello <small>スペイン・留学</small></div><div class="pad">
+      <p class="kick">留学までの道のり</p>
+      <div class="a-step"><span class="a-num done">✓</span><div class="a-body"><h3>パスポートを確かめる</h3><p class="when">いまのパスポートで足ります</p></div></div>
+      <div class="a-step"><span class="a-num">2</span><div class="a-body"><h3>ビザの書類をそろえる</h3><p class="when">2027年6月末までに（申請に間に合うよう）</p>
+        <ul class="a-tasks">
+          <li><a>無犯罪証明書（大阪府警）</a><span class="chip doing">進行中</span></li>
+          <li><a>健康診断書 → 公証 → アポスティーユ</a><span class="chip todo">未着手</span></li>
+          <li><a>残高証明 → スペイン語訳</a><span class="chip todo">未着手</span></li>
+          <li><a>ビザ申請書（Sello で記入）</a><span class="chip done">完了</span></li>
+        </ul></div></div>
+      <div class="a-step"><span class="a-num">3</span><div class="a-body"><h3>大使館に予約して申請する</h3><p class="when">2027年7月13日までに（授業の2か月前）</p>
+        <ul class="a-tasks"><li><a>予約メールを送る</a><span class="chip todo">未着手</span></li><li><a>大阪の総領事館で申請</a><span class="chip todo">未着手</span></li></ul></div></div>
+      <div class="a-step"><span class="a-num">4</span><div class="a-body"><h3>スペインに着いたら TIE</h3><p class="when">2027年10月1日までに（入国から1か月）</p>
+        <ul class="a-tasks"><li><a>予約サイトで予約</a><span class="chip todo">未着手</span></li><li><a>払込書 790-012 を作って払う</a><span class="chip todo">未着手</span></li></ul></div></div>
+    </div></div>
+  </div>
+
+  <!-- B -->
+  <div class="col">
+    <h2>B. Atlys / Boundless（次のタスク＋日付の道のり）</h2>
+    <p class="take"><b>採る：</b>いちばん上に「次にやること」のカード、残り日数、日付つきのタイムライン、終わったら完了の印。<br><b>採らない：</b>有料プランの勧誘、チャット、派手な色。</p>
+    <div class="phone"><div class="bar">Sello <small>スペイン・留学</small></div><div class="pad">
+      <div class="b-next"><p class="kick">次にやること</p><h3>大阪府警に電話して、無犯罪証明書を申請</h3><p>アポスティーユと翻訳に時間がかかるので、いちばん先に。</p>
+        <div class="b-count"><div><b>226日</b>ビザの締切まで</div><div><b>3 / 10</b>そろった書類</div></div>
+        <span class="btn">やり方を見る</span></div>
+      <p class="kick">道のり</p>
+      <ul class="b-tl">
+        <li class="done"><span class="d">いま</span><b>パスポート OK</b><span class="s">有効期限 2032年3月まで</span></li>
+        <li class="now"><span class="d">〜2027年6月末</span><b>ビザの書類をそろえる</b><div class="b-docs"><span class="chip done">申請書</span><span class="chip done">写真</span><span class="chip done">入学許可</span><span class="chip doing">無犯罪証明</span><span class="chip todo">健康診断書</span><span class="chip todo">残高証明</span><span class="chip todo">＋4</span></div></li>
+        <li><span class="d">〜2027年7月13日</span><b>大使館で申請</b><span class="s">予約メールを送ってから</span></li>
+        <li><span class="d">2027年9月1日</span><b>スペインに入国</b></li>
+        <li><span class="d">〜2027年10月1日</span><b>TIE を申請</b><span class="s">予約・払込書 790-012</span></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <!-- C -->
+  <div class="col">
+    <h2>C. TurboTax（次の一歩だけ）</h2>
+    <p class="take"><b>採る：</b>画面には次の一歩だけ、大きなボタン、全体は「進み具合」と区切りの一覧に畳む、終わるたびの小さな達成感。<br><b>採らない：</b>広告的な言い回し、長い説明の前置き。</p>
+    <div class="phone"><div class="bar">Sello <small>スペイン・留学</small></div><div class="pad">
+      <div class="c-hero"><div class="c-ring"><span><b>18%</b>進み具合</span></div>
+        <p class="kick">次の一歩</p><h3>無犯罪証明書を申請する</h3><p>大阪府警へ。指紋を取るので本人が行きます</p>
+        <div class="c-why">なぜ今？　アポスティーユとスペイン語訳まで入れると時間がかかり、ビザの申請（2027年7月13日まで）に間に合わせるため。</div>
+        <span class="btn">はじめる</span></div>
+      <div class="c-sec">
+        <div>パスポート<span>完了</span></div>
+        <div>ビザの書類<span>3 / 10</span></div>
+        <div>大使館で申請<span>〜7月13日</span></div>
+        <div>着いてから TIE<span>〜10月1日</span></div>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

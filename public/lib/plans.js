@@ -181,6 +181,20 @@ const HU_STUDY = {
 
 export const PLANS = { 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
 export const planFor = a => PLANS[`${a.c_country}-${a.c_purpose}`] || null;
+
+// ---------------------------------------------------------------- dates: each step's deadline, from the user's own dates
+const day = v => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? new Date(`${v}T00:00:00Z`) : null);
+const plusMonths = (d, n) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + n); return x; };
+const plusDays = (d, n) => new Date(+d + n * 864e5);
+// due(a) → { date, why } or null. "why" says which official rule the date comes from.
+const DUE = {
+  es_visa: a => day(a.course_start) && { date: plusMonths(day(a.course_start), -2), why: '授業の2か月前' },
+  es_tie: a => day(a.entry_date) && { date: plusMonths(day(a.entry_date), 1), why: '入国から1か月' },
+  hu_visa: a => day(a.entry_date) && { date: plusDays(day(a.entry_date), -35), why: '出発の5週間前' },
+  hu_rp: a => day(a.entry_date) && { date: plusDays(day(a.entry_date), 30), why: '入国から30日' },
+};
+export const dueOf = (g, a) => (DUE[g.id] ? DUE[g.id](a) || null : null);
+
 // What to get, in order. The passport is always first: to apply for (when asked), or the one already held.
 // Routes without a written plan get one built from catalog.js (its steps and needs, with their sources).
 const PHASE = { form: '出発の前', paper: '出発の前', online: '出発の前', school: '出発の前', after: '着いてから' };
