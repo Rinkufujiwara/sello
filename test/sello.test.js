@@ -113,22 +113,6 @@ test('rules when the AI fails; the first card asks where and why', async () => {
   assert.equal(r.engine, 'rules'); assert.equal(r.fields[0], 'c_need_passport');
 });
 
-// ---------------------------------------------------------------- the official Spanish form, filled in the browser's code
-const FORM = process.env.SELLO_ES_FORM;
-test('fills the official Spanish visa form', { skip: !FORM || !existsSync(FORM) }, async () => {
-  const { PDFDocument } = await import('../public/vendor/pdf-lib.esm.min.js');
-  globalThis.fetch = async () => new Response(readFileSync(FORM));
-  const { fillSpanishVisa } = await import('../public/lib/fill.js');
-  const out = await PDFDocument.load(await fillSpanishVisa(SAMPLE, done(SAMPLE)));
-  const form = out.getForm();
-  assert.equal(form.getTextField('1 Surnames 1').getText(), 'SATO');
-  assert.equal(form.getTextField('4 Date of birth daymonthyear').getText(), '12/04/2005');
-  assert.equal(form.getTextField('21 Date of intended entry into Spain').getText(), '01/09/2027');
-  assert.match(form.getTextField('23 Postal address of applicant in Spain').getText(), /14001, CORDOBA/);
-  assert.ok(form.getCheckBox('8 Female').isChecked() && !form.getCheckBox('8 Male').isChecked());
-  assert.ok(form.getCheckBox('20 Studies').isChecked());
-});
-
 // ---------------------------------------------------------------- romaji suggestions (Japan Post data, in the browser)
 test('address romaji from the postcode and the kanji address', async () => {
   const real = globalThis.fetch;

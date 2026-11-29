@@ -1,10 +1,11 @@
 // Making the papers, in the browser. Nothing is uploaded.
-//   official PDF form (es_visa): the blank form from /api/forms/<id>, filled field by field with pdf-lib
+//   official PDF forms (es_visa, hu_visa): the blank forms from /api/forms/<id>, filled from their blueprints
 //   fill-in sheet (others): a new A4 PDF listing every item with the answer, the documents to bring and the findings
 import { PDFDocument, rgb } from '../vendor/pdf-lib.esm.min.js';
 import { BY_ID, relevant, view, passportKind } from './fields.js';
 import { DOCS, ROUTE } from './catalog.js';
 import { check } from './checks.js';
+import { fillBlueprint } from './blueprint.js';
 
 const dmy = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : s || '');
 const jpDate = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? `${+s.slice(0, 4)}年${+s.slice(5, 7)}月${+s.slice(8, 10)}日` : s || '');
@@ -34,45 +35,21 @@ export function rows(doc, a, status) {
   return out;
 }
 
-// ---------------------------------------------------------------- the official Spanish visa form
-const ES_TEXT = {
-  '1 Surnames 1': a => up(a.surname_roman), '2 Surnames at birth previous surnames 2': a => up(a.surname_birth),
-  '3 Forenames 3': a => up(a.given_roman), '4 Date of birth daymonthyear': a => dmy(a.birth_date), '5 Place of birth': a => up(a.birth_city),
-  '6 Country of birth': () => 'JAPÓN', '7 Current nacionality': () => 'JAPONESA',
-  '10 For minors surnames forenames address if different from that of applicant and nationality of person who exercises parental responsibility or legal guardian': a => (a.c_age === 'minor' ? `${up(a.guardian_name)} - JAPONESA` : ''),
-  '13 Number of travel document': a => up(a.pp_number), '14 Date of Issue': a => dmy(a.pp_issue), '15 Valid until': a => dmy(a.pp_expiry),
-  '16 Issued by': () => 'MINISTRY OF FOREIGN AFFAIRS OF JAPAN',
-  '17 Postal and email address of applicant': a => [up(a.address_jp_roman), a.postal_jp ? `JAPAN ${a.postal_jp}` : '', String(a.email || '').trim()].filter(Boolean).join(' / '),
-  'Telephone numbers': a => String(a.phone || '').trim(), '19 Current Profession': a => ({ student: 'ESTUDIANTE', employee: 'EMPLEADO/A', other: '' })[a.occupation] || '',
-  '21 Date of intended entry into Spain': a => dmy(a.entry_date),
-  '23 Postal address of applicant in Spain': a => [up(a.addr_abroad), up(a.es_zip), up(a.es_city), up(a.es_province)].filter(Boolean).join(', '),
-  'Name of educational establishment or research centre': a => up(a.school_abroad),
-  'Postal address of educational establishment or research centre Telephone number of educational establishment or research centre': a => up(a.school_abroad_address),
-  'Intended starting date for study or research': a => dmy(a.course_start), 'Intended finishing date for study or research': a => dmy(a.course_end),
-  '27 Place': a => ({ tokyo: 'TOKIO', osaka: 'OSAKA' })[a.c_consulate] || '',
-};
-const ES_CHECK = {
-  '8 Male': a => a.sex === 'M', '8 Female': a => a.sex === 'F', '9 Single': a => a.marital === 'S', '9 Married': a => a.marital === 'C',
-  '9 Separated': a => a.marital === 'Sp', '9 Divorced': a => a.marital === 'D', '9 Widow(er)': a => a.marital === 'V',
-  '12 Ordinary passport': () => true, '18 No': () => true, '20 Studies': () => true, '22 One': () => true,
-};
-
-export async function fillSpanishVisa(a, status = {}) {
-  const r = await fetch('/api/forms/es-visado-nacional');
-  if (!r.ok) throw new Error('form not available');
-  const pdf = await PDFDocument.load(await r.arrayBuffer());
-  const form = pdf.getForm();
-  const skip = id => status[id] === 'skipped';
-  const A = new Proxy(a, { get: (o, k) => (skip(k) ? '' : o[k]) });
-  for (const [name, fn] of Object.entries(ES_TEXT)) {
-    try {
-      const t = form.getTextField(name), val = String(fn(A) || '');
-      t.setText(val);
-      if (val.length > 24 && name.startsWith('16')) t.setFontSize(7); // the "issued by" box is narrow
-    } catch (_) { /* field missing in this edition */ }
+// ---------------------------------------------------------------- official forms, from their blueprints
+// DOCS[doc].forms lists the official PDFs (ids in the D1 register). Each is filled from its blueprint
+// (/api/blueprints/<id>) and the pages are put together into one PDF. All of it happens here, in the browser.
+export async function fillOfficial(doc, a, status = {}) {
+  const ids = DOCS[doc].forms || [];
+  const out = await PDFDocument.create();
+  for (const id of ids) {
+    const [bp, blank] = await Promise.all([fetch(`/api/blueprints/${id}`), fetch(`/api/forms/${id}`)]);
+    if (!bp.ok || !blank.ok) throw new Error(`form ${id} not available`);
+    const bytes = await fillBlueprint(await bp.json(), await blank.arrayBuffer(), a, status, { fontkit: window.fontkit, fontBytes: await font() });
+    if (ids.length === 1) return bytes;  // keep the form's own fields (acroform) untouched
+    const src = await PDFDocument.load(bytes);
+    for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p);
   }
-  for (const [name, fn] of Object.entries(ES_CHECK)) { try { const c = form.getCheckBox(name); fn(A) ? c.check() : c.uncheck(); } catch (_) { /* idem */ } }
-  return pdf.save();
+  return out.save();
 }
 
 // ---------------------------------------------------------------- the fill-in sheet

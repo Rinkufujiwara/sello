@@ -6,7 +6,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.js\"",
     "dev": "npx wrangler pages dev public --port 8851",
     "deploy": "npx wrangler pages deploy public --project-name sello --branch main"
   },

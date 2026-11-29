@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=15';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=15';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=15';
-import { check } from './lib/checks.js?v=15';
-import { fillSpanishVisa, buildSheet } from './lib/fill.js?v=15';
-import { SAMPLE } from './sample.js?v=15';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=15';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=15';
-import { citaMail, DAYS } from './lib/mail.js?v=15';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=15';
+import { renderSurface } from './lib/a2ui.js?v=16';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=16';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=16';
+import { check } from './lib/checks.js?v=16';
+import { fillOfficial, buildSheet } from './lib/fill.js?v=16';
+import { SAMPLE } from './sample.js?v=16';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=16';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=16';
+import { citaMail, DAYS } from './lib/mail.js?v=16';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=16';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -136,7 +136,7 @@ function renderDocs(findings) {
 async function download(doc, btn) {
   btn.disabled = true; const t = btn.textContent; btn.textContent = '作成中…';
   try {
-    const bytes = doc === 'es_visa' ? await fillSpanishVisa(S.answers, S.status)
+    const bytes = DOCS[doc].kind === 'pdf' ? await fillOfficial(doc, S.answers, S.status)
       : await buildSheet(doc, S.answers, S.status, { attachments: DOCS[doc].needs || [] });
     const a = el('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     a.download = `sello-${doc === 'sheet' ? `${S.answers.c_country}-${S.answers.c_purpose}` : doc}.pdf`;

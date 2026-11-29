@@ -25,6 +25,7 @@ const holds = v => v.c_passport === 'valid' || v.c_passport === 'expired';
 const routeSet = v => !!v.route;
 const study = v => v.study && !!v.route;
 const funds = v => !!(v.route && v.route.rules.funds);
+const hu = has('hu_visa');
 
 const F = (id, label, group, type = 'text', o = {}) => ({ id, label, group, type, forms: {}, when: () => true, options: [], hint: '', context: false, optional: false, ...o });
 
@@ -46,22 +47,26 @@ export const FIELDS = [
   F('surname_kana', '姓（カタカナ）', 'name', 'kana', { when: routeSet, hint: 'ローマ字の確認に使います' }),
   F('given_kana', '名（カタカナ）', 'name', 'kana', { when: routeSet }),
   F('surname_roman', '姓（ローマ字）', 'name', 'roman', { when: routeSet, suggest: { kind: 'name', from: ['surname_kana'] }, hint: 'パスポートを持っているなら、パスポートの表記とまったく同じに',
-    forms: { jp_passport: 'ローマ字（姓）', es_visa: '1 Apellido(s)', es_tie: 'Primer apellido', sheet: 'Surname / Family name' } }),
+    forms: { jp_passport: 'ローマ字（姓）', es_visa: '1 Apellido(s)', es_tie: 'Primer apellido', sheet: 'Surname / Family name', hu_visa: 'surname (as shown in the passport)' } }),
   F('given_roman', '名（ローマ字）', 'name', 'roman', { when: routeSet, suggest: { kind: 'name', from: ['given_kana'] },
-    forms: { jp_passport: 'ローマ字（名）', es_visa: '3 Nombre(s)', es_tie: 'Nombre', sheet: 'Given name(s)' } }),
-  F('surname_birth', '生まれたときの姓（ローマ字）。変わっていなければ空のまま', 'name', 'roman', { when: has('es_visa'), optional: true,
-    forms: { es_visa: '2 Apellido(s) de nacimiento' } }),
+    forms: { jp_passport: 'ローマ字（名）', es_visa: '3 Nombre(s)', es_tie: 'Nombre', sheet: 'Given name(s)', hu_visa: 'forename (as shown in the passport)' } }),
+  F('surname_birth', '生まれたときの姓（ローマ字）。変わっていなければ空のまま', 'name', 'roman', { when: any('es_visa', 'hu_visa'), optional: true,
+    forms: { es_visa: '2 Apellido(s) de nacimiento', hu_visa: 'surname at birth' } }),
 
   // ---------------------------------------------------------------- birth and status
-  F('birth_date', '生年月日', 'birth', 'date', { when: routeSet, forms: { jp_passport: '生年月日', es_visa: '4 Fecha de nacimiento', es_tie: 'Fecha de nacimiento', sheet: 'Date of birth' } }),
+  F('birth_date', '生年月日', 'birth', 'date', { when: routeSet, forms: { jp_passport: '生年月日', es_visa: '4 Fecha de nacimiento', es_tie: 'Fecha de nacimiento', sheet: 'Date of birth', hu_visa: 'date of birth' } }),
   F('sex', '性別（戸籍・パスポートの記載）', 'birth', 'choice', { when: routeSet, options: [['F', '女'], ['M', '男']],
-    forms: { jp_passport: '性別', es_visa: '8 Sexo', es_tie: 'Sexo', sheet: 'Sex' } }),
-  F('birth_city', '生まれた市区町村（ローマ字）', 'birth', 'roman', { when: any('es_visa', 'es_tie', 'sheet'), hint: '例：OSAKA',
-    forms: { es_visa: '5 Lugar de nacimiento', es_tie: 'Lugar de nacimiento', sheet: 'Place of birth' } }),
-  F('marital', '婚姻の状況', 'birth', 'choice', { when: any('es_visa', 'es_tie', 'sheet'), options: [['S', '独身'], ['C', '既婚'], ['V', '死別'], ['D', '離婚'], ['Sp', '別居']],
-    forms: { es_visa: '9 Estado civil', es_tie: 'Estado civil', sheet: 'Marital status' } }),
+    forms: { jp_passport: '性別', es_visa: '8 Sexo', es_tie: 'Sexo', sheet: 'Sex', hu_visa: 'sex' } }),
+  F('birth_city', '生まれた市区町村（ローマ字）', 'birth', 'roman', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa'), hint: '例：OSAKA',
+    forms: { es_visa: '5 Lugar de nacimiento', es_tie: 'Lugar de nacimiento', sheet: 'Place of birth', hu_visa: 'place of birth (locality)' } }),
+  F('marital', '婚姻の状況', 'birth', 'choice', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa'), options: [['S', '独身'], ['C', '既婚'], ['V', '死別'], ['D', '離婚'], ['Sp', '別居']],
+    forms: { es_visa: '9 Estado civil', es_tie: 'Estado civil', sheet: 'Marital status', hu_visa: 'marital status' } }),
+  F('education', '卒業した学校の段階（最終学歴）', 'birth', 'choice', { when: hu, options: [['secondary', '高校'], ['tertiary', '大学・短大・専門学校'], ['primary', '中学校']],
+    hint: '在学中の学校は数えない', forms: { hu_visa: 'educational attainment' } }),
   F('father_name', '父の名（ローマ字・名だけ）', 'parents', 'roman', { when: has('es_tie'), optional: true, forms: { es_tie: 'Nombre del padre' } }),
   F('mother_name', '母の名（ローマ字・名だけ）', 'parents', 'roman', { when: has('es_tie'), optional: true, forms: { es_tie: 'Nombre de la madre' } }),
+  F('mother_surname_birth', '母の生まれたときの姓（ローマ字）', 'parents', 'roman', { when: hu, hint: '結婚前の姓', forms: { hu_visa: "mother's surname at birth" } }),
+  F('mother_given_birth', '母の名（ローマ字）', 'parents', 'roman', { when: hu, forms: { hu_visa: "mother's forename at birth" } }),
 
   // ---------------------------------------------------------------- Japan: registry, address, contact
   F('honseki_pref', '本籍の都道府県', 'home', 'text', { when: has('jp_passport'), forms: { jp_passport: '本籍（都道府県）' }, hint: '住所ではなく本籍。分からなければ戸籍謄本で確認' }),
@@ -69,10 +74,10 @@ export const FIELDS = [
   F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet'), forms: { jp_passport: '現住所' }, helps: ['es_visa', 'sheet'], hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
   F('address_jp_roman', '日本の住所（ローマ字）', 'home', 'roman', { when: any('es_visa', 'sheet'), suggest: { kind: 'address', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 HONCHO, NAKA-KU, YOKOHAMA-SHI, KANAGAWA',
     forms: { es_visa: '17 Domicilio postal', sheet: 'Home address' } }),
-  F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone' } }),
-  F('email', 'メールアドレス', 'home', 'email', { when: any('es_visa', 'es_tie', 'sheet'), forms: { es_visa: '17 Correo electrónico', es_tie: 'E-mail', sheet: 'E-mail' } }),
+  F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone', hu_visa: 'Telephone number' } }),
+  F('email', 'メールアドレス', 'home', 'email', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa'), forms: { es_visa: '17 Correo electrónico', es_tie: 'E-mail', sheet: 'E-mail', hu_visa: 'Email address' } }),
   F('occupation', 'いまの職業', 'home', 'choice', { when: routeSet, options: [['student', '学生'], ['employee', '会社員'], ['other', 'その他']],
-    forms: { jp_passport: '職業', es_visa: '19 Profesión actual', sheet: 'Occupation' } }),
+    forms: { jp_passport: '職業', es_visa: '19 Profesión actual', sheet: 'Occupation', hu_visa: 'occupation before arriving in Hungary' } }),
   F('school_jp', '日本で通う学校・勤め先（ローマ字）', 'home', 'roman', { when: any('sheet', 'es_visa'), hint: '例：NIHON UNIVERSITY', forms: { sheet: 'Current school / employer' } }),
 
   // ---------------------------------------------------------------- emergency contact (passport application, back)
@@ -83,10 +88,11 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- the passport you hold
   F('pp_number', 'いまのパスポートの番号', 'passport', 'text', { when: both(routeSet, holds), hint: '例：TR1234567（英字2字＋数字7桁）',
-    forms: { jp_passport: '最後の旅券の番号', es_visa: '13 Número del documento de viaje', es_tie: 'Pasaporte', sheet: 'Passport number' } }),
+    forms: { jp_passport: '最後の旅券の番号', es_visa: '13 Número del documento de viaje', es_tie: 'Pasaporte', sheet: 'Passport number', hu_visa: 'passport number' } }),
   F('pp_issue', 'そのパスポートの発行年月日', 'passport', 'date', { when: both(routeSet, holds),
-    forms: { jp_passport: '最後の旅券の発行年月日', es_visa: '14 Fecha de expedición', sheet: 'Passport issue date' } }),
-  F('pp_expiry', 'そのパスポートの有効期間満了日', 'passport', 'date', { when: both(routeSet, holds), forms: { es_visa: '15 Válido hasta', sheet: 'Passport expiry date' } }),
+    forms: { jp_passport: '最後の旅券の発行年月日', es_visa: '14 Fecha de expedición', sheet: 'Passport issue date', hu_visa: 'date of issuance' } }),
+  F('pp_place', 'そのパスポートを申請した都道府県（ローマ字）', 'passport', 'roman', { when: both(hu, holds), optional: true, hint: '例：TOKYO', forms: { hu_visa: 'place of issuance' } }),
+  F('pp_expiry', 'そのパスポートの有効期間満了日', 'passport', 'date', { when: both(routeSet, holds), forms: { es_visa: '15 Válido hasta', sheet: 'Passport expiry date', hu_visa: 'date of expiry' } }),
   F('pp_unreceived', '過去にパスポートを申請して、受け取らなかったことはありますか', 'passport', 'choice', { when: has('jp_passport'),
     options: [['no', 'ない'], ['yes', 'ある']], forms: { jp_passport: '申請後に受領しなかったこと' } }),
   F('pp_penalty', '申請書裏面の「刑罰等関係」の質問に、ひとつでも「はい」がありますか', 'passport', 'choice', { when: has('jp_passport'),
@@ -98,30 +104,59 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- the stay
   F('school_abroad', '受け入れ校の名前', 'school', 'roman', { when: study, hint: '入学許可・受け入れ証明どおりに',
-    forms: { es_visa: 'Centro de estudios', sheet: 'School / university abroad' } }),
-  F('school_abroad_address', '受け入れ校の住所（電話も分かれば）', 'school', 'roman', { when: both(study, any('es_visa', 'sheet')),
-    forms: { es_visa: 'Dirección del centro de estudios', sheet: 'School address' } }),
+    forms: { es_visa: 'Centro de estudios', sheet: 'School / university abroad', hu_visa: 'host education establishment' } }),
+  F('school_abroad_address', '受け入れ校の住所（電話も分かれば）', 'school', 'roman', { when: both(study, any('es_visa', 'sheet', 'hu_visa')),
+    forms: { es_visa: 'Dirección del centro de estudios', sheet: 'School address', hu_visa: 'registered address of the establishment' } }),
+  F('host_level', '受け入れ校で学ぶ課程', 'school', 'choice', { when: hu, options: [['ug', '学部（学士課程）'], ['other', '大学院などほかの課程'], ['further', '継続教育・職業訓練'], ['secondary', '高校']],
+    forms: { hu_visa: 'attainment' } }),
+  F('prev_school', '最後に卒業した学校の名前（ローマ字）', 'school', 'roman', { when: hu, hint: '例：OSAKA PREFECTURAL KITANO HIGH SCHOOL', forms: { hu_visa: 'previous educational establishment' } }),
+  F('prev_school_address', 'その学校の住所（ローマ字）', 'school', 'roman', { when: hu, forms: { hu_visa: 'its registered address' } }),
+  F('lang2', '日本語のほかに話せる言語（英語で）', 'school', 'roman', { when: hu, optional: true, hint: '例：ENGLISH', forms: { hu_visa: 'language' } }),
+  F('lang2_level', 'そのレベル', 'school', 'roman', { when: v => hu(v) && !!v.lang2, hint: '例：B2、IELTS 6.5', forms: { hu_visa: 'level' } }),
   F('course_start', '授業が始まる日', 'school', 'date', { when: study, forms: { es_visa: 'Fecha de inicio de los estudios', sheet: 'Course start date' } }),
-  F('course_end', '授業が終わる日', 'school', 'date', { when: study, forms: { es_visa: 'Fecha de finalización', sheet: 'Course end date' } }),
-  F('entry_date', '入国する予定日', 'school', 'date', { when: routeSet, forms: { es_visa: '21 Fecha prevista de entrada', es_tie: 'Fecha de entrada en España', sheet: 'Intended date of arrival' } }),
+  F('course_end', '授業が終わる日', 'school', 'date', { when: study, forms: { es_visa: 'Fecha de finalización', sheet: 'Course end date', hu_visa: 'until when (residence permit)' } }),
+  F('entry_date', '入国する予定日', 'school', 'date', { when: routeSet, forms: { es_visa: '21 Fecha prevista de entrada', es_tie: 'Fecha de entrada en España', sheet: 'Intended date of arrival', hu_visa: 'date of entry' } }),
+  F('entry_point', '入国する空港・国境（英語で）', 'school', 'roman', { when: hu, hint: '例：BUDAPEST AIRPORT', forms: { hu_visa: 'border crossing point' } }),
+  F('transport', '帰国（または次の国へ）の交通手段', 'school', 'choice', { when: hu, options: [['air', '飛行機'], ['train', '鉄道'], ['bus', 'バス'], ['car', '車']], forms: { hu_visa: 'means of transport' } }),
+  F('have_ticket', '帰りの航空券などは用意してありますか', 'school', 'choice', { when: hu, options: [['yes', 'ある'], ['no', 'まだ']], forms: { hu_visa: 'ticket(s)' } }),
   F('leave_date', '出国する予定日', 'school', 'date', { when: v => !!v.route && !v.study, forms: { sheet: 'Intended date of departure' } }),
   F('addr_abroad', '現地の住所（決まっていれば）', 'abroad', 'roman', { when: routeSet, optional: true, hint: '例：CALLE CRUZ CONDE 12, 3o B',
     forms: { es_visa: '23 Domicilio en España', es_tie: 'Domicilio en España', sheet: 'Address abroad' } }),
   F('es_city', 'その市町村', 'abroad', 'roman', { when: any('es_visa', 'es_tie'), forms: { es_visa: '23 Localidad', es_tie: 'Localidad' } }),
   F('es_zip', 'その郵便番号（5桁）', 'abroad', 'zip_es', { when: any('es_visa', 'es_tie'), forms: { es_visa: '23 C.P.', es_tie: 'C.P.' } }),
   F('es_province', 'その県（provincia）', 'abroad', 'roman', { when: any('es_visa', 'es_tie'), forms: { es_visa: '23 Provincia', es_tie: 'Provincia' } }),
+  F('hu_zip', 'ハンガリーの住所の郵便番号（4桁）', 'abroad', 'text', { when: hu, hint: '寮や部屋の住所。例：1093', forms: { hu_visa: 'postal code' } }),
+  F('hu_city', 'その市町村', 'abroad', 'roman', { when: hu, hint: '例：BUDAPEST', forms: { hu_visa: 'locality' } }),
+  F('hu_street', '通りの名前', 'abroad', 'roman', { when: hu, hint: '例：FŐVÁM（utca・út・tér は次で）', forms: { hu_visa: 'name of the public place' } }),
+  F('hu_street_type', '通りの種類', 'abroad', 'roman', { when: hu, hint: '例：UTCA、ÚT、TÉR', forms: { hu_visa: 'type of the public place' } }),
+  F('hu_no', '番地', 'abroad', 'text', { when: hu, forms: { hu_visa: 'street number' } }),
+  F('hu_floor', '階', 'abroad', 'text', { when: hu, optional: true, forms: { hu_visa: 'floor' } }),
+  F('hu_door', '部屋の番号', 'abroad', 'text', { when: hu, optional: true, forms: { hu_visa: 'door' } }),
+  F('housing_title', 'そこにはどういう立場で住みますか', 'abroad', 'choice', { when: hu, options: [['tenant', '借りる（寮・賃貸）'], ['family', '家族の家'], ['courtesy', '無償で住まわせてもらう'], ['owner', '自分の持ち家']],
+    forms: { hu_visa: 'legal title of residence' } }),
   F('nie', 'NIE（ビザに書かれた外国人番号）', 'abroad', 'nie', { when: has('es_tie'), forms: { es_tie: 'N.I.E.' }, hint: 'X・Y・Z の1字＋数字7桁＋英字1字。例：Y1234567X' }),
 
   // ---------------------------------------------------------------- money and insurance (for the checks)
   F('funds', '使えるお金', 'money', 'number', { when: funds, label2: v => {
     const f = v.route.rules.funds; return `${f.per === 'month' ? '滞在中、1か月あたりに使えるお金' : '申請時に用意できるお金'}（${f.cur}）`; },
     hint: '残高証明・奨学金・仕送りの合計。書類には印字せず、条件の確認だけに使います' }),
-  F('insurance', '滞在全期間をカバーする医療保険に入りますか', 'money', 'choice', { when: routeSet, options: [['yes', '入る・入った'], ['no', 'まだ']] }),
+  F('insurance', '滞在全期間をカバーする医療保険に入りますか', 'money', 'choice', { when: routeSet, options: [['yes', '入る・入った'], ['no', 'まだ']], forms: { hu_visa: 'full health insurance' } }),
+  F('hu_funds', '滞在の費用として用意できるお金（ユーロ換算）', 'money', 'number', { when: hu, hint: '残高証明などと同じ額を、ユーロに直した数字', forms: { hu_visa: 'financial coverage / savings' } }),
+  F('means_self', '滞在の費用を、自分で出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: yourself' } }),
+  F('means_family', '家族が出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: family member' } }),
+  F('family_name', '出してくれる家族の氏名（ローマ字）', 'money', 'roman', { when: v => hu(v) && v.means_family === 'yes', forms: { hu_visa: 'name of the family member' } }),
+  F('family_rel', 'その人との関係（英語で）', 'money', 'roman', { when: v => hu(v) && v.means_family === 'yes', hint: '例：FATHER、MOTHER', forms: { hu_visa: 'degree of relationship' } }),
+  F('scholarship', '奨学金で出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: scholarship' } }),
+
+  // ---------------------------------------------------------------- the form's own yes/no questions (printed as ticked)
+  F('decl_crime', '有罪判決を受けたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に国・時期・内容を書き足します', forms: { hu_visa: 'sentenced for a crime' } }),
+  F('decl_expelled', 'ハンガリーから退去させられたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], forms: { hu_visa: 'expelled from Hungary' } }),
+  F('decl_disease', '申請書に挙げられた感染症（結核など）で治療が必要ですか', 'declare', 'choice', { when: hu, options: [['no', 'いいえ'], ['yes', 'はい']], forms: { hu_visa: 'contagious diseases' } }),
 ];
 
 export const BY_ID = Object.fromEntries(FIELDS.map(f => [f.id, f]));
 export const GROUPS = { start: 'はじめに', plan: '計画', name: '名前', birth: '生まれと身分', parents: '両親の名前', home: '日本の住所と連絡先', emergency: '緊急連絡先',
-  passport: 'パスポート', guardian: '法定代理人', school: '学校と日程', abroad: '現地の住所', money: 'お金と保険' };
+  passport: 'パスポート', guardian: '法定代理人', school: '学校と日程', abroad: '現地の住所', money: 'お金と保険', declare: '申請書の質問' };
 export const labelOf = (f, v) => (f.label2 && v && v.route ? f.label2(v) : f.label);
 
 export const relevant = a => { const v = view(a); return FIELDS.filter(f => f.when(v)); };

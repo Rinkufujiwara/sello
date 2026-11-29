@@ -1,0 +1,620 @@
+{
+ "id": "hu-visa-application",
+ "title": "Application form for a residence permit (Annex no. 9) — Embassy of Hungary in Tokyo",
+ "kind": "overlay",
+ "source_url": "https://tokio.mfa.gov.hu/ja/ryugaku%20application",
+ "fetched_at": "2026-11-29",
+ "sha256": "5cfa3a462f231593df5584d14ffb1947c7ac86bf36b594670429c05d3398af16",
+ "needs": [
+  "birth_city",
+  "birth_date",
+  "c_passport",
+  "course_end",
+  "decl_crime",
+  "decl_disease",
+  "decl_expelled",
+  "education",
+  "email",
+  "entry_date",
+  "entry_point",
+  "given_roman",
+  "have_ticket",
+  "housing_title",
+  "hu_city",
+  "hu_door",
+  "hu_floor",
+  "hu_funds",
+  "hu_no",
+  "hu_street",
+  "hu_street_type",
+  "hu_zip",
+  "insurance",
+  "marital",
+  "mother_given_birth",
+  "mother_surname_birth",
+  "occupation",
+  "phone",
+  "pp_expiry",
+  "pp_issue",
+  "pp_number",
+  "pp_place",
+  "sex",
+  "surname_birth",
+  "surname_roman",
+  "transport"
+ ],
+ "map": [
+  {
+   "page": 0,
+   "x": 35.4,
+   "y": 201.3,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "value": "{entry_point|up}",
+   "max": 66,
+   "x": 443.3,
+   "y": 201.6,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{entry_date|y}",
+   "x": 545.6,
+   "y": 201.6,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 0,
+   "value": "{entry_date|m}",
+   "x": 55.2,
+   "y": 190.1,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 0,
+   "value": "{entry_date|d}",
+   "x": 110.7,
+   "y": 190.1,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 0,
+   "value": "{phone}",
+   "x": 119.5,
+   "y": 140.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{email}",
+   "x": 372.2,
+   "y": 140.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{surname_roman|up}",
+   "x": 34.4,
+   "y": 702.9,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{given_roman|up}",
+   "x": 317.9,
+   "y": 702.9,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{surname_birth|up}{!surname_birth:surname_roman|up}",
+   "x": 106.2,
+   "y": 687.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{given_roman|up}",
+   "x": 393.5,
+   "y": 687.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{mother_surname_birth|up}",
+   "x": 141.7,
+   "y": 670.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{mother_given_birth|up}",
+   "x": 429.0,
+   "y": 670.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "when": "sex=M",
+   "x": 59.4,
+   "y": 652.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "sex=F",
+   "x": 95.3,
+   "y": 652.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "marital=S",
+   "x": 295.6,
+   "y": 652.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "marital=V",
+   "x": 353.4,
+   "y": 652.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "marital=C",
+   "x": 408.9,
+   "y": 652.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "marital=D",
+   "x": 456.6,
+   "y": 652.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{birth_date|y}",
+   "x": 109.5,
+   "y": 635.3,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{birth_date|m}",
+   "x": 156.7,
+   "y": 635.3,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{birth_date|d}",
+   "x": 50.2,
+   "y": 623.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{birth_city|up}",
+   "x": 332.2,
+   "y": 635.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "JAPAN",
+   "x": 482.9,
+   "y": 635.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "JAPANESE",
+   "x": 84.4,
+   "y": 606.4,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "when": "education=primary",
+   "x": 323.6,
+   "y": 588.7,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "education=secondary",
+   "x": 325.0,
+   "y": 574.2,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "education=tertiary",
+   "x": 325.0,
+   "y": 559.8,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{occupation|job}",
+   "x": 443.1,
+   "y": 566.0,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{pp_number|up}",
+   "x": 107.5,
+   "y": 525.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{pp_issue|y}",
+   "x": 368.8,
+   "y": 525.3,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{pp_issue|m}",
+   "x": 415.9,
+   "y": 525.3,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{pp_issue|d}",
+   "x": 473.9,
+   "y": 525.3,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{pp_place|up}",
+   "x": 417.9,
+   "y": 513.8,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "x": 99.1,
+   "y": 492.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{pp_expiry|y}",
+   "x": 433.4,
+   "y": 492.7,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{pp_expiry|m}",
+   "x": 483.1,
+   "y": 492.7,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{pp_expiry|d}",
+   "x": 538.6,
+   "y": 492.7,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "value": "{hu_zip}",
+   "x": 136.1,
+   "y": 443.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{hu_city|up}",
+   "x": 233.0,
+   "y": 443.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{hu_street|up}",
+   "x": 395.9,
+   "y": 443.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{hu_street_type|up}",
+   "x": 31.9,
+   "y": 360.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{hu_no|up}",
+   "x": 154.3,
+   "y": 372.2,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{hu_floor|up}",
+   "x": 452.7,
+   "y": 372.2,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{hu_door|up}",
+   "x": 523.7,
+   "y": 372.2,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "when": "housing_title=owner",
+   "x": 255.4,
+   "y": 336.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "housing_title=tenant",
+   "x": 299.4,
+   "y": 336.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "housing_title=family",
+   "x": 361.0,
+   "y": 336.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "housing_title=courtesy",
+   "x": 438.9,
+   "y": 336.4,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "insurance=yes",
+   "x": 37.9,
+   "y": 246.9,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "JAPAN",
+   "x": 156.0,
+   "y": 202.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{transport|tr}",
+   "x": 374.7,
+   "y": 202.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "when": "c_passport=valid",
+   "x": 158.7,
+   "y": 156.9,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "have_ticket=yes",
+   "x": 328.8,
+   "y": 156.9,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "have_ticket=no",
+   "x": 328.8,
+   "y": 142.3,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "hu_funds",
+   "x": 404.4,
+   "y": 156.9,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{hu_funds} EUR",
+   "when": "hu_funds",
+   "max": 60,
+   "x": 469.5,
+   "y": 157.2,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "when": "decl_crime=yes",
+   "x": 35.8,
+   "y": 734.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "decl_crime=no",
+   "x": 65.5,
+   "y": 734.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "decl_expelled=yes",
+   "x": 35.8,
+   "y": 708.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "decl_expelled=no",
+   "x": 65.5,
+   "y": 708.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "decl_disease=yes",
+   "x": 35.8,
+   "y": 644.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "decl_disease=no",
+   "x": 65.5,
+   "y": 644.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "decl_disease=yes",
+   "x": 35.8,
+   "y": 607.2,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "value": "{course_end|y}",
+   "x": 283.3,
+   "y": 517.1,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 3,
+   "value": "{course_end|m}",
+   "x": 334.7,
+   "y": 517.1,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 3,
+   "value": "{course_end|d}",
+   "x": 392.4,
+   "y": 517.1,
+   "size": 9,
+   "align": "right"
+  },
+  {
+   "page": 3,
+   "x": 35.6,
+   "y": 327.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  }
+ ]
+}

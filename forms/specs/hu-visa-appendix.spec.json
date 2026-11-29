@@ -1,0 +1,36 @@
+{
+  "id": "hu-visa-appendix",
+  "title": "Appendix no. 9.13 (pursuing studies or student mobility) — Embassy of Hungary in Tokyo",
+  "kind": "overlay",
+  "source_url": "https://tokio.mfa.gov.hu/ja/ryugaku%20application",
+  "fetched_at": "2026-11-29",
+  "map": [
+    {"page": 0, "anchor": "pursuit of studies", "put": "box"},
+    {"page": 0, "anchor": "name:", "put": "below", "value": "{school_abroad|up}", "size": 8, "nth": 1, "max": 150},
+    {"page": 0, "anchor": "secondary education", "nth": 0, "put": "box", "when": "host_level=secondary"},
+    {"page": 0, "anchor": "undergraduate degree programme", "put": "box", "when": "host_level=ug"},
+    {"page": 0, "anchor": "continuing further education/professional training programme", "put": "box", "when": "host_level=further"},
+    {"page": 0, "anchor": "other training programme level", "put": "box", "when": "host_level=other"},
+    {"page": 0, "anchor": "certificate/degree training programme", "put": "box"},
+    {"page": 0, "anchor": "of the education establishment:", "put": "after", "value": "{school_abroad_address|up}", "size": 8, "nth": 1, "max": 230},
+    {"page": 0, "anchor": "Name of the educational establishment:", "put": "after", "value": "{prev_school|up}", "size": 8},
+    {"page": 0, "anchor": "educational establishment:", "nth": 1, "put": "below", "value": "{prev_school_address|up}", "size": 8},
+    {"page": 0, "anchor": "secondary education", "nth": 1, "put": "box", "when": "education=primary|secondary"},
+    {"page": 0, "anchor": "tertiary education", "put": "box", "when": "education=tertiary"},
+    {"page": 0, "anchor": "language,", "nth": 0, "put": "before", "value": "JAPANESE", "size": 8},
+    {"page": 0, "anchor": "level", "nth": 2, "put": "before", "value": "NATIVE", "size": 8},
+    {"page": 0, "anchor": "language,", "nth": 1, "put": "before", "value": "{lang2|up}", "size": 8},
+    {"page": 0, "anchor": "level", "nth": 3, "put": "before", "value": "{lang2_level|up}", "size": 8},
+
+    {"page": 1, "anchor": "himself/herself? [yes]", "put": "box", "when": "means_self=yes"},
+    {"page": 1, "anchor": "himself/herself? yes [no]", "put": "box", "when": "means_self=no"},
+    {"page": 1, "anchor": "family member? [yes]", "put": "box", "when": "means_family=yes"},
+    {"page": 1, "anchor": "family member? yes [no]", "put": "box", "when": "means_family=no"},
+    {"page": 1, "anchor": "providing for the applicant's means of [subsistence]", "put": "after", "value": "{family_name|up}", "when": "means_family=yes", "size": 8, "dx": 8, "max": 230},
+    {"page": 1, "anchor": "Degree of relationship :", "put": "after", "value": "{family_rel|up}", "when": "means_family=yes", "size": 8, "dx": 6},
+    {"page": 1, "anchor": "scholarship? [yes]", "put": "box", "when": "scholarship=yes"},
+    {"page": 1, "anchor": "scholarship? yes [no]", "put": "box", "when": "scholarship=no"},
+    {"page": 1, "anchor": "savings? [yes]", "put": "box", "when": "hu_funds"},
+    {"page": 1, "anchor": "Amount:", "put": "after", "value": "{hu_funds} EUR", "when": "hu_funds", "size": 8}
+  ]
+}

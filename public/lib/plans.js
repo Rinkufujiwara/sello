@@ -29,6 +29,7 @@ export const SRC = {
   conbini: 'https://www.lg-waps.go.jp/',
   jpDownload: 'https://www.mofa.go.jp/mofaj/toko/passport/download/top.html',
   huVisa: 'https://tokio.mfa.gov.hu/ja/ryugaku-visa',
+  huApp: 'https://tokio.mfa.gov.hu/ja/ryugaku%20application',
   huBook: 'https://konzinfobooking.mfa.gov.hu/home',
   huEu: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en',
   huMofa: 'https://www.anzen.mofa.go.jp/info/pcsafetymeasure_168.html',
@@ -149,7 +150,8 @@ const HU_STUDY = {
       notes: [['日本語だけの書類には英訳を付ける（自分で訳してよい）', SRC.huVisa], ['日本国籍は申請料がかからない（かかるのは日本国籍以外）', SRC.huVisa],
         ['外務省も、90日を超える滞在は入国前に D ビザを取るよう強く勧めている', SRC.huMofa]],
       items: [
-        { id: 'hu_form', name: '申請用紙', doc: 'sheet', need: [['署名はパスポートと同じに。手書きでも入力でもよい', SRC.huVisa]], get: [['大使館の留学ビザのページからダウンロードする。Sello の記入シートを見ながら書ける', SRC.huVisa]] },
+        { id: 'hu_form', name: '申請書と付属書 9.13', doc: 'hu_visa', need: [['署名はパスポートと同じに。手書きでも入力でもよい', SRC.huVisa], ['申請書と、留学用の付属書（Appendix 9.13）の2つ', SRC.huApp]],
+          get: [['Sello で答えると、大使館の様式に書き込んだ PDF ができる。印刷して日付と署名を手書きする', SRC.huApp]] },
         { id: 'hu_passport', name: 'パスポート（原本）', need: [['残りの有効期間は、滞在期間＋6か月', SRC.huVisa]], get: [] },
         { id: 'hu_photo', name: '写真（3.5×4.5cm）', need: [['カラー、背景なし、6か月以内に撮ったもの1枚', SRC.huVisa]], get: [] },
         { id: 'hu_admission', name: '入学許可・推薦状', need: [['受け入れ校の入学許可証（または在学証明書）', SRC.huVisa], ['交換留学は、日本の大学の推薦状も', SRC.huVisa]], get: [] },

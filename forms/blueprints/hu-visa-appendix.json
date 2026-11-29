@@ -1,0 +1,253 @@
+{
+ "id": "hu-visa-appendix",
+ "title": "Appendix no. 9.13 (pursuing studies or student mobility) — Embassy of Hungary in Tokyo",
+ "kind": "overlay",
+ "source_url": "https://tokio.mfa.gov.hu/ja/ryugaku%20application",
+ "fetched_at": "2026-11-29",
+ "sha256": "19b9c520c9012b7be3c9196a75e0ae8fd0a2300deef5518a97d981294d119800",
+ "needs": [
+  "education",
+  "family_name",
+  "family_rel",
+  "host_level",
+  "hu_funds",
+  "lang2",
+  "lang2_level",
+  "means_family",
+  "means_self",
+  "prev_school",
+  "prev_school_address",
+  "scholarship",
+  "school_abroad",
+  "school_abroad_address"
+ ],
+ "map": [
+  {
+   "page": 0,
+   "x": 59.8,
+   "y": 513.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "value": "{school_abroad|up}",
+   "max": 150,
+   "x": 58.1,
+   "y": 311.4,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "when": "host_level=secondary",
+   "x": 210.4,
+   "y": 311.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "host_level=ug",
+   "x": 311.4,
+   "y": 311.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "host_level=further",
+   "x": 212.9,
+   "y": 298.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "host_level=other",
+   "x": 212.9,
+   "y": 286.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "x": 360.2,
+   "y": 237.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "value": "{school_abroad_address|up}",
+   "max": 230,
+   "x": 372.2,
+   "y": 224.4,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{prev_school|up}",
+   "x": 217.6,
+   "y": 187.7,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{prev_school_address|up}",
+   "x": 55.6,
+   "y": 139.7,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "when": "education=primary|secondary",
+   "x": 312.2,
+   "y": 175.8,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "education=tertiary",
+   "x": 413.1,
+   "y": 175.8,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "value": "JAPANESE",
+   "x": 96.8,
+   "y": 100.6,
+   "size": 8,
+   "align": "right"
+  },
+  {
+   "page": 0,
+   "value": "NATIVE",
+   "x": 172.8,
+   "y": 100.6,
+   "size": 8,
+   "align": "right"
+  },
+  {
+   "page": 0,
+   "value": "{lang2|up}",
+   "x": 415.2,
+   "y": 100.6,
+   "size": 8,
+   "align": "right"
+  },
+  {
+   "page": 0,
+   "value": "{lang2_level|up}",
+   "x": 488.8,
+   "y": 100.6,
+   "size": 8,
+   "align": "right"
+  },
+  {
+   "page": 1,
+   "when": "means_self=yes",
+   "x": 418.0,
+   "y": 720.7,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "means_self=no",
+   "x": 447.8,
+   "y": 720.7,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "means_family=yes",
+   "x": 370.0,
+   "y": 708.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "means_family=no",
+   "x": 399.8,
+   "y": 708.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{family_name|up}",
+   "when": "means_family=yes",
+   "max": 230,
+   "x": 421.3,
+   "y": 695.9,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{family_rel|up}",
+   "when": "means_family=yes",
+   "x": 152.2,
+   "y": 684.4,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "when": "scholarship=yes",
+   "x": 354.2,
+   "y": 671.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "scholarship=no",
+   "x": 383.9,
+   "y": 671.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "hu_funds",
+   "x": 169.1,
+   "y": 657.7,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{hu_funds} EUR",
+   "when": "hu_funds",
+   "x": 271.3,
+   "y": 658.0,
+   "size": 8,
+   "align": "left"
+  }
+ ]
+}
