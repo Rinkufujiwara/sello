@@ -1,7 +1,7 @@
 {
   "id": "hu-booking",
   "scenes": "scenes-hu.js",
-  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "speed": 1.2, "model": "eleven_multilingual_v2" },
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
   "gap": 0.45,
   "title": { "kicker": "ハンガリー留学 ｜ 出発の前", "h1": "大使館の予約のしかた", "p": "Sello の解説",
     "say": "ハンガリーに90日を超えて留学するときの、駐日ハンガリー大使館の予約のしかたです。" },

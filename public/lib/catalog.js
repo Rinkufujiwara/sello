@@ -315,7 +315,7 @@ export const ROUTES = [
       ['履歴書（英文）、最終学歴の卒業・在学証明（英文）、医療保険、航空券', S.ieWH],
     ],
     rules: { ageMin: 18, ageMax: 30, funds: { amount: 500000, cur: 'JPY', per: 'total', src: S.ieWH }, passport: { rule: 'plus6m', src: S.ieWH } },
-    docs: ['sheet'],
+    docs: ['sheet'], unsupported: true,
   }),
   R('de', 'wh', {
     visa: 'ワーキングホリデーの滞在許可', method: 'after',
@@ -330,7 +330,7 @@ export const ROUTES = [
       ['申請は France-Visas の「Jeunes voyageurs」の案内に沿って行う', S.frWH],
     ],
     needs: [['滞在は入国から最長1年。延長・資格の変更はできない', S.frWHmofa]],
-    docs: ['sheet'],
+    docs: ['sheet'], unsupported: true,
   }),
   R('kr', 'wh', {
     visa: 'ワーキングホリデー（H-1）', method: 'paper',
@@ -353,7 +353,9 @@ export const ROUTE = Object.fromEntries(ROUTES.map(r => [r.id, r]));
 export const purposesFor = c => Object.keys(PURPOSES).filter(p => ROUTE[`${c}-${p}`]);
 export const countriesFor = p => Object.keys(COUNTRIES).filter(c => ROUTE[`${c}-${p}`]);
 
-// The papers Sello can produce
+// The papers Sello can produce. unsupported: the official form could not be fetched, so Sello makes only a sheet to copy from.
+export const OFF_NOTE = '公式の申請書を Sello では取得できなかったため、直接の記入は対応外です。記入シートを見ながら公式の様式に書き写してください。';
+export const offline = (doc, route) => !!(DOCS[doc]?.unsupported || (doc === 'sheet' && route?.unsupported));
 export const DOCS = {
   jp_passport: { name: 'パスポート（一般旅券発給申請書）', short: 'パスポート', kind: 'sheet', lang: 'ja',
     official: '一般旅券発給申請書（10年用・5年用）', where: '住民登録のある都道府県のパスポート窓口（またはマイナポータル）', src: S.jpPassportForm,
@@ -363,7 +365,7 @@ export const DOCS = {
       ['未成年は、申請書裏面に法定代理人の署名', S.jpPassportForm]] },
   es_visa: { name: 'スペイン国ビザ申請書（Solicitud de visado nacional）', short: 'スペインのビザ申請書', kind: 'pdf', lang: 'es',
     official: 'Solicitud de visado nacional（在日スペイン大使館の様式）', where: '在日スペイン大使館（東京）または在大阪スペイン総領事館。予約制', src: S.esVisa, forms: ['es-visado-nacional'] },
-  es_tie: { name: '外国人カード TIE（EX-17）', short: 'TIE（EX-17）', kind: 'sheet', lang: 'es',
+  es_tie: { name: '外国人カード TIE（EX-17）', short: 'TIE（EX-17）', kind: 'sheet', lang: 'es', unsupported: true,
     official: 'EX-17 Solicitud de Tarjeta de Identidad de Extranjero', where: '住む県の外国人事務所または警察署。入国から1か月以内、予約制', src: S.esTie,
     needs: [['EX-17（記入・署名したもの）', S.esTie], ['パスポート', S.esTie], ['手数料の支払い証明（Modelo 790 código 012）', S.esTie]] },
   hu_visa: { name: 'ハンガリー長期ビザ申請書＋付属書 9.13（留学）', short: 'ハンガリーのビザ申請書', kind: 'pdf', lang: 'en',

@@ -46,7 +46,7 @@ def eleven(text, path, voice_id, speed, model):
 
 
 async def tts(text, cfg):
-    """cfg: {"tts": "elevenlabs", "voice_id", "speed", "model"} or {"tts": "edge", "voice", "rate"}."""
+    """cfg: {"tts": "elevenlabs", "voice_id", "speed", "model", "tempo"} or {"tts": "edge", "voice", "rate"}."""
     os.makedirs(os.path.join(OUT, "tts"), exist_ok=True)
     tag = json.dumps(cfg, sort_keys=True)
     key = hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:16]
@@ -56,12 +56,15 @@ async def tts(text, cfg):
             await asyncio.to_thread(eleven, text, path, cfg["voice_id"], cfg.get("speed", 1.15), cfg.get("model", "eleven_multilingual_v2"))
         else:
             await edge_tts.Communicate(text, cfg.get("voice", "ja-JP-NanamiNeural"), rate=cfg.get("rate", "+12%")).save(path)
-    # trim leading and trailing silence, so the pauses are ours to set
-    trimmed = path.replace(".mp3", ".trim.mp3")
+    # trim leading and trailing silence, so the pauses are ours to set; "tempo" speeds the clip up afterwards,
+    # keeping the pitch (eleven_v3 hardly follows its own speed setting)
+    tempo = float(cfg.get("tempo", 1.0))
+    trimmed = path.replace(".mp3", ".trim.mp3" if tempo == 1.0 else f".trim-{tempo:g}.mp3")
     if not os.path.exists(trimmed):
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-af",
-                        "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse",
-                        trimmed], check=True)
+        af = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse"
+        if tempo != 1.0:
+            af += f",atempo={tempo:g}"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-af", af, trimmed], check=True)
     return trimmed, duration(trimmed)
 
 

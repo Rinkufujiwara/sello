@@ -1,11 +1,6 @@
 {
   "id": "es-tie",
-  "voice": {
-    "tts": "elevenlabs",
-    "voice_id": "T7yYq3WpB94yAuOXraRi",
-    "speed": 1.2,
-    "model": "eleven_multilingual_v2"
-  },
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
   "title": {
     "kicker": "スペイン留学 ｜ 着いてから",
     "h1": "TIE の予約と、手数料の払込書",

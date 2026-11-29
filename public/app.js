@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=16';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=16';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE } from './lib/catalog.js?v=16';
-import { check } from './lib/checks.js?v=16';
-import { fillOfficial, buildSheet } from './lib/fill.js?v=16';
-import { SAMPLE } from './sample.js?v=16';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=16';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=16';
-import { citaMail, DAYS } from './lib/mail.js?v=16';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=16';
+import { renderSurface } from './lib/a2ui.js?v=17';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=17';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=17';
+import { check } from './lib/checks.js?v=17';
+import { fillOfficial, buildSheet } from './lib/fill.js?v=17';
+import { SAMPLE } from './sample.js?v=17';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=17';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=17';
+import { citaMail, DAYS } from './lib/mail.js?v=17';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=17';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -130,7 +130,9 @@ function renderDocs(findings) {
     const kind = el('span', 'sub', info.kind === 'pdf' ? '公式様式に記入' : '記入シート');
     const btn = el('button', 'ghost small', 'PDF'); btn.type = 'button'; btn.onclick = () => download(d, btn);
     const right = el('div', 'doc-btns'); right.append(kind, btn);
-    foot.append(right); row.append(head, bar, foot); box.append(row);
+    foot.append(right); row.append(head, bar, foot);
+    if (offline(d, v.route)) row.append(el('p', 'off-note', OFF_NOTE));
+    box.append(row);
   }
 }
 async function download(doc, btn) {
@@ -307,6 +309,7 @@ function taskRow(it) {
   for (const [t, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
     if (list && list.length) { body.append(el('div', 'k', t)); body.append(lines(list)); }
   }
+  if (it.doc && offline(it.doc, view(S.answers).route)) body.append(el('p', 'off-note', OFF_NOTE));
   if (it.police) body.append(policeBox());
   for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
   const row = el('div', 'a-row left task-acts');
