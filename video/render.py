@@ -126,8 +126,10 @@ async def main(script_path, still=None):
     mp4 = os.path.join(OUT, f"{name}.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", os.path.join(fdir, "%05d.jpg"), "-i", audio,
                     "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", mp4], check=True)
-    dest = os.path.join(HERE, "..", "public", "videos"); os.makedirs(dest, exist_ok=True)
-    shutil.copy(mp4, os.path.join(dest, f"{name}.mp4"))
+    # videos stay in out/ until the user approves them; --publish copies into public/videos (the next deploy serves it)
+    if "--publish" in sys.argv:
+        dest = os.path.join(HERE, "..", "public", "videos"); os.makedirs(dest, exist_ok=True)
+        shutil.copy(mp4, os.path.join(dest, f"{name}.mp4"))
     print(mp4, f"{total:.1f}s", f"{os.path.getsize(mp4) / 1e6:.1f} MB")
 
 
