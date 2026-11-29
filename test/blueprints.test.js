@@ -13,7 +13,8 @@ const dir = new URL('../forms/', import.meta.url);
 const BP = Object.fromEntries(readdirSync(new URL('blueprints/', dir)).map(f => [f.replace('.json', ''), JSON.parse(readFileSync(new URL(`blueprints/${f}`, dir), 'utf8'))]));
 const SPEC = id => JSON.parse(readFileSync(new URL(`specs/${id}.spec.json`, dir), 'utf8'));
 const docOf = id => Object.entries(DOCS).find(([, d]) => (d.forms || []).includes(id))?.[0];
-const SEED = readFileSync(new URL('../migrations/0005_seed_blueprints.sql', import.meta.url), 'utf8');
+const MIG = new URL('../migrations/', import.meta.url);
+const SEED = readdirSync(MIG).sort().map(f => readFileSync(new URL(f, MIG), 'utf8')).join('\n');
 
 test('every official form a paper uses has a blueprint, and the D1 seed is up to date', () => {
   for (const [doc, d] of Object.entries(DOCS)) {

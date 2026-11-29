@@ -365,7 +365,7 @@ export const DOCS = {
       ['未成年は、申請書裏面に法定代理人の署名', S.jpPassportForm]] },
   es_visa: { name: 'スペイン国ビザ申請書（Solicitud de visado nacional）', short: 'スペインのビザ申請書', kind: 'pdf', lang: 'es',
     official: 'Solicitud de visado nacional（在日スペイン大使館の様式）', where: '在日スペイン大使館（東京）または在大阪スペイン総領事館。予約制', src: S.esVisa, forms: ['es-visado-nacional'] },
-  es_tie: { name: '外国人カード TIE（EX-17）', short: 'TIE（EX-17）', kind: 'sheet', lang: 'es', unsupported: true,
+  es_tie: { name: '外国人カード TIE（EX-17）', short: 'TIE（EX-17）', kind: 'pdf', lang: 'es', forms: ['es-tie-ex17'],
     official: 'EX-17 Solicitud de Tarjeta de Identidad de Extranjero', where: '住む県の外国人事務所または警察署。入国から1か月以内、予約制', src: S.esTie,
     needs: [['EX-17（記入・署名したもの）', S.esTie], ['パスポート', S.esTie], ['手数料の支払い証明（Modelo 790 código 012）', S.esTie]] },
   hu_visa: { name: 'ハンガリー長期ビザ申請書＋付属書 9.13（留学）', short: 'ハンガリーのビザ申請書', kind: 'pdf', lang: 'en',

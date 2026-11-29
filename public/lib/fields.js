@@ -100,7 +100,7 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- guardian (minors)
   F('guardian_name', '法定代理人（親権者）の氏名（ローマ字）', 'guardian', 'roman', { when: v => v.minor && !!v.route,
-    forms: { jp_passport: '法定代理人', es_visa: '10 Patria potestad / tutor legal', sheet: 'Parent / legal guardian' } }),
+    forms: { jp_passport: '法定代理人', es_visa: '10 Patria potestad / tutor legal', es_tie: 'Representante legal', sheet: 'Parent / legal guardian' } }),
 
   // ---------------------------------------------------------------- the stay
   F('school_abroad', '受け入れ校の名前', 'school', 'roman', { when: study, hint: '入学許可・受け入れ証明どおりに',

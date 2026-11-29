@@ -15,6 +15,9 @@ const FILTERS = {
   trim: s => String(s ?? '').trim(),
   es_job: s => ({ student: 'ESTUDIANTE', employee: 'EMPLEADO/A', other: '' })[s] ?? '',
   es_place: s => ({ tokyo: 'TOKIO', osaka: 'OSAKA' })[s] ?? '',
+  // NIE, e.g. Y1234567X: the form has three boxes (letter, seven digits, check letter)
+  nie_l: s => FILTERS.up(s).replace(/[^A-Z0-9]/g, '').slice(0, 1), nie_n: s => FILTERS.up(s).replace(/[^A-Z0-9]/g, '').slice(1, -1),
+  nie_c: s => FILTERS.up(s).replace(/[^A-Z0-9]/g, '').slice(-1),
 };
 
 // "sex=F", "marital=S|C", "insurance" (answered), "!insurance" (not answered)

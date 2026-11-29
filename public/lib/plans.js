@@ -123,7 +123,7 @@ const ES_STUDY = {
         ['予約は1人に1つ。家族でも1つの予約にまとめられない', SRC.icp]],
       notes: [['持ち物の一覧は、スペイン政府の手続き案内のページにもある', SRC.tieDocs]],
       items: [
-        { id: 'tie_form', name: '申請書 EX-17', doc: 'es_tie', need: [['TIE の申請書は EX-17', S.esTie]], get: [['Sello の記入シートを見ながら、公式の EX-17 に書き写す', S.esTie]] },
+        { id: 'tie_form', name: '申請書 EX-17', doc: 'es_tie', need: [['TIE の申請書は EX-17', S.esTie]], get: [['Sello で答えると、公式の EX-17 に書き込んだ PDF ができる。印刷して日付と署名を手書きする', S.esTie]] },
         { id: 'tie_fee', name: '手数料の払込書（790-012）', need: [['手数料を払ったことの証明が要る', S.esTie],
           ['全体を印刷したもの（下の「Ejemplar para la Administración」の部分まで）。1枚ごとに番号があるので、コピーは使えない', SRC.icp]],
           get: [['警察のサイトで払込書（Modelo 790 código 012）を作って印刷する。初めての TIE は「TIE que documenta la primera concesión…」（2026年は16.08ユーロ）', SRC.tasa012], ['銀行・貯蓄銀行・信用組合で払う。口座がなくても払える', S.esTie]] },

@@ -1,0 +1,287 @@
+{
+ "id": "es-tie-ex17",
+ "title": "EX-17 Solicitud de Tarjeta de Identidad de Extranjero (TIE), edición 03 (LO 4/2000 y RD 1155/2024)",
+ "kind": "overlay",
+ "source_url": "https://www.inclusion.gob.es/documents/d/migraciones/ex17-formulario-solicitud-tarjeta-de-identidad-de-extranjero",
+ "fetched_at": "2026-11-29",
+ "sha256": "968e47b0429ae7c93bbba4a2cf6316704d623c4fae14d355efbb0288b327530a",
+ "needs": [
+  "addr_abroad",
+  "birth_city",
+  "birth_date",
+  "c_age",
+  "email",
+  "es_city",
+  "es_province",
+  "es_zip",
+  "father_name",
+  "given_roman",
+  "guardian_name",
+  "marital",
+  "mother_name",
+  "nie",
+  "phone",
+  "pp_number",
+  "sex",
+  "surname_roman"
+ ],
+ "map": [
+  {
+   "page": 0,
+   "value": "{pp_number|up}",
+   "x": 99.6,
+   "y": 641.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{nie|nie_l}",
+   "x": 331.4,
+   "y": 641.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{nie|nie_n}",
+   "x": 365.4,
+   "y": 641.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{nie|nie_c}",
+   "x": 530.4,
+   "y": 641.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{surname_roman|up}",
+   "x": 93.6,
+   "y": 623.6,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{given_roman|up}",
+   "x": 80.7,
+   "y": 605.0,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "sex=M",
+   "x": 504.6,
+   "y": 605.5,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "sex=F",
+   "x": 539.0,
+   "y": 605.5,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{birth_date|d}",
+   "x": 137.0,
+   "y": 584.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{birth_date|m}",
+   "x": 164.0,
+   "y": 584.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{birth_date|y}",
+   "x": 193.0,
+   "y": 584.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{birth_city|up}",
+   "max": 165,
+   "x": 251.6,
+   "y": 586.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "JAPÓN",
+   "x": 447.2,
+   "y": 586.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "JAPONESA",
+   "x": 97.1,
+   "y": 568.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "marital=S",
+   "x": 412.7,
+   "y": 568.1,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "marital=C",
+   "x": 441.5,
+   "y": 568.1,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "marital=V",
+   "x": 470.1,
+   "y": 568.1,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "marital=D",
+   "x": 499.2,
+   "y": 568.1,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "X",
+   "when": "marital=Sp",
+   "x": 529.4,
+   "y": 568.1,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{father_name|up}",
+   "max": 180,
+   "x": 113.6,
+   "y": 550.0,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{mother_name|up}",
+   "max": 180,
+   "x": 370.9,
+   "y": 550.0,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{addr_abroad|up}",
+   "max": 350,
+   "x": 121.7,
+   "y": 531.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{es_city|up}",
+   "max": 230,
+   "x": 86.1,
+   "y": 513.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{es_zip}",
+   "x": 345.9,
+   "y": 513.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{es_province|up}",
+   "max": 100,
+   "x": 455.1,
+   "y": 513.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{phone|trim}",
+   "max": 160,
+   "x": 102.5,
+   "y": 495.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{email|trim}",
+   "max": 270,
+   "x": 293.2,
+   "y": 495.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{guardian_name|up}",
+   "when": "c_age=minor",
+   "max": 210,
+   "x": 160.3,
+   "y": 480.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "x": 76.8,
+   "y": 668.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{es_province|up}",
+   "x": 486.3,
+   "y": 30.8,
+   "size": 8,
+   "align": "left"
+  }
+ ]
+}
