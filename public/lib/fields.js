@@ -12,6 +12,9 @@ export function docsFor(a) {
   const docs = [...r.docs];
   if (a.c_need_passport === 'yes') docs.unshift('jp_passport');
   if (r.id === 'es-study' && Number(a.c_stay_months) > 0 && Number(a.c_stay_months) <= 6) return docs.filter(d => d !== 'es_tie');
+  // Hungary: the guarantee letter when the bank account is a parent's, the parents' consent under 18 (embassy's list)
+  if (r.id === 'hu-study' && a.c_parent_account === 'parent') docs.push('hu_guarantee');
+  if (r.id === 'hu-study' && a.c_age === 'minor') docs.push('hu_consent');
   return docs;
 }
 export function view(a) {
@@ -38,6 +41,8 @@ export const FIELDS = [
   F('c_need_passport', 'パスポートの申請（新規・切替）も準備しますか', 'plan', 'choice', { context: true, when: routeSet, options: [['yes', '準備する'], ['no', 'しない']],
     hint: '持っていない・期限切れ・残りが短いときは「準備する」' }),
   F('c_stay_months', '何か月滞在しますか', 'plan', 'number', { context: true, when: routeSet, hint: '授業や滞在の始まりから終わりまで' }),
+  F('c_parent_account', '残高証明の口座は、だれの名義ですか', 'plan', 'choice', { context: true, when: v => v.route?.id === 'hu-study',
+    options: [['self', '自分'], ['parent', '親など家族']], hint: '家族の名義なら、名義人の英文の保証レターも出します' }),
   F('c_consulate', 'スペインのビザはどこで申請しますか', 'plan', 'choice', { context: true, when: has('es_visa'), options: [['tokyo', '東京の大使館'], ['osaka', '大阪の総領事館']],
     hint: '住民登録や通学先のある地域で決まります。予約前に大使館の案内で確認を' }),
 
@@ -47,14 +52,14 @@ export const FIELDS = [
   F('surname_kana', '姓（カタカナ）', 'name', 'kana', { when: routeSet, hint: 'ローマ字の確認に使います' }),
   F('given_kana', '名（カタカナ）', 'name', 'kana', { when: routeSet }),
   F('surname_roman', '姓（ローマ字）', 'name', 'roman', { when: routeSet, suggest: { kind: 'name', from: ['surname_kana'] }, hint: 'パスポートを持っているなら、パスポートの表記とまったく同じに',
-    forms: { jp_passport: 'ローマ字（姓）', es_visa: '1 Apellido(s)', es_tie: 'Primer apellido', sheet: 'Surname / Family name', hu_visa: 'surname (as shown in the passport)' } }),
+    forms: { jp_passport: 'ローマ字（姓）', es_visa: '1 Apellido(s)', es_tie: 'Primer apellido', sheet: 'Surname / Family name', hu_visa: 'surname (as shown in the passport)', hu_guarantee: 'applicant', hu_consent: 'child' } }),
   F('given_roman', '名（ローマ字）', 'name', 'roman', { when: routeSet, suggest: { kind: 'name', from: ['given_kana'] },
-    forms: { jp_passport: 'ローマ字（名）', es_visa: '3 Nombre(s)', es_tie: 'Nombre', sheet: 'Given name(s)', hu_visa: 'forename (as shown in the passport)' } }),
+    forms: { jp_passport: 'ローマ字（名）', es_visa: '3 Nombre(s)', es_tie: 'Nombre', sheet: 'Given name(s)', hu_visa: 'forename (as shown in the passport)', hu_guarantee: 'applicant', hu_consent: 'child' } }),
   F('surname_birth', '生まれたときの姓（ローマ字）。変わっていなければ空のまま', 'name', 'roman', { when: any('es_visa', 'hu_visa'), optional: true,
     forms: { es_visa: '2 Apellido(s) de nacimiento', hu_visa: 'surname at birth' } }),
 
   // ---------------------------------------------------------------- birth and status
-  F('birth_date', '生年月日', 'birth', 'date', { when: routeSet, forms: { jp_passport: '生年月日', es_visa: '4 Fecha de nacimiento', es_tie: 'Fecha de nacimiento', sheet: 'Date of birth', hu_visa: 'date of birth' } }),
+  F('birth_date', '生年月日', 'birth', 'date', { when: routeSet, forms: { jp_passport: '生年月日', es_visa: '4 Fecha de nacimiento', es_tie: 'Fecha de nacimiento', sheet: 'Date of birth', hu_visa: 'date of birth', hu_guarantee: 'date of birth', hu_consent: 'date of birth' } }),
   F('sex', '性別（戸籍・パスポートの記載）', 'birth', 'choice', { when: routeSet, options: [['F', '女'], ['M', '男']],
     forms: { jp_passport: '性別', es_visa: '8 Sexo', es_tie: 'Sexo', sheet: 'Sex', hu_visa: 'sex' } }),
   F('birth_city', '生まれた市区町村（ローマ字）', 'birth', 'roman', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa'), hint: '例：OSAKA',
@@ -90,7 +95,7 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- the passport you hold
   F('pp_number', 'いまのパスポートの番号', 'passport', 'text', { when: both(routeSet, holds), hint: '例：TR1234567（英字2字＋数字7桁）',
-    forms: { jp_passport: '最後の旅券の番号', es_visa: '13 Número del documento de viaje', es_tie: 'Pasaporte', sheet: 'Passport number', hu_visa: 'passport number' } }),
+    forms: { jp_passport: '最後の旅券の番号', es_visa: '13 Número del documento de viaje', es_tie: 'Pasaporte', sheet: 'Passport number', hu_visa: 'passport number', hu_guarantee: 'passport no.', hu_consent: 'passport no.' } }),
   F('pp_issue', 'そのパスポートの発行年月日', 'passport', 'date', { when: both(routeSet, holds),
     forms: { jp_passport: '最後の旅券の発行年月日', es_visa: '14 Fecha de expedición', sheet: 'Passport issue date', hu_visa: 'date of issuance' } }),
   F('pp_place', 'そのパスポートを申請した都道府県（ローマ字）', 'passport', 'roman', { when: both(hu, holds), optional: true, hint: '例：TOKYO', forms: { hu_visa: 'place of issuance' } }),
@@ -102,11 +107,13 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- guardian (minors)
   F('guardian_name', '法定代理人（親権者）の氏名（ローマ字）', 'guardian', 'roman', { when: v => v.minor && !!v.route,
-    forms: { jp_passport: '法定代理人', es_visa: '10 Patria potestad / tutor legal', es_tie: 'Representante legal', sheet: 'Parent / legal guardian' } }),
+    forms: { jp_passport: '法定代理人', es_visa: '10 Patria potestad / tutor legal', es_tie: 'Representante legal', sheet: 'Parent / legal guardian', hu_consent: 'parent 1' } }),
+  F('guardian2_name', 'もう1人の親権者の氏名（ローマ字）', 'guardian', 'roman', { when: has('hu_consent'), optional: true,
+    hint: '親権者が1人なら空のまま。そのときは親権者が分かる戸籍謄本と英訳も出します', forms: { hu_consent: 'parent 2' } }),
 
   // ---------------------------------------------------------------- the stay
   F('school_abroad', '受け入れ校の名前', 'school', 'roman', { when: study, hint: '入学許可・受け入れ証明どおりに',
-    forms: { es_visa: 'Centro de estudios', sheet: 'School / university abroad', hu_visa: 'host education establishment' } }),
+    forms: { es_visa: 'Centro de estudios', sheet: 'School / university abroad', hu_visa: 'host education establishment', hu_guarantee: 'studies at', hu_consent: 'studies at' } }),
   F('school_abroad_address', '受け入れ校の住所（電話も分かれば）', 'school', 'roman', { when: both(study, any('es_visa', 'sheet', 'hu_visa')),
     forms: { es_visa: 'Dirección del centro de estudios', sheet: 'School address', hu_visa: 'registered address of the establishment' } }),
   F('host_level', '受け入れ校で学ぶ課程', 'school', 'choice', { when: hu, options: [['ug', '学部（学士課程）'], ['other', '大学院などほかの課程'], ['further', '継続教育・職業訓練'], ['secondary', '高校']],
@@ -116,8 +123,8 @@ export const FIELDS = [
   F('lang2', '日本語のほかに話せる言語（英語で）', 'school', 'roman', { when: hu, optional: true, hint: '例：ENGLISH', forms: { hu_visa: 'language' } }),
   F('lang2_level', 'そのレベル', 'school', 'roman', { when: v => hu(v) && !!v.lang2, hint: '例：B2、IELTS 6.5', forms: { hu_visa: 'level' } }),
   F('course_start', '授業が始まる日', 'school', 'date', { when: study, forms: { es_visa: 'Fecha de inicio de los estudios', sheet: 'Course start date' } }),
-  F('course_end', '授業が終わる日', 'school', 'date', { when: study, forms: { es_visa: 'Fecha de finalización', sheet: 'Course end date', hu_visa: 'until when (residence permit)' } }),
-  F('entry_date', '入国する予定日', 'school', 'date', { when: routeSet, forms: { es_visa: '21 Fecha prevista de entrada', es_tie: 'Fecha de entrada en España', sheet: 'Intended date of arrival', hu_visa: 'date of entry' } }),
+  F('course_end', '授業が終わる日', 'school', 'date', { when: study, forms: { es_visa: 'Fecha de finalización', sheet: 'Course end date', hu_visa: 'until when (residence permit)', hu_guarantee: 'to', hu_consent: 'to' } }),
+  F('entry_date', '入国する予定日', 'school', 'date', { when: routeSet, forms: { es_visa: '21 Fecha prevista de entrada', es_tie: 'Fecha de entrada en España', sheet: 'Intended date of arrival', hu_visa: 'date of entry', hu_guarantee: 'from', hu_consent: 'from' } }),
   F('entry_point', '入国する空港・国境（英語で）', 'school', 'roman', { when: hu, hint: '例：BUDAPEST AIRPORT', forms: { hu_visa: 'border crossing point' } }),
   F('transport', '帰国（または次の国へ）の交通手段', 'school', 'choice', { when: hu, options: [['air', '飛行機'], ['train', '鉄道'], ['bus', 'バス'], ['car', '車']], forms: { hu_visa: 'means of transport' } }),
   F('have_ticket', '帰りの航空券などは用意してありますか', 'school', 'choice', { when: hu, options: [['yes', 'ある'], ['no', 'まだ']], forms: { hu_visa: 'ticket(s)' } }),
@@ -146,8 +153,13 @@ export const FIELDS = [
   F('hu_funds', '滞在の費用として用意できるお金（ユーロ換算）', 'money', 'number', { when: hu, hint: '残高証明などと同じ額を、ユーロに直した数字', forms: { hu_visa: 'financial coverage / savings' } }),
   F('means_self', '滞在の費用を、自分で出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: yourself' } }),
   F('means_family', '家族が出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: family member' } }),
-  F('family_name', '出してくれる家族の氏名（ローマ字）', 'money', 'roman', { when: v => hu(v) && v.means_family === 'yes', forms: { hu_visa: 'name of the family member' } }),
-  F('family_rel', 'その人との関係（英語で）', 'money', 'roman', { when: v => hu(v) && v.means_family === 'yes', hint: '例：FATHER、MOTHER', forms: { hu_visa: 'degree of relationship' } }),
+  F('family_name', '出してくれる家族の氏名（ローマ字）', 'money', 'roman', { when: v => hu(v) && (v.means_family === 'yes' || v.c_parent_account === 'parent'),
+    hint: '口座の名義人と同じに', forms: { hu_visa: 'name of the family member', hu_guarantee: 'guarantor' } }),
+  F('family_rel', 'その人との関係（英語で）', 'money', 'roman', { when: v => hu(v) && (v.means_family === 'yes' || v.c_parent_account === 'parent'), hint: '例：FATHER、MOTHER',
+    forms: { hu_visa: 'degree of relationship', hu_guarantee: 'relationship' } }),
+  F('guarantor_pp', 'その人のパスポート番号', 'money', 'text', { when: has('hu_guarantee'), hint: 'レターに添えるパスポートのコピーと同じもの', forms: { hu_guarantee: 'guarantor passport no.' } }),
+  F('guarantor_address', 'その人の住所（ローマ字）', 'money', 'roman', { when: has('hu_guarantee'), hint: '例：1-2-3 UMEDA, KITA-KU, OSAKA-SHI, OSAKA', forms: { hu_guarantee: 'guarantor address' } }),
+  F('guarantor_phone', 'その人の電話番号', 'money', 'tel', { when: has('hu_guarantee'), optional: true, forms: { hu_guarantee: 'guarantor telephone' } }),
   F('scholarship', '奨学金で出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: scholarship' } }),
 
   // ---------------------------------------------------------------- the form's own yes/no questions (printed as ticked)

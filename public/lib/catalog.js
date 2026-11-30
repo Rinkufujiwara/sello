@@ -390,6 +390,10 @@ export const DOCS = {
   hu_visa: { name: 'ハンガリー長期ビザ申請書＋付属書 9.13（留学）', short: 'ハンガリーのビザ申請書', kind: 'pdf', lang: 'en',
     official: 'Application form for a residence permit と Appendix no. 9.13（駐日ハンガリー大使館の様式）', where: '駐日ハンガリー大使館。予約制',
     src: S.huApp, forms: ['hu-visa-application', 'hu-visa-appendix'] },
+  hu_guarantee: { name: '保証レター（英文）', short: '保証レター', kind: 'letter', lang: 'en',
+    official: '決まった様式はない（大使館の案内）', where: '駐日ハンガリー大使館（ビザ申請と一緒に）' },
+  hu_consent: { name: '親の渡航同意書（英文）', short: '渡航同意書', kind: 'letter', lang: 'en',
+    official: '決まった様式はない（大使館の案内）', where: '駐日ハンガリー大使館（ビザ申請と一緒に）' },
   sheet: { name: '申請の記入シート', short: '記入シート', kind: 'sheet', lang: 'en',
     official: '各国のオンライン申請・申請書', where: '行き先の国の案内のとおり' },
 };

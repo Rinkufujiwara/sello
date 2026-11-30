@@ -141,3 +141,59 @@ export async function buildSheet(doc, a, status = {}, { attachments = [] } = {})
 
 export const usedRoute = a => ROUTE[`${a.c_country}-${a.c_purpose}`];
 export { BY_ID };
+
+// ---------------------------------------------------------------- letters with no official format (Hungary)
+// The embassy asks for these but gives no form: an English letter from the answers, signed by hand after printing.
+const longDate = s => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return '';
+  const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${+s.slice(8, 10)} ${M[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+};
+export function letterText(doc, a) {
+  const blank = '____________________';
+  const v = x => up(x) || blank, d = x => longDate(x) || blank;
+  const who = `${v(a.given_roman)} ${v(a.surname_roman)}`;
+  const child = `${who} (date of birth: ${d(a.birth_date)}, passport no. ${v(a.pp_number)})`;
+  const stay = `for studies at ${v(a.school_abroad)} from ${d(a.entry_date)} to ${d(a.course_end)}`;
+  const to = ['To: Consular Section, Embassy of Hungary in Tokyo'];
+  if (doc === 'hu_guarantee') return {
+    title: 'LETTER OF GUARANTEE',
+    to,
+    body: [
+      `I, ${v(a.family_name)}, the ${up(a.family_rel).toLowerCase() || blank} of ${child}, hereby guarantee that I will bear all expenses of ${who} during the stay in Hungary ${stay}, including tuition, accommodation, living costs, insurance and travel, and any costs in an emergency.`,
+      'The funds are held in my bank account, as shown in the enclosed bank statement. A copy of my passport is enclosed.',
+    ],
+    sign: [[`Signature (as in my passport)`, ''], ['Name', v(a.family_name)], ['Passport no.', v(a.guarantor_pp)], ['Address', v(a.guarantor_address)],
+      ...(a.guarantor_phone ? [['Telephone', String(a.guarantor_phone).trim()]] : [])],
+  };
+  const parents = [a.guardian_name, a.guardian2_name].filter(x => String(x || '').trim());
+  const we = parents.length > 1 ? 'We' : 'I', our = parents.length > 1 ? 'our' : 'my';
+  return {
+    title: 'PARENTAL CONSENT',
+    to,
+    body: [
+      `${we}, the undersigned ${parents.length > 1 ? 'parents' : 'parent / legal guardian'} of ${child}, hereby give ${our} consent for ${who} to travel to Hungary and to stay there ${stay}, and to apply for a Hungarian visa and residence permit for this purpose.`,
+    ],
+    sign: (parents.length ? parents : ['']).flatMap((p, i) => [[`Signature${parents.length > 1 ? ` (parent ${i + 1})` : ''}`, ''], ['Name', v(p)]]),
+  };
+}
+export async function buildLetter(doc, a, { fontkit = globalThis.window?.fontkit, fontBytes: fb = null } = {}) {
+  const pdf = await PDFDocument.create();
+  pdf.registerFontkit(fontkit);
+  const f = await pdf.embedFont(fb || await font(), { subset: true });
+  const W = 595.28, H = 841.89, M = 64, L = letterText(doc, a);
+  const page = pdf.addPage([W, H]);
+  let y = H - M - 10;
+  const text = (s, x, size) => page.drawText(s, { x, y, size, font: f, color: rgb(0, 0, 0) });
+  text('Date: ____________________', W - M - f.widthOfTextAtSize('Date: ____________________', 10.5), 10.5); y -= 34;
+  for (const l of L.to) { text(l, M, 10.5); y -= 15; }
+  y -= 22;
+  text(L.title, (W - f.widthOfTextAtSize(L.title, 14)) / 2, 14); y -= 34;
+  for (const para of L.body) { for (const l of wrap(para, f, 11, W - 2 * M)) { text(l, M, 11); y -= 17; } y -= 10; }
+  y -= 26;
+  for (const [k, val] of L.sign) {
+    if (!val) { y -= 18; text(`${k}:`, M, 10.5); page.drawLine({ start: { x: M + 170, y: y - 2 }, end: { x: W - M, y: y - 2 }, thickness: 0.6 }); y -= 26; continue; }
+    text(`${k}:`, M, 10.5); for (const l of wrap(val, f, 10.5, W - 2 * M - 170)) { page.drawText(l, { x: M + 170, y, size: 10.5, font: f }); y -= 15; } y -= 5;
+  }
+  return pdf.save();
+}

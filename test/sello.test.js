@@ -193,3 +193,31 @@ test('a follow-up that depends on an answer\'s value is still asked (the server 
   assert.ok(!JSON.stringify(card.a2ui).includes('回答を直す'), 'asked as a normal question, not as an edit');
   assert.ok(pending({ ...answers, means_family: 'no' }, status).every(f => f.id !== 'family_name'));
 });
+
+test('Hungary letters: listed when they apply, every answer they use is asked, and the PDF is made', async () => {
+  const { docsFor, BY_ID } = await import('../public/lib/fields.js');
+  const { letterText, buildLetter } = await import('../public/lib/fill.js');
+  const base = { c_country: 'hu', c_purpose: 'study', c_age: 'adult', c_parent_account: 'self' };
+  assert.deepEqual(docsFor(base), ['hu_visa']);
+  assert.deepEqual(docsFor({ ...base, c_parent_account: 'parent', c_age: 'minor' }), ['hu_visa', 'hu_guarantee', 'hu_consent']);
+  const uses = {
+    hu_guarantee: ['given_roman', 'surname_roman', 'birth_date', 'pp_number', 'school_abroad', 'entry_date', 'course_end', 'family_name', 'family_rel', 'guarantor_pp', 'guarantor_address', 'guarantor_phone'],
+    hu_consent: ['given_roman', 'surname_roman', 'birth_date', 'pp_number', 'school_abroad', 'entry_date', 'course_end', 'guardian_name', 'guardian2_name'],
+  };
+  for (const [doc, ids] of Object.entries(uses)) for (const id of ids) assert.ok(BY_ID[id].forms[doc], `${id} is asked for ${doc}`);
+  const a = { given_roman: 'Hanako', surname_roman: 'Fujiwara', birth_date: '2008-08-21', pp_number: 'TK1234567', school_abroad: 'Corvinus University of Budapest',
+    entry_date: '2027-02-01', course_end: '2027-07-31', family_name: 'Fujiwara Taro', family_rel: 'father', guarantor_pp: 'TR7654321', guarantor_address: '2-1-1 Komaba, Meguro-ku, Tokyo',
+    guardian_name: 'Fujiwara Taro', guardian2_name: 'Fujiwara Yoko' };
+  const g = letterText('hu_guarantee', a).body.join(' ');
+  assert.match(g, /I, FUJIWARA TARO, the father of HANAKO FUJIWARA \(date of birth: 21 August 2008, passport no\. TK1234567\)/);
+  assert.match(g, /CORVINUS UNIVERSITY OF BUDAPEST from 1 February 2027 to 31 July 2027/);
+  const c = letterText('hu_consent', a);
+  assert.match(c.body[0], /^We, the undersigned parents of HANAKO FUJIWARA/);
+  assert.equal(c.sign.filter(([k]) => k.startsWith('Signature')).length, 2);
+  assert.match(letterText('hu_consent', { ...a, guardian2_name: '' }).body[0], /^I, the undersigned parent \/ legal guardian/);
+  assert.match(letterText('hu_guarantee', {}).body[0], /____/, 'a missing answer leaves a blank to write in');
+  const fontkit = (await import('@pdf-lib/fontkit')).default;
+  const { PDFDocument } = await import('../public/vendor/pdf-lib.esm.min.js');
+  const fontBytes = readFileSync(new URL('../public/fonts/ipaexg.ttf', import.meta.url));
+  for (const doc of Object.keys(uses)) assert.equal((await PDFDocument.load(await buildLetter(doc, a, { fontkit, fontBytes }))).getPageCount(), 1);
+});

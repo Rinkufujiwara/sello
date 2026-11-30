@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=22';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=22';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=22';
-import { check } from './lib/checks.js?v=22';
-import { fillOfficial, buildSheet } from './lib/fill.js?v=22';
-import { SAMPLE } from './sample.js?v=22';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=22';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=22';
-import { citaMail, DAYS } from './lib/mail.js?v=22';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=22';
+import { renderSurface } from './lib/a2ui.js?v=23';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=23';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=23';
+import { check } from './lib/checks.js?v=23';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=23';
+import { SAMPLE } from './sample.js?v=23';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=23';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=23';
+import { citaMail, DAYS } from './lib/mail.js?v=23';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=23';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -132,7 +132,7 @@ function renderDocs(findings) {
     const bar = el('div', 'bar'), fill = el('i'); fill.style.width = `${p.total ? Math.round(p.done / p.total * 100) : 0}%`; bar.append(fill);
     const foot = el('div', 'doc-foot');
     foot.append(el('span', errs ? 'st bad' : 'st ok', errs ? `要修正 ${errs}` : 'エラーなし'));
-    const kind = el('span', 'sub', info.kind === 'pdf' ? '公式様式に記入' : '記入シート');
+    const kind = el('span', 'sub', { pdf: '公式様式に記入', letter: '英文の手紙' }[info.kind] || '記入シート');
     const btn = el('button', 'ghost small', 'PDF'); btn.type = 'button'; btn.onclick = () => download(d, btn);
     const right = el('div', 'doc-btns'); right.append(kind, btn);
     foot.append(right); row.append(head, bar, foot);
@@ -144,6 +144,7 @@ async function download(doc, btn) {
   btn.disabled = true; const t = btn.textContent; btn.textContent = '作成中…';
   try {
     const bytes = DOCS[doc].kind === 'pdf' ? await fillOfficial(doc, S.answers, S.status)
+      : DOCS[doc].kind === 'letter' ? await buildLetter(doc, S.answers)
       : await buildSheet(doc, S.answers, S.status, { attachments: DOCS[doc].needs || [] });
     const a = el('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     a.download = `sello-${doc === 'sheet' ? `${S.answers.c_country}-${S.answers.c_purpose}` : doc}.pdf`;
