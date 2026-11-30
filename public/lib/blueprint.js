@@ -61,6 +61,8 @@ export async function fillBlueprint(bp, pdfBytes, answers, status = {}, { fontki
     for (const e of bp.map) {
       try {
         if (e.check) { const c = form.getCheckBox(e.check); holds(e.when, a) ? c.check() : c.uncheck(); continue; }
+        // option: the widget's state number (/0, /1 ...); forms with /Opt name the choices there, in the same order
+        if (e.radio) { if (holds(e.when, a)) { const r = form.getRadioGroup(e.radio), o = r.getOptions(); r.select(o.includes(e.option) ? e.option : o[Number(e.option)]); } continue; }
         if (!holds(e.when, a)) continue;
         const t = form.getTextField(e.field), val = render(e.value, a, e.sep);
         t.setText(val);

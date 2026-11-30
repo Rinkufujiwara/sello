@@ -215,7 +215,7 @@ export const ROUTES = [
     visa: '滞在許可「Student」', method: 'online',
     steps: [['第三国の学生は、原則として入国前にオーストリアの在外公館に滞在許可を申請する。日本国籍の扱いは在日オーストリア大使館に確認を', S.atOead]],
     needs: [['要る書類は内務省（BMI）の案内', S.atBmi]],
-    docs: ['sheet'],
+    docs: ['at_rp'],
   }),
   R('ch', 'study', {
     visa: '滞在許可（州）', method: 'school',
@@ -406,6 +406,8 @@ export const DOCS = {
     official: '決まった様式はない（大使館の案内）', where: '駐日ハンガリー大使館（ビザ申請と一緒に）' },
   kr_visa: { name: '韓国の査証発給申請書', short: '査証発給申請書', kind: 'pdf', lang: 'en', forms: ['kr-visa-application'],
     official: '査証発給申請書（駐日韓国大使館）', where: '駐日韓国大使館の領事部（予約制）', src: S.krForm },
+  at_rp: { name: 'オーストリアの滞在許可の申請書', short: '滞在許可の申請書', kind: 'pdf', lang: 'en', forms: ['at-residence-permit'],
+    official: '滞在許可の申請書（内務省 BMI の様式 B、英語版）', where: '在日オーストリア大使館（入国前）', src: S.atOead },
   sheet: { name: '申請の記入シート', short: '記入シート', kind: 'sheet', lang: 'en',
     official: '各国のオンライン申請・申請書', where: '行き先の国の案内のとおり' },
 };

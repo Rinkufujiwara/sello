@@ -91,7 +91,7 @@ for (const id of Object.keys(BP)) {
     const { PDFDocument } = await import('../public/vendor/pdf-lib.esm.min.js');
     if (BP[id].kind === 'acroform') {
       const names = new Set((await PDFDocument.load(bytes)).getForm().getFields().map(f => f.getName()));
-      for (const e of BP[id].map) assert.ok(names.has(e.field || e.check), `${id}: field "${e.field || e.check}"`);
+      for (const e of BP[id].map) assert.ok(names.has(e.field || e.check || e.radio), `${id}: field "${e.field || e.check || e.radio}"`);
     }
     const out = await PDFDocument.load(await fillBlueprint(BP[id], bytes, SAMPLE_HU, {}, { fontkit, fontBytes }));
     assert.equal(out.getPageCount(), (await PDFDocument.load(bytes)).getPageCount());

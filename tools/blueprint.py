@@ -3,7 +3,8 @@
     python tools/blueprint.py forms/specs/hu-visa-application.spec.json <official.pdf> [--render out-prefix --answers sample.json]
 
 A spec (forms/specs/*.spec.json) is written by hand, against the official PDF:
-  - acroform forms: {"field": "<PDF field name>", "value": "<template>"} or {"check": "<PDF field name>", "when": "<cond>"}
+  - acroform forms: {"field": "<PDF field name>", "value": "<template>"}, {"check": "<PDF field name>", "when": "<cond>"},
+                     or {"radio": "<PDF field name>", "option": "<export value>", "when": "<cond>"}
   - flat forms (no fields): {"page": n, "anchor": "<words printed on the form>", "nth": 0, "put": "below|after|box|before",
                               "value": "<template>", "when": "<cond>", "dx": 0, "dy": 0, "size": 9}
     anchor is found in the PDF's own text; "box" ticks the square just left of the anchor;
@@ -77,8 +78,8 @@ def resolve(spec, pdf_path):
     fields = acro_fields(pdf_path) if spec.get("kind") == "acroform" else set()
     out, missing = [], []
     for e in spec["map"]:
-        if "field" in e or "check" in e:
-            name = e.get("field") or e.get("check")
+        if "field" in e or "check" in e or "radio" in e:
+            name = e.get("field") or e.get("check") or e.get("radio")
             if name not in fields:
                 missing.append(f'field "{name}"'); continue
             out.append(e); continue
