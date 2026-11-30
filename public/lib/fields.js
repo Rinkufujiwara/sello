@@ -75,6 +75,8 @@ export const FIELDS = [
   F('address_jp_roman', '日本の住所（ローマ字）', 'home', 'roman', { when: any('es_visa', 'sheet'), suggest: { kind: 'address', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 HONCHO, NAKA-KU, YOKOHAMA-SHI, KANAGAWA',
     forms: { es_visa: '17 Domicilio postal', sheet: 'Home address' } }),
   F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone', hu_visa: 'Telephone number' } }),
+  F('home_city', '日本の住所の市区町村（ローマ字）', 'home', 'roman', { when: hu, hint: '例：OSAKA-SHI', forms: { hu_visa: 'Locality' } }),
+  F('home_street', '日本の住所の町名と番地（ローマ字）', 'home', 'roman', { when: hu, hint: '例：1-2-3 UMEDA, KITA-KU', forms: { hu_visa: 'Name of the public place' } }),
   F('email', 'メールアドレス', 'home', 'email', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa'), forms: { es_visa: '17 Correo electrónico', es_tie: 'E-mail', sheet: 'E-mail', hu_visa: 'Email address' } }),
   F('occupation', 'いまの職業', 'home', 'choice', { when: routeSet, options: [['student', '学生'], ['employee', '会社員'], ['other', 'その他']],
     forms: { jp_passport: '職業', es_visa: '19 Profesión actual', sheet: 'Occupation', hu_visa: 'occupation before arriving in Hungary' } }),
@@ -151,6 +153,8 @@ export const FIELDS = [
   // ---------------------------------------------------------------- the form's own yes/no questions (printed as ticked)
   F('decl_crime', '有罪判決を受けたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に国・時期・内容を書き足します', forms: { hu_visa: 'sentenced for a crime' } }),
   F('decl_expelled', 'ハンガリーから退去させられたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], forms: { hu_visa: 'expelled from Hungary' } }),
+  F('schengen_permit', 'ほかのシェンゲン協定国の滞在許可を持っていますか', 'declare', 'choice', { when: hu, options: [['no', '持っていない'], ['yes', '持っている']], hint: '持っている場合は、申請書のその欄に種類・番号・期限を書き足します', forms: { hu_visa: 'residence permit in another Schengen State' } }),
+  F('permit_refused', '滞在許可の申請を断られたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], forms: { hu_visa: 'rejected application for a residence permit' } }),
   F('decl_disease', '申請書に挙げられた感染症（結核など）で治療が必要ですか', 'declare', 'choice', { when: hu, options: [['no', 'いいえ'], ['yes', 'はい']], forms: { hu_visa: 'contagious diseases' } }),
 ];
 
@@ -166,6 +170,8 @@ export function isDone(f, a, status = {}) {
   return Array.isArray(x) ? x.length > 0 : x != null && x !== '';
 }
 export const pending = (a, status) => relevant(a).filter(f => !isDone(f, a, status));
+// doc: the questions for one paper (the overview's "Sello で記入する"), plus helper questions without a paper
+export const forDoc = (f, doc) => !doc || f.group === 'start' || f.group === 'plan' || !!f.forms[doc] || (f.helps || []).includes(doc) || !Object.keys(f.forms).length;
 export function progress(a, status) {
   const v = view(a), out = {};
   for (const d of v.docs) {

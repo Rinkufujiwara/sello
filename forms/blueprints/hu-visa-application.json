@@ -19,6 +19,8 @@
   "entry_point",
   "given_roman",
   "have_ticket",
+  "home_city",
+  "home_street",
   "housing_title",
   "hu_city",
   "hu_door",
@@ -33,11 +35,13 @@
   "mother_given_birth",
   "mother_surname_birth",
   "occupation",
+  "permit_refused",
   "phone",
   "pp_expiry",
   "pp_issue",
   "pp_number",
   "pp_place",
+  "schengen_permit",
   "sex",
   "surname_birth",
   "surname_roman",
@@ -553,6 +557,76 @@
    "when": "decl_expelled=no",
    "x": 65.5,
    "y": 708.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "value": "JAPAN",
+   "x": 76.3,
+   "y": 203.4,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{home_city|up}",
+   "max": 160,
+   "x": 242.4,
+   "y": 203.4,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{home_street|up}",
+   "max": 112,
+   "x": 478.2,
+   "y": 203.4,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "when": "schengen_permit=yes",
+   "x": 406.8,
+   "y": 175.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "schengen_permit=no",
+   "x": 436.5,
+   "y": 175.6,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "permit_refused=yes",
+   "x": 35.8,
+   "y": 109.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "permit_refused=no",
+   "x": 65.5,
+   "y": 109.1,
+   "size": 10,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "x": 65.5,
+   "y": 576.3,
    "size": 10,
    "align": "left",
    "value": "X"

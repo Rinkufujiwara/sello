@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
   try { body = JSON.parse(raw || '{}'); } catch (_) { return Response.json({ error: 'bad json' }, { status: 400 }); }
   const ask = env.GEMINI_API_KEY ? (instruction, payload) => gemini(env, instruction, payload) : null;
   const doc = typeof body.doc === 'string' && /^[a-z_]{1,20}$/.test(body.doc) ? body.doc : null;
-  const res = await nextCard(body.context, body.status, { only: Array.isArray(body.only) ? body.only.slice(0, 5) : null, ask, doc });
+  const res = await nextCard(body.context, body.status, { only: Array.isArray(body.only) ? body.only.slice(0, 5) : null, ask, doc, follow: body.follow === true });
   return Response.json(res, { headers: { 'Cache-Control': 'no-store' } });
 }
 export const onRequest = () => Response.json({ error: 'POST only' }, { status: 405 });

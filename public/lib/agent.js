@@ -1,6 +1,6 @@
 // The guide: which questions to ask next, and how to say them. Shared by the Pages Function (with Gemini)
 // and the tests. The AI sees only the coarse context and the open questions' ids and labels, never an answer.
-import { FIELDS, BY_ID, GROUPS, pending, progress, view, labelOf } from './fields.js';
+import { FIELDS, BY_ID, GROUPS, pending, progress, view, labelOf, forDoc } from './fields.js';
 import { COUNTRIES, PURPOSES, ROUTE } from './catalog.js';
 import { cardMessages } from './cards.js';
 
@@ -50,16 +50,17 @@ export function situation(ctx) {
 // answers seen by the planner: the context values, and a placeholder for every other done question
 const asAnswers = (ctx, status) => ({ ...ctx, ...Object.fromEntries(Object.entries(status).filter(([k, s]) => s === 'done' && !(k in ctx)).map(([k]) => [k, 'x'])) });
 
-// doc: ask only the questions for one paper (the overview's "Sello で記入する"), plus helper questions without a paper
-const forDoc = (f, doc) => !doc || f.group === 'start' || f.group === 'plan' || !!f.forms[doc] || (f.helps || []).includes(doc) || !Object.keys(f.forms).length;
-export async function nextCard(ctx, status, { only = null, ask = null, doc = null } = {}) {
+// follow: questions the browser found still open with the real answers (the planner sees only "answered", so a
+// question that depends on an answer's value, like the family payer's name, is picked there), asked as a normal card
+export async function nextCard(ctx, status, { only = null, ask = null, doc = null, follow = false } = {}) {
   ctx = cleanContext(ctx); status = cleanStatus(status);
   const a = asAnswers(ctx, status), v = view(a), prog = progress(a, status);
   if (only && only.length) {
     const fs = only.map(id => BY_ID[id]).filter(f => f && (f.group === 'start' || FIELDS.includes(f))).slice(0, MAX_ASK);
     if (!fs.length) return { done: true, progress: prog };
     return { done: false, engine: 'edit', fields: fs.map(f => f.id), progress: prog,
-      a2ui: cardMessages(fs, { title: fs.length === 1 ? '直す' : GROUPS[fs[0].group], who: 'Sello · 回答を直す', editing: true, view: v }) };
+      a2ui: follow ? cardMessages(fs, { title: GROUPS[fs[0].group], who: 'Sello · 案内役', view: v })
+        : cardMessages(fs, { title: fs.length === 1 ? '直す' : GROUPS[fs[0].group], who: 'Sello · 回答を直す', editing: true, view: v }) };
   }
   if (doc && !v.docs.includes(doc)) doc = null;
   const pend = pending(a, status).filter(f => forDoc(f, doc));

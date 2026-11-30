@@ -95,8 +95,9 @@
   {
    "page": 0,
    "value": "{prev_school|up}",
-   "x": 217.6,
-   "y": 187.7,
+   "max": 255,
+   "x": 55.6,
+   "y": 176.2,
    "size": 8,
    "align": "left"
   },

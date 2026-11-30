@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=18';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf } from './lib/fields.js?v=18';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=18';
-import { check } from './lib/checks.js?v=18';
-import { fillOfficial, buildSheet } from './lib/fill.js?v=18';
-import { SAMPLE } from './sample.js?v=18';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=18';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=18';
-import { citaMail, DAYS } from './lib/mail.js?v=18';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=18';
+import { renderSurface } from './lib/a2ui.js?v=21';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=21';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=21';
+import { check } from './lib/checks.js?v=21';
+import { fillOfficial, buildSheet } from './lib/fill.js?v=21';
+import { SAMPLE } from './sample.js?v=21';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=21';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=21';
+import { citaMail, DAYS } from './lib/mail.js?v=21';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=21';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -33,15 +33,20 @@ async function api(path, body) {
 }
 
 // ---------------------------------------------------------------- the question card
-async function nextCard(only) {
+async function nextCard(only, follow = false) {
   const card = $('card');
   card.replaceChildren(el('div', 'a-who', 'Sello · 案内役'), el('p', 'a-lead thinking', only ? '質問を開いています…' : '次に聞くことを選んでいます…'));
   let res;
-  try { res = await api('/api/next', { context: ctx(), status: S.status, only, doc: S.focus || null }); }
+  try { res = await api('/api/next', { context: ctx(), status: S.status, only, doc: S.focus || null, follow }); }
   catch (_) { card.replaceChildren(el('p', 'a-lead', 'つながりませんでした。少し待ってから、もう一度。'), retryBtn()); return; }
   renderAll();
+  if (res.done && !only) {
+    // the server sees only which questions are answered; with the real answers, a follow-up may still be open
+    const left = pending(S.answers, S.status).filter(f => forDoc(f, S.focus)).map(f => f.id);
+    if (left.length) return nextCard(left.slice(0, 5), true);
+  }
   if (res.done) { editing = null; return finished(); }
-  editing = only ? res.fields : null;
+  editing = only && !follow ? res.fields : null;
   card.replaceChildren(renderSurface(res.a2ui, { prefill: S.answers, context: S.answers, suggest: suggestFor, onAction: (name, c) => act(name, c, res.fields) }));
   card.dataset.engine = res.engine || '';
   const first = card.querySelector('input'); if (first && !matchMedia('(pointer: coarse)').matches) first.focus();

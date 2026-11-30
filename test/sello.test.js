@@ -176,3 +176,20 @@ test('each step\'s deadline comes from the user\'s dates and an official rule', 
   assert.equal(due(hu, 'hu_rp'), '2027-10-01');            // 30 days after entry
   assert.equal(due({ ...SAMPLE, course_start: '' }, 'es_visa'), null);
 });
+
+test('a follow-up that depends on an answer\'s value is still asked (the server sees only "answered")', async () => {
+  const { pending, forDoc } = await import('../public/lib/fields.js');
+  const ctx = { c_country: 'hu', c_purpose: 'study', c_age: 'adult', c_passport: 'valid', c_need_passport: 'no', c_stay_months: 6 };
+  const answers = { ...ctx, means_family: 'yes' };
+  const status = {};
+  for (const f of FIELDS.filter(f => forDoc(f, 'hu_visa'))) if (!['family_name', 'family_rel'].includes(f.id)) status[f.id] = 'done';
+  for (const id of Object.keys(ctx)) status[id] = 'done';
+  assert.ok((await nextCard(ctx, status, { doc: 'hu_visa' })).done, 'the server cannot see means_family = yes');
+  for (const id of Object.keys(status)) if (!(id in answers)) answers[id] = 'X';
+  const left = pending(answers, status).filter(f => forDoc(f, 'hu_visa')).map(f => f.id);
+  assert.deepEqual(left.sort(), ['family_name', 'family_rel']);
+  const card = await nextCard(ctx, status, { only: left, follow: true });
+  assert.equal(card.engine, 'edit');
+  assert.ok(!JSON.stringify(card.a2ui).includes('回答を直す'), 'asked as a normal question, not as an edit');
+  assert.ok(pending({ ...answers, means_family: 'no' }, status).every(f => f.id !== 'family_name'));
+});

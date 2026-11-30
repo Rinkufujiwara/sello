@@ -42,7 +42,7 @@ export async function fillOfficial(doc, a, status = {}) {
   const ids = DOCS[doc].forms || [];
   const out = await PDFDocument.create();
   for (const id of ids) {
-    const [bp, blank] = await Promise.all([fetch(`/api/blueprints/${id}`), fetch(`/api/forms/${id}`)]);
+    const [bp, blank] = await Promise.all([fetch(`/api/blueprints/${id}`, { cache: 'no-cache' }), fetch(`/api/forms/${id}`)]);
     if (!bp.ok || !blank.ok) throw new Error(`form ${id} not available`);
     const bytes = await fillBlueprint(await bp.json(), await blank.arrayBuffer(), a, status, { fontkit: window.fontkit, fontBytes: await font() });
     if (ids.length === 1) return bytes;  // keep the form's own fields (acroform) untouched

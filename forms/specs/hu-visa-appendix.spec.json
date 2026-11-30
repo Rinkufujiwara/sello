@@ -13,7 +13,7 @@
     {"page": 0, "anchor": "other training programme level", "put": "box", "when": "host_level=other"},
     {"page": 0, "anchor": "certificate/degree training programme", "put": "box"},
     {"page": 0, "anchor": "of the education establishment:", "put": "after", "value": "{school_abroad_address|up}", "size": 8, "nth": 1, "max": 230},
-    {"page": 0, "anchor": "Name of the educational establishment:", "put": "after", "value": "{prev_school|up}", "size": 8},
+    {"page": 0, "anchor": "Name of the educational establishment:", "put": "below", "value": "{prev_school|up}", "size": 8, "max": 255},
     {"page": 0, "anchor": "educational establishment:", "nth": 1, "put": "below", "value": "{prev_school_address|up}", "size": 8},
     {"page": 0, "anchor": "secondary education", "nth": 1, "put": "box", "when": "education=primary|secondary"},
     {"page": 0, "anchor": "tertiary education", "put": "box", "when": "education=tertiary"},
