@@ -1,0 +1,249 @@
+{
+  "id": "tw-form",
+  "scenes": "scenes-tw.js",
+  "voice": {
+    "tts": "elevenlabs",
+    "voice_id": "T7yYq3WpB94yAuOXraRi",
+    "model": "eleven_v3",
+    "speed": 1.0,
+    "tempo": 1.25
+  },
+  "gap": 0.45,
+  "title": {
+    "kicker": "台湾留学 ｜ 出発の前",
+    "h1": "ビザ申請書のオンライン作成",
+    "p": "Sello の解説",
+    "say": "台湾のビザ申請書を、外交部領事事務局のサイトで作り、台北駐日経済文化代表処に出すまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "te_form",
+      "label": "申請書",
+      "say": "ビザの申請書は、オンラインの「ジェネラル・ビザ・アプリケーション」で作ります。入力が終わると、2枚つづりの PDF をダウンロードできます。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#t1"
+        },
+        {
+          "do": "wait",
+          "s": 0.8
+        }
+      ]
+    },
+    {
+      "scene": "te_form",
+      "label": "署名",
+      "say": "窓口に出す前に印刷して、パスポートと同じサインをします。サインが違うと受け付けてもらえません。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#t2"
+        },
+        {
+          "do": "wait",
+          "s": 0.8
+        }
+      ]
+    },
+    {
+      "scene": "bo_menu",
+      "label": "作成 1",
+      "say": "外交部領事事務局のサイトで、注意書きに同意して進むと、メニューが出ます。一般のビザの「ニュー」を押します。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#gv"
+        },
+        {
+          "do": "wait",
+          "s": 0.5
+        },
+        {
+          "do": "unhl"
+        },
+        {
+          "do": "move",
+          "to": "#new"
+        },
+        {
+          "do": "click"
+        }
+      ]
+    },
+    {
+      "scene": "bo_travel",
+      "label": "作成 2",
+      "say": "最初は渡航の内容です。名前は英語で、ほかの欄は英語か中国語で入れます。作った書類は、30日以内に窓口に出します。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#att"
+        },
+        {
+          "do": "wait",
+          "s": 0.6
+        },
+        {
+          "do": "hl",
+          "on": "#days30"
+        },
+        {
+          "do": "wait",
+          "s": 0.4
+        },
+        {
+          "do": "unhl"
+        },
+        {
+          "do": "move",
+          "to": "#read"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "check",
+          "on": "#read"
+        }
+      ]
+    },
+    {
+      "scene": "bo_travel",
+      "label": "作成 3",
+      "say": "国籍、滞在の長さ、入国の回数、目的を選びます。6か月以上の交換留学なら、180日を超える方を選び、目的は「フォーリン・スチューデント、エクスチェンジ・スチューデンツ」です。",
+      "actions": [
+        {
+          "do": "move",
+          "to": "#nat"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#nat",
+          "text": "Japan(日本)"
+        },
+        {
+          "do": "move",
+          "to": "#dover"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "check",
+          "on": "#dover"
+        },
+        {
+          "do": "move",
+          "to": "#purpose"
+        },
+        {
+          "do": "click"
+        },
+        {
+          "do": "type",
+          "on": "#purpose",
+          "text": "Foreign Student (exchange students)"
+        }
+      ]
+    },
+    {
+      "scene": "bo_travel",
+      "label": "作成 4",
+      "say": "確認の文字を入れて送ったあと、申請する人の情報を登録すると、申請書の PDF ができます。それを印刷します。",
+      "actions": [
+        {
+          "do": "scroll",
+          "to": 220
+        },
+        {
+          "do": "hl",
+          "on": "#captcha"
+        },
+        {
+          "do": "wait",
+          "s": 0.5
+        },
+        {
+          "do": "unhl"
+        },
+        {
+          "do": "move",
+          "to": "#send"
+        }
+      ]
+    },
+    {
+      "scene": "te_docs",
+      "label": "書類",
+      "say": "6か月以上の交換留学は、居留ビザです。パスポート、申請書、写真2枚、入学許可書、3か月以内の健康診断書、在学証明書、1か月以内の住民票をそろえます。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#docs"
+        },
+        {
+          "do": "wait",
+          "s": 1.0
+        }
+      ]
+    },
+    {
+      "scene": "te_docs",
+      "label": "窓口",
+      "say": "申請は、本人か代理人が窓口で行い、郵送はできません。手数料は現金だけで、1週間ほどかかります。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#nomail"
+        },
+        {
+          "do": "wait",
+          "s": 0.5
+        },
+        {
+          "do": "hl",
+          "on": "#fee"
+        },
+        {
+          "do": "wait",
+          "s": 0.5
+        },
+        {
+          "do": "hl",
+          "on": "#days"
+        }
+      ]
+    },
+    {
+      "scene": "te_docs",
+      "label": "注意",
+      "say": "ビザは、必ず出発の前に取ります。ビザなしで入国すると、台湾ではビザを切り替えられません。",
+      "actions": [
+        {
+          "do": "hl",
+          "on": "#before"
+        },
+        {
+          "do": "wait",
+          "s": 0.8
+        }
+      ]
+    }
+  ],
+  "end": {
+    "h1": "オンラインで作って、印刷して、サインして窓口へ",
+    "p": "手順は、台北駐日経済文化代表処と外交部領事事務局の公式ページが根拠です",
+    "items": [
+      "ビザ申請書の準備：www.roc-taiwan.org/jp_ja/post/82621.html",
+      "交換留学：www.roc-taiwan.org/jp_ja/post/117330.html",
+      "申請書の作成：visawebapp.boca.gov.tw",
+      "画面は公式ページの案内をもとに再構成したものです",
+      "Voice: ElevenLabs"
+    ],
+    "say": "手数料の金額と窓口の時間は、出す前に代表処の公式ページで確かめてください。"
+  }
+}

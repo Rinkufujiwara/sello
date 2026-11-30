@@ -1,0 +1,76 @@
+{
+  "id": "uk-student",
+  "scenes": "scenes-uk.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "イギリス留学 ｜ 出発前",
+    "h1": "学生ビザのオンライン申請",
+    "p": "Sello の解説",
+    "say": "イギリスの学生ビザを、オンラインで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "gv_overview", "label": "確認 1",
+      "say": "学生ビザは、認められた学校から入学の許可をもらい、学費と生活費を払えて、英語ができる人が申請できます。",
+      "actions": [{ "do": "move", "to": "#who" }, { "do": "hl", "on": "#who" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "gv_overview", "label": "確認 2",
+      "say": "申請は、授業が始まる6か月前からできます。結果はふつう3週間ほど。申請料は558ポンドで、ほかに医療費の上乗せも払います。",
+      "actions": [{ "do": "move", "to": "#when" }, { "do": "hl", "on": "#when" }, { "do": "wait", "s": 2.2 }, { "do": "hl", "on": "#fee" }, { "do": "wait", "s": 2.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "gv_docs", "label": "確認 3",
+      "say": "必ず要るのは、パスポートと、学校が出すCAS、受け入れの確認番号です。お金の証明などが要る場合もあります。",
+      "actions": [{ "do": "move", "to": "#must" }, { "do": "hl", "on": "#must" }, { "do": "wait", "s": 2.6 }, { "do": "hl", "on": "#may" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "gv_apply", "label": "申請 1",
+      "say": "本人確認は、アプリでパスポートを読み取るか、申請センターで指紋と写真を撮るかのどちらかです。どちらになるかは、申請の中で案内されます。",
+      "actions": [{ "do": "move", "to": "#id" }, { "do": "hl", "on": "#id" }, { "do": "wait", "s": 4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "gv_apply", "label": "申請 2",
+      "say": "入力は途中で保存できます。スタートナウから始めます。",
+      "actions": [{ "do": "move", "to": "#save" }, { "do": "hl", "on": "#save" }, { "do": "wait", "s": 1 }, { "do": "unhl" }, { "do": "move", "to": "#startnow" }, { "do": "click" }]
+    },
+    {
+      "scene": "uk_live", "label": "申請 3",
+      "say": "住む場所は、イングランドなどイギリス本土を選びます。",
+      "actions": [{ "do": "move", "to": "#r_gb" }, { "do": "click" }, { "do": "check", "on": "#r_gb" }, { "do": "move", "to": "#cont" }, { "do": "click" }]
+    },
+    {
+      "scene": "uk_eea", "label": "申請 4",
+      "say": "EUのパスポートは持っていないので、ノーです。",
+      "actions": [{ "do": "move", "to": "#r_no" }, { "do": "click" }, { "do": "check", "on": "#r_no" }, { "do": "move", "to": "#cont" }, { "do": "click" }]
+    },
+    {
+      "scene": "uk_country", "label": "申請 5",
+      "say": "指紋と写真を出す国に、ジャパンと入れます。",
+      "actions": [{ "do": "move", "to": "#cty" }, { "do": "click" }, { "do": "type", "on": "#cty", "text": "Japan" }, { "do": "move", "to": "#next" }, { "do": "click" }]
+    },
+    {
+      "scene": "uk_vac", "label": "申請 6",
+      "say": "申請センターの場所は、運営するVFSグローバルのサイトで確かめます。一度決めた場所は、あとで変えられません。",
+      "actions": [{ "do": "move", "to": "#vfs" }, { "do": "hl", "on": "#vfs" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#nochange" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" },
+        { "do": "move", "to": "#r_ok" }, { "do": "click" }, { "do": "check", "on": "#r_ok" }, { "do": "move", "to": "#next" }, { "do": "click" }]
+    },
+    {
+      "scene": "uk_form", "label": "申請 7",
+      "say": "これが学生ビザの申請書の入り口です。25分何もしないとログアウトされるので、書類をそろえてから始めます。アプライナウの先で、メールアドレスを登録して入力に進みます。",
+      "actions": [{ "do": "move", "to": "#timeout" }, { "do": "hl", "on": "#timeout" }, { "do": "wait", "s": 2.5 }, { "do": "unhl" }, { "do": "move", "to": "#applynow" }, { "do": "hl", "on": "#applynow" }, { "do": "wait", "s": 1.2 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "許可が出ると、紙のビザではなく、eビザが発行されます。決定のメールの案内に沿って、UKVIのアカウントを作ります。手順は、イギリス政府の公式ページにもとづいています。",
+    "items": [
+      "学生ビザ：gov.uk/student-visa（概要・書類・オンライン申請）",
+      "申請：visas-immigration.service.gov.uk（メール登録の手前まで表示）",
+      "申請センター：VFS Global（gov.uk の Find a visa application centre）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

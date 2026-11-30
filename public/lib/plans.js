@@ -66,6 +66,7 @@ const ES_STUDY = {
   goals: [
     {
       id: 'jp_passport', name: 'パスポート', short: '都道府県の窓口で。いちばん先に', when: a => a.c_need_passport === 'yes', phase: '出発の前（最初に）',
+      video: { src: '/videos/jp-passport.mp4', title: '解説動画：ダウンロード申請書の作り方（約2分5秒）' },
       where: [['住民登録のある都道府県のパスポート窓口。マイナポータルの電子申請もある', SRC.jpPassport]],
       notes: [['犯罪経歴証明書にはパスポート番号が載るので、パスポートの切替は先に済ませる', SRC.osakaPolice]],
       items: [
@@ -166,6 +167,7 @@ const HU_STUDY = {
     },
     {
       id: 'hu_rp', name: '滞在許可', short: '入国後30日以内に、移民局で（ビザだけでは長く住めない）', phase: 'ハンガリーに着いてから',
+      video: { src: '/videos/hu-enter.mp4', title: '解説動画：着いてからの滞在許可の申請（約1分40秒）' },
       where: [['オンラインの Enter Hungary、または住む地域の外国人警察（NDGAP）の地方局', SRC.huEu]],
       deadline: [['入国後30日以内に、ビザを滞在許可証に切り替える', SRC.huVisa]],
       notes: [['手数料は Enter Hungary で 24,000 フォリント、窓口で 39,000 フォリント', SRC.huEu]],

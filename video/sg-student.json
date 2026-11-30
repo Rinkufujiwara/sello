@@ -1,0 +1,49 @@
+{
+  "id": "sg-student",
+  "scenes": "scenes-sg.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "シンガポール留学 ｜ 出発前",
+    "h1": "学生パス（Student's Pass）の申請",
+    "p": "Sello の解説",
+    "say": "シンガポールの大学で学ぶための学生パスを、入国管理局のソーラーで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "sg_ihl", "label": "確認 1",
+      "say": "大学などで学ぶ人は、授業が始まる2か月から3か月前に、オンラインで申請します。審査は1週間ほど、手数料は45シンガポールドルで、返金はありません。",
+      "actions": [{ "do": "move", "to": "#when" }, { "do": "hl", "on": "#when" }, { "do": "wait", "s": 1.6 }, { "do": "hl", "on": "#time" }, { "do": "wait", "s": 1.4 }, { "do": "hl", "on": "#fee" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "sg_ihl", "label": "準備",
+      "say": "パスポート、学歴や職歴、お金の支えなどの情報、シンガポールでの住所とメール、3か月以内に撮った写真を用意します。英語以外の書類には、正式な翻訳が要ります。",
+      "actions": [{ "do": "move", "to": "#docs" }, { "do": "hl", "on": "#docs" }, { "do": "wait", "s": 3.4 }, { "do": "hl", "on": "#trans" }, { "do": "wait", "s": 2 }, { "do": "unhl" }, { "do": "scroll", "to": 200 }, { "do": "move", "to": "#apply" }, { "do": "click" }]
+    },
+    {
+      "scene": "sg_solar", "label": "申請",
+      "say": "ソーラーは、学校に登録された学生が使う申請画面です。支払いには、ビザやマスターなどのカードを使います。フォーリン・スチューデントから始めます。",
+      "actions": [{ "do": "move", "to": "#reg" }, { "do": "hl", "on": "#reg" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#info" }, { "do": "wait", "s": 2 }, { "do": "unhl" }, { "do": "move", "to": "#fs" }, { "do": "hl", "on": "#fs" }, { "do": "wait", "s": 1 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "sg_cof", "label": "許可のあと 1",
+      "say": "審査に通ると、仮の許可、IPAの手紙が届きます。入国にビザが要る人は、この手紙にビザが含まれます。",
+      "actions": [{ "do": "move", "to": "#ipa" }, { "do": "hl", "on": "#ipa" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "sg_cof", "label": "許可のあと 2",
+      "say": "授業の1か月前より早くは入国せず、入国の時にIPAの手紙を見せます。発行料60シンガポールドルを払い、予約した日に指紋などを登録すると、デジタルの学生パスを受け取れます。",
+      "actions": [{ "do": "move", "to": "#travel" }, { "do": "hl", "on": "#travel" }, { "do": "wait", "s": 2.4 }, { "do": "hl", "on": "#proc" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#issue" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "申請のあとは、申請番号で審査の状況を確認できます。IPAの手紙が届いたら、期限までに必要な手続きを済ませます。手順は、シンガポール入国管理局の公式ページにもとづいています。",
+    "items": [
+      "学生パス：ica.gov.sg（Institutes of Higher Learning／Completion of Formalities）",
+      "申請：eservices.ica.gov.sg（SOLAR）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

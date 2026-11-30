@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=21';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=21';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=21';
-import { check } from './lib/checks.js?v=21';
-import { fillOfficial, buildSheet } from './lib/fill.js?v=21';
-import { SAMPLE } from './sample.js?v=21';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=21';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=21';
-import { citaMail, DAYS } from './lib/mail.js?v=21';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=21';
+import { renderSurface } from './lib/a2ui.js?v=22';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=22';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=22';
+import { check } from './lib/checks.js?v=22';
+import { fillOfficial, buildSheet } from './lib/fill.js?v=22';
+import { SAMPLE } from './sample.js?v=22';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=22';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=22';
+import { citaMail, DAYS } from './lib/mail.js?v=22';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=22';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -166,11 +166,7 @@ function renderRoute() {
     for (const [t, src] of items) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(src, '↗')); ol.append(li); }
     box.append(ol);
   };
-  if (r.video) {
-    const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${r.video.title.replace(/^解説動画：/, '動画：')}`);
-    const vid = el('video'); vid.src = r.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
-    d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); box.append(d);
-  }
+  box.append(...videoBoxes(r.video));
   list('手順', r.steps);
   list('条件と、そろえるもの', r.needs);
   for (const d of v.docs) if (DOCS[d].needs && d !== 'sheet') list(`${DOCS[d].short}で、そろえるもの`, DOCS[d].needs);
@@ -222,13 +218,21 @@ function nextTask(steps) {
 }
 
 // ---------------------------------------------------------------- home: what to do next, and how far along
+// how-to videos: one { src, title } or a list of them, each folded until opened
+const videoBoxes = v => [].concat(v || []).map(x => {
+  const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${x.title.replace(/^解説動画：/, '動画：')}`);
+  const vid = el('video'); vid.src = x.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
+  d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); return d;
+});
+const INTRO = { src: '/videos/sello-intro.mp4', title: '解説動画：Sello の使い方（約1分20秒）' };
+
 function renderHome() {
   const box = $('home'); box.replaceChildren();
   const steps = journey();
   if (!steps.length) {
     const c = el('div', 'h-next');
     c.append(el('p', 'kick', 'はじめに'), el('h3', '', '行き先と目的を選びましょう'), el('p', '', '要る書類と、やる順番が分かります。'));
-    const b = el('button', 'btn-w', '質問に答える'); b.type = 'button'; b.onclick = () => tab('ask'); c.append(b); box.append(c); return;
+    const b = el('button', 'btn-w', '質問に答える'); b.type = 'button'; b.onclick = () => tab('ask'); c.append(b); box.append(c, ...videoBoxes(INTRO)); return;
   }
   const items = steps.flatMap(g => g.items), done = items.filter(i => stOf(i.id) === 'done').length;
   const pct = items.length ? Math.round(done / items.length * 100) : 0;
@@ -281,11 +285,7 @@ function renderPlan() {
       if (list && list.length) { meta.append(el('div', 'k', t)); meta.append(lines(list)); }
     }
     if (meta.childNodes.length) { const more = el('details', 'goal-more'); more.append(el('summary', '', '出す所・期限・予約'), meta); body.append(more); }
-    if (g.video) {
-      const d = el('details', 'goal-more howto'), vs = el('summary', '', `▶ ${g.video.title.replace(/^解説動画：/, '動画：')}`);
-      const vid = el('video'); vid.src = g.video.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
-      d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); body.append(d);
-    }
+    body.append(...videoBoxes(g.video));
     if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') body.append(mailer());
     if (g.items.length) {
       const ul = el('ul', 'a-tasks');

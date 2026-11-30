@@ -1,0 +1,66 @@
+{
+  "id": "wh-online",
+  "scenes": "scenes-wh.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "ワーキングホリデー ｜ オンライン申請",
+    "h1": "オーストラリア・ニュージーランド・カナダ・イギリス",
+    "p": "Sello の解説",
+    "say": "オンラインで申請できる、4つの国のワーキングホリデーを、公式ページで順に見ていきます。"
+  },
+  "steps": [
+    {
+      "scene": "wh_au", "label": "オーストラリア 1",
+      "say": "オーストラリアは、サブクラス417です。オーストラリアの外から、イミアカウントでオンライン申請します。申請料は840オーストラリアドルです。",
+      "actions": [{ "do": "move", "to": "#au_must" }, { "do": "hl", "on": "#au_must" }, { "do": "wait", "s": 2.4 }, { "do": "hl", "on": "#au_cost" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "wh_au", "label": "オーストラリア 2",
+      "say": "審査は平均で3か月ほどです。許可が出るまで、航空券や仕事の約束はしないように書かれています。",
+      "actions": [{ "do": "move", "to": "#au_wait" }, { "do": "hl", "on": "#au_wait" }, { "do": "wait", "s": 3.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "wh_nz", "label": "ニュージーランド 1",
+      "say": "ニュージーランドは、日本国籍で18歳から30歳の人向けの枠です。生活費として4200ニュージーランドドル以上が要り、ワーホリビザは一生に1回です。",
+      "actions": [{ "do": "move", "to": "#nz_must" }, { "do": "hl", "on": "#nz_must" }, { "do": "wait", "s": 4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "wh_nz", "label": "ニュージーランド 2",
+      "say": "申請の時に出すのはパスポートの情報だけで、健康診断やお金の証明は、求められたら出します。8割が3週間以内に決まります。",
+      "actions": [{ "do": "move", "to": "#nz_docs" }, { "do": "hl", "on": "#nz_docs" }, { "do": "wait", "s": 2.8 }, { "do": "hl", "on": "#nz_time" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }, { "do": "move", "to": "#nz_apply" }, { "do": "click" }]
+    },
+    {
+      "scene": "wh_ca", "label": "カナダ 1",
+      "say": "カナダは、IECという制度です。日本に住む18歳から30歳の人が対象で、最大12か月を2回まで使えます。2500カナダドル以上が要ります。",
+      "actions": [{ "do": "move", "to": "#ca_jp" }, { "do": "hl", "on": "#ca_jp" }, { "do": "wait", "s": 4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "wh_ca", "label": "カナダ 2",
+      "say": "まずIRCCのアカウントでプロフィールを作り、候補者のプールに登録します。招待状、ITAが届いたら、就労許可を申請します。",
+      "actions": [{ "do": "move", "to": "#ca_steps" }, { "do": "hl", "on": "#ca_steps" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#ca_pool" }, { "do": "wait", "s": 2.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "wh_uk", "label": "イギリス 1",
+      "say": "イギリスは、ユース・モビリティ・スキームです。日本の18歳から30歳の人は、抽選なしで申請できます。最長2年で、2530ポンドの貯金が要ります。",
+      "actions": [{ "do": "move", "to": "#uk_jp" }, { "do": "hl", "on": "#uk_jp" }, { "do": "wait", "s": 2.4 }, { "do": "hl", "on": "#uk_who" }, { "do": "wait", "s": 2.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "wh_uk", "label": "イギリス 2",
+      "say": "申請は旅行の6か月前からで、申請料は340ポンドと、医療の追加料金がかかります。本人確認と書類を出すと、ふつう3週間で決まります。",
+      "actions": [{ "do": "move", "to": "#uk_when" }, { "do": "hl", "on": "#uk_when" }, { "do": "wait", "s": 1.6 }, { "do": "hl", "on": "#uk_fee" }, { "do": "wait", "s": 1.6 }, { "do": "hl", "on": "#uk_id" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "どの国も、アカウントを作って申請書に答え、料金を払って送ります。申請の時期や人数の枠は年によって変わるので、申請の前に公式ページを確かめます。手順は、4つの国の政府の公式ページにもとづいています。",
+    "items": [
+      "オーストラリア：immi.homeaffairs.gov.au（Working Holiday visa subclass 417）",
+      "ニュージーランド：immigration.govt.nz（Japan Working Holiday Visa）",
+      "カナダ：canada.ca（International Experience Canada／Eligibility by country）",
+      "イギリス：gov.uk（Youth Mobility Scheme visa）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

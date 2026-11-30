@@ -86,7 +86,11 @@ async def main():
         await shot(page, "check", {"finding": page.get_by_text("パスポートの満了日", exact=False), "fix": page.get_by_role("button", name="直す"),
                                    "src": page.get_by_text("根拠", exact=False)})
         print("CHECK TEXT:", (await page.inner_text("body"))[:700].replace("\n", " | "), flush=True)
-        # 6. the answers stay on this device
+        # 6. the answers stay on this device (back to the sample's own passport date, on the clean overview)
+        await page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('sello.v2')); s.answers.pp_expiry = '2032-03-01';
+                                       localStorage.setItem('sello.v2', JSON.stringify(s)); }""")
+        await page.reload(); await page.wait_for_timeout(1200)
+        await page.get_by_text("全体図", exact=True).first.click()
         await shot(page, "private", {"note": page.get_by_text("答えはこの端末の中だけで扱います", exact=False)})
         await b.close()
 

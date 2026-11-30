@@ -1,0 +1,54 @@
+{
+  "id": "se-study",
+  "scenes": "scenes-se.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "スウェーデン留学 ｜ 出発前",
+    "h1": "学生の滞在許可の申請",
+    "p": "Sello の解説",
+    "say": "スウェーデンで大学に通うための滞在許可を、移民庁のeサービスで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "se_overview", "label": "確認 1",
+      "say": "滞在許可は、スウェーデンに行く前に出ている必要があります。3か月より短い留学なら、申請はいりません。",
+      "actions": [{ "do": "move", "to": "#before" }, { "do": "hl", "on": "#before" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#short" }, { "do": "wait", "s": 2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "se_overview", "label": "確認 2",
+      "say": "条件は、パスポート、フルタイムの入学、学費の支払い、健康保険、生活できるお金の5つです。学費は申請の前に払っておきます。",
+      "actions": [{ "do": "move", "to": "#reqs" }, { "do": "hl", "on": "#reqs" }, { "do": "wait", "s": 4.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "se_money", "label": "確認 3",
+      "say": "生活費は、2026年の申請なら、1か月1万656クローナ以上を、預金や奨学金で示します。",
+      "actions": [{ "do": "move", "to": "#maint" }, { "do": "hl", "on": "#maint" }, { "do": "wait", "s": 3.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "se_money", "label": "確認 4",
+      "say": "決定までの目安は、75パーセントが3か月以内です。申請料は大人1500クローナですが、日本国籍の人は無料です。",
+      "actions": [{ "do": "move", "to": "#time" }, { "do": "hl", "on": "#time" }, { "do": "wait", "s": 2 }, { "do": "unhl" }, { "do": "scroll", "to": 260 }, { "do": "move", "to": "#jp" }, { "do": "hl", "on": "#jp" }, { "do": "wait", "s": 2.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "se_prepare", "label": "準備",
+      "say": "書類は、スウェーデン語か英語で出します。大使館でパスポートを見せたり面接を受けたりすることがあるので、行く大使館を申請書で選びます。",
+      "actions": [{ "do": "move", "to": "#trans" }, { "do": "hl", "on": "#trans" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#emb" }, { "do": "wait", "s": 2.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "se_apply", "label": "申請",
+      "say": "オンライン申請には、18歳以上であること、メールアドレス、ビザかマスターのカード、書類のスキャンが要ります。トゥー・ジ・イーサービスから、ログインして始めます。",
+      "actions": [{ "do": "move", "to": "#need" }, { "do": "hl", "on": "#need" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }, { "do": "move", "to": "#go" }, { "do": "hl", "on": "#go" }, { "do": "wait", "s": 1 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "ログインしたら、申請書に答えて、書類を付けて送ります。結果が出るまで、移民庁からの連絡を確認します。手順は、スウェーデン移民庁の公式ページにもとづいています。",
+    "items": [
+      "滞在許可（高等教育）：migrationsverket.se（Apply for a residence permit for studies at higher education）",
+      "申請：migrationsverket.se（Apply タブ・e-service）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

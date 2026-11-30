@@ -1,0 +1,59 @@
+{
+  "id": "fi-study",
+  "scenes": "scenes-fi.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "フィンランド留学 ｜ 出発前",
+    "h1": "学生の滞在許可の申請",
+    "p": "Sello の解説",
+    "say": "フィンランドで学ぶための滞在許可を、オンラインのエンター・フィンランドで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "fi_overview", "label": "確認 1",
+      "say": "初めての滞在許可は、フィンランドの外から申請します。オンラインなら申請料は600ユーロです。",
+      "actions": [{ "do": "move", "to": "#abroad" }, { "do": "hl", "on": "#abroad" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#fee" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "fi_overview", "label": "確認 2",
+      "say": "申請書を出し、料金を払い、本人確認に行き、決定を待ちます。許可が出れば、週平均30時間まで働けます。",
+      "actions": [{ "do": "move", "to": "#steps" }, { "do": "hl", "on": "#steps" }, { "do": "wait", "s": 2.6 }, { "do": "hl", "on": "#work" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "fi_income", "label": "確認 3",
+      "say": "生活費は1か月800ユーロが目安です。1年以上学ぶなら、申請の時点で口座に9600ユーロが要ります。",
+      "actions": [{ "do": "move", "to": "#year" }, { "do": "hl", "on": "#year" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "fi_income", "label": "確認 4",
+      "say": "初めての申請では、アルバイトの収入を生活費に数えることはできません。",
+      "actions": [{ "do": "move", "to": "#work1" }, { "do": "hl", "on": "#work1" }, { "do": "wait", "s": 2.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "fi_ef_home", "label": "申請 1",
+      "say": "エンター・フィンランドでは、アカウント作成、申請書、添付、支払い、窓口での本人確認の5つの手順で進みます。ファースト・パーミットを選びます。",
+      "actions": [{ "do": "scroll", "to": 160 }, { "do": "move", "to": "#five" }, { "do": "hl", "on": "#five" }, { "do": "wait", "s": 3.4 }, { "do": "unhl" }, { "do": "move", "to": "#first" }, { "do": "click" }]
+    },
+    {
+      "scene": "fi_ef_study", "label": "申請 2",
+      "say": "パスポート、入学許可書、お金の説明、学費か奨学金の説明、健康保険の証明を用意します。",
+      "actions": [{ "do": "move", "to": "#ready" }, { "do": "hl", "on": "#ready" }, { "do": "wait", "s": 3.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "fi_ef_study", "label": "申請 3",
+      "say": "申請を送ったあと、選んだフィンランドの大使館か領事館で、書類の原本を見せて指紋を取ります。パスポート用の写真も持っていきます。初めてなら、ユーザーアカウントを作るところから始めます。",
+      "actions": [{ "do": "move", "to": "#visit" }, { "do": "hl", "on": "#visit" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }, { "do": "move", "to": "#create" }, { "do": "hl", "on": "#create" }, { "do": "wait", "s": 1 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "アカウントができたら、学生の申請書に答え、書類を付けて、料金を払って送ります。決定はエンター・フィンランドで確認できます。手順は、フィンランド移民局の公式ページにもとづいています。",
+    "items": [
+      "滞在許可（学生）：migri.fi（Residence permit application for studies／Income requirement for students）",
+      "申請：enterfinland.fi（First permit → Studies）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

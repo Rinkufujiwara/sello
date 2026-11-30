@@ -1,0 +1,69 @@
+{
+  "id": "ca-study",
+  "scenes": "scenes-ca.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "カナダ留学 ｜ 出発前",
+    "h1": "学生許可（study permit）の申請",
+    "p": "Sello の解説",
+    "say": "カナダの学生許可、スタディパーミットを、オンラインで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "cn_without", "label": "確認 1",
+      "say": "6か月以内のプログラムなら、学生許可はいりません。ただし、学生許可がないと、カナダで働くことはできません。",
+      "actions": [{ "do": "move", "to": "#short" }, { "do": "hl", "on": "#short" }, { "do": "wait", "s": 2.2 }, { "do": "hl", "on": "#work" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "cn_docs", "label": "確認 2",
+      "say": "必ず要るのは、学校の入学許可書、パスポート、お金の証明です。多くの場合、州の証明書、PALも学校からもらいます。",
+      "actions": [{ "do": "move", "to": "#d1" }, { "do": "hl", "on": "#d1" }, { "do": "wait", "s": 1.2 }, { "do": "hl", "on": "#d3" }, { "do": "wait", "s": 1 }, { "do": "hl", "on": "#d4" }, { "do": "wait", "s": 1 }, { "do": "hl", "on": "#d2" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "cn_docs", "label": "確認 3",
+      "say": "留学の理由を書いた説明の手紙も、出すのがすすめられています。6か月を超えて滞在するなら、健康診断が要ることがあります。",
+      "actions": [{ "do": "move", "to": "#d5" }, { "do": "hl", "on": "#d5" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#d6" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "cn_apply", "label": "申請 1",
+      "say": "申請はオンラインだけです。カナダの外から申請するので、アウトサイド・カナダを選びます。",
+      "actions": [{ "do": "move", "to": "#online" }, { "do": "hl", "on": "#online" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }, { "do": "move", "to": "#r_out" }, { "do": "click" }, { "do": "check", "on": "#r_out" }]
+    },
+    {
+      "scene": "cn_apply", "label": "申請 2",
+      "say": "書類をスキャンする道具と、クレジットカードかデビットカードを用意します。手数料と指紋などの生体情報の費用は、最後に払います。",
+      "actions": [{ "do": "move", "to": "#need" }, { "do": "hl", "on": "#need" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#fees" }, { "do": "wait", "s": 2.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "cn_apply", "label": "申請 3",
+      "say": "入国に要る電子渡航認証、eTAは、学生許可といっしょに自動で出ます。別に申請する必要はありません。",
+      "actions": [{ "do": "move", "to": "#eta" }, { "do": "hl", "on": "#eta" }, { "do": "wait", "s": 2.4 }, { "do": "unhl" }, { "do": "move", "to": "#cont" }, { "do": "click" }]
+    },
+    {
+      "scene": "cn_account", "label": "申請 4",
+      "say": "申請には、IRCCのアカウントを使います。PALがないと、申請が手数料ごと返されることがあるので、先にそろえます。",
+      "actions": [{ "do": "move", "to": "#pal" }, { "do": "hl", "on": "#pal" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "cn_account", "label": "申請 5",
+      "say": "カナダの銀行口座がない人は、ジーシーキーでサインインします。",
+      "actions": [{ "do": "move", "to": "#gckbtn" }, { "do": "hl", "on": "#gck" }, { "do": "wait", "s": 1 }, { "do": "unhl" }, { "do": "move", "to": "#gckbtn" }, { "do": "click" }]
+    },
+    {
+      "scene": "gk_welcome", "label": "申請 6",
+      "say": "初めてなら、サインアップから、ユーザー名とパスワードを作ります。サインインのたびに使う、二段階認証も設定します。",
+      "actions": [{ "do": "move", "to": "#signup" }, { "do": "hl", "on": "#signup" }, { "do": "wait", "s": 2 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "アカウントができたら、質問に答えて、自分用の書類リストを作り、書類を上げて、手数料を払って申請します。手順は、カナダ政府の公式ページにもとづいています。",
+    "items": [
+      "学生許可：canada.ca（Study permit：Who can apply／Get the right documents／How to apply）",
+      "アカウント：canada.ca（IRCC secure account）・GCKey（clegc-gckey.gc.ca）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

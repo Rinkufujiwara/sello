@@ -1,0 +1,49 @@
+{
+  "id": "th-ed",
+  "scenes": "scenes-th.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "タイ留学 ｜ 出発前",
+    "h1": "学生ビザ（Non-Immigrant ED）の申請",
+    "p": "Sello の解説",
+    "say": "タイの学生ビザ、ノンイミグラントEDを、タイ外務省のeビザのサイトで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "th_home", "label": "確認 1",
+      "say": "申請は6つの手順です。アカウントを作り、申請書を書き、書類を上げ、料金を払い、審査を待つと、確認書がメールで届きます。",
+      "actions": [{ "do": "move", "to": "#steps" }, { "do": "hl", "on": "#steps" }, { "do": "wait", "s": 4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "th_home", "label": "確認 2",
+      "say": "大使館が面接や追加の書類を求めることがあります。ビザの料金は返金されません。スタディング・ビザを選びます。",
+      "actions": [{ "do": "move", "to": "#note" }, { "do": "hl", "on": "#note" }, { "do": "wait", "s": 2.6 }, { "do": "unhl" }, { "do": "move", "to": "#study" }, { "do": "click" }]
+    },
+    {
+      "scene": "th_ed", "label": "準備 1",
+      "say": "大学で学ぶ場合の書類です。くわしい書類は、申請先の大使館のサイトでも確かめます。交換留学なら、下の別の項目を見ます。",
+      "actions": [{ "do": "move", "to": "#check" }, { "do": "hl", "on": "#check" }, { "do": "wait", "s": 2.4 }, { "do": "hl", "on": "#ex" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "th_ed", "label": "準備 2",
+      "say": "パスポート、6か月以内の写真、今いる場所がわかる書類、学費と生活費の証明、大学からの手紙と在籍の確認書を用意します。ビザは1回入国で、有効期間は3か月です。",
+      "actions": [{ "do": "move", "to": "#docs" }, { "do": "hl", "on": "#docs" }, { "do": "wait", "s": 4 }, { "do": "hl", "on": "#ent" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "th_signup", "label": "申請",
+      "say": "クリエイト・アカウントで、名前、国籍、連絡先、メール、パスワードを登録します。パスワードは8文字以上で、大文字、小文字、数字を入れます。",
+      "actions": [{ "do": "move", "to": "#fields" }, { "do": "hl", "on": "#fields" }, { "do": "wait", "s": 2.6 }, { "do": "hl", "on": "#pw" }, { "do": "wait", "s": 2.4 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "アカウントができたら、申請書を書き、書類を上げて、料金を払います。許可されると、eビザの確認書がメールで届きます。手順は、タイ外務省のeビザ公式サイトにもとづいています。",
+    "items": [
+      "eビザ：thaievisa.go.th（How to apply online／Studying Visas）",
+      "アカウント：thaievisa.go.th（Create Account）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

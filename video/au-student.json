@@ -1,0 +1,54 @@
+{
+  "id": "au-student",
+  "scenes": "scenes-au.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "オーストラリア留学 ｜ 出発前",
+    "h1": "学生ビザ（サブクラス500）の申請",
+    "p": "Sello の解説",
+    "say": "オーストラリアの学生ビザ、サブクラス500を、イミアカウントで申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "au_overview", "label": "確認 1",
+      "say": "学生ビザは、オンラインで、オーストラリアの外から申請します。申請料は2500オーストラリアドルからです。",
+      "actions": [{ "do": "move", "to": "#must" }, { "do": "hl", "on": "#must" }, { "do": "wait", "s": 1.6 }, { "do": "hl", "on": "#cost" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "au_overview", "label": "確認 2",
+      "say": "ビザの決定の時点で、学校の在籍確認書、CoEと、留学生用の健康保険、OSHCが要ります。授業がある期間は、2週間で48時間まで働けます。",
+      "actions": [{ "do": "move", "to": "#must" }, { "do": "hl", "on": "#must" }, { "do": "wait", "s": 2.6 }, { "do": "hl", "on": "#can" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "au_steps", "label": "準備 1",
+      "say": "要る書類は、書類チェックリストのツールで調べます。パスポートの国と学校を入れると、自分用のリストが出ます。",
+      "actions": [{ "do": "move", "to": "#s2" }, { "do": "hl", "on": "#s2" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "au_steps", "label": "準備 2",
+      "say": "書類をそろえた状態で申請します。許可が出る前に航空券を取らないこと、不許可でも申請料は返らないことにも注意します。",
+      "actions": [{ "do": "move", "to": "#s3" }, { "do": "hl", "on": "#s3" }, { "do": "wait", "s": 1.6 }, { "do": "unhl" }, { "do": "scroll", "to": 300 }, { "do": "move", "to": "#s4" }, { "do": "hl", "on": "#s4" }, { "do": "wait", "s": 1.6 }, { "do": "hl", "on": "#s5" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ia_login", "label": "申請 1",
+      "say": "申請は、イミアカウントで行います。初めてなら、クリエイト・イミアカウントを押します。",
+      "actions": [{ "do": "move", "to": "#create" }, { "do": "hl", "on": "#create" }, { "do": "wait", "s": 1 }, { "do": "unhl" }, { "do": "move", "to": "#create" }, { "do": "click" }]
+    },
+    {
+      "scene": "ia_register", "label": "申請 2",
+      "say": "メールアドレスを入れると、確認コードが届きます。次の画面でそのコードを入れて、アカウントを作ります。",
+      "actions": [{ "do": "move", "to": "#why" }, { "do": "hl", "on": "#why" }, { "do": "wait", "s": 2 }, { "do": "unhl" }, { "do": "move", "to": "#mail" }, { "do": "click" }, { "do": "type", "on": "#mail", "text": "sakura.yamada@example.com" }, { "do": "move", "to": "#send" }, { "do": "hl", "on": "#send" }, { "do": "wait", "s": 0.8 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "アカウントができたら、イミアカウントで学生ビザの申請書を開き、申請書の案内に沿って書類を付けて、申請料を払います。手順は、オーストラリア内務省の公式ページにもとづいています。",
+    "items": [
+      "学生ビザ（500）：immi.homeaffairs.gov.au（Overview／Step by step）",
+      "アカウント：online.immi.gov.au（ImmiAccount）",
+      "画面は公式サイトの案内をもとに再構成しています。入力例は架空の学生です。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

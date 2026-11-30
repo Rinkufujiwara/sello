@@ -101,6 +101,7 @@ const R = (country, purpose, o) => ({ id: `${country}-${purpose}`, country, purp
 export const ROUTES = [
   // ---------------------------------------------------------------- study
   R('es', 'study', {
+    video: { src: '/videos/jp-apostille.mp4', title: '解説動画：外務省のアポスティーユ（約2分5秒）' },
     visa: '留学ビザ（visado de estudios）＋ 6か月超は TIE', method: 'form',
     steps: [
       ['90日を超える留学は、留学ビザが必要。在日スペイン大使館（または大阪の総領事館）に予約して、本人が申請する', S.esVisa],
@@ -120,6 +121,7 @@ export const ROUTES = [
     docs: ['es_visa', 'es_tie'],
   }),
   R('us', 'study', {
+    video: { src: '/videos/us-f1.mp4', title: '解説動画：DS-160 の入力から面接の予約まで（約2分5秒）' },
     visa: '学生ビザ（F-1 / J-1）', method: 'online',
     steps: [
       ['学校から I-20（F-1）または DS-2019（J-1）を受け取る', S.usVisa],
@@ -130,6 +132,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('ca', 'study', {
+    video: { src: '/videos/ca-study.mp4', title: '解説動画：スタディパーミットのオンライン申請（約1分30秒）' },
     visa: '学生許可（Study permit）', method: 'online',
     steps: [
       ['カナダの指定教育機関（DLI）の入学許可を受けてから申請する', S.caStudy],
@@ -140,6 +143,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('uk', 'study', {
+    video: { src: '/videos/uk-student.mp4', title: '解説動画：学生ビザのオンライン申請（約1分35秒）' },
     visa: 'Student visa', method: 'online',
     steps: [
       ['学校から CAS を受け取ってから、gov.uk でオンライン申請する（授業開始の6か月前から）', S.ukStudy],
@@ -149,6 +153,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('au', 'study', {
+    video: { src: '/videos/au-student.mp4', title: '解説動画：サブクラス500を ImmiAccount で申請（約1分15秒）' },
     visa: 'Student visa（subclass 500）', method: 'online',
     steps: [
       ['学校に入学し、CoE（入学確認書）を受け取ってから申請する', S.auStudySA],
@@ -164,6 +169,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('de', 'study', {
+    video: { src: '/videos/de-berlin.mp4', title: '解説動画：ベルリンの住所登録の予約と、滞在許可の申請（約2分55秒）' },
     visa: '入国後の滞在許可（Aufenthaltserlaubnis）', method: 'after',
     steps: [
       ['日本国籍は、留学でもビザなしで入国できる', S.deAA],
@@ -181,7 +187,8 @@ export const ROUTES = [
     needs: [['要る書類は Campus France 日本の案内（交換留学は個人留学と別の手続き）', S.frCampus],
       ['交換留学生は Campus France の面接が免除。手続き料金は15,600円で、オンラインフォームの入力後に銀行振込（返金なし）', S.frExchange],
       ['「Études en France」の登録は公式サイトから', S.frEEF]],
-    video: { src: '/videos/fr-campus.mp4', title: '解説動画：Études en France の登録（約1分40秒）' },
+    video: [{ src: '/videos/fr-campus.mp4', title: '解説動画：Études en France の登録（約1分40秒）' },
+      { src: '/videos/fr-visas.mp4', title: '解説動画：France-Visas での申請と大使館への提出（約2分20秒）' }],
     docs: ['sheet'],
   }),
   R('hu', 'study', {
@@ -210,18 +217,21 @@ export const ROUTES = [
     needs: [], docs: ['sheet'],
   }),
   R('se', 'study', {
+    video: { src: '/videos/se-study.mp4', title: '解説動画：移民庁の e サービスで滞在許可を申請（約1分20秒）' },
     visa: '在留許可（高等教育）', method: 'online',
     steps: [['交換留学も「高等教育」の在留許可で、移民庁の e-service からオンライン申請する', S.seMig]],
     needs: [['全期間の生活費の証明（残高証明は許可開始日の4か月以内に発行されたもの）', S.seMig]],
     docs: ['sheet'],
   }),
   R('fi', 'study', {
+    video: { src: '/videos/fi-study.mp4', title: '解説動画：Enter Finland で滞在許可を申請（約1分35秒）' },
     visa: '在留許可（学業）', method: 'online',
     steps: [['フィンランドの学校の受け入れを受けてから、Enter Finland でオンライン申請する', S.fiMigri]],
     needs: [['生活費（学費があれば1年目の学費も）を申請時に口座に持っていること。金額は移民局のページ', S.fiIncome]],
     docs: ['sheet'],
   }),
   R('sg', 'study', {
+    video: { src: '/videos/sg-student.mp4', title: '解説動画：SOLAR で学生パスを申請（約1分25秒）' },
     visa: 'Student\'s Pass', method: 'school',
     steps: [
       ['学校が SOLAR に登録し、本人がオンラインで申請する。承認後に IPA レターをダウンロードする', S.sgIca],
@@ -230,6 +240,7 @@ export const ROUTES = [
     needs: [], docs: ['sheet'],
   }),
   R('cn', 'study', {
+    video: { src: '/videos/cn-x1.mp4', title: '解説動画：X1 ビザのオンライン申請（約2分）' },
     visa: '留学ビザ（180日超は X1、以内は X2）', method: 'online',
     steps: [
       ['2025年6月30日から、東京の中国ビザ申請サービスセンターのサイトでオンライン申請書を作り、書類をアップロードする', S.cnCvasc],
@@ -245,6 +256,7 @@ export const ROUTES = [
     needs: [], docs: ['sheet'],
   }),
   R('tw', 'study', {
+    video: { src: '/videos/tw-form.mp4', title: '解説動画：ビザ申請書の作成と提出（約1分50秒）' },
     visa: '停留ビザ（180日以下）／居留ビザ', method: 'online',
     steps: [['ビザ申請書はウェブで作り、現住所を担当する代表処・弁事処に出す', S.twTeco]],
     needs: [['要る書類は台北駐日経済文化代表処のページ（交換留学・正規留学で違う）', S.twTeco]],
@@ -252,11 +264,13 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('kr', 'study', {
+    video: { src: '/videos/kr-d2.mp4', title: '解説動画：D-2 ビザの訪問予約（約1分45秒）' },
     visa: '留学ビザ（D-2）', method: 'online',
     steps: [['申請先と予約は駐日韓国大使館の領事部の案内による', S.krEmb]],
     needs: [], docs: ['sheet'],
   }),
   R('th', 'study', {
+    video: { src: '/videos/th-ed.mp4', title: '解説動画：e-Visa で ED ビザを申請（約1分20秒）' },
     visa: 'Non-Immigrant ED', method: 'online',
     steps: [['タイの e-Visa サイトでオンライン申請し、手数料はクレジットカードで払う', S.thEd]],
     needs: [['手数料11,000円、パスポート、写真（6か月以内）、住所の証明。20歳未満は親の保証書', S.thEd]],
@@ -272,12 +286,14 @@ export const ROUTES = [
 
   // ---------------------------------------------------------------- working holiday
   R('au', 'wh', {
+    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
     visa: 'Working Holiday（subclass 417）', method: 'online',
     steps: [['ImmiAccount の「New Application」から、自分でオンライン申請できる', S.auWH]],
     needs: [['条件と資金は在日オーストラリア大使館の FAQ と移民局のページ', S.auWH]],
     docs: ['sheet'],
   }),
   R('nz', 'wh', {
+    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
     visa: 'Japan Working Holiday Visa', method: 'online',
     steps: [['移民局のサイトでオンライン申請する。滞在は最長12か月', S.nzWH]],
     needs: [
@@ -289,12 +305,14 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('ca', 'wh', {
+    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
     visa: 'International Experience Canada（Working Holiday）', method: 'online',
     steps: [['IEC のプールに登録し、招待（ITA）を受けてから申請する。年齢は招待を受けた日で判断', S.caIEC]],
     needs: [['国ごとの条件は IEC のページ', S.caIEC]],
     docs: ['sheet'],
   }),
   R('uk', 'wh', {
+    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
     visa: 'Youth Mobility Scheme visa', method: 'online',
     steps: [['gov.uk でオンライン申請する', S.ukYMS]],
     needs: [['£2,530 の貯金', S.ukYMS]],
@@ -302,6 +320,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('ie', 'wh', {
+    video: { src: '/videos/ie-wh.mp4', title: '解説動画：メールでの申請と、入国後の在留登録（約1分30秒）' },
     visa: 'Working Holiday Authorisation', method: 'form',
     steps: [
       ['申請期間に、申請書を大使館のサイトからダウンロードして書き、メールで送る（郵送は不可）', S.ieWH],
