@@ -62,6 +62,7 @@ const S = {
   frWH: 'https://france-visas.gouv.fr/en/web/france-visas/jeunes-voyageurs',
   frWHmofa: 'https://www.mofa.go.jp/mofaj/erp/we/fr/page24_000643.html',
   krWH: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758488',
+  krForm: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758476&page=1',
   twWH: 'https://www.roc-taiwan.org/jp_ja/post/72781.html',
   jpPassport: 'https://www.mofa.go.jp/mofaj/toko/passport/index.html',
   jpPassportForm: 'https://www.pref.aichi.jp/site/passport/kinyurei.html',
@@ -276,7 +277,7 @@ export const ROUTES = [
     video: { src: '/videos/kr-d2.mp4', title: '解説動画：D-2 ビザの訪問予約（約1分45秒）' },
     visa: '留学ビザ（D-2）', method: 'online',
     steps: [['申請先と予約は駐日韓国大使館の領事部の案内による', S.krEmb]],
-    needs: [], docs: ['sheet'],
+    needs: [], docs: ['kr_visa'],
   }),
   R('th', 'study', {
     video: { src: '/videos/th-ed.mp4', title: '解説動画：e-Visa で ED ビザを申請（約1分20秒）' },
@@ -364,7 +365,7 @@ export const ROUTES = [
     visa: 'ワーキングホリデー（H-1）', method: 'paper',
     steps: [['相談・書類審査・申請日の予約は、大使館指定のワーキングホリデー相談窓口を通してだけ受け付ける（個人のオンライン予約や旅行会社の代理は不可）', S.krWH]],
     needs: [['パスポート、犯罪経歴証明書、健康診断書、保険証書、居住予定の証明、観光就業活動計画書、査証発給申請書', S.krWH]],
-    docs: ['sheet'],
+    docs: ['kr_visa'],
   }),
   R('tw', 'wh', {
     visa: 'ワーキングホリデービザ', method: 'paper',
@@ -403,6 +404,8 @@ export const DOCS = {
     official: '決まった様式はない（大使館の案内）', where: '駐日ハンガリー大使館（ビザ申請と一緒に）' },
   hu_consent: { name: '親の渡航同意書（英文）', short: '渡航同意書', kind: 'letter', lang: 'en',
     official: '決まった様式はない（大使館の案内）', where: '駐日ハンガリー大使館（ビザ申請と一緒に）' },
+  kr_visa: { name: '韓国の査証発給申請書', short: '査証発給申請書', kind: 'pdf', lang: 'en', forms: ['kr-visa-application'],
+    official: '査証発給申請書（駐日韓国大使館）', where: '駐日韓国大使館の領事部（予約制）', src: S.krForm },
   sheet: { name: '申請の記入シート', short: '記入シート', kind: 'sheet', lang: 'en',
     official: '各国のオンライン申請・申請書', where: '行き先の国の案内のとおり' },
 };

@@ -33,7 +33,7 @@
     {"page": 1, "anchor": "citizenship:", "put": "after", "value": "JAPANESE"},
     {"page": 1, "anchor": "primary", "put": "box", "when": "education=primary"},
     {"page": 1, "anchor": "secondary", "put": "box", "when": "education=secondary"},
-    {"page": 1, "anchor": "tertiary", "put": "box", "when": "education=tertiary"},
+    {"page": 1, "anchor": "tertiary", "put": "box", "when": "education=tertiary|college|master"},
     {"page": 1, "anchor": "Hungary:", "nth": 0, "put": "below", "value": "{occupation|job}", "size": 8},
     {"page": 1, "anchor": "passport number:", "put": "after", "value": "{pp_number|up}"},
     {"page": 1, "anchor": "year", "nth": 1, "put": "before", "value": "{pp_issue|y}"},

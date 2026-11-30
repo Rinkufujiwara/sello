@@ -1,0 +1,570 @@
+{
+  "id": "kr-visa-application",
+  "title": "査証発給申請書 VISA APPLICATION FORM（出入国管理法施行規則 別紙第17号書式、2022.2.7 改正）— Embassy of the Republic of Korea in Japan",
+  "kind": "overlay",
+  "source_url": "https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758476&page=1",
+  "fetched_at": "2026-11-30",
+  "map": [
+    {
+      "page": 0,
+      "anchor": "Family Name",
+      "put": "below",
+      "value": "{surname_roman|up}",
+      "size": 10
+    },
+    {
+      "page": 0,
+      "anchor": "Given Names",
+      "put": "below",
+      "value": "{given_roman|up}",
+      "size": 10
+    },
+    {
+      "page": 0,
+      "anchor": "1.2",
+      "put": "after",
+      "value": "{surname_kanji} {given_kanji}",
+      "dx": 82,
+      "size": 10
+    },
+    {
+      "page": 0,
+      "anchor": "[Male]",
+      "put": "bracket",
+      "when": "sex=M"
+    },
+    {
+      "page": 0,
+      "anchor": "[Female]",
+      "put": "bracket",
+      "when": "sex=F"
+    },
+    {
+      "page": 0,
+      "anchor": "1.4",
+      "put": "below",
+      "value": "{birth_date|y}/{birth_date|m}/{birth_date|d}",
+      "size": 10,
+      "dy": 0
+    },
+    {
+      "page": 0,
+      "anchor": "1.5",
+      "put": "below",
+      "value": "JAPANESE",
+      "size": 10,
+      "dy": 0
+    },
+    {
+      "page": 0,
+      "anchor": "1.6",
+      "put": "below",
+      "value": "JAPAN",
+      "size": 10,
+      "dy": -1
+    },
+    {
+      "page": 0,
+      "anchor": "depart Korea? [No]",
+      "put": "bracket",
+      "when": "!surname_birth"
+    },
+    {
+      "page": 0,
+      "anchor": "one country ? [No]",
+      "put": "bracket",
+      "when": "multi_nat=no"
+    },
+    {
+      "page": 0,
+      "anchor": "one country ? No [Yes]",
+      "put": "bracket",
+      "when": "multi_nat=yes"
+    },
+    {
+      "page": 0,
+      "anchor": "over 90 [days]",
+      "put": "bracket"
+    },
+    {
+      "page": 0,
+      "anchor": "Status of Stay",
+      "put": "below",
+      "value": "D-2",
+      "when": "c_purpose=study",
+      "size": 11,
+      "dy": 3
+    },
+    {
+      "page": 0,
+      "anchor": "Status of Stay",
+      "put": "below",
+      "value": "H-1",
+      "when": "c_purpose=wh",
+      "size": 11,
+      "dy": 3
+    },
+    {
+      "page": 1,
+      "anchor": "[Regular]",
+      "put": "bracket"
+    },
+    {
+      "page": 1,
+      "anchor": "3.2",
+      "put": "below",
+      "value": "{pp_number|up}",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 1,
+      "anchor": "3.3",
+      "put": "below",
+      "value": "JAPAN",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 1,
+      "anchor": "3.4",
+      "put": "below",
+      "value": "{pp_place|up}",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 1,
+      "anchor": "3.5",
+      "put": "below",
+      "value": "{pp_issue|y}/{pp_issue|m}/{pp_issue|d}",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 1,
+      "anchor": "3.6",
+      "put": "below",
+      "value": "{pp_expiry|y}/{pp_expiry|m}/{pp_expiry|d}",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 1,
+      "anchor": "valid passports [No]",
+      "put": "bracket"
+    },
+    {
+      "page": 1,
+      "anchor": "4.1",
+      "put": "below",
+      "value": "{address_jp_roman|up}",
+      "size": 9,
+      "dy": -3,
+      "max": 470
+    },
+    {
+      "page": 1,
+      "anchor": "4.3",
+      "put": "below",
+      "value": "{phone|trim}",
+      "size": 9,
+      "dy": -4
+    },
+    {
+      "page": 1,
+      "anchor": "4.4",
+      "put": "below",
+      "value": "{email|trim}",
+      "size": 9,
+      "dy": -4
+    },
+    {
+      "page": 1,
+      "anchor": "Full Name in English",
+      "put": "after",
+      "value": "{emg_name_roman|up}",
+      "dx": 30,
+      "size": 9,
+      "max": 100
+    },
+    {
+      "page": 1,
+      "anchor": "Country of Residence",
+      "put": "after",
+      "value": "JAPAN",
+      "dx": 30,
+      "size": 9
+    },
+    {
+      "page": 1,
+      "anchor": "Telephone No.",
+      "nth": 1,
+      "put": "after",
+      "value": "{emg_phone|trim}",
+      "dx": 32,
+      "size": 9,
+      "max": 100
+    },
+    {
+      "page": 1,
+      "anchor": "Relationship to the applicant",
+      "put": "after",
+      "value": "{emg_rel_en|up}",
+      "dx": 26,
+      "size": 9,
+      "max": 75
+    },
+    {
+      "page": 1,
+      "anchor": "[Married]",
+      "put": "bracket",
+      "when": "marital=C"
+    },
+    {
+      "page": 1,
+      "anchor": "[Divorced]",
+      "put": "bracket",
+      "when": "marital=D"
+    },
+    {
+      "page": 1,
+      "anchor": "[Single]",
+      "put": "bracket",
+      "when": "marital=S"
+    },
+    {
+      "page": 1,
+      "anchor": "have children? [No]",
+      "put": "bracket",
+      "when": "children=no"
+    },
+    {
+      "page": 1,
+      "anchor": "have children? No [Yes]",
+      "put": "bracket",
+      "when": "children=yes"
+    },
+    {
+      "page": 1,
+      "anchor": "[Master's]",
+      "put": "bracket",
+      "when": "education=master"
+    },
+    {
+      "page": 1,
+      "anchor": "[Bachelor's]",
+      "put": "bracket",
+      "when": "education=tertiary"
+    },
+    {
+      "page": 1,
+      "anchor": "High School [Diploma]",
+      "put": "bracket",
+      "when": "education=secondary"
+    },
+    {
+      "page": 1,
+      "anchor": "Diploma [Other]",
+      "put": "bracket",
+      "when": "education=college|primary"
+    },
+    {
+      "page": 1,
+      "anchor": "Diploma Other",
+      "put": "below",
+      "value": "COLLEGE / VOCATIONAL SCHOOL",
+      "when": "education=college",
+      "size": 9,
+      "dx": -270,
+      "dy": 13
+    },
+    {
+      "page": 1,
+      "anchor": "Diploma Other",
+      "put": "below",
+      "value": "JUNIOR HIGH SCHOOL",
+      "when": "education=primary",
+      "size": 9,
+      "dx": -270,
+      "dy": 13
+    },
+    {
+      "page": 1,
+      "anchor": "6.2",
+      "put": "below",
+      "value": "{prev_school|up}",
+      "size": 9,
+      "dy": -4,
+      "max": 215
+    },
+    {
+      "page": 1,
+      "anchor": "6.3",
+      "put": "below",
+      "value": "{prev_school_address|up}",
+      "size": 9,
+      "dy": -4,
+      "max": 255
+    },
+    {
+      "page": 2,
+      "anchor": "[Student]",
+      "put": "bracket",
+      "when": "occupation=student"
+    },
+    {
+      "page": 2,
+      "anchor": "[Employed]",
+      "put": "bracket",
+      "when": "occupation=employee"
+    },
+    {
+      "page": 2,
+      "anchor": "[Unemployed]",
+      "put": "bracket",
+      "when": "occupation=other"
+    },
+    {
+      "page": 2,
+      "anchor": "[a)] Name of Company/Institute/School",
+      "put": "below",
+      "value": "{school_jp|up}",
+      "size": 9,
+      "dy": -3,
+      "max": 310
+    },
+    {
+      "page": 2,
+      "anchor": "[b)] Position/Course",
+      "put": "below",
+      "value": "{occupation|job}",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 2,
+      "anchor": "[c)] Address of Company/Institute/School",
+      "put": "below",
+      "value": "{school_jp_address|up}",
+      "size": 9,
+      "dy": -3,
+      "max": 310
+    },
+    {
+      "page": 2,
+      "anchor": "[d)] Telephone No.",
+      "put": "below",
+      "value": "{school_jp_phone|trim}",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 2,
+      "anchor": "[Study/Training]",
+      "put": "bracket",
+      "when": "c_purpose=study"
+    },
+    {
+      "page": 2,
+      "anchor": "Diplomatic/Official [Other]",
+      "put": "bracket",
+      "when": "c_purpose=wh"
+    },
+    {
+      "page": 2,
+      "anchor": "8.2",
+      "put": "below",
+      "value": "{c_stay_months} MONTHS",
+      "size": 10,
+      "dy": 8
+    },
+    {
+      "page": 2,
+      "anchor": "8.3",
+      "put": "below",
+      "value": "{entry_date|y}/{entry_date|m}/{entry_date|d}",
+      "size": 10,
+      "dy": 3
+    },
+    {
+      "page": 2,
+      "anchor": "8.4",
+      "put": "below",
+      "value": "{kr_address|up}",
+      "size": 8,
+      "dy": 0,
+      "max": 310
+    },
+    {
+      "page": 2,
+      "anchor": "8.5",
+      "put": "below",
+      "value": "{kr_phone|trim}",
+      "size": 9,
+      "dy": 9
+    },
+    {
+      "page": 2,
+      "anchor": "the last 5 years 5 [No]",
+      "nth": 0,
+      "put": "bracket",
+      "when": "kr_visited=no"
+    },
+    {
+      "page": 2,
+      "anchor": "the last 5 years 5 No [Yes]",
+      "nth": 0,
+      "put": "bracket",
+      "when": "kr_visited=yes"
+    },
+    {
+      "page": 2,
+      "anchor": "the last 5 years 5 [No]",
+      "nth": 1,
+      "put": "bracket",
+      "when": "abroad_5y=no"
+    },
+    {
+      "page": 2,
+      "anchor": "the last 5 years 5 No [Yes]",
+      "nth": 1,
+      "put": "bracket",
+      "when": "abroad_5y=yes"
+    },
+    {
+      "page": 3,
+      "anchor": "staying in Korea? [No]",
+      "put": "bracket",
+      "when": "kr_family=no"
+    },
+    {
+      "page": 3,
+      "anchor": "staying in Korea? No [Yes]",
+      "put": "bracket",
+      "when": "kr_family=yes"
+    },
+    {
+      "page": 3,
+      "anchor": "with any family member(s) [No]",
+      "put": "bracket",
+      "when": "kr_with_family=no"
+    },
+    {
+      "page": 3,
+      "anchor": "with any family member(s) No [Yes]",
+      "put": "bracket",
+      "when": "kr_with_family=yes"
+    },
+    {
+      "page": 3,
+      "anchor": "for the visa? [No]",
+      "put": "bracket",
+      "when": "kr_invite=no"
+    },
+    {
+      "page": 3,
+      "anchor": "for the visa? No [Yes]",
+      "put": "bracket",
+      "when": "kr_invite=school"
+    },
+    {
+      "page": 3,
+      "anchor": "[a)] Name of inviting",
+      "put": "below",
+      "value": "{school_abroad|up}",
+      "when": "kr_invite=school",
+      "size": 9,
+      "dy": 14,
+      "max": 470
+    },
+    {
+      "page": 3,
+      "anchor": "[d)] Address",
+      "put": "below",
+      "value": "{school_abroad_address|up}",
+      "when": "kr_invite=school",
+      "size": 9,
+      "dy": -3,
+      "max": 320
+    },
+    {
+      "page": 3,
+      "anchor": "10.1",
+      "put": "below",
+      "value": "{kr_cost_usd} USD",
+      "size": 9,
+      "dy": -3
+    },
+    {
+      "page": 3,
+      "anchor": "[a)] Name of Person/Organization",
+      "put": "below",
+      "value": "{surname_roman|up} {given_roman|up}",
+      "when": "kr_payer=self",
+      "size": 9,
+      "dy": 2,
+      "max": 310
+    },
+    {
+      "page": 3,
+      "anchor": "[a)] Name of Person/Organization",
+      "put": "below",
+      "value": "{family_name|up}",
+      "when": "kr_payer=family",
+      "size": 9,
+      "dy": 2,
+      "max": 310
+    },
+    {
+      "page": 3,
+      "anchor": "[b)] Relationship",
+      "put": "below",
+      "value": "{family_rel|up}",
+      "when": "kr_payer=family",
+      "size": 9,
+      "dy": 8
+    },
+    {
+      "page": 3,
+      "anchor": "[b)] Relationship",
+      "put": "below",
+      "value": "SELF",
+      "when": "kr_payer=self",
+      "size": 9,
+      "dy": 8
+    },
+    {
+      "page": 3,
+      "anchor": "Type of Support",
+      "put": "after",
+      "value": "TUITION AND LIVING EXPENSES",
+      "dx": 36,
+      "size": 8.5,
+      "when": "kr_payer"
+    },
+    {
+      "page": 3,
+      "anchor": "[d)] Contact No.",
+      "put": "below",
+      "value": "{phone|trim}",
+      "when": "kr_payer=self",
+      "size": 9,
+      "dy": 6
+    },
+    {
+      "page": 3,
+      "anchor": "[d)] Contact No.",
+      "put": "below",
+      "value": "{guarantor_phone|trim}",
+      "when": "kr_payer=family",
+      "size": 9,
+      "dy": 6
+    },
+    {
+      "page": 3,
+      "anchor": "completing this form? [No]",
+      "put": "bracket"
+    }
+  ]
+}

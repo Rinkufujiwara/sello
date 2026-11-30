@@ -275,7 +275,7 @@
   },
   {
    "page": 1,
-   "when": "education=tertiary",
+   "when": "education=tertiary|college|master",
    "x": 325.0,
    "y": 559.8,
    "size": 10,

@@ -34,7 +34,7 @@ test('each blueprint was built from its current spec', () => {
     assert.equal(bp.map.length, spec.map.length, `${id}: run tools/blueprint.py again`);
     spec.map.forEach((e, i) => {
       assert.deepEqual(bp.map[i].when, e.when, `${id} #${i}`);
-      if (e.put !== 'box') assert.deepEqual(bp.map[i].value, e.value, `${id} #${i}`);
+      if (e.put !== 'box' && e.put !== 'bracket') assert.deepEqual(bp.map[i].value, e.value, `${id} #${i}`);
     });
   }
 });
@@ -76,6 +76,12 @@ const SAMPLE_HU = {
   insurance: 'yes', transport: 'air', have_ticket: 'yes', hu_funds: '4800', entry_point: 'Budapest Airport', entry_date: '2027-02-01', course_end: '2027-07-31',
   decl_crime: 'no', decl_expelled: 'no', decl_disease: 'no', school_abroad: 'Corvinus University of Budapest', host_level: 'ug', means_self: 'no', means_family: 'yes',
   family_name: 'Fujiwara Taro', family_rel: 'Father', scholarship: 'no',
+  // Korea
+  c_purpose: 'study', c_stay_months: 12, surname_kanji: '藤原', given_kanji: '花子', multi_nat: 'no', pp_place: 'Tokyo', address_jp_roman: '2-1-1 Komaba, Meguro-ku, Tokyo',
+  phone: '090-1234-5678', email: 'hanako@example.com', emg_name_roman: 'Fujiwara Taro', emg_phone: '03-1234-5678', emg_rel_en: 'Father', children: 'no',
+  prev_school: 'Kokusai High School', prev_school_address: 'Meguro-ku, Tokyo', school_jp: 'Waseda University', school_jp_address: '1-6-1 Nishiwaseda, Shinjuku-ku, Tokyo',
+  kr_address: '50 Yonsei-ro, Seoul', kr_visited: 'no', abroad_5y: 'yes', kr_family: 'no', kr_with_family: 'no', kr_invite: 'school', school_abroad_address: '50 Yonsei-ro, Seoul',
+  kr_cost_usd: '15000', kr_payer: 'family', guarantor_phone: '090-8765-4321',
 };
 
 for (const id of Object.keys(BP)) {

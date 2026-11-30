@@ -7,7 +7,7 @@
 //
 // The same rule as catalog.js: every line carries an official source, and test/sello.test.js checks the domains.
 // Spain (study) first. Checked in November 2026.
-import { SOURCES as S, ROUTE } from './catalog.js';
+import { SOURCES as S, ROUTE, DOCS } from './catalog.js';
 
 export const SRC = {
   ...S,
@@ -218,7 +218,10 @@ export function goalsFor(a) {
     id: r.id, name: r.visa, short: { form: '申請書を書いて出す', paper: '書類を窓口・郵送で出す', online: 'オンラインで申請', school: '学校を通して手続き', after: '入国してから現地で申請' }[r.method] || '',
     phase: PHASE[r.method] || '出発の前', where: r.steps, generic: true, video: r.video || null,
     items: [
-      { id: `${r.id}_sheet`, name: '申請の記入シート', doc: 'sheet', need: [['申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）', r.steps[0][1]]], get: [] },
+      ...r.docs.map(d => (d === 'sheet'
+        ? { id: `${r.id}_sheet`, name: '申請の記入シート', doc: 'sheet', need: [['申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）', r.steps[0][1]]], get: [] }
+        : { id: `${r.id}_${d}`, name: DOCS[d].name, doc: d, need: [[`公式の様式：${DOCS[d].official}`, r.steps[0][1]]],
+          get: [['Sello で答えると、公式の様式に書き込んだ PDF ができる。印刷して日付と署名を手書きする', r.steps[0][1]]] })),
       ...r.needs.filter(([t]) => !POINTER.test(t)).map(([t, u], k) => ({ id: `${r.id}_n${k}`, name: shortName(t), need: [[t, u]], get: [] })),
     ],
     notes: r.needs.filter(([t]) => POINTER.test(t)),
