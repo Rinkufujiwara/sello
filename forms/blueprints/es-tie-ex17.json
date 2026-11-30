@@ -206,7 +206,7 @@
   },
   {
    "page": 0,
-   "value": "{addr_abroad|up}",
+   "value": "{addr_abroad|es_addr}",
    "max": 350,
    "x": 121.7,
    "y": 531.9,

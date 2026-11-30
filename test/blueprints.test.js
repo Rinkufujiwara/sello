@@ -104,3 +104,8 @@ test('the Spanish visa form gets the answers in its own fields', { skip: !FORMS 
   assert.ok(form.getCheckBox('8 Female').isChecked() && !form.getCheckBox('8 Male').isChecked());
   assert.ok(form.getCheckBox('20 Studies').isChecked());
 });
+
+test('a Spanish floor typed as 3o is written 3º; a door letter stays', () => {
+  assert.equal(render('{addr_abroad|es_addr}', { addr_abroad: 'Calle Cruz Conde 12, 3o B' }), 'CALLE CRUZ CONDE 12, 3º B');
+  assert.equal(render('{addr_abroad|es_addr}', { addr_abroad: 'Calle Mayor 4, 2A' }), 'CALLE MAYOR 4, 2A');
+});

@@ -21,7 +21,7 @@
     {"field": "Telephone numbers", "value": "{phone|trim}"},
     {"field": "19 Current Profession", "value": "{occupation|es_job}"},
     {"field": "21 Date of intended entry into Spain", "value": "{entry_date|dmy}"},
-    {"field": "23 Postal address of applicant in Spain", "value": ["{addr_abroad|up}", "{es_zip|up}", "{es_city|up}", "{es_province|up}"], "sep": ", "},
+    {"field": "23 Postal address of applicant in Spain", "value": ["{addr_abroad|es_addr}", "{es_zip|up}", "{es_city|up}", "{es_province|up}"], "sep": ", "},
     {"field": "Name of educational establishment or research centre", "value": "{school_abroad|up}"},
     {"field": "Postal address of educational establishment or research centre Telephone number of educational establishment or research centre", "value": "{school_abroad_address|up}"},
     {"field": "Intended starting date for study or research", "value": "{course_start|dmy}"},

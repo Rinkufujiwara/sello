@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=24';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=24';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=24';
-import { check } from './lib/checks.js?v=24';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=24';
-import { SAMPLE } from './sample.js?v=24';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=24';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=24';
-import { citaMail, DAYS } from './lib/mail.js?v=24';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=24';
+import { renderSurface } from './lib/a2ui.js?v=25';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=25';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=25';
+import { check } from './lib/checks.js?v=25';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=25';
+import { SAMPLE } from './sample.js?v=25';
+import { suggestAddress, suggestName } from './lib/romaji.js?v=25';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=25';
+import { citaMail, DAYS } from './lib/mail.js?v=25';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=25';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);

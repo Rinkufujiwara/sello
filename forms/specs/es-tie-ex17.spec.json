@@ -26,7 +26,7 @@
     {"page": 0, "anchor": "civil(3) S C V D [Sp]", "put": "after", "value": "X", "when": "marital=Sp", "dx": 2.7, "size": 10},
     {"page": 0, "anchor": "Nombre del padre", "put": "after", "value": "{father_name|up}", "max": 180},
     {"page": 0, "anchor": "Nombre de la madre", "put": "after", "value": "{mother_name|up}", "max": 180},
-    {"page": 0, "anchor": "Domicilio en España", "put": "after", "value": "{addr_abroad|up}", "max": 350},
+    {"page": 0, "anchor": "Domicilio en España", "put": "after", "value": "{addr_abroad|es_addr}", "max": 350},
     {"page": 0, "anchor": "Localidad", "put": "after", "value": "{es_city|up}", "max": 230},
     {"page": 0, "anchor": "C.P.", "put": "after", "value": "{es_zip}"},
     {"page": 0, "anchor": "Provincia", "put": "after", "value": "{es_province|up}", "max": 100},

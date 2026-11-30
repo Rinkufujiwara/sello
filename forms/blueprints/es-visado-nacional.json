@@ -109,7 +109,7 @@
   {
    "field": "23 Postal address of applicant in Spain",
    "value": [
-    "{addr_abroad|up}",
+    "{addr_abroad|es_addr}",
     "{es_zip|up}",
     "{es_city|up}",
     "{es_province|up}"
