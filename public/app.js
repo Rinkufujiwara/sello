@@ -1,16 +1,16 @@
 // Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=29';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=29';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=29';
-import { check } from './lib/checks.js?v=29';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=29';
-import { SAMPLE } from './sample.js?v=29';
-import { suggestAddress, suggestName } from './lib/romaji.js?v=29';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=29';
-import { citaMail, DAYS } from './lib/mail.js?v=29';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=29';
+import { renderSurface } from './lib/a2ui.js?v=30';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=30';
+import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=30';
+import { check } from './lib/checks.js?v=30';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=30';
+import { SAMPLE } from './sample.js?v=30';
+import { suggestAddress, suggestAddressParts, suggestName } from './lib/romaji.js?v=30';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=30';
+import { citaMail, DAYS } from './lib/mail.js?v=30';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=30';
 
 const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
@@ -51,7 +51,8 @@ async function nextCard(only, follow = false) {
   card.dataset.engine = res.engine || '';
   const first = card.querySelector('input'); if (first && !matchMedia('(pointer: coarse)').matches) first.focus();
 }
-const suggestFor = async (spec, v) => (spec.kind === 'name' ? suggestName(v[spec.from[0]]) : spec.kind === 'address' ? suggestAddress(v.postal_jp, v.address_jp) : '');
+const suggestFor = async (spec, v) => (spec.kind === 'name' ? suggestName(v[spec.from[0]]) : spec.kind === 'address' ? suggestAddress(v.postal_jp, v.address_jp)
+  : spec.kind === 'address_street' || spec.kind === 'address_city' ? ((await suggestAddressParts(v.postal_jp, v.address_jp)) || {})[spec.kind === 'address_city' ? 'city' : 'street'] || '' : '');
 const retryBtn = () => { const b = el('button', '', 'もう一度'); b.type = 'button'; b.onclick = () => nextCard(editing); return b; };
 
 function miss(text) {

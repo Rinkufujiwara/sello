@@ -40,22 +40,27 @@ export function blockAndBuilding(rest) {
 }
 
 export async function suggestAddress(zip, kanji) {
+  const p = await suggestAddressParts(zip, kanji);
+  return p ? [p.street, p.city].filter(Boolean).join(', ') : '';
+}
+// the same, split: street (building, block and town) and city (ward, city, prefecture), for forms with two boxes
+export async function suggestAddressParts(zip, kanji) {
   const z = nfkc(zip).replace(/-/g, '');
-  if (!/^\d{7}$/.test(z)) return '';
+  if (!/^\d{7}$/.test(z)) return null;
   const rows = (await shard(z))[z];
-  if (!rows || !rows.length) return '';
+  if (!rows || !rows.length) return null;
   const addr = nfkc(kanji);
   // the row whose prefecture + city + town the kanji address starts with (the longest town wins)
   const fits = rows.map(r => ({ r, head: r[0] + r[1] + r[2], alt: r[1] + r[2] }))
     .filter(x => addr.startsWith(x.head) || addr.startsWith(x.alt)).sort((a, b) => b.head.length - a.head.length);
   const pick = fits[0] || (rows.length === 1 ? { r: rows[0], head: '' } : null);
-  if (!pick) return '';
+  if (!pick) return null;
   const [pk, ck, tk, pr, cr, tr] = pick.r;
   let rest = '';
   if (addr.startsWith(pk + ck + tk)) rest = addr.slice((pk + ck + tk).length); else if (addr.startsWith(ck + tk)) rest = addr.slice((ck + tk).length);
   const { block, building } = blockAndBuilding(rest);
   const town = [block, tr ? short(tr) : ''].filter(Boolean).join(' ');   // 1-2-3 UMEDA
-  return [building, town, ...cityParts(cr), pref(pr)].filter(Boolean).join(', ');
+  return { street: [building, town].filter(Boolean).join(', '), city: [...cityParts(cr), pref(pr)].filter(Boolean).join(', ') };
 }
 
 export const suggestName = kana => (kana ? romanize(kana) : '');

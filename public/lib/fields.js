@@ -79,13 +79,13 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- Japan: registry, address, contact
   F('honseki_pref', '本籍の都道府県', 'home', 'text', { when: has('jp_passport'), forms: { jp_passport: '本籍（都道府県）' }, hint: '住所ではなく本籍。分からなければ戸籍謄本で確認' }),
-  F('postal_jp', '日本の住所の郵便番号', 'home', 'zip_jp', { when: routeSet, helps: ['es_visa', 'kr_visa', 'ph_visa'], forms: { at_rp: '25 postal code', jp_passport: '現住所（郵便番号）', sheet: 'Postcode (Japan)' } }),
-  F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet', 'kr_visa', 'ph_visa'), forms: { jp_passport: '現住所' }, helps: ['es_visa', 'sheet', 'kr_visa', 'ph_visa'], hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
+  F('postal_jp', '日本の住所の郵便番号', 'home', 'zip_jp', { when: routeSet, helps: ['es_visa', 'kr_visa', 'ph_visa', 'hu_visa'], forms: { at_rp: '25 postal code', jp_passport: '現住所（郵便番号）', sheet: 'Postcode (Japan)' } }),
+  F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet', 'kr_visa', 'ph_visa', 'hu_visa', 'at_rp'), forms: { jp_passport: '現住所' }, helps: ['es_visa', 'sheet', 'kr_visa', 'ph_visa', 'hu_visa', 'at_rp'], hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
   F('address_jp_roman', '日本の住所（ローマ字）', 'home', 'roman', { when: any('es_visa', 'sheet', 'kr_visa', 'ph_visa'), suggest: { kind: 'address', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 HONCHO, NAKA-KU, YOKOHAMA-SHI, KANAGAWA',
     forms: { ph_visa: "Applicant's Address", kr_visa: '4.1 Home Country Address', es_visa: '17 Domicilio postal', sheet: 'Home address' } }),
   F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { ph_visa: 'Home Tel. No.', at_rp: '31 phone number', kr_visa: '4.3 Cell Phone No.', jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone', hu_visa: 'Telephone number' } }),
-  F('home_city', '日本の住所の市区町村（ローマ字）', 'home', 'roman', { when: any('hu_visa', 'at_rp'), hint: '例：OSAKA-SHI', forms: { at_rp: '27 location', hu_visa: 'Locality' } }),
-  F('home_street', '日本の住所の町名と番地（ローマ字）', 'home', 'roman', { when: any('hu_visa', 'at_rp'), hint: '例：1-2-3 UMEDA, KITA-KU', forms: { at_rp: '26 street, house number', hu_visa: 'Name of the public place' } }),
+  F('home_city', '日本の住所の市区町村（ローマ字）', 'home', 'roman', { when: any('hu_visa', 'at_rp'), suggest: { kind: 'address_city', from: ['postal_jp', 'address_jp'] }, hint: '例：OSAKA-SHI', forms: { at_rp: '27 location', hu_visa: 'Locality' } }),
+  F('home_street', '日本の住所の町名と番地（ローマ字）', 'home', 'roman', { when: any('hu_visa', 'at_rp'), suggest: { kind: 'address_street', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 UMEDA, KITA-KU', forms: { at_rp: '26 street, house number', hu_visa: 'Name of the public place' } }),
   F('multi_nat', 'ほかの国の国籍もありますか', 'birth', 'choice', { when: kr, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に国名を書き足します', forms: { kr_visa: '1.9 more than one country' } }),
   F('children', '子どもはいますか', 'birth', 'choice', { when: any('kr_visa', 'ph_visa'), options: [['no', 'いない'], ['yes', 'いる']], hint: 'いる場合は、申請書のその欄に人数を書き足します', forms: { ph_visa: 'Names and Ages of Children', kr_visa: '5.3 children' } }),
   F('at_insurance', 'オーストリアで有効な医療保険（会社名・保険の名前）', 'money', 'roman', { when: at, hint: 'オーストリアで給付があり、すべての危険を補う保険', forms: { at_rp: '22 health insurance' } }),
