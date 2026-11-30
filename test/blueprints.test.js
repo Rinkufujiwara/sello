@@ -115,3 +115,9 @@ test('a Spanish floor typed as 3o is written 3º; a door letter stays', () => {
   assert.equal(render('{addr_abroad|es_addr}', { addr_abroad: 'Calle Cruz Conde 12, 3o B' }), 'CALLE CRUZ CONDE 12, 3º B');
   assert.equal(render('{addr_abroad|es_addr}', { addr_abroad: 'Calle Mayor 4, 2A' }), 'CALLE MAYOR 4, 2A');
 });
+
+test('dates as 01 APR 2023, and the age from a date of birth', () => {
+  assert.equal(render('{d|dmon}', { d: '2023-04-01' }), '01 APR 2023');
+  const y = new Date().getFullYear() - 20, iso = `${y}-01-01`;
+  assert.equal(render('{d|age}', { d: iso }), '20');
+});

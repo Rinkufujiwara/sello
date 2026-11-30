@@ -31,6 +31,7 @@ const funds = v => !!(v.route && v.route.rules.funds);
 const hu = has('hu_visa');
 const kr = has('kr_visa');
 const at = has('at_rp');
+const ph = has('ph_visa');
 
 const F = (id, label, group, type = 'text', o = {}) => ({ id, label, group, type, forms: {}, when: () => true, options: [], hint: '', context: false, optional: false, ...o });
 
@@ -54,20 +55,20 @@ export const FIELDS = [
   F('surname_kana', '姓（カタカナ）', 'name', 'kana', { when: routeSet, hint: 'ローマ字の確認に使います' }),
   F('given_kana', '名（カタカナ）', 'name', 'kana', { when: routeSet }),
   F('surname_roman', '姓（ローマ字）', 'name', 'roman', { when: routeSet, suggest: { kind: 'name', from: ['surname_kana'] }, hint: 'パスポートを持っているなら、パスポートの表記とまったく同じに',
-    forms: { at_rp: '8 surname(s)', kr_visa: '1.1 Family Name', jp_passport: 'ローマ字（姓）', es_visa: '1 Apellido(s)', es_tie: 'Primer apellido', sheet: 'Surname / Family name', hu_visa: 'surname (as shown in the passport)', hu_guarantee: 'applicant', hu_consent: 'child' } }),
+    forms: { ph_visa: 'Surname', at_rp: '8 surname(s)', kr_visa: '1.1 Family Name', jp_passport: 'ローマ字（姓）', es_visa: '1 Apellido(s)', es_tie: 'Primer apellido', sheet: 'Surname / Family name', hu_visa: 'surname (as shown in the passport)', hu_guarantee: 'applicant', hu_consent: 'child' } }),
   F('given_roman', '名（ローマ字）', 'name', 'roman', { when: routeSet, suggest: { kind: 'name', from: ['given_kana'] },
-    forms: { at_rp: '9 first name', kr_visa: '1.1 Given Names', jp_passport: 'ローマ字（名）', es_visa: '3 Nombre(s)', es_tie: 'Nombre', sheet: 'Given name(s)', hu_visa: 'forename (as shown in the passport)', hu_guarantee: 'applicant', hu_consent: 'child' } }),
+    forms: { ph_visa: 'First Name', at_rp: '9 first name', kr_visa: '1.1 Given Names', jp_passport: 'ローマ字（名）', es_visa: '3 Nombre(s)', es_tie: 'Nombre', sheet: 'Given name(s)', hu_visa: 'forename (as shown in the passport)', hu_guarantee: 'applicant', hu_consent: 'child' } }),
   F('surname_birth', '生まれたときの姓（ローマ字）。変わっていなければ空のまま', 'name', 'roman', { when: any('es_visa', 'hu_visa', 'kr_visa', 'at_rp'), optional: true,
     forms: { at_rp: '10 former surnames', kr_visa: '1.8 other names', es_visa: '2 Apellido(s) de nacimiento', hu_visa: 'surname at birth' } }),
 
   // ---------------------------------------------------------------- birth and status
-  F('birth_date', '生年月日', 'birth', 'date', { when: routeSet, forms: { at_rp: '12 date of birth', kr_visa: '1.4 Date of Birth', jp_passport: '生年月日', es_visa: '4 Fecha de nacimiento', es_tie: 'Fecha de nacimiento', sheet: 'Date of birth', hu_visa: 'date of birth', hu_guarantee: 'date of birth', hu_consent: 'date of birth' } }),
+  F('birth_date', '生年月日', 'birth', 'date', { when: routeSet, forms: { ph_visa: 'Date of Birth', at_rp: '12 date of birth', kr_visa: '1.4 Date of Birth', jp_passport: '生年月日', es_visa: '4 Fecha de nacimiento', es_tie: 'Fecha de nacimiento', sheet: 'Date of birth', hu_visa: 'date of birth', hu_guarantee: 'date of birth', hu_consent: 'date of birth' } }),
   F('sex', '性別（戸籍・パスポートの記載）', 'birth', 'choice', { when: routeSet, options: [['F', '女'], ['M', '男']],
-    forms: { at_rp: '11 sex', kr_visa: '1.3 Sex', jp_passport: '性別', es_visa: '8 Sexo', es_tie: 'Sexo', sheet: 'Sex', hu_visa: 'sex' } }),
-  F('birth_city', '生まれた市区町村（ローマ字）', 'birth', 'roman', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa', 'at_rp'), hint: '例：OSAKA',
-    forms: { at_rp: '14 place of birth', es_visa: '5 Lugar de nacimiento', es_tie: 'Lugar de nacimiento', sheet: 'Place of birth', hu_visa: 'place of birth (locality)' } }),
-  F('marital', '婚姻の状況', 'birth', 'choice', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa', 'kr_visa', 'at_rp'), options: [['S', '独身'], ['C', '既婚'], ['V', '死別'], ['D', '離婚'], ['Sp', '別居']],
-    forms: { at_rp: '15 marital status', kr_visa: '5.1 Marital Status', es_visa: '9 Estado civil', es_tie: 'Estado civil', sheet: 'Marital status', hu_visa: 'marital status' } }),
+    forms: { ph_visa: 'Gender', at_rp: '11 sex', kr_visa: '1.3 Sex', jp_passport: '性別', es_visa: '8 Sexo', es_tie: 'Sexo', sheet: 'Sex', hu_visa: 'sex' } }),
+  F('birth_city', '生まれた市区町村（ローマ字）', 'birth', 'roman', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa', 'at_rp', 'ph_visa'), hint: '例：OSAKA',
+    forms: { ph_visa: 'Place of Birth: City', at_rp: '14 place of birth', es_visa: '5 Lugar de nacimiento', es_tie: 'Lugar de nacimiento', sheet: 'Place of birth', hu_visa: 'place of birth (locality)' } }),
+  F('marital', '婚姻の状況', 'birth', 'choice', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa', 'kr_visa', 'at_rp', 'ph_visa'), options: [['S', '独身'], ['C', '既婚'], ['V', '死別'], ['D', '離婚'], ['Sp', '別居']],
+    forms: { ph_visa: 'Civil Status', at_rp: '15 marital status', kr_visa: '5.1 Marital Status', es_visa: '9 Estado civil', es_tie: 'Estado civil', sheet: 'Marital status', hu_visa: 'marital status' } }),
   F('education', '卒業した学校の段階（最終学歴）', 'birth', 'choice', { when: any('hu_visa', 'kr_visa', 'at_rp'),
     options: [['secondary', '高校'], ['tertiary', '大学（学士）'], ['college', '短大・専門学校'], ['master', '大学院'], ['primary', '中学校']],
     hint: '在学中の学校は数えない', forms: { at_rp: 'B highest completed school education', kr_visa: '6.1 highest degree', hu_visa: 'educational attainment' } }),
@@ -78,20 +79,23 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- Japan: registry, address, contact
   F('honseki_pref', '本籍の都道府県', 'home', 'text', { when: has('jp_passport'), forms: { jp_passport: '本籍（都道府県）' }, hint: '住所ではなく本籍。分からなければ戸籍謄本で確認' }),
-  F('postal_jp', '日本の住所の郵便番号', 'home', 'zip_jp', { when: routeSet, helps: ['es_visa', 'kr_visa'], forms: { at_rp: '25 postal code', jp_passport: '現住所（郵便番号）', sheet: 'Postcode (Japan)' } }),
-  F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet', 'kr_visa'), forms: { jp_passport: '現住所' }, helps: ['es_visa', 'sheet', 'kr_visa'], hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
-  F('address_jp_roman', '日本の住所（ローマ字）', 'home', 'roman', { when: any('es_visa', 'sheet', 'kr_visa'), suggest: { kind: 'address', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 HONCHO, NAKA-KU, YOKOHAMA-SHI, KANAGAWA',
-    forms: { kr_visa: '4.1 Home Country Address', es_visa: '17 Domicilio postal', sheet: 'Home address' } }),
-  F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { at_rp: '31 phone number', kr_visa: '4.3 Cell Phone No.', jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone', hu_visa: 'Telephone number' } }),
+  F('postal_jp', '日本の住所の郵便番号', 'home', 'zip_jp', { when: routeSet, helps: ['es_visa', 'kr_visa', 'ph_visa'], forms: { at_rp: '25 postal code', jp_passport: '現住所（郵便番号）', sheet: 'Postcode (Japan)' } }),
+  F('address_jp', '日本の住所（漢字・住民票どおり）', 'home', 'text', { when: any('jp_passport', 'es_visa', 'sheet', 'kr_visa', 'ph_visa'), forms: { jp_passport: '現住所' }, helps: ['es_visa', 'sheet', 'kr_visa', 'ph_visa'], hint: 'ローマ字の住所は、これと郵便番号から提案します' }),
+  F('address_jp_roman', '日本の住所（ローマ字）', 'home', 'roman', { when: any('es_visa', 'sheet', 'kr_visa', 'ph_visa'), suggest: { kind: 'address', from: ['postal_jp', 'address_jp'] }, hint: '例：1-2-3 HONCHO, NAKA-KU, YOKOHAMA-SHI, KANAGAWA',
+    forms: { ph_visa: "Applicant's Address", kr_visa: '4.1 Home Country Address', es_visa: '17 Domicilio postal', sheet: 'Home address' } }),
+  F('phone', 'あなたの電話番号', 'home', 'tel', { when: routeSet, forms: { ph_visa: 'Home Tel. No.', at_rp: '31 phone number', kr_visa: '4.3 Cell Phone No.', jp_passport: '電話', es_visa: '17 Teléfono', es_tie: 'Teléfono', sheet: 'Phone', hu_visa: 'Telephone number' } }),
   F('home_city', '日本の住所の市区町村（ローマ字）', 'home', 'roman', { when: any('hu_visa', 'at_rp'), hint: '例：OSAKA-SHI', forms: { at_rp: '27 location', hu_visa: 'Locality' } }),
   F('home_street', '日本の住所の町名と番地（ローマ字）', 'home', 'roman', { when: any('hu_visa', 'at_rp'), hint: '例：1-2-3 UMEDA, KITA-KU', forms: { at_rp: '26 street, house number', hu_visa: 'Name of the public place' } }),
   F('multi_nat', 'ほかの国の国籍もありますか', 'birth', 'choice', { when: kr, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に国名を書き足します', forms: { kr_visa: '1.9 more than one country' } }),
-  F('children', '子どもはいますか', 'birth', 'choice', { when: kr, options: [['no', 'いない'], ['yes', 'いる']], hint: 'いる場合は、申請書のその欄に人数を書き足します', forms: { kr_visa: '5.3 children' } }),
+  F('children', '子どもはいますか', 'birth', 'choice', { when: any('kr_visa', 'ph_visa'), options: [['no', 'いない'], ['yes', 'いる']], hint: 'いる場合は、申請書のその欄に人数を書き足します', forms: { ph_visa: 'Names and Ages of Children', kr_visa: '5.3 children' } }),
   F('at_insurance', 'オーストリアで有効な医療保険（会社名・保険の名前）', 'money', 'roman', { when: at, hint: 'オーストリアで給付があり、すべての危険を補う保険', forms: { at_rp: '22 health insurance' } }),
+  F('honseki', '本籍の都道府県（ローマ字）', 'home', 'roman', { when: ph, hint: '例：OSAKA', forms: { ph_visa: "Applicant's Registered Domicile" } }),
+  F('father_full', '父の氏名（ローマ字）', 'parents', 'roman', { when: ph, hint: '例：FUJIWARA TARO', forms: { ph_visa: "Father's Name" } }),
+  F('mother_full', '母の氏名（ローマ字）', 'parents', 'roman', { when: ph, hint: '例：FUJIWARA YOKO', forms: { ph_visa: "Mother's Name" } }),
   F('email', 'メールアドレス', 'home', 'email', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa', 'kr_visa', 'at_rp'), forms: { at_rp: '32 E-mail address', kr_visa: '4.4 E-mail', es_visa: '17 Correo electrónico', es_tie: 'E-mail', sheet: 'E-mail', hu_visa: 'Email address' } }),
   F('occupation', 'いまの職業', 'home', 'choice', { when: routeSet, options: [['student', '学生'], ['employee', '会社員'], ['other', 'その他']],
-    forms: { kr_visa: '7.1 Current personal circumstances', jp_passport: '職業', es_visa: '19 Profesión actual', sheet: 'Occupation', hu_visa: 'occupation before arriving in Hungary' } }),
-  F('school_jp', '日本で通う学校・勤め先（ローマ字）', 'home', 'roman', { when: any('sheet', 'es_visa', 'kr_visa'), hint: '例：NIHON UNIVERSITY', forms: { kr_visa: '7.2 a) Name of Company/Institute/School', sheet: 'Current school / employer' } }),
+    forms: { ph_visa: 'Occupation', kr_visa: '7.1 Current personal circumstances', jp_passport: '職業', es_visa: '19 Profesión actual', sheet: 'Occupation', hu_visa: 'occupation before arriving in Hungary' } }),
+  F('school_jp', '日本で通う学校・勤め先（ローマ字）', 'home', 'roman', { when: any('sheet', 'es_visa', 'kr_visa', 'ph_visa'), hint: '例：NIHON UNIVERSITY', forms: { ph_visa: 'Occupation (school / employer)', kr_visa: '7.2 a) Name of Company/Institute/School', sheet: 'Current school / employer' } }),
 
   // ---------------------------------------------------------------- emergency contact (passport application, back)
   F('emg_name', '緊急連絡先の人の氏名', 'emergency', 'text', { when: has('jp_passport'), forms: { jp_passport: '緊急連絡先 氏名' } }),
@@ -103,13 +107,13 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- the passport you hold
   F('pp_number', 'いまのパスポートの番号', 'passport', 'text', { when: both(routeSet, holds), hint: '例：TR1234567（英字2字＋数字7桁）',
-    forms: { kr_visa: '3.2 Passport No.', jp_passport: '最後の旅券の番号', es_visa: '13 Número del documento de viaje', es_tie: 'Pasaporte', sheet: 'Passport number', hu_visa: 'passport number', hu_guarantee: 'passport no.', hu_consent: 'passport no.' } }),
+    forms: { ph_visa: 'Travel Document No.', kr_visa: '3.2 Passport No.', jp_passport: '最後の旅券の番号', es_visa: '13 Número del documento de viaje', es_tie: 'Pasaporte', sheet: 'Passport number', hu_visa: 'passport number', hu_guarantee: 'passport no.', hu_consent: 'passport no.' } }),
   F('pp_issue', 'そのパスポートの発行年月日', 'passport', 'date', { when: both(routeSet, holds),
-    forms: { kr_visa: '3.5 Date of Issue', jp_passport: '最後の旅券の発行年月日', es_visa: '14 Fecha de expedición', sheet: 'Passport issue date', hu_visa: 'date of issuance' } }),
+    forms: { ph_visa: 'Date of Issue', kr_visa: '3.5 Date of Issue', jp_passport: '最後の旅券の発行年月日', es_visa: '14 Fecha de expedición', sheet: 'Passport issue date', hu_visa: 'date of issuance' } }),
   F('school_jp_address', 'その学校・勤め先の住所（ローマ字）', 'home', 'roman', { when: kr, forms: { kr_visa: '7.2 c) Address' } }),
   F('school_jp_phone', 'その学校・勤め先の電話番号', 'home', 'tel', { when: kr, optional: true, forms: { kr_visa: '7.2 d) Telephone No.' } }),
-  F('pp_place', 'そのパスポートを申請した都道府県（ローマ字）', 'passport', 'roman', { when: both(any('hu_visa', 'kr_visa'), holds), optional: true, hint: '例：TOKYO', forms: { kr_visa: '3.4 Place of Issue', hu_visa: 'place of issuance' } }),
-  F('pp_expiry', 'そのパスポートの有効期間満了日', 'passport', 'date', { when: both(routeSet, holds), forms: { kr_visa: '3.6 Date of Expiry', es_visa: '15 Válido hasta', sheet: 'Passport expiry date', hu_visa: 'date of expiry' } }),
+  F('pp_place', 'そのパスポートを申請した都道府県（ローマ字）', 'passport', 'roman', { when: both(any('hu_visa', 'kr_visa', 'ph_visa'), holds), optional: true, hint: '例：TOKYO', forms: { ph_visa: 'Place of Issue', kr_visa: '3.4 Place of Issue', hu_visa: 'place of issuance' } }),
+  F('pp_expiry', 'そのパスポートの有効期間満了日', 'passport', 'date', { when: both(routeSet, holds), forms: { ph_visa: 'Valid Until', kr_visa: '3.6 Date of Expiry', es_visa: '15 Válido hasta', sheet: 'Passport expiry date', hu_visa: 'date of expiry' } }),
   F('pp_unreceived', '過去にパスポートを申請して、受け取らなかったことはありますか', 'passport', 'choice', { when: has('jp_passport'),
     options: [['no', 'ない'], ['yes', 'ある']], forms: { jp_passport: '申請後に受領しなかったこと' } }),
   F('pp_penalty', '申請書裏面の「刑罰等関係」の質問に、ひとつでも「はい」がありますか', 'passport', 'choice', { when: has('jp_passport'),
@@ -123,9 +127,9 @@ export const FIELDS = [
 
   // ---------------------------------------------------------------- the stay
   F('school_abroad', '受け入れ校の名前', 'school', 'roman', { when: study, hint: '入学許可・受け入れ証明どおりに',
-    forms: { kr_visa: '9.1 a) inviting organization', es_visa: 'Centro de estudios', sheet: 'School / university abroad', hu_visa: 'host education establishment', hu_guarantee: 'studies at', hu_consent: 'studies at' } }),
-  F('school_abroad_address', '受け入れ校の住所（電話も分かれば）', 'school', 'roman', { when: both(study, any('es_visa', 'sheet', 'hu_visa', 'kr_visa')),
-    forms: { kr_visa: '9.1 d) Address', es_visa: 'Dirección del centro de estudios', sheet: 'School address', hu_visa: 'registered address of the establishment' } }),
+    forms: { ph_visa: 'References: Name', kr_visa: '9.1 a) inviting organization', es_visa: 'Centro de estudios', sheet: 'School / university abroad', hu_visa: 'host education establishment', hu_guarantee: 'studies at', hu_consent: 'studies at' } }),
+  F('school_abroad_address', '受け入れ校の住所（電話も分かれば）', 'school', 'roman', { when: both(study, any('es_visa', 'sheet', 'hu_visa', 'kr_visa', 'ph_visa')),
+    forms: { ph_visa: 'References: Address', kr_visa: '9.1 d) Address', es_visa: 'Dirección del centro de estudios', sheet: 'School address', hu_visa: 'registered address of the establishment' } }),
   F('host_level', '受け入れ校で学ぶ課程', 'school', 'choice', { when: hu, options: [['ug', '学部（学士課程）'], ['other', '大学院などほかの課程'], ['further', '継続教育・職業訓練'], ['secondary', '高校']],
     forms: { hu_visa: 'attainment' } }),
   F('prev_school', '最後に卒業した学校の名前（ローマ字）', 'school', 'roman', { when: any('hu_visa', 'kr_visa'), hint: '例：OSAKA PREFECTURAL KITANO HIGH SCHOOL', forms: { kr_visa: '6.2 Name of School', hu_visa: 'previous educational establishment' } }),
@@ -171,6 +175,8 @@ export const FIELDS = [
   F('at_funds_own', 'そのお金は自分だけのもので、だれとも分けませんか', 'money', 'choice', { when: at, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { at_rp: '69 belongs only to me' } }),
   F('at_liability', '保証の責任表明書（Haftungserklärung）を出しますか', 'money', 'choice', { when: at, options: [['no', '出さない'], ['yes', '出す']], hint: '公証された保証人の書類。なければ「出さない」', forms: { at_rp: '72 declaration of liability' } }),
   F('at_rent', '毎月の家賃（ユーロ）', 'money', 'number', { when: at, optional: true, hint: '家賃がなければ空のまま', forms: { at_rp: '74 rental costs' } }),
+  F('ph_port', 'フィリピンに入る空港（英語で）', 'abroad', 'roman', { when: ph, hint: '例：MANILA (NAIA)', forms: { ph_visa: 'Port of Entry' } }),
+  F('ph_address', 'フィリピンで住む所の住所（寮も）', 'abroad', 'roman', { when: ph, forms: { ph_visa: 'Address in the Philippines' } }),
   F('kr_address', '韓国で住む所の住所（寮・ホテルも）', 'abroad', 'roman', { when: kr, hint: '例：YONSEI UNIVERSITY INTERNATIONAL HOUSE, 50 YONSEI-RO, SEODAEMUN-GU, SEOUL', forms: { kr_visa: '8.4 Address in Korea' } }),
   F('kr_phone', 'そこの電話番号', 'abroad', 'tel', { when: kr, optional: true, forms: { kr_visa: '8.5 Contact No. in Korea' } }),
   F('kr_cost_usd', '滞在の費用の見積もり（米ドル）', 'money', 'number', { when: kr, hint: '学費・寮費・生活費の合計を米ドルに直した数字', forms: { kr_visa: '10.1 Estimated travel costs' } }),
@@ -190,6 +196,8 @@ export const FIELDS = [
   F('kr_family', '韓国に住んでいる家族はいますか', 'declare', 'choice', { when: kr, options: [['no', 'いない'], ['yes', 'いる']], hint: 'いる場合は、申請書の表に書き足します（配偶者・子・親・兄弟）', forms: { kr_visa: '8.8 family in Korea' } }),
   F('kr_with_family', '家族と一緒に韓国へ行きますか', 'declare', 'choice', { when: kr, options: [['no', 'いいえ'], ['yes', 'はい']], hint: 'はいの場合は、申請書の表に書き足します', forms: { kr_visa: '8.9 travelling with family' } }),
   F('kr_invite', '招請する人・団体はいますか', 'declare', 'choice', { when: kr, options: [['no', 'いない'], ['school', '受け入れ校']], hint: '受け入れ校なら、学校名と住所を申請書に入れます', forms: { kr_visa: '9.1 inviting' } }),
+  F('ph_visited', 'この2年にフィリピンへ行ったことがありますか', 'declare', 'choice', { when: ph, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に回数・日付・目的を書き足します', forms: { ph_visa: 'visited in the past 24 months' } }),
+  F('ph_refused', 'フィリピンのビザや入国を断られたり、送還されたことがありますか', 'declare', 'choice', { when: ph, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に事情を書き足します', forms: { ph_visa: 'ever refused' } }),
   F('decl_crime', '有罪判決を受けたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に国・時期・内容を書き足します', forms: { hu_visa: 'sentenced for a crime' } }),
   F('decl_expelled', 'ハンガリーから退去させられたことがありますか', 'declare', 'choice', { when: hu, options: [['no', 'ない'], ['yes', 'ある']], forms: { hu_visa: 'expelled from Hungary' } }),
   F('schengen_permit', 'ほかのシェンゲン協定国の滞在許可を持っていますか', 'declare', 'choice', { when: hu, options: [['no', '持っていない'], ['yes', '持っている']], hint: '持っている場合は、申請書のその欄に種類・番号・期限を書き足します', forms: { hu_visa: 'residence permit in another Schengen State' } }),

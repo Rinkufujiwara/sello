@@ -15,6 +15,9 @@ const FILTERS = {
   trim: s => String(s ?? '').trim(),
   es_job: s => ({ student: 'ESTUDIANTE', employee: 'EMPLEADO/A', other: '' })[s] ?? '',
   es_place: s => ({ tokyo: 'TOKIO', osaka: 'OSAKA' })[s] ?? '',
+  // 01 APR 2023 (no day/month order to get wrong), and the age today from a date of birth
+  dmon: s => { const p = dateParts(s); return p ? `${p[2]} ${['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][+p[1] - 1]} ${p[0]}` : ''; },
+  age: s => { const p = dateParts(s); if (!p) return ''; const t = new Date(); let n = t.getFullYear() - +p[0]; if (t.getMonth() + 1 < +p[1] || (t.getMonth() + 1 === +p[1] && t.getDate() < +p[2])) n--; return String(n); },
   // Spanish address in capitals: a floor typed as 3o is the ordinal 3º (the keyboard rarely has º); 2A stays, it may be a door
   es_addr: s => FILTERS.up(s).replace(/(\d)[OºoÓ](?=[\s,.]|$)/g, '$1º'),
   // NIE, e.g. Y1234567X: the form has three boxes (letter, seven digits, check letter)

@@ -47,6 +47,7 @@ const S = {
   cnCvasc: 'https://pdf.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503640.html',
   cnBj: 'https://english.beijing.gov.cn/studyinginbeijing/visaapplications/202306/t20230614_3134241.html',
   hkImmd: 'https://www.immd.gov.hk/eng/services/visas/study.html',
+  hkForm: 'https://www.immd.gov.hk/eng/forms/forms/id995a.html',
   twTeco: 'https://www.roc-taiwan.org/jp_ja/post/25157.html',
   krEmb: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758587',
   thEd: 'https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf',
@@ -262,8 +263,10 @@ export const ROUTES = [
   }),
   R('hk', 'study', {
     visa: '学生ビザ／エントリーパーミット', method: 'school',
-    steps: [['香港での留学には学生ビザ（エントリーパーミット）が必要。手続きは入学先を通して入境事務処に申請する', S.hkImmd]],
-    needs: [], docs: ['sheet'],
+    steps: [['香港での留学には学生ビザ（エントリーパーミット）が必要。手続きは入学先を通して入境事務処に申請する', S.hkImmd],
+      ['申請書は ID 995A（本人が書く）と ID 995B（保証人が書く）。オンラインでも出せる', S.hkImmd]],
+    needs: [['ID 995A は入境事務処の記入欄つき PDF。記入シートを見ながら、PDF に直接入力できる（Sello からの書き込みは様式の保護のため対応外）', S.hkForm]],
+    docs: ['sheet'],
   }),
   R('tw', 'study', {
     video: { src: '/videos/tw-form.mp4', title: '解説動画：ビザ申請書の作成と提出（約1分50秒）' },
@@ -291,7 +294,7 @@ export const ROUTES = [
     steps: [['フィリピンの学校に入学を申し込み、学校が高等教育委員会（CHED）に送り、外務省を経て大使館がビザを出す', S.phEmb]],
     needs: [['FA Form No. 2、Undertaking for Visa、学校の入学許可（NOA）の原本とコピー', S.phEmb]],
     rules: { ageMin: 18 },
-    docs: ['sheet'],
+    docs: ['ph_visa'],
   }),
 
   // ---------------------------------------------------------------- working holiday
@@ -408,6 +411,8 @@ export const DOCS = {
     official: '査証発給申請書（駐日韓国大使館）', where: '駐日韓国大使館の領事部（予約制）', src: S.krForm },
   at_rp: { name: 'オーストリアの滞在許可の申請書', short: '滞在許可の申請書', kind: 'pdf', lang: 'en', forms: ['at-residence-permit'],
     official: '滞在許可の申請書（内務省 BMI の様式 B、英語版）', where: '在日オーストリア大使館（入国前）', src: S.atOead },
+  ph_visa: { name: 'フィリピンの査証申請書（FA Form No. 2）', short: 'FA Form No. 2', kind: 'pdf', lang: 'en', forms: ['ph-visa-application'],
+    official: '非移民査証申請書 FA Form No. 2（在京フィリピン大使館）', where: '在京フィリピン大使館（学校・CHED を通した手続きのあと）', src: S.phEmb },
   sheet: { name: '申請の記入シート', short: '記入シート', kind: 'sheet', lang: 'en',
     official: '各国のオンライン申請・申請書', where: '行き先の国の案内のとおり' },
 };
