@@ -32,6 +32,15 @@ export const SRC = {
   huBook: 'https://konzinfobooking.mfa.gov.hu/home',
   huEu: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en',
   huMofa: 'https://www.anzen.mofa.go.jp/info/pcsafetymeasure_168.html',
+  rrnet: 'https://www.ezairyu.mofa.go.jp/RRnet/index.html',
+  tabireg: 'https://www.ezairyu.mofa.go.jp/tabireg/index.html',
+  anzen: 'https://www.anzen.mofa.go.jp/',
+  zaigai: 'https://www.mofa.go.jp/mofaj/toko/senkyo/flow.html',
+  mynaAbroad: 'https://www.digital.go.jp/en/news/e376e049-4756-46b6-807f-ec02fd62a0a3',
+  nenkinAbroad: 'https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-02.html',
+  nenkinStudent: 'https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html',
+  fuyouAbroad: 'https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/kyojuyoken.html',
+  nuGuide: 'https://www.nihon-u.ac.jp/assets/202604148236591.pdf',
 };
 
 // ---------------------------------------------------------------- shared steps
@@ -188,6 +197,34 @@ const HU_STUDY = {
   ],
 };
 
+
+// Japan's side, for every country: what to file or decide in Japan before leaving (MOFA, the city office, pensions).
+const months = a => Number(a.c_stay_months) || 0;
+const JP_LEAVE = {
+  id: 'jp_leave', name: '日本での届けと手続き', short: '在留届・住民票・年金・保険。出発の前に', phase: '出発の前', japan: true,
+  where: [['届けは外務省（オンライン）と、住んでいる市区町村の窓口', SRC.zaigai]],
+  notes: [['大学の留学の手続き（募集要項・誓約書・保険の加入）は、大学の案内に従う', SRC.nuGuide],
+    ['行き先の危険レベルと安全情報は、外務省の海外安全ホームページで確かめる', SRC.anzen]],
+  items: [
+    { id: 'jp_zairyu', name: '在留届', when: a => months(a) >= 3,
+      need: [['海外に3か月以上住む日本人は、在留届を出すことになっている（旅券法16条）。事件や災害のときの安否確認に使われる', SRC.rrnet]],
+      get: [['オンライン（ORRネット）で出す。現地に着く90日前から出せて、現地の住所が決まっていなくてもよい', SRC.rrnet]] },
+    { id: 'jp_tabireg', name: 'たびレジ', when: a => months(a) < 3,
+      need: [['登録すると、旅先の大使館・総領事館から安全情報や緊急時の連絡が届く。家族のメールも登録できる', SRC.tabireg]], get: [] },
+    { id: 'jp_tenshutsu', name: '海外への転出届（住民票）', when: a => months(a) >= 3,
+      need: [['海外に住むときは、住んでいる市区町村に転出届を出すかを決める。目安は市区町村によって違うので窓口で確認する', SRC.zaigai]],
+      get: [['転出届を出すなら、同じときに在外選挙の登録（出国時申請）ができる。18歳以上で、その住所に3か月以上住んでいる人', SRC.zaigai],
+        ['マイナンバーカードは、2024年5月27日から海外に転出しても使い続けられる。手続きは転出届のときに窓口で確認する', SRC.mynaAbroad]] },
+    { id: 'jp_nenkin', name: '国民年金', when: a => months(a) >= 3,
+      need: [['海外に住む間は加入の義務がなくなるが、日本国籍なら任意加入できる。これから転出するなら市区町村の窓口で申し出る', SRC.nenkinAbroad],
+        ['任意加入すると、学生納付特例や免除は申請できない', SRC.nenkinAbroad]],
+      get: [['転出しないで学生納付特例を使うときは、申請期間に海外への転出・転入があれば、申請書の備考欄に国名と日付を書く', SRC.nenkinStudent]] },
+    { id: 'jp_fuyou', name: '健康保険の扶養', when: a => months(a) >= 3,
+      need: [['親の健康保険の扶養に入っている学生は、留学中も「海外特例」で扶養に残れる。親の勤め先を通して届け出る', SRC.fuyouAbroad]],
+      get: [['届けには、ビザ・学生証・在学証明書・入学証明書などの写しを付ける', SRC.fuyouAbroad]] },
+  ],
+};
+
 export const PLANS = { 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
 export const planFor = a => PLANS[`${a.c_country}-study`] || null;
 
@@ -225,6 +262,9 @@ export function goalsFor(a) {
     ],
     notes: r.needs.filter(([t]) => POINTER.test(t)),
   }];
+  const leave = { ...JP_LEAVE, items: JP_LEAVE.items.filter(i => !i.when || i.when(a)) };
+  const at = goals.findIndex(g => !/出発の前|いま/.test(g.phase || ''));
+  goals.splice(at < 0 ? goals.length : at, 0, leave);
   if (!goals.some(g => g.id === 'jp_passport')) {
     goals.unshift({ id: 'jp_passport', name: 'パスポート', held: true, phase: 'いま', short: 'いまのパスポートを使う。有効期限が足りるか確認',
       where: [], items: [], notes: [['足りなければ「計画」でパスポートの申請も準備する', S.jpPassport]] });
@@ -234,6 +274,6 @@ export function goalsFor(a) {
 export const allSources = () => {
   const out = [];
   const walk = x => { if (Array.isArray(x)) { if (x.length === 2 && typeof x[0] === 'string' && typeof x[1] === 'string' && /^https?:/.test(x[1])) out.push(x); else x.forEach(walk); } else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
-  walk(PLANS); walk(PROCESSES);
+  walk(PLANS); walk(PROCESSES); walk(JP_LEAVE);
   return out;
 };

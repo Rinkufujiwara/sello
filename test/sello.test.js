@@ -130,7 +130,7 @@ test('every line of the Spain overview links to an official page', async () => {
   const all = allSources();
   assert.ok(all.length > 40);
   for (const [t, u] of all) assert.ok(official(u), `"${t}" → ${u}`);
-  assert.deepEqual(goalsFor(SAMPLE).map(x => x.id), ['jp_passport', 'es_visa', 'es_tie']);
+  assert.deepEqual(goalsFor(SAMPLE).map(x => x.id), ['jp_passport', 'es_visa', 'jp_leave', 'es_tie']);
   assert.ok(goalsFor(SAMPLE)[0].held);
   assert.equal(goalsFor({ ...SAMPLE, c_need_passport: 'yes' })[0].id, 'jp_passport');
   assert.ok(!goalsFor({ ...SAMPLE, c_need_passport: 'yes' })[0].held);
