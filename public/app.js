@@ -1,19 +1,19 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or gone with the tab). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=34';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=34';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=34';
-import { check } from './lib/checks.js?v=34';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=34';
-import { SAMPLE } from './sample.js?v=34';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=34';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=34';
-import { citaMail, DAYS } from './lib/mail.js?v=34';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=34';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=34';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=34';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=34';
+import { renderSurface } from './lib/a2ui.js?v=35';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=35';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=35';
+import { check } from './lib/checks.js?v=35';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=35';
+import { SAMPLE } from './sample.js?v=35';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=35';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=35';
+import { citaMail, DAYS } from './lib/mail.js?v=35';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=35';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=35';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=35';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=35';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -234,7 +234,7 @@ const videoBoxes = v => [].concat(v || []).map(x => {
   d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); return d;
 });
 // The intro video still shows working holidays (removed 2026-12-09); it stays hidden until it is made again.
-const INTRO = null;
+const INTRO = { src: '/videos/sello-intro.mp4', title: '解説動画：Sello の使い方（約1分7秒）' };
 
 function renderHome() {
   const box = $('home'); box.replaceChildren();

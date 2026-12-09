@@ -158,6 +158,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('ie', 'study', {
+    video: { src: '/videos/ie-study.mp4', title: '解説動画：入国と在留許可（IRP）の登録（約1分46秒）' },
     visa: '入国後の在留登録（IRP）', method: 'after',
     steps: [['90日を超えて滞在するときは、入国後に移民局で登録し、在留許可（IRP）を受ける', S.ieIrp]],
     needs: [['登録に要る書類は移民局のページの一覧', S.ieIrp]],
@@ -203,12 +204,14 @@ export const ROUTES = [
     docs: ['hu_visa'],
   }),
   R('at', 'study', {
+    video: { src: '/videos/at-study.mp4', title: '解説動画：学生の滞在許可の申請（約1分46秒）' },
     visa: '滞在許可「Student」', method: 'online',
     steps: [['第三国の学生は、原則として入国前にオーストリアの在外公館に滞在許可を申請する。日本国籍の扱いは在日オーストリア大使館に確認を', S.atOead]],
     needs: [['要る書類は内務省（BMI）の案内', S.atBmi]],
     docs: ['at_rp'],
   }),
   R('ch', 'study', {
+    video: { src: '/videos/ch-study.mp4', title: '解説動画：90日を超える留学の手続き（約1分28秒）' },
     visa: '滞在許可（州）', method: 'school',
     steps: [
       ['日本国籍はビザなしで入国できる（日瑞の通商航海条約）', S.chEda],
@@ -252,6 +255,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('hk', 'study', {
+    video: { src: '/videos/hk-study.mp4', title: '解説動画：学生のビザ（入境許可）の申請（約1分42秒）' },
     visa: '学生ビザ／エントリーパーミット', method: 'school',
     steps: [['香港での留学には学生ビザ（エントリーパーミット）が必要。手続きは入学先を通して入境事務処に申請する', S.hkImmd],
       ['申請書は ID 995A（本人が書く）と ID 995B（保証人が書く）。オンラインでも出せる', S.hkImmd]],
@@ -280,6 +284,7 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('ph', 'study', {
+    video: { src: '/videos/ph-study.mp4', title: '解説動画：学生ビザ 9(f) の申請（約1分39秒）' },
     visa: '学生ビザ 9(f)', method: 'school',
     steps: [['フィリピンの学校に入学を申し込み、学校が高等教育委員会（CHED）に送り、外務省を経て大使館がビザを出す', S.phEmb]],
     needs: [['FA Form No. 2、Undertaking for Visa、学校の入学許可（NOA）の原本とコピー', S.phEmb]],
