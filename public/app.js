@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=46';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=46';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=46';
-import { check } from './lib/checks.js?v=46';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=46';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=46';
-import { nextCard as chooseNext } from './lib/agent.js?v=46';
-import { SAMPLE } from './sample.js?v=46';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=46';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=46';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=46';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=46';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=46';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=46';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=46';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=47';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=47';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=47';
+import { check } from './lib/checks.js?v=47';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=47';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=47';
+import { nextCard as chooseNext } from './lib/agent.js?v=47';
+import { SAMPLE } from './sample.js?v=47';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=47';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=47';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=47';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=47';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=47';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=47';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=47';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -554,8 +554,9 @@ function policeBox() {
   box.append(el('div', 'k', '申請する警察（住民登録のある都道府県）'), sel);
   const hit = policeFor(pref);
   if (hit) {
-    const a = link(hit[2], `${hit[1]}のサイトを開く ↗`); a.className = 'src big'; a.dataset.focusKey = 'police-link';
-    box.append(a, el('p', 'sub', 'サイト内の「犯罪経歴証明」のページに、受付の場所と電話番号があります。'));
+    const a = link(hit[3] || hit[2], `${hit[1]}「犯罪経歴証明書」のページを開く ↗`); a.className = 'src big'; a.dataset.focusKey = 'police-link';
+    box.append(a);
+    if (hit[4]) box.append(el('p', 'sub', `${hit[5] === '必ず' ? '行く前に必ず電話する' : hit[5] === 'できれば' ? '行く前に電話で確かめると安心' : '問い合わせ'}：${hit[4]}`));
   }
   const n = el('p', 'sub'); n.append(document.createTextNode('一覧の出典：'), link(NPA_LIST, '警察庁「都道府県警察本部リンク」 ↗')); box.append(n);
   return box;
