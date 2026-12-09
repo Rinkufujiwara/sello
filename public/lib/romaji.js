@@ -64,3 +64,11 @@ export async function suggestAddressParts(zip, kanji) {
 }
 
 export const suggestName = kana => (kana ? romanize(kana) : '');
+
+// A prefecture in kanji → its romaji (本籍 for the Philippine form). "東京都", "東京" and "とうきょう" are not all handled:
+// only the kanji name, with or without 都・道・府・県.
+export const PREF_ROMAN = { '北海道': 'HOKKAIDO', '青森': 'AOMORI', '岩手': 'IWATE', '宮城': 'MIYAGI', '秋田': 'AKITA', '山形': 'YAMAGATA', '福島': 'FUKUSHIMA', '茨城': 'IBARAKI', '栃木': 'TOCHIGI', '群馬': 'GUNMA', '埼玉': 'SAITAMA', '千葉': 'CHIBA', '東京': 'TOKYO', '神奈川': 'KANAGAWA', '新潟': 'NIIGATA', '富山': 'TOYAMA', '石川': 'ISHIKAWA', '福井': 'FUKUI', '山梨': 'YAMANASHI', '長野': 'NAGANO', '岐阜': 'GIFU', '静岡': 'SHIZUOKA', '愛知': 'AICHI', '三重': 'MIE', '滋賀': 'SHIGA', '京都': 'KYOTO', '大阪': 'OSAKA', '兵庫': 'HYOGO', '奈良': 'NARA', '和歌山': 'WAKAYAMA', '鳥取': 'TOTTORI', '島根': 'SHIMANE', '岡山': 'OKAYAMA', '広島': 'HIROSHIMA', '山口': 'YAMAGUCHI', '徳島': 'TOKUSHIMA', '香川': 'KAGAWA', '愛媛': 'EHIME', '高知': 'KOCHI', '福岡': 'FUKUOKA', '佐賀': 'SAGA', '長崎': 'NAGASAKI', '熊本': 'KUMAMOTO', '大分': 'OITA', '宮崎': 'MIYAZAKI', '鹿児島': 'KAGOSHIMA', '沖縄': 'OKINAWA' };
+export function suggestPref(s) {
+  const k = String(s || '').trim().replace(/^(.+?)(都|府|県)$/, (m, a) => (PREF_ROMAN[a] ? a : m));
+  return PREF_ROMAN[k] || '';
+}

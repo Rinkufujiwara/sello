@@ -88,9 +88,9 @@ export const FIELDS = [
   F('multi_nat', 'ほかの国の国籍もありますか', 'birth', 'choice', { when: kr, options: [['no', 'ない'], ['yes', 'ある']], hint: 'ある場合は、申請書のその欄に国名を書き足します', forms: { kr_visa: '1.9 more than one country' } }),
   F('children', '子どもはいますか', 'birth', 'choice', { when: any('kr_visa', 'ph_visa'), options: [['no', 'いない'], ['yes', 'いる']], hint: 'いる場合は、申請書のその欄に人数を書き足します', forms: { ph_visa: 'Names and Ages of Children', kr_visa: '5.3 children' } }),
   F('at_insurance', 'オーストリアで有効な医療保険（会社名・保険の名前）', 'money', 'roman', { when: at, hint: 'オーストリアで給付があり、すべての危険を補う保険', forms: { at_rp: '22 health insurance' } }),
-  F('honseki', '本籍の都道府県（ローマ字）', 'home', 'roman', { when: ph, hint: '例：OSAKA', forms: { ph_visa: "Applicant's Registered Domicile" } }),
-  F('father_full', '父の氏名（ローマ字）', 'parents', 'roman', { when: ph, hint: '例：FUJIWARA TARO', forms: { ph_visa: "Father's Name" } }),
-  F('mother_full', '母の氏名（ローマ字）', 'parents', 'roman', { when: ph, hint: '例：FUJIWARA YOKO', forms: { ph_visa: "Mother's Name" } }),
+  F('honseki', '本籍の都道府県（ローマ字）', 'home', 'roman', { suggest: { kind: 'pref', from: ['honseki_pref'] }, when: ph, hint: '例：OSAKA', forms: { ph_visa: "Applicant's Registered Domicile" } }),
+  F('father_full', '父の氏名（ローマ字）', 'parents', 'roman', { same: [['mother_full', '母と同じ'], ['guardian_name', '親権者と同じ'], ['guardian2_name', 'もう1人の親権者と同じ'], ['family_name', 'お金を出す家族と同じ'], ['emg_name_roman', '緊急連絡先と同じ']], when: ph, hint: '例：FUJIWARA TARO', forms: { ph_visa: "Father's Name" } }),
+  F('mother_full', '母の氏名（ローマ字）', 'parents', 'roman', { same: [['father_full', '父と同じ'], ['guardian_name', '親権者と同じ'], ['guardian2_name', 'もう1人の親権者と同じ'], ['family_name', 'お金を出す家族と同じ'], ['emg_name_roman', '緊急連絡先と同じ']], when: ph, hint: '例：FUJIWARA YOKO', forms: { ph_visa: "Mother's Name" } }),
   F('email', 'メールアドレス', 'home', 'email', { when: any('es_visa', 'es_tie', 'sheet', 'hu_visa', 'kr_visa', 'at_rp'), forms: { at_rp: '32 E-mail address', kr_visa: '4.4 E-mail', es_visa: '17 Correo electrónico', es_tie: 'E-mail', sheet: 'E-mail', hu_visa: 'Email address' } }),
   F('occupation', 'いまの職業', 'home', 'choice', { when: routeSet, options: [['student', '学生'], ['employee', '会社員'], ['other', 'その他']],
     forms: { ph_visa: 'Occupation', kr_visa: '7.1 Current personal circumstances', jp_passport: '職業', es_visa: '19 Profesión actual', sheet: 'Occupation', hu_visa: 'occupation before arriving in Hungary' } }),
@@ -99,10 +99,10 @@ export const FIELDS = [
   // ---------------------------------------------------------------- emergency contact (passport application, back)
   F('emg_name', '緊急連絡先の人の氏名', 'emergency', 'text', { when: has('jp_passport'), forms: { jp_passport: '緊急連絡先 氏名' } }),
   F('emg_relation', 'その人との関係（例：母）', 'emergency', 'text', { when: has('jp_passport'), forms: { jp_passport: '緊急連絡先 続柄' } }),
-  F('emg_address', 'その人の住所', 'emergency', 'text', { when: has('jp_passport'), forms: { jp_passport: '緊急連絡先 住所' } }),
-  F('emg_name_roman', '緊急連絡先の人の氏名（ローマ字）', 'emergency', 'roman', { when: kr, hint: '日本にいて、一緒に行かない人', forms: { kr_visa: '4.5 a) Full Name in English' } }),
+  F('emg_address', 'その人の住所', 'emergency', 'text', { same: [['address_jp', '自分の住所と同じ']], when: has('jp_passport'), forms: { jp_passport: '緊急連絡先 住所' } }),
+  F('emg_name_roman', '緊急連絡先の人の氏名（ローマ字）', 'emergency', 'roman', { same: [['father_full', '父と同じ'], ['mother_full', '母と同じ'], ['guardian_name', '親権者と同じ'], ['guardian2_name', 'もう1人の親権者と同じ'], ['family_name', 'お金を出す家族と同じ']], when: kr, hint: '日本にいて、一緒に行かない人', forms: { kr_visa: '4.5 a) Full Name in English' } }),
   F('emg_rel_en', 'その人との関係（英語で）', 'emergency', 'roman', { when: kr, hint: '例：FATHER、MOTHER', forms: { kr_visa: '4.5 d) Relationship' } }),
-  F('emg_phone', 'その人の電話番号', 'emergency', 'tel', { when: any('jp_passport', 'kr_visa'), forms: { kr_visa: '4.5 c) Telephone No.', jp_passport: '緊急連絡先 電話' } }),
+  F('emg_phone', 'その人の電話番号', 'emergency', 'tel', { same: [['guarantor_phone', 'お金を出す家族と同じ']], when: any('jp_passport', 'kr_visa'), forms: { kr_visa: '4.5 c) Telephone No.', jp_passport: '緊急連絡先 電話' } }),
 
   // ---------------------------------------------------------------- the passport you hold
   F('pp_number', 'いまのパスポートの番号', 'passport', 'text', { when: both(routeSet, holds), hint: '例：TR1234567（英字2字＋数字7桁）',
@@ -119,9 +119,9 @@ export const FIELDS = [
     options: [['no', 'ない'], ['yes', 'ある']], forms: { jp_passport: '刑罰等関係' } }),
 
   // ---------------------------------------------------------------- guardian (minors)
-  F('guardian_name', '法定代理人（親権者）の氏名（ローマ字）', 'guardian', 'roman', { when: v => v.minor && !!v.route,
+  F('guardian_name', '法定代理人（親権者）の氏名（ローマ字）', 'guardian', 'roman', { same: [['father_full', '父と同じ'], ['mother_full', '母と同じ'], ['guardian2_name', 'もう1人の親権者と同じ'], ['family_name', 'お金を出す家族と同じ'], ['emg_name_roman', '緊急連絡先と同じ']], when: v => v.minor && !!v.route,
     forms: { jp_passport: '法定代理人', es_visa: '10 Patria potestad / tutor legal', es_tie: 'Representante legal', sheet: 'Parent / legal guardian', hu_consent: 'parent 1' } }),
-  F('guardian2_name', 'もう1人の親権者の氏名（ローマ字）', 'guardian', 'roman', { when: has('hu_consent'), optional: true,
+  F('guardian2_name', 'もう1人の親権者の氏名（ローマ字）', 'guardian', 'roman', { same: [['father_full', '父と同じ'], ['mother_full', '母と同じ'], ['guardian_name', '親権者と同じ'], ['family_name', 'お金を出す家族と同じ'], ['emg_name_roman', '緊急連絡先と同じ']], when: has('hu_consent'), optional: true,
     hint: '親権者が1人なら空のまま。そのときは親権者が分かる戸籍謄本と英訳も出します', forms: { hu_consent: 'parent 2' } }),
 
   // ---------------------------------------------------------------- the stay
@@ -179,13 +179,13 @@ export const FIELDS = [
   F('kr_phone', 'そこの電話番号', 'abroad', 'tel', { when: kr, optional: true, forms: { kr_visa: '8.5 Contact No. in Korea' } }),
   F('kr_cost_usd', '滞在の費用の見積もり（米ドル）', 'money', 'number', { when: kr, hint: '学費・寮費・生活費の合計を米ドルに直した数字', forms: { kr_visa: '10.1 Estimated travel costs' } }),
   F('kr_payer', '滞在の費用はだれが出しますか', 'money', 'choice', { when: kr, options: [['self', '自分'], ['family', '家族']], forms: { kr_visa: '10.2 Who will pay' } }),
-  F('family_name', '出してくれる家族の氏名（ローマ字）', 'money', 'roman', { when: v => (hu(v) && (v.means_family === 'yes' || v.c_parent_account === 'parent')) || (kr(v) && v.kr_payer === 'family'),
+  F('family_name', '出してくれる家族の氏名（ローマ字）', 'money', 'roman', { same: [['father_full', '父と同じ'], ['mother_full', '母と同じ'], ['guardian_name', '親権者と同じ'], ['guardian2_name', 'もう1人の親権者と同じ'], ['emg_name_roman', '緊急連絡先と同じ']], when: v => (hu(v) && (v.means_family === 'yes' || v.c_parent_account === 'parent')) || (kr(v) && v.kr_payer === 'family'),
     hint: '口座の名義人と同じに', forms: { kr_visa: '10.2 a) Name of Person', hu_visa: 'name of the family member', hu_guarantee: 'guarantor' } }),
   F('family_rel', 'その人との関係（英語で）', 'money', 'roman', { when: v => (hu(v) && (v.means_family === 'yes' || v.c_parent_account === 'parent')) || (kr(v) && v.kr_payer === 'family'), hint: '例：FATHER、MOTHER',
     forms: { kr_visa: '10.2 b) Relationship', hu_visa: 'degree of relationship', hu_guarantee: 'relationship' } }),
   F('guarantor_pp', 'その人のパスポート番号', 'money', 'text', { when: has('hu_guarantee'), hint: 'レターに添えるパスポートのコピーと同じもの', forms: { hu_guarantee: 'guarantor passport no.' } }),
-  F('guarantor_address', 'その人の住所（ローマ字）', 'money', 'roman', { when: has('hu_guarantee'), hint: '例：1-2-3 UMEDA, KITA-KU, OSAKA-SHI, OSAKA', forms: { hu_guarantee: 'guarantor address' } }),
-  F('guarantor_phone', 'その人の電話番号', 'money', 'tel', { when: v => has('hu_guarantee')(v) || (kr(v) && v.kr_payer === 'family'), optional: true, forms: { kr_visa: '10.2 d) Contact No.', hu_guarantee: 'guarantor telephone' } }),
+  F('guarantor_address', 'その人の住所（ローマ字）', 'money', 'roman', { same: [['address_jp_roman', '自分の住所と同じ'], ['home_street+home_city', '自分の住所と同じ']], when: has('hu_guarantee'), hint: '例：1-2-3 UMEDA, KITA-KU, OSAKA-SHI, OSAKA', forms: { hu_guarantee: 'guarantor address' } }),
+  F('guarantor_phone', 'その人の電話番号', 'money', 'tel', { same: [['emg_phone', '緊急連絡先と同じ'], ['phone', '自分の電話と同じ']], when: v => has('hu_guarantee')(v) || (kr(v) && v.kr_payer === 'family'), optional: true, forms: { kr_visa: '10.2 d) Contact No.', hu_guarantee: 'guarantor telephone' } }),
   F('scholarship', '奨学金で出しますか', 'money', 'choice', { when: hu, options: [['yes', 'はい'], ['no', 'いいえ']], forms: { hu_visa: 'means of subsistence: scholarship' } }),
 
   // ---------------------------------------------------------------- the form's own yes/no questions (printed as ticked)

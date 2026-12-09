@@ -1,18 +1,18 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or gone with the tab). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=31';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=31';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=31';
-import { check } from './lib/checks.js?v=31';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=31';
-import { SAMPLE } from './sample.js?v=31';
-import { suggestAddress, suggestAddressParts, suggestName } from './lib/romaji.js?v=31';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=31';
-import { citaMail, DAYS } from './lib/mail.js?v=31';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=31';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=31';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=31';
+import { renderSurface } from './lib/a2ui.js?v=32';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=32';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=32';
+import { check } from './lib/checks.js?v=32';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=32';
+import { SAMPLE } from './sample.js?v=32';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=32';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=32';
+import { citaMail, DAYS } from './lib/mail.js?v=32';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=32';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=32';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=32';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -56,7 +56,7 @@ async function nextCard(only, follow = false) {
   card.dataset.engine = res.engine || '';
   const first = card.querySelector('input'); if (first && !matchMedia('(pointer: coarse)').matches) first.focus();
 }
-const suggestFor = async (spec, v) => (spec.kind === 'name' ? suggestName(v[spec.from[0]]) : spec.kind === 'address' ? suggestAddress(v.postal_jp, v.address_jp)
+const suggestFor = async (spec, v) => (spec.kind === 'name' ? suggestName(v[spec.from[0]]) : spec.kind === 'pref' ? suggestPref(v[spec.from[0]]) : spec.kind === 'address' ? suggestAddress(v.postal_jp, v.address_jp)
   : spec.kind === 'address_street' || spec.kind === 'address_city' ? ((await suggestAddressParts(v.postal_jp, v.address_jp)) || {})[spec.kind === 'address_city' ? 'city' : 'street'] || '' : '');
 const retryBtn = () => { const b = el('button', '', 'もう一度'); b.type = 'button'; b.onclick = () => nextCard(editing); return b; };
 

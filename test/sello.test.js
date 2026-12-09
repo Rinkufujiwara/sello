@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { romanize, accepted } from '../public/lib/hepburn.js';
 import { check, nieOk } from '../public/lib/checks.js';
 import { ROUTES, DOCS, OFFICIAL, NU, PURPOSES, COUNTRIES, routeOf } from '../public/lib/catalog.js';
-import { FIELDS, relevant, docsFor } from '../public/lib/fields.js';
+import { FIELDS, BY_ID, view, relevant, docsFor } from '../public/lib/fields.js';
 import { nextCard, cleanContext } from '../public/lib/agent.js';
 import { SAMPLE } from '../public/sample.js';
 
@@ -218,4 +218,16 @@ test('Hungary letters: listed when they apply, every answer they use is asked, a
   const { PDFDocument } = await import('../public/vendor/pdf-lib.esm.min.js');
   const fontBytes = readFileSync(new URL('../public/fonts/ipaexg.ttf', import.meta.url));
   for (const doc of Object.keys(uses)) assert.equal((await PDFDocument.load(await buildLetter(doc, a, { fontkit, fontBytes }))).getPageCount(), 1);
+});
+
+// ---------------------------------------------------------------- answers asked once
+test('a person or an address already given is offered with "same as", and the 本籍 romaji is suggested', async () => {
+  const { cardMessages } = await import('../public/lib/cards.js');
+  const { suggestPref } = await import('../public/lib/romaji.js');
+  assert.equal(suggestPref('大阪府'), 'OSAKA'); assert.equal(suggestPref('東京都'), 'TOKYO'); assert.equal(suggestPref('北海道'), 'HOKKAIDO'); assert.equal(suggestPref('京都府'), 'KYOTO');
+  for (const id of ['guardian_name', 'guardian2_name', 'family_name', 'emg_name_roman', 'guarantor_address', 'guarantor_phone', 'emg_phone', 'emg_address'])
+    for (const [ids] of BY_ID[id].same) for (const x of ids.split('+')) assert.ok(BY_ID[x], `${id}: same as unknown "${x}"`);
+  const msgs = cardMessages([BY_ID.guardian_name], { title: 't', view: view(SAMPLE) });
+  const tf = msgs[1].updateComponents.components.find(c => c.id === 'f_guardian_name');
+  assert.ok(tf.same.some(o => o.paths[0] === '/answers/father_full'));
 });

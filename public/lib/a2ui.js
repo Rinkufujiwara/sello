@@ -141,6 +141,24 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
           sug = { spec: c.suggest, inp, note, path: c.value.path, last: '', mine: !!inp.value };
           suggesters.push(sug);
         }
+        // Sello extension: "same as" buttons — copy an answer already given (father's name into the guardian's, one's
+        // own address into the guarantor's). Shown only for answers that exist; the value is copied, never linked.
+        if (Array.isArray(c.same) && c.same.length) {
+          const row = el('div', 'a-same'); wrap.appendChild(row);
+          const fill = () => {
+            const vals = { answers: { ...(context || {}), ...(model.answers || {}) } };
+            row.replaceChildren();
+            for (const o of c.same) {
+              const v = (o.paths || []).map(p => String(get(vals, p) ?? '').trim()).filter(Boolean).join(', ');
+              if (!v || v === inp.value.trim()) continue;
+              const b = el('button', 'ghost small', `${str(o.label)}：${v}`); b.type = 'button';
+              b.onclick = () => { inp.value = v; set(model, c.value.path, v); wrap.classList.remove('bad'); if (sug) sug.mine = true; fill(); };
+              row.appendChild(b);
+            }
+            row.hidden = !row.childElementCount;
+          };
+          samers.push(fill);
+        }
         return wrap;
       }
       case 'Button': {
@@ -156,20 +174,21 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
       default: return null;
     }
   }
-  const suggesters = [];
+  const suggesters = [], samers = [];
   async function runSuggest() {
     for (const g of suggesters) {
       const vals = { ...context, ...(model.answers || {}) };
       const v = await suggest(g.spec, vals);
       if (!v || g.mine) continue;
       g.last = v; g.inp.value = v; set(model, g.path, v);
-      g.note.textContent = g.spec.kind === 'address' ? '郵便番号と住所から提案しました。違っていたら直してください。' : 'カタカナから提案しました（パスポートのヘボン式）。違っていたら直してください。';
+      g.note.textContent = g.spec.kind === 'pref' ? '本籍の都道府県から提案しました。違っていたら直してください。' : g.spec.kind === 'address' ? '郵便番号と住所から提案しました。違っていたら直してください。' : 'カタカナから提案しました（パスポートのヘボン式）。違っていたら直してください。';
       g.note.hidden = false;
     }
   }
-  root.addEventListener('input', e => { if (!suggesters.some(g => g.inp === e.target)) runSuggest(); });
+  root.addEventListener('input', e => { if (!suggesters.some(g => g.inp === e.target)) runSuggest(); samers.forEach(f => f()); });
   const tree = draw('root');
   if (tree) root.appendChild(tree);
   if (suggesters.length) runSuggest();
+  samers.forEach(f => f());
   return root;
 }
