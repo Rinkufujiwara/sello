@@ -452,3 +452,9 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .gloss-tip[hidden] { display: none; }
 .first-do { display: flex; gap: 10px; align-items: baseline; margin: 10px 0 4px; padding: 10px 12px; border-radius: var(--r); background: var(--soft); border-left: 3px solid var(--navy); }
 .first-do > b { flex: none; color: var(--navy); font-size: 13px; }
+.legal .toc { margin: 16px 0 8px; padding: 12px 16px; border-radius: var(--r); background: var(--soft); font-size: 14px; }
+.legal .toc ol { columns: 2; column-gap: 24px; margin: 0; }
+@media (max-width: 520px) { .legal .toc ol { columns: 1; } }
+.legal h2 { scroll-margin-top: 16px; }
+.ask-back { display: inline-flex; align-items: center; min-height: 40px; margin: 0 0 10px; padding: 4px 2px; border: 0; background: none; color: var(--navy); font-weight: 600; cursor: pointer; }
+.ask-back:hover { text-decoration: underline; }

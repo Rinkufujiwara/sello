@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=47';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=47';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=47';
-import { check } from './lib/checks.js?v=47';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=47';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=47';
-import { nextCard as chooseNext } from './lib/agent.js?v=47';
-import { SAMPLE } from './sample.js?v=47';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=47';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=47';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=47';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=47';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=47';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=47';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=47';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=48';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=48';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=48';
+import { check } from './lib/checks.js?v=48';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=48';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=48';
+import { nextCard as chooseNext } from './lib/agent.js?v=48';
+import { SAMPLE } from './sample.js?v=48';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=48';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=48';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=48';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=48';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=48';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=48';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=48';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -81,7 +81,8 @@ function refocus(key) {
 // the tab underline sits under the selected tab
 function placeInk() {
   const on = document.querySelector('.tabs [aria-selected="true"]'), ink = document.querySelector('.tabs-ink');
-  if (on && ink) { ink.style.width = `${on.offsetWidth}px`; ink.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop + on.offsetHeight - 2}px)`; }
+  if (ink) ink.style.opacity = on && !on.hidden ? '1' : '0';
+  if (on && !on.hidden && ink) { ink.style.width = `${on.offsetWidth}px`; ink.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop + on.offsetHeight - 2}px)`; }
   // on a narrow screen the tab row scrolls: keep the selected tab in view
   const row = on && on.parentElement;
   if (row && row.scrollWidth > row.clientWidth) {
@@ -314,6 +315,7 @@ function lines(list, cls = 'pl-lines') {
 // Words that are hard on first reading get a small "?" (once per list): pressing it shows a plain explanation under the line.
 const GLOSS = {
   '住民登録のある都道府県': '住民票がある都道府県のことです。進学で今は別の県に住んでいても、住民票を移していなければ、元の県になります。',
+  '証明写真機': 'ヒント：1回の撮影で、同じ写真が数枚出てきます。日本のパスポートの申請（45×35mm）とハンガリーのビザ（3.5×4.5cm）は同じ大きさで、スペインのビザは「パスポートのサイズ」とされているので、同じ写真が使えます。余った写真は捨てずに、留学先まで持っていきましょう（スペインの外国人カード TIE は 32×26mm で、大きさが違います）。',
   'アポスティーユ': '日本の役所が出した書類が本物であることを、外務省が証明するものです。外国に出す書類に付けます。',
 };
 let glossN = 0;
@@ -671,8 +673,10 @@ async function tab(name) {
 }
 document.querySelector('.tabs').append(Object.assign(el('span', 'tabs-ink'), { ariaHidden: 'true' }));
 placeInk(); addEventListener('resize', placeInk); document.fonts && document.fonts.ready.then(placeInk);
-const TABS = [...document.querySelectorAll('.tabs [role=tab]')];
-TABS.forEach(b => { b.onclick = () => tab(b.dataset.tab); });
+// the questions are opened from the overview ("Sello で記入する"), not from a tab of their own
+const TABS = [...document.querySelectorAll('.tabs [role=tab]:not([hidden])')];
+$('btn-ask-back').onclick = () => { S.focus = null; save(); tab('plan'); };
+document.querySelectorAll('.tabs [role=tab]').forEach(b => { b.onclick = () => tab(b.dataset.tab); });
 document.querySelector('.tabs').addEventListener('keydown', e => {
   const i = TABS.indexOf(document.activeElement); if (i < 0) return;
   const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];

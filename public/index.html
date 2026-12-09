@@ -6,7 +6,7 @@
 <title>Sello — 留学の書類を、質問に答えるだけで</title>
 <meta name="description" content="留学先を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはこの端末の外に送りません。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/app.css?v=47">
+<link rel="stylesheet" href="/app.css?v=48">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -45,7 +45,7 @@
 <nav aria-label="画面"><div class="tabs" role="tablist" aria-label="画面">
   <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="false" tabindex="-1" data-tab="home">ホーム</button>
   <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1" data-tab="plan">全体図</button>
-  <button type="button" role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true" data-tab="ask">質問</button>
+  <button type="button" role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true" data-tab="ask" hidden>質問</button>
   <button type="button" role="tab" id="tab-route" aria-controls="panel-route" aria-selected="false" tabindex="-1" data-tab="route">手順と根拠</button>
   <button type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1" data-tab="check">チェック<span id="badge" class="badge" hidden></span></button>
   <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1" data-tab="list">答えの一覧</button>
@@ -56,7 +56,7 @@
   <main id="main" tabindex="-1">
     <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0" data-panel="home" hidden><div id="home"></div></section>
     <section id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" tabindex="0" data-panel="plan" hidden><div id="plan"></div></section>
-    <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" tabindex="0" data-panel="ask"><div id="card" class="card"></div></section>
+    <section id="panel-ask" role="region" aria-label="質問" tabindex="0" data-panel="ask"><button type="button" id="btn-ask-back" class="ask-back">← 全体図</button><div id="card" class="card"></div></section>
     <section id="panel-route" role="tabpanel" aria-labelledby="tab-route" tabindex="0" data-panel="route" hidden><div id="route"></div></section>
     <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" tabindex="0" data-panel="check" hidden><div id="findings"></div></section>
     <section id="panel-list" role="tabpanel" aria-labelledby="tab-list" tabindex="0" data-panel="list" hidden><div id="answers"></div></section>
@@ -72,6 +72,6 @@
 <div id="sr-status" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script src="/vendor/fontkit.umd.min.js"></script>
-<script type="module" src="/app.js?v=47"></script>
+<script type="module" src="/app.js?v=48"></script>
 </body>
 </html>

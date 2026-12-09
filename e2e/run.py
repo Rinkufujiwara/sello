@@ -370,7 +370,10 @@ def later(page: Page, res: dict, fields: list, why: str):
 
 
 def tab(page: Page, name: str):
-    page.locator(f'.tabs [data-tab="{name}"]').click()
+    if name == 'ask':  # no visible tab: the questions open from the overview
+        page.evaluate("document.querySelector('.tabs [data-tab=ask]').click()")
+    else:
+        page.locator(f'.tabs [data-tab="{name}"]').click()
     page.wait_for_selector(f'[data-panel="{name}"]:not([hidden])', timeout=8000)
     page.wait_for_timeout(250)
 
