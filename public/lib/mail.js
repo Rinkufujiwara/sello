@@ -45,3 +45,34 @@ export function citaMail(a, days = []) {
   if (!days.length) missing.push('希望の曜日');
   return { to: CITA_TO, subject, body, missing, mailto: `mailto:${CITA_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
 }
+
+// Asking the same office whether a student visa needs the apostille on Japanese certificates. The embassy's page says
+// foreign documents are apostilled; a Sello user who applied was told by the embassy that a student visa did not need it
+// (2026). So Sello does not promise either: it helps the student ask, in writing, before paying for apostilles.
+export function apostilleAsk(a, docs = []) {
+  const name = [up(a.given_roman), up(a.surname_roman)].filter(Boolean).join(' ') || '（名前）';
+  const ES = { criminal: 'certificado de antecedentes penales', medical: 'certificado médico', funds: 'certificado bancario de saldo' };
+  const JA = { criminal: '犯罪経歴証明書', medical: '健康診断書', funds: '銀行の残高証明書' };
+  const list = docs.length ? docs : ['criminal', 'medical', 'funds'];
+  const subject = `Consulta - Apostilla para visado de estudios - ${name}`;
+  const body = [
+    'Estimados señores:',
+    '',
+    'Voy a solicitar un visado nacional de estudios. Les agradecería que me confirmaran si los siguientes documentos japoneses necesitan la Apostilla de La Haya, y si necesitan traducción oficial al español:',
+    '',
+    ...list.map(k => `- ${ES[k]}`),
+    '',
+    'Muchas gracias.',
+    name,
+    '',
+    '----',
+    '在日スペイン大使館 領事部 御中',
+    '',
+    '留学のナショナルビザを申請する予定です。次の日本の書類に、アポスティーユとスペイン語の公式翻訳が必要かを教えていただけますか。',
+    '',
+    ...list.map(k => `・${JA[k]}`),
+    '',
+    'よろしくお願いいたします。',
+  ].join('\n');
+  return { to: CITA_TO, subject, body, mailto: `mailto:${CITA_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+}

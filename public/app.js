@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=44';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=44';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=44';
-import { check } from './lib/checks.js?v=44';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=44';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=44';
-import { nextCard as chooseNext } from './lib/agent.js?v=44';
-import { SAMPLE } from './sample.js?v=44';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=44';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=44';
-import { citaMail, DAYS } from './lib/mail.js?v=44';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=44';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=44';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=44';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=44';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=45';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=45';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=45';
+import { check } from './lib/checks.js?v=45';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=45';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=45';
+import { nextCard as chooseNext } from './lib/agent.js?v=45';
+import { SAMPLE } from './sample.js?v=45';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=45';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=45';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=45';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=45';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=45';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=45';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=45';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -456,6 +456,24 @@ function renderPlan() {
   }
 }
 let openedTask = null;
+// Spain: the embassy's page asks for apostilles, but a student was told by the embassy that a student visa did not need
+// them. Sello says so as experience, not as a rule, and makes the e-mail that asks (sent from the student's own mail app).
+const ASK_APOSTILLE = { es_criminal: 'criminal', es_medical: 'medical', es_funds: 'funds' };
+function askApostille(id) {
+  const box = el('div', 'ask-note');
+  box.append(el('p', '', '学生のビザでは、アポスティーユは要らないと大使館に言われた例があります（利用者の経験。公式ページには「要る」とあります）。費用をかける前に、大使館にメールで聞いてみましょう。'));
+  const d = el('details', 'goal-more mailer'), sm = el('summary', '', '✉ 大使館に聞くメールを作る'); d.append(sm);
+  const m = apostilleAsk(S.answers, Object.values(ASK_APOSTILLE));
+  const pre = el('pre', 'mail-body'); pre.tabIndex = 0; pre.setAttribute('role', 'region'); pre.setAttribute('aria-label', 'メールの文面');
+  const cut = m.body.indexOf('\n----\n'), es = el('span', '', m.body.slice(0, cut)); es.lang = 'es';
+  const subj = el('span', '', m.subject); subj.lang = 'es';
+  pre.append(`宛先：${m.to}\n件名：`, subj, '\n\n', es, m.body.slice(cut));
+  const acts = el('div', 'a-row left'), open = el('a', 'btnlike', 'メールアプリで開く'); open.href = m.mailto;
+  const copy = el('button', 'ghost', '本文をコピー'); copy.type = 'button';
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(m.body); copy.textContent = 'コピーしました'; } catch (_) { copy.textContent = 'コピーできませんでした'; } announce(copy.textContent); };
+  acts.append(open, copy); d.append(pre, acts, el('p', 'sub', 'あなたのメールアプリから送ります。名前はメールの最後に入ります。'));
+  box.append(d); return box;
+}
 function taskRow(it) {
   const li = el('li'), d = el('details', `task st-${stOf(it.id)}`); d.dataset.task = it.id; d.dataset.fold = `task:${it.id}`;
   const sum = el('summary'); sum.dataset.focusKey = `task:${it.id}`;
@@ -473,6 +491,7 @@ function taskRow(it) {
   }
   if (it.doc && offline(it.doc, view(S.answers).route)) body.append(el('p', 'off-note', OFF_NOTE));
   if (it.police) body.append(policeBox());
+  if (ASK_APOSTILLE[it.id] && (it.after || []).some(p => p.startsWith('apostille'))) body.append(askApostille(it.id));
   for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
   const row = el('div', 'a-row left task-acts');
   if (it.doc) {

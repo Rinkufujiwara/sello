@@ -439,3 +439,7 @@ a.src.big { font-size: 15px; font-weight: 600; }
   *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
   .thinking::after { display: none; }
 }
+
+/* a note from experience (not an official rule), with the e-mail that asks */
+.ask-note { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--navy-3); background: var(--soft); border-radius: 0 var(--r) var(--r) 0; }
+.ask-note > p { margin: 0 0 6px; }
