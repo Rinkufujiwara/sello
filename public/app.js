@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=39';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=39';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=39';
-import { check } from './lib/checks.js?v=39';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=39';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=39';
-import { nextCard as chooseNext } from './lib/agent.js?v=39';
-import { SAMPLE } from './sample.js?v=39';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=39';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=39';
-import { citaMail, DAYS } from './lib/mail.js?v=39';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=39';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=39';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=39';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=39';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=40';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=40';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=40';
+import { check } from './lib/checks.js?v=40';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=40';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=40';
+import { nextCard as chooseNext } from './lib/agent.js?v=40';
+import { SAMPLE } from './sample.js?v=40';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=40';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=40';
+import { citaMail, DAYS } from './lib/mail.js?v=40';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=40';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=40';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=40';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=40';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -366,7 +366,7 @@ const videoBoxes = v => [].concat(v || []).map(x => {
   d.append(vs, vid, el('p', 'sub', `画面は公式の案内をもとに再構成。入力例は架空です。${CAPTIONED.has(x.src) ? '語りの全文の字幕は、プレーヤーの字幕ボタンで出せます。' : '手順の字幕は映像に入っています。'}`), transcriptBox(x.src)); return d;
 });
 // Videos with a caption track of the whole narration (video/build_captions.py). The step captions are also in the picture.
-const CAPTIONED = new Set(['/videos/at-study.mp4', '/videos/au-student.mp4', '/videos/ca-study.mp4', '/videos/ch-study.mp4', '/videos/cn-x1.mp4', '/videos/es-tie.mp4', '/videos/fr-campus.mp4', '/videos/fr-visas.mp4', '/videos/hk-study.mp4', '/videos/hu-booking.mp4', '/videos/hu-enter.mp4', '/videos/ie-study.mp4', '/videos/jp-apostille.mp4', '/videos/jp-passport.mp4', '/videos/kr-d2.mp4', '/videos/ph-study.mp4', '/videos/se-study.mp4', '/videos/sello-intro.mp4', '/videos/sg-student.mp4', '/videos/tw-form.mp4', '/videos/uk-student.mp4', '/videos/us-f1.mp4']);
+const CAPTIONED = new Set(['/videos/at-study.mp4', '/videos/au-student.mp4', '/videos/ca-study.mp4', '/videos/ch-study.mp4', '/videos/cn-x1.mp4', '/videos/es-tie.mp4', '/videos/fi-study.mp4', '/videos/fr-campus.mp4', '/videos/fr-visas.mp4', '/videos/hk-study.mp4', '/videos/hu-booking.mp4', '/videos/hu-enter.mp4', '/videos/ie-study.mp4', '/videos/jp-apostille.mp4', '/videos/jp-passport.mp4', '/videos/kr-d2.mp4', '/videos/ph-study.mp4', '/videos/se-study.mp4', '/videos/sello-intro.mp4', '/videos/sg-student.mp4', '/videos/tw-form.mp4', '/videos/uk-student.mp4', '/videos/us-f1.mp4']);
 const INTRO = { src: '/videos/sello-intro.mp4', title: '解説動画：Sello の使い方（約1分7秒）' };
 
 function renderHome() {

@@ -198,7 +198,6 @@ export const ROUTES = [
     docs: ['sheet'],
   }),
   R('de', 'study', {
-    video: { src: '/videos/de-berlin.mp4', title: '解説動画：ベルリンの住所登録の予約と、滞在許可の申請（約2分55秒）' },
     visa: '入国後の滞在許可（Aufenthaltserlaubnis）', method: 'after',
     steps: [
       ['日本国籍は、留学でもビザなしで入国できる', S.deAA],
@@ -320,7 +319,6 @@ export const ROUTES = [
       ['入国から90日以内に外国人登録をする', S.krD2]], docs: ['kr_visa'],
   }),
   R('th', 'study', {
-    video: { src: '/videos/th-ed.mp4', title: '解説動画：e-Visa で ED ビザを申請（約1分20秒）' },
     visa: 'Non-Immigrant ED', method: 'online',
     steps: [['タイの e-Visa サイトでオンライン申請し、手数料はクレジットカードで払う。住む地域を担当する大使館・総領事館の案内に従う（下の要件は在福岡総領事館の案内）', S.thEd],
       ['ビザでの滞在は3か月。それより長いときはタイで延長する', S.thEd]],
