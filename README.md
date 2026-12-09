@@ -6,7 +6,7 @@ Pick where you are going. Sello asks a few questions at a time, fills in the pap
 **Live:** https://sello-b1z.pages.dev
 
 - **Destinations:** 20 for study: every country in Nihon University's university-wide and College of Economics exchanges. (Working holidays were removed on 2026-12-09; Sello is for study abroad only.)
-- **Papers:** the Japanese passport application, the official Spanish visa form (filled field by field), the EX-17 for the Spanish TIE, and an answer sheet for online applications.
+- **Papers:** the Japanese passport application; official forms filled on the PDF itself for Spain (national visa, EX-17 for the TIE), Hungary (residence permit and appendix), Korea (visa), the Philippines (visa) and Austria (residence permit); an answer sheet for everything else and for online applications.
 
 ---
 
@@ -21,12 +21,12 @@ Sello asks each thing once, fills every paper that needs it, and checks the rule
 | | |
 |---|---|
 | **Where first** | The first card asks the destination. That decides the papers, the questions and the rules. |
-| **Question cards (A2UI)** | Questions arrive as [A2UI](https://a2ui.org) v0.9 cards: the server sends components (TextField, DateTimeInput, ChoicePicker, Button) and the browser draws them with its own parts. |
-| **No AI, no data on the server** | The next questions are picked by fixed rules from the coarse choices only (destination, 18 or over, passport, months). No name, date, number or address reaches the server, and no AI is called. |
-| **Official form, filled in the browser** | The Spanish national visa form (Embassy of Spain in Tokyo) is filled field by field with pdf-lib, checkboxes included. Other papers get an A4 answer sheet in the form's terms. |
+| **Question cards (A2UI)** | Questions arrive as [A2UI](https://a2ui.org) v0.9 cards: the rule engine (`lib/agent.js`) emits components (TextField, DateTimeInput, ChoicePicker, Button) and the page draws them with its own parts. Both run in the browser. |
+| **No AI, no server code** | The next questions are picked in the browser by fixed rules. Sello is a static site: no server code, no database, no AI call, so no answer reaches any server. |
+| **Official form, filled in the browser** | Sello does not hand out governments' PDFs. The student downloads the blank form from its official page and drops it in; Sello checks its sha256 against the edition its map was made for, then fills it with pdf-lib, checkboxes included. If the edition differs, it offers the answer sheet instead. Other papers get an A4 answer sheet in the form's terms. |
 | **Steps and sources** | Every step and requirement links to an official page: a government, an embassy, an immigration authority, or a public agency. What no official page states is not written; the route links to the page instead. A test enforces this. |
 | **The check** | Rules, not AI. Each finding can link to the rule's source and has a "fix" button that reopens the question. |
-| **Private by design** | Answers stay in this browser, encrypted with a passphrase (PBKDF2-SHA256 600,000 rounds → AES-GCM 256), or only for the tab's life on a shared computer. 90 days unused deletes them. Exported files are encrypted too. Checks and PDFs run in the browser. The server keeps nothing about anyone. |
+| **Private by design** | Answers stay in this browser, encrypted with a passphrase (PBKDF2-SHA256 600,000 rounds → AES-GCM 256) in localStorage, or, on a shared computer, in the page's memory only (gone when the page is closed or reloaded). Opening Sello after 90 days unused deletes them. Exported files are encrypted too. Checks and PDFs run in the browser. Nothing about anyone is sent or kept. |
 
 ### What the check catches
 
@@ -39,23 +39,25 @@ Sello asks each thing once, fills every paper that needs it, and checks the rule
 ## How it works
 
 ```
-Browser (public/, no build)                          Cloudflare Pages
-  answers encrypted in localStorage (lib/store.js)
-  lib/fields.js    every question, once
-  lib/catalog.js   routes, steps, official sources
-  lib/checks.js    the rules                        functions/api/next.js   next A2UI card
-  lib/fill.js      pdf-lib: official form + sheet     ← { context, which are done }      (no AI, no logs)
-  ── POST /api/next ───────────────────────────────▶
-  ── GET  /api/forms/es-visado-nacional ───────────▶ functions/api/forms/[id].js
-                                                       D1  sello-catalog: register of forms (source URL, date, sha256)
-                                                       KV  sello-forms:   the blank official PDFs
+Browser (public/, no build; everything runs here)     Cloudflare Pages (static files only)
+  lib/store.js     answers: AES-GCM in localStorage,    the app (HTML, CSS, JS, fonts, vendor)
+                   or memory only                       forms/<id>.json   field maps
+  lib/fields.js    every question, once                                   (source_url, sha256, fetched_at)
+  lib/agent.js     next A2UI card, by fixed rules       data/zip/         postcode data
+  lib/catalog.js   routes, steps, official sources      videos/           walk-throughs
+  lib/checks.js    the rules
+  lib/blanks.js    the student's official PDF, sha256    no Functions, no D1, no KV
+  lib/fill.js      pdf-lib: official form + sheet
+  ── GET static files only ────────────────────────────▶
+  ◀── official blank PDF: the student downloads it from the government's page
 ```
 
-- **What can leave the browser is decided in code.** `/api/next` keeps only the context answers with allowed values (`cleanContext`) before the agent runs; a test checks that a name and a passport number never reach it. The agent returns question ids, a title, a lead and tips; unknown ids are dropped, and the card is built by `lib/cards.js`.
-- **Official forms are public documents.** They are kept in Cloudflare (KV, with a register in D1 saying where and when each was downloaded and its hash). Only registered ids are served; nothing can be listed or uploaded through the site. Filled-in forms are made in the browser and never sent anywhere.
-- **Headers.** Strict CSP (`connect-src 'self'`), no framing, no referrer, HSTS, the page not cached.
+- **Nothing leaves the browser.** The site is static files. The only requests are same-origin GETs for the app, the field maps, the postcode data and the videos (`connect-src 'self'`). A test checks that every `fetch` is same-origin and that no code calls an outside API.
+- **Official forms are not served.** `public/forms/<id>.json` says where each answer goes and records the official `source_url`, the date the PDF was fetched (`fetched_at`) and its `sha256`. The student downloads the blank from `source_url`; Sello fills it only if the hash matches, and otherwise offers the answer sheet. `tools/blueprint.py` writes these files from `forms/specs/<id>.spec.json` and the official PDF. Filled-in forms are made in the browser and never sent anywhere.
+- **Official pages are watched.** On the 1st of every month a GitHub Action (`.github/workflows/sources.yml`, `tools/check_sources.mjs`, `sources.lock.json`) opens every official link Sello cites and opens an issue when one is gone, moved or changed. Dependabot (`.github/dependabot.yml`) keeps the pinned actions up to date.
+- **Headers** (`public/_headers`). Strict CSP with no `unsafe-inline` (`script-src 'self'`, `style-src 'self'`, `connect-src 'self'`), no framing, no referrer, HSTS, the page not cached.
 - **Third-party files** are pinned by hash in `vendor.lock.json`; a test checks them.
-- **Tests.** `npm test`: the official-sources rule for every route, Hepburn, NIE letters, Spain rules, money only where an official amount exists, input filtering, encryption, no outside calls, headers, pinned files, and filling the real Spanish form (with `SELLO_ES_FORM` pointing at the PDF).
+- **Tests.** `npm test`: the official-sources rule for every route, Hepburn, NIE letters, Spain rules, money only where an official amount exists, input filtering, encryption, no outside calls, headers, pinned files, and, with `SELLO_FORMS_DIR` pointing at a folder of the official PDFs (`<form id>.pdf`), that each is the recorded edition and fills.
 
 ## Sources
 
@@ -67,20 +69,21 @@ Embassy of Spain in Tokyo (study visa), SEPE (IPREM), Policía Nacional (TIE), U
 ```bash
 npm install
 npm test
-npx wrangler pages dev public --port 8851
+npm run dev        # wrangler pages dev public --port 8851
 ```
 
 ## Deploy
 
 ```bash
-npx wrangler d1 migrations apply sello-catalog --remote
-npx wrangler kv key put forms/es/solicitud-de-visado-nacional.pdf --path <pdf> --namespace-id <id> --remote
-npx wrangler pages deploy public --project-name sello --branch main
+npm test
+npm run deploy     # wrangler pages deploy public --project-name sello --branch main
 ```
+
+Nothing else to set up: no database, no storage, no secrets. Any static web server can host `public/` instead, as long as it sends the headers in `public/_headers`. Security reports: `SECURITY.md` and `public/.well-known/security.txt`.
 
 ## Limits and next steps
 
-- Filling the official PDF directly is done for the Spanish visa. The EX-17 is an answer sheet for now.
+- Official PDFs are filled for seven forms (`public/forms/`). Other papers use the answer sheet.
 - Countries without an official amount for money are not checked for it; the app links to the page.
 - Video walk-throughs of online booking steps for selected countries.
 
