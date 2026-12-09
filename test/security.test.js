@@ -1,0 +1,54 @@
+// What protects the answers: encryption on the device, nothing sent out, strict headers, pinned third-party files.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { deriveKey, seal, unseal, newSalt, isBox, saltOf, ITER } from '../public/lib/store.js';
+
+const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+
+test('answers are sealed with AES-GCM under a passphrase key; a wrong passphrase cannot open them', async () => {
+  assert.ok(ITER >= 600000);
+  const salt = newSalt(), key = await deriveKey('correct horse', salt, 1000);
+  const box = await seal(key, salt, { answers: { surname_roman: 'FUJIWARA', pp_number: 'TR1234567' } }, 1000);
+  assert.ok(isBox(box));
+  assert.ok(!JSON.stringify(box).includes('FUJIWARA') && !JSON.stringify(box).includes('TR1234567'));
+  assert.deepEqual((await unseal(await deriveKey('correct horse', saltOf(box), box.iter), box)).answers.pp_number, 'TR1234567');
+  await assert.rejects(unseal(await deriveKey('wrong horse', saltOf(box), box.iter), box));
+  const again = await seal(key, salt, { a: 1 }, 1000);
+  assert.notEqual(again.iv, (await seal(key, salt, { a: 1 }, 1000)).iv, 'a fresh IV every time');
+});
+
+test('no code in the browser or on the server sends answers anywhere else', () => {
+  const files = ['public/app.js', ...readdirSync(new URL('../public/lib/', import.meta.url)).map(f => `public/lib/${f}`)];
+  for (const f of files) {
+    const src = read(f);
+    for (const m of src.matchAll(/fetch\(([^)]*)\)/g)) assert.ok(/^\s*[`'"]\/|^\s*path\b|^\s*u\b|^\s*url\b/.test(m[1]), `${f}: fetch(${m[1]}) must be same-origin`);
+    assert.ok(!/https?:\/\/(?!www\.w3\.org)[^'"`\s]*\/api/i.test(src), `${f}: no outside API`);
+    assert.ok(!/navigator\.sendBeacon|new WebSocket|XMLHttpRequest/.test(src), `${f}: no other channel`);
+  }
+  for (const f of readdirSync(new URL('../functions/api/', import.meta.url), { recursive: true }).filter(f => f.endsWith('.js'))) {
+    const src = read(`functions/api/${f.split(String.fromCharCode(92)).join('/')}`);
+    assert.ok(!/fetch\(|console\.(log|info|warn|error)/.test(src), `functions/api/${f}: calls nothing outside and logs nothing`);
+  }
+});
+
+test('headers: strict CSP, same-origin connections only, no framing, HSTS, the page itself is not cached', () => {
+  const h = read('public/_headers');
+  assert.match(h, /script-src 'self';/);
+  assert.match(h, /connect-src 'self';/);
+  assert.match(h, /frame-ancestors 'none'/);
+  assert.match(h, /object-src 'none'/);
+  assert.match(h, /Strict-Transport-Security: max-age=31536000/);
+  assert.match(h, /\/index\.html\n  Cache-Control: no-store/);
+  assert.ok(!/unsafe-eval/.test(h.replace("'wasm-unsafe-eval'", '')), 'no eval');
+});
+
+test('third-party files are the pinned npm files', () => {
+  const lock = JSON.parse(read('vendor.lock.json'));
+  const served = readdirSync(new URL('../public/vendor/', import.meta.url)).map(f => `public/vendor/${f}`);
+  assert.deepEqual(served.sort(), Object.keys(lock.files).sort(), 'every vendored file is listed');
+  for (const [f, x] of Object.entries(lock.files)) {
+    assert.equal(createHash('sha256').update(readFileSync(new URL(`../${f}`, import.meta.url))).digest('hex'), x.sha256, f);
+  }
+});

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sello — 留学・ワーホリの書類を、質問に答えるだけで</title>
-<meta name="description" content="行き先と目的を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはブラウザの外に出ません。">
+<title>Sello — 留学の書類を、質問に答えるだけで</title>
+<meta name="description" content="留学先を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはこの端末の外に送りません。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/app.css?v=30">
+<link rel="stylesheet" href="/app.css?v=31">
 </head>
 <body>
 <header class="top">
@@ -14,21 +14,22 @@
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.2"/><path d="M11.5 16.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div>
       <h1>Sello</h1>
-      <p class="tag">留学・ワーホリの書類を、<wbr>質問に答えるだけで</p>
+      <p class="tag">留学の書類を、<wbr>質問に答えるだけで</p>
     </div>
   </div>
   <div class="actions">
     <button type="button" id="btn-sample" class="ghost">例で試す</button>
     <details class="menu"><summary class="ghost btnlike" aria-label="データ">…</summary>
       <div class="menu-list">
-        <button type="button" id="btn-export" class="ghost">書き出す</button>
-        <label class="ghost btnlike">読み込む<input type="file" id="file-import" accept="application/json" hidden></label>
-        <button type="button" id="btn-reset" class="ghost">白紙に戻す</button>
+        <button type="button" id="btn-export" class="ghost">書き出す（暗号化）</button>
+        <label class="ghost btnlike">読み込む<input type="file" id="file-import" accept="application/json,.json" hidden></label>
+        <button type="button" id="btn-mode" class="ghost">保存のしかた</button>
+        <button type="button" id="btn-reset" class="ghost">この端末から全部消す</button>
       </div></details>
   </div>
 </header>
 
-<details class="privacy"><summary>答えはこの端末の中だけで扱います</summary><p>保存も、申請書の記入も、チェックも、このブラウザの中です。<wbr>AI（Gemini）に渡すのは「行き先・目的・18歳以上か・何か月か」だけ。<wbr>住所のローマ字は、郵便番号の上3桁で日本郵便のデータを読み込んで作ります。</p></details>
+<details class="privacy"><summary>答えはこの端末の外に送りません</summary><p>保存も、申請書の記入も、チェックも、このブラウザの中です。<wbr>保存するときは合言葉で暗号化します。<wbr>サーバーに届くのは「行き先・18歳以上か・パスポートの有無・滞在月数」と「どの質問に答えたか」だけで、答えの中身は届きません。AI は使っていません。<wbr>住所のローマ字は、郵便番号の上3桁の分だけ日本郵便のデータを読み込んで作ります。<wbr><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>・<a href="/terms.html" target="_blank" rel="noopener">利用規約</a></p></details>
 
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="home">ホーム</button>
@@ -54,9 +55,9 @@
   </aside>
 </div>
 
-<footer class="foot"><p>公式の道具ではありません。手順は各リンク先の公式ページが根拠です。申請前に確かめてください。</p></footer>
+<footer class="foot"><p>公的機関のサービスではありません。手順は各リンク先の公式ページが根拠です。申請の前に、公的機関の案内で確かめてください。<br><a href="/terms.html">利用規約</a>・<a href="/privacy.html">プライバシーポリシー</a></p></footer>
 
 <script src="/vendor/fontkit.umd.min.js"></script>
-<script type="module" src="/app.js?v=30"></script>
+<script type="module" src="/app.js?v=31"></script>
 </body>
 </html>

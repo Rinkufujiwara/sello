@@ -38,7 +38,7 @@ export function check(a, status = {}, today = new Date()) {
   const v = view(a), r = v.route, docs = v.docs, out = [];
   const add = (level, msg, field = null, d = [], code = '', src = null) => out.push({ level, msg, field, docs: d, code, src });
   const usedIn = id => docs.filter(d => BY_ID[id] && BY_ID[id].forms[d]);
-  if (!r) { add('error', '行き先の国と目的を選んでください。', 'c_country', [], 'no_route'); return out; }
+  if (!r) { add('error', '留学先の国を選んでください。', 'c_country', [], 'no_route'); return out; }
 
   // ---- missing and skipped
   for (const f of relevant(a)) {

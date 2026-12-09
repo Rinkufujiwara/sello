@@ -1,27 +1,25 @@
-// Sello's screen. Answers live only in this browser (localStorage). The only request that carries anything
+// Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or gone with the tab). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=30';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=30';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=30';
-import { check } from './lib/checks.js?v=30';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=30';
-import { SAMPLE } from './sample.js?v=30';
-import { suggestAddress, suggestAddressParts, suggestName } from './lib/romaji.js?v=30';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=30';
-import { citaMail, DAYS } from './lib/mail.js?v=30';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=30';
+import { renderSurface } from './lib/a2ui.js?v=31';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=31';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=31';
+import { check } from './lib/checks.js?v=31';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=31';
+import { SAMPLE } from './sample.js?v=31';
+import { suggestAddress, suggestAddressParts, suggestName } from './lib/romaji.js?v=31';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=31';
+import { citaMail, DAYS } from './lib/mail.js?v=31';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=31';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=31';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=31';
 
-const KEY = 'sello.v2';
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
 const METHOD = { form: '申請書（PDF・紙）で出す', paper: '書類を窓口・郵送で出す', online: 'オンラインで申請', school: '学校が手続きを始める', after: '入国してから現地で申請' };
 
-let S = load(), editing = null;
-function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.answers) return normalize(s); } catch (_) {}
-  return normalize({ answers: {}, status: {} });
-}
+const V = vault();
+let S = normalize({ answers: {}, status: {} }), editing = null;
 // Sello is for study abroad only: the purpose is always study. Answers saved when working holidays were offered
 // keep everything except a destination that has no study route, which is asked again.
 function normalize(s) {
@@ -29,7 +27,7 @@ function normalize(s) {
   if (s.answers.c_country && !routeOf(s.answers)) { delete s.answers.c_country; delete s.status.c_country; }
   return s;
 }
-const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const save = () => V.save(S);
 const ctx = () => Object.fromEntries(Object.entries(S.answers).filter(([k]) => k.startsWith('c_')));
 const empty = x => x == null || x === '' || (Array.isArray(x) && !x.length);
 
@@ -126,7 +124,7 @@ function finished() {
 function renderDocs(findings) {
   const box = $('docs'), v = view(S.answers), prog = progress(S.answers, S.status);
   box.replaceChildren();
-  if (!v.route) { box.append(el('p', 'sub', '最初の質問で、行き先と目的を選びます。')); return; }
+  if (!v.route) { box.append(el('p', 'sub', '最初の質問で留学先を選びます。')); return; }
   for (const d of v.docs) {
     const info = DOCS[d], p = prog[d] || { done: 0, total: 0 };
     const errs = findings.filter(x => x.level === 'error' && x.docs.includes(d)).length;
@@ -235,7 +233,7 @@ function renderHome() {
   const steps = journey();
   if (!steps.length) {
     const c = el('div', 'h-next');
-    c.append(el('p', 'kick', 'はじめに'), el('h3', '', '行き先と目的を選びましょう'), el('p', '', '要る書類と、やる順番が分かります。'));
+    c.append(el('p', 'kick', 'はじめに'), el('h3', '', '留学先を選びましょう'), el('p', '', '要る書類と、やる順番が分かります。'));
     const b = el('button', 'btn-w', '質問に答える'); b.type = 'button'; b.onclick = () => tab('ask'); c.append(b); box.append(c, ...videoBoxes(INTRO)); return;
   }
   const items = steps.flatMap(g => g.items), done = items.filter(i => stOf(i.id) === 'done').length;
@@ -449,22 +447,51 @@ $('btn-sample').onclick = () => {
   save(); renderAll(); nextCard(); tab('home');
 };
 $('btn-reset').onclick = () => {
-  if (!confirm('答えをすべて消します。よろしいですか？（「書き出す」で保存してからが安全です）')) return;
-  S = normalize({ answers: {}, status: {} }); save(); renderAll(); tab('ask'); nextCard();
+  if (!confirm('この端末にある Sello の答えを、すべて消します。よろしいですか？（「書き出す」で保存してからが安全です）')) return;
+  wipe(); location.reload();
 };
-$('btn-export').onclick = () => {
-  const blob = new Blob([JSON.stringify({ app: 'sello', version: 2, ...S }, null, 2)], { type: 'application/json' });
-  const a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'sello-answers.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+$('btn-mode').onclick = async () => {
+  const r = await gateStart({ closable: true });
+  if (r.mode === 'locked') V.lock(r.key, r.salt); else { V.session(); }
+  save(); renderAll();
+};
+// The file is encrypted: with the passphrase in use, or with one chosen now
+$('btn-export').onclick = async () => {
+  let key = V.key, salt = V.salt;
+  if (!key) {
+    const pass = await askPass({ title: '書き出すファイルの合言葉', lead: 'ファイルは暗号化します。別の端末で読み込むときに、この合言葉を使います。', confirm: true });
+    if (!pass) return;
+    salt = newSalt(); key = await deriveKey(pass, salt);
+  }
+  const box = await seal(key, salt, { answers: S.answers, status: S.status });
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(box)], { type: 'application/json' }));
+  a.download = 'sello-answers.sello.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 };
 $('file-import').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (!d || d.app !== 'sello' || typeof d.answers !== 'object') throw new Error();
-    S = normalize({ answers: d.answers, status: d.status || {} }); save(); renderAll(); nextCard();
-  } catch (_) { alert('Sello で書き出したファイルではないようです。'); }
-  e.target.value = '';
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let d;
+  try { d = JSON.parse(await f.text()); } catch (_) { return alert('Sello で書き出したファイルではないようです。'); }
+  if (isBox(d)) {
+    const pass = await askPass({ title: 'ファイルを開きます', lead: '書き出したときの合言葉を入れてください。' });
+    if (!pass) return;
+    try { d = await unseal(await deriveKey(pass, saltOf(d), d.iter), d); } catch (_) { return alert('合言葉が違います。'); }
+  } else if (!d || d.app !== 'sello' || typeof d.answers !== 'object') return alert('Sello で書き出したファイルではないようです。');
+  S = normalize({ answers: d.answers, status: d.status || {} }); save(); renderAll(); nextCard();
 };
 
-renderAll(); nextCard();
-if (view(S.answers).route) tab('home');
+async function boot() {
+  const has = found();
+  if (has.locked) {
+    const r = await gateUnlock(has.locked, wipe);
+    if (r.data) { S = normalize({ answers: {}, status: {}, ...r.data }); V.lock(r.key, r.salt); }
+  } else if (has.session) { S = normalize({ answers: {}, status: {}, ...has.session }); V.session(); }
+  if (!V.mode) {
+    if (has.legacy && has.legacy.answers) S = normalize({ answers: {}, status: {}, ...has.legacy });
+    const r = await gateStart({ legacy: !!(has.legacy && has.legacy.answers) });
+    if (r.mode === 'locked') V.lock(r.key, r.salt); else V.session();
+    save();
+  }
+  renderAll(); nextCard();
+  if (view(S.answers).route) tab('home');
+}
+boot();
