@@ -342,3 +342,11 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .gate-choose { display: flex; flex-direction: column; gap: 8px; }
 .gate-choose button { width: 100%; }
 .foot a, .privacy a { color: var(--navy); }
+
+/* terms and privacy pages */
+.legal { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; line-height: 1.8; font-size: 15px; }
+.legal h1 { color: var(--navy); font-size: 24px; margin: 8px 0 4px; }
+.legal h2 { color: var(--navy); font-size: 17px; margin: 28px 0 6px; }
+.legal ul, .legal ol { padding-left: 1.4em; margin: 6px 0; }
+.legal li { margin: 4px 0; }
+.legal a { color: var(--navy); }
