@@ -19,10 +19,9 @@ export const SRC = {
   esApost: 'https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Legalizacion-y-Apostilla-de-La-Haya.aspx',
   icp: 'https://icp.administracionelectronica.gob.es/icpplus/index.html',
   tasa012: 'https://sede.policia.gob.es/Tasa790_012/ImpresoRellenar',
-  tieDocs: 'https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/34',
   mofaApost: 'https://www.mofa.go.jp/mofaj/toko/page22_000548.html',
   mofaWhich: 'https://www.mofa.go.jp/mofaj/toko/page22_000549.html',
-  mofaHow: 'https://www.mofa.go.jp/mofaj/toko/page22_000550.html',
+  mofaHow: 'https://www.mofa.go.jp/mofaj/toko/page22_000607.html',
   keishicho: 'https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/toko.html',
   osakaPolice: 'https://www.police.pref.osaka.lg.jp/tetsuduki/hanzaikeireki/index.html',
   koseki: 'https://www.moj.go.jp/MINJI/minji04_00082.html',
@@ -41,16 +40,16 @@ export const PROCESSES = {
     name: 'アポスティーユ（公文書）', short: 'アポスティーユ',
     what: [['日本の役所・警察などが出した公文書に、外務省が付ける証明。スペインはハーグ条約の締約国なので、これがあれば大使館の領事認証は要らない', SRC.esApost]],
     steps: [
-      ['外務省（東京の本省か大阪分室）に申請する。できるだけ郵送で、と案内されている', SRC.mofaHow],
-      ['証明できるのは原本だけ（コピーは不可）。発行から日が経ったものは受け付けられないことがあるので、取ったら早めに', SRC.mofaWhich],
+      ['外務省（東京の本省か大阪分室）に、郵送か窓口で申請する。東京の窓口は2026年10月5日から予約制で、受け取りは郵送だけ（追跡できる返信用封筒を持って行く）', SRC.mofaHow],
+      ['証明できるのは、発行日から3か月以内の原本だけ（コピーは不可）', SRC.mofaWhich],
     ],
   },
   apostille_private: {
     name: '公証＋アポスティーユ（私文書）', short: '公証→アポスティーユ',
-    what: [['病院や銀行が出した書類は私文書で、外務省は直接証明できない。公証役場で公証人の認証を受け、法務局長の押印証明を付けてから、外務省のアポスティーユを受ける', SRC.mofaWhich]],
+    what: [['私立病院・大学病院や銀行が出した書類は私文書で、外務省は直接証明できない（国公立病院・赤十字病院の健康診断書は直接アポスティーユを受けられる）。公証役場で公証人の認証を受け、法務局長の押印証明を付けてから、外務省のアポスティーユを受ける', SRC.mofaWhich]],
     steps: [
       ['公証役場で公証人の認証を受ける（本人確認書類を持って行く）', SRC.mofaWhich],
-      ['東京都・神奈川県・静岡県・愛知県・大阪府の公証役場では、法務局と外務省の証明まで一度に付けられる（ワンストップ）。それ以外の地域は法務局→外務省の順に申請', SRC.mofaWhich],
+      ['北海道（札幌法務局の管区）・宮城・東京・神奈川・静岡・愛知・大阪・福岡の公証役場では、法務局と外務省の証明まで一度に付けられる（ワンストップ）。それ以外の地域は法務局→外務省の順に申請', SRC.mofaHow],
     ],
   },
   translation: {
@@ -72,7 +71,7 @@ const ES_STUDY = {
       items: [
         { id: 'jp_form', name: '一般旅券発給申請書', doc: 'jp_passport', need: [['18歳以上は10年用、18歳未満は5年用（2026年7月1日の申請から）', SRC.jpPassportForm]],
           get: [['窓口でもらうか、外務省のサイトで入力してダウンロードする（ダウンロード申請書）。Sello の記入シートを見ながら書ける', SRC.jpDownload]] },
-        { id: 'koseki', name: '戸籍謄本', need: [['新規・切替の申請に必要', SRC.jpPassport]],
+        { id: 'koseki', name: '戸籍謄本', need: [['新規の申請に必要（発行6か月以内）。切替は戸籍の身分事項が変わったときだけ', SRC.jpPass5]],
           get: [['本籍地の市区町村、または広域交付で最寄りの市区町村の窓口。本人が顔写真つきの身分証明書を持って行く（郵送・代理は不可）', SRC.koseki]] },
         { id: 'jp_photo', name: 'パスポート用写真', need: [['加工・修正した写真は使えない', SRC.jpPassportForm]], get: [['規格は外務省の「パスポート申請用写真の規格」', SRC.jpPassportForm]] },
         { id: 'jp_id', name: '本人確認書類', need: [['切替のときは持っているパスポートを出す', SRC.jpPassport]], get: [] },
@@ -80,11 +79,11 @@ const ES_STUDY = {
     },
     {
       id: 'es_visa', name: '留学ビザ', short: '授業の2か月前までに、大使館で本人が（予約制）', phase: '出発の前',
-      where: [['住む地域を担当する在日スペイン大使館（東京）または総領事館（大阪）に、本人が出す', SRC.hoja1]],
+      where: [['在日スペイン大使館（東京）の領事部に、本人か代理人が出す。大阪は名誉領事館で、ビザの申請は受け付けない', SRC.esOsaka]],
       deadline: [['授業が始まる日の2か月前までに申請する', SRC.hoja1], ['審査は申請の翌日から1か月が基本。ビザは通知から2か月以内に受け取る', SRC.hoja1]],
       booking: [
         ['東京の大使館は予約制。氏名、パスポート番号、手続き（visado nacional）、希望の曜日を書いて emb.tokio.sc@maec.es にメールする', SRC.esCita],
-        ['予約は手続きごと・人数分。大阪の総領事館は総領事館のページの案内に従う', SRC.esOsaka],
+        ['予約は手続きごと・人数分。ビザの受け取りは月・火・木の 9:00〜9:30', SRC.esCita],
       ],
       items: [
         { id: 'es_form', name: 'ビザ申請書', doc: 'es_visa', need: [['全項目を書いて署名する。未成年は親が署名', SRC.esVisa]],
@@ -122,7 +121,7 @@ const ES_STUDY = {
         ['オンラインの予約（Cita previa Extranjería）で、県（provincia）→ 事務所 → 手続き「POLICÍA-TOMA DE HUELLAS (EXPEDICIÓN DE TARJETA) INICIAL…」の順に選ぶ', SRC.icp],
         ['Cl@ve（スペインの電子ID）がなければ「Presentación sin Cl@ve」から。NIE・氏名・国籍は、割り当てられたものと完全に同じに書く（違うと受け付けられない）', SRC.icp],
         ['予約は1人に1つ。家族でも1つの予約にまとめられない', SRC.icp]],
-      notes: [['持ち物の一覧は、スペイン政府の手続き案内のページにもある', SRC.tieDocs]],
+      notes: [['持ち物の一覧は、予約ページで手続きを選ぶと表示される', SRC.icp]],
       items: [
         { id: 'tie_form', name: '申請書 EX-17', doc: 'es_tie', need: [['TIE の申請書は EX-17', S.esTie]], get: [['Sello で答えると、公式の EX-17 に書き込んだ PDF ができる。印刷して日付と署名を手書きする', S.esTie]] },
         { id: 'tie_fee', name: '手数料の払込書（790-012）', need: [['手数料を払ったことの証明が要る', S.esTie],
@@ -176,7 +175,7 @@ const HU_STUDY = {
       video: { src: '/videos/hu-enter.mp4', title: '解説動画：着いてからの滞在許可の申請（約1分40秒）' },
       where: [['オンラインの Enter Hungary、または住む地域の外国人警察（NDGAP）の地方局', SRC.huEu]],
       deadline: [['入国後30日以内に、ビザを滞在許可証に切り替える', SRC.huVisa]],
-      notes: [['手数料は Enter Hungary で 24,000 フォリント、窓口で 39,000 フォリント', SRC.huEu]],
+      notes: [['大使館で D ビザを取った人は、申請済みの滞在許可を受け取る手続き。ビザなしで入国してハンガリーで申請するときの手数料は Enter Hungary で 24,000 フォリント、窓口で 39,000 フォリント', SRC.huEu]],
       items: [
         { id: 'hurp_purpose', name: '在学の証明', need: [['入学許可など、留学が目的であることの証明', SRC.huEu]], get: [] },
         { id: 'hurp_lang', name: '語学力の証明', need: [['授業を受けるのに必要な語学力の証明（語学の公式証明など）', SRC.huEu]], get: [] },

@@ -26,7 +26,7 @@ export const POLICE = [
   ["福井県", "福井県警察", "https://www.pref.fukui.lg.jp/kenkei/"],
   ["岐阜県", "岐阜県警察", "http://www.pref.gifu.lg.jp/police/"],
   ["愛知県", "愛知県警察", "https://www.pref.aichi.jp/police/"],
-  ["三重県", "三重県警察", "http://www.police.pref.mie.jp/"],
+  ["三重県", "三重県警察", "https://www.police.pref.mie.jp/"],
   ["滋賀県", "滋賀県警察", "http://www.pref.shiga.lg.jp/police/"],
   ["京都府", "京都府警察", "http://www.pref.kyoto.jp/fukei/"],
   ["大阪府", "大阪府警察", "https://www.police.pref.osaka.lg.jp/"],
