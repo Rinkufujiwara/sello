@@ -1,7 +1,7 @@
 {
   "name": "sello",
   "version": "1.0.0",
-  "description": "Study-abroad and working-holiday papers by answering A2UI question cards",
+  "description": "Study-abroad papers by answering A2UI question cards",
   "directories": {
     "test": "tests"
   },
