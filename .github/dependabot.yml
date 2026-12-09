@@ -1,0 +1,11 @@
+# Weekly checks for updates to the GitHub Actions used here and to the npm parts.
+# The bundled copies in public/vendor are updated by hand after review (see docs/引き継ぎ.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
