@@ -39,7 +39,7 @@ const S = {
   huEu: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en',
   atOead: 'https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme',
   atBmi: 'https://bmi.gv.at/312_EN/33/start.aspx',
-  chEda: 'https://www.eda.admin.ch/countries/japan/en/home/visa-entry-to-switzerland/entry-ch/more-90-days/do-i-need-a-national-visa.html',
+  chEda: 'https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa',
   seMig: 'https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/apply.html',
   fiMigri: 'https://migri.fi/en/residence-permit-application-for-studies',
   fiIncome: 'https://migri.fi/en/income-requirement-for-students',
