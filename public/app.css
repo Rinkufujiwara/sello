@@ -352,3 +352,7 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .legal a { color: var(--navy); }
 .a-same { display: flex; flex-wrap: wrap; gap: 6px; }
 .a-same button { font-size: 12.5px; }
+.scan-row { display: flex; justify-content: flex-start; margin: -4px 0 2px; }
+.scan-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+.scan-list dt { color: var(--sub); }
+.scan-list dd { margin: 0; font-weight: 600; letter-spacing: .02em; }

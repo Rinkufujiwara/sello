@@ -1,7 +1,59 @@
 {
-  "note": "Third-party files served from public/vendor. Each is the npm package's own dist file, unchanged. test/security.test.js checks the hashes, so a changed file is noticed.",
+  "note": "Third-party files served from public/vendor. Each is the npm package's own file, unchanged. test/security.test.js checks the hashes, so a changed file is noticed. OCR (tesseract.js, Apache-2.0; English LSTM data, tessdata best_int, Apache-2.0) runs only in the browser.",
   "files": {
-    "public/vendor/pdf-lib.esm.min.js": { "package": "pdf-lib", "version": "1.17.1", "from": "node_modules/pdf-lib/dist/pdf-lib.esm.min.js", "sha256": "72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969" },
-    "public/vendor/fontkit.umd.min.js": { "package": "@pdf-lib/fontkit", "version": "1.1.1", "from": "node_modules/@pdf-lib/fontkit/dist/fontkit.umd.min.js", "sha256": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6" }
+    "public/vendor/pdf-lib.esm.min.js": {
+      "package": "pdf-lib",
+      "version": "1.17.1",
+      "from": "node_modules/pdf-lib/dist/pdf-lib.esm.min.js",
+      "sha256": "72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969"
+    },
+    "public/vendor/fontkit.umd.min.js": {
+      "package": "@pdf-lib/fontkit",
+      "version": "1.1.1",
+      "from": "node_modules/@pdf-lib/fontkit/dist/fontkit.umd.min.js",
+      "sha256": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6"
+    },
+    "public/vendor/ocr/LICENSE-tesseract.js.md": {
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "from": "node_modules/tesseract.js/LICENSE.md",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "public/vendor/ocr/eng.traineddata.gz": {
+      "package": "@tesseract.js-data/eng",
+      "version": "1.0.0",
+      "from": "node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz",
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    },
+    "public/vendor/ocr/tesseract-core-lstm.wasm.js": {
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "from": "node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js",
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+    },
+    "public/vendor/ocr/tesseract-core-relaxedsimd-lstm.wasm.js": {
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "from": "node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+    },
+    "public/vendor/ocr/tesseract-core-simd-lstm.wasm.js": {
+      "package": "tesseract.js-core",
+      "version": "7.0.0",
+      "from": "node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js",
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+    },
+    "public/vendor/ocr/tesseract.esm.min.js": {
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "from": "node_modules/tesseract.js/dist/tesseract.esm.min.js",
+      "sha256": "64871d76c75609fd5413b88a8171e2ef40deedd77d5875ba23df104b2d05eb29"
+    },
+    "public/vendor/ocr/worker.min.js": {
+      "package": "tesseract.js",
+      "version": "7.0.0",
+      "from": "node_modules/tesseract.js/dist/worker.min.js",
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+    }
   }
 }

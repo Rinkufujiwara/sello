@@ -41,12 +41,15 @@ test('headers: strict CSP, same-origin connections only, no framing, HSTS, the p
   assert.match(h, /object-src 'none'/);
   assert.match(h, /Strict-Transport-Security: max-age=31536000/);
   assert.match(h, /\/index\.html\n  Cache-Control: no-store/);
-  assert.ok(!/unsafe-eval/.test(h.replace("'wasm-unsafe-eval'", '')), 'no eval');
+  assert.ok(!/'unsafe-eval'/.test(h), 'no eval');
+  const main = h.split('\n').find(l => l.includes('Content-Security-Policy:'));
+  assert.ok(!main.includes('wasm'), 'WebAssembly is allowed only for the OCR worker files');
 });
 
 test('third-party files are the pinned npm files', () => {
   const lock = JSON.parse(read('vendor.lock.json'));
-  const served = readdirSync(new URL('../public/vendor/', import.meta.url)).map(f => `public/vendor/${f}`);
+  const served = readdirSync(new URL('../public/vendor/', import.meta.url), { recursive: true, withFileTypes: true }).filter(d => d.isFile())
+    .map(d => `${d.parentPath || d.path}/${d.name}`.split(String.fromCharCode(92)).join('/').replace(/[/]+/g, '/').replace(/^.*?public[/]vendor[/]/, 'public/vendor/'));
   assert.deepEqual(served.sort(), Object.keys(lock.files).sort(), 'every vendored file is listed');
   for (const [f, x] of Object.entries(lock.files)) {
     assert.equal(createHash('sha256').update(readFileSync(new URL(`../${f}`, import.meta.url))).digest('hex'), x.sha256, f);
