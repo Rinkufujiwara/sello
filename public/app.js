@@ -226,6 +226,19 @@ function renderRoute() {
     const u = el('ul', 'links'); for (const [n, s] of NU[r.country]) { const li = el('li'); li.append(el('span', '', `${n}　`), link(s, '募集ページ')); u.append(li); } box.append(u);
   }
   box.append(el('p', 'sub note', '手順と条件は、公式ページに書いてあることだけを載せています。書いていないこと（金額など）は載せず、リンク先で確かめてもらう形にしています。'));
+  // when it was last confirmed, and a way to say it is wrong (the issue carries the route only, never an answer)
+  const foot = el('p', 'sub note route-checked', `公式ページで確かめた日：${r.checked.replace(/-/g, '/')}　`);
+  const q = new URLSearchParams({ title: `[${r.id}] 情報の誤り`,
+    body: `ルート：${r.id}（${COUNTRIES[r.country]}）
+確かめた日：${r.checked}
+
+どの項目が：
+公式ページでは：
+公式ページの URL：
+
+（氏名や旅券番号などの個人情報は書かないでください）` });
+  foot.append(link(`https://github.com/Rinkufujiwara/sello/issues/new?${q}`, '誤りを報告'));
+  box.append(foot);
 }
 
 // ---------------------------------------------------------------- the overview: goals → documents → how to get each

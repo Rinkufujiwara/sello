@@ -91,7 +91,9 @@ export const NU = {
 
 // method: form = a PDF form filled here · online = the authority's website · school = the school starts it ·
 //         after = enter, then apply in the country
-const R = (country, purpose, o) => ({ id: `${country}-${purpose}`, country, purpose, docs: [], rules: {}, ...o });
+// the day every step of every route was last read again against its official pages (a route may set its own `checked`)
+export const CHECKED = '2026-12-09';
+const R = (country, purpose, o) => ({ id: `${country}-${purpose}`, country, purpose, docs: [], rules: {}, checked: CHECKED, ...o });
 
 export const ROUTES = [
   // ---------------------------------------------------------------- study
