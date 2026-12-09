@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=41';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=41';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=41';
-import { check } from './lib/checks.js?v=41';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=41';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=41';
-import { nextCard as chooseNext } from './lib/agent.js?v=41';
-import { SAMPLE } from './sample.js?v=41';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=41';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=41';
-import { citaMail, DAYS } from './lib/mail.js?v=41';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=41';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=41';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=41';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=41';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=44';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=44';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=44';
+import { check } from './lib/checks.js?v=44';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=44';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=44';
+import { nextCard as chooseNext } from './lib/agent.js?v=44';
+import { SAMPLE } from './sample.js?v=44';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=44';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=44';
+import { citaMail, DAYS } from './lib/mail.js?v=44';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=44';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=44';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=44';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=44';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -158,7 +158,7 @@ function act(name, c, fields) {
     const missing = fields.filter(id => !BY_ID[id].optional && empty(vals[id]));
     if (missing.length) {
       const v = view({ ...S.answers, ...vals }), names = missing.map(id => `「${labelOf(BY_ID[id], v)}」`).join('、');
-      miss(`答えていない質問があります：${names}。分からなければ「あとで書く」で先に進めます。`);
+      miss(`答えていない質問があります：${names}。分からなければ「あとで書く」「あとで決める」で先に進めます。`);
       return markMissing(missing);
     }
     markMissing([]);
@@ -436,7 +436,7 @@ function renderPlan() {
     }
     if (meta.childNodes.length) { const more = el('details', 'goal-more'); more.dataset.fold = `more:${g.id}`; more.append(el('summary', '', '出す所・期限・予約'), meta); body.append(more); }
     body.append(...videoBoxes(g.video));
-    if (g.id === 'es_visa' && S.answers.c_consulate !== 'osaka') body.append(mailer());
+    if (g.id === 'es_visa') body.append(mailer());
     if (g.items.length) {
       const ul = el('ul', 'a-tasks');
       for (const it of g.items) ul.append(taskRow(it));
@@ -448,7 +448,10 @@ function renderPlan() {
   refocus(k);
   if (S.open) {
     const t = document.querySelector(`[data-task="${S.open}"]`);
-    if (t) { t.open = true; openedTask = t.querySelector('summary'); setTimeout(() => { t.scrollIntoView({ block: 'start' }); window.scrollBy(0, -16); }, 0); }
+    // the page opens at its top (where you are in the whole plan shows), then moves down to the task
+    if (t) { t.open = true; openedTask = t.querySelector('summary'); window.scrollTo(0, 0);
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => t.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }), calm ? 0 : 450); }
     S.open = null; save();
   }
 }
@@ -464,7 +467,8 @@ function taskRow(it) {
   sum.append(tags, el('span', `chip st ${stOf(it.id)}`, ST[stOf(it.id)]));
   d.append(sum);
   const body = el('div', 'item-body');
-  for (const [t, list] of [['何が要るか', it.need], ['取り方', it.get], ['予約', it.booking]]) {
+  // what to do first, then the rules to keep in mind
+  for (const [t, list] of [['やること', it.get], ['予約', it.booking], ['注意', it.need]]) {
     if (list && list.length) { body.append(el('div', 'k', t)); body.append(lines(list)); }
   }
   if (it.doc && offline(it.doc, view(S.answers).route)) body.append(el('p', 'off-note', OFF_NOTE));
@@ -569,7 +573,7 @@ function renderFindings(findings) {
 // ---------------------------------------------------------------- answers
 function shown(f, v) {
   const x = S.answers[f.id];
-  if (S.status[f.id] === 'skipped') return f.optional && empty(x) ? '（なし）' : '（あとで書く）';
+  if (S.status[f.id] === 'skipped') return f.optional && empty(x) ? '（なし）' : f.context ? '（あとで決める）' : '（あとで書く）';
   if (empty(x)) return null;
   const labels = Object.fromEntries(f.options || []);
   return labels[x] || String(x);
@@ -643,17 +647,20 @@ $('btn-reset').onclick = () => {
 // "Not saved" mode keeps the answers only in this page: leaving or reloading asks first
 let leaving = false;
 addEventListener('beforeunload', e => { if (!leaving && V.mode === 'session' && Object.keys(S.answers).length > 1) e.preventDefault(); });
+// "保存のしかた": someone who chose not to save can put a password on later (the answers so far are kept)
+const modeLabel = () => { $('btn-mode').textContent = V.mode === 'locked' ? '保存のしかたを変える' : 'パスワードをかけて保存する'; };
 $('btn-mode').onclick = async () => {
   const r = await gateStart({ closable: true });
+  if (!r) return;
   if (r.mode === 'locked') V.lock(r.key, r.salt); else { V.session(); }
-  save(); renderAll();
+  save(); renderAll(); modeLabel();
 };
 // The file is encrypted: with the passphrase in use (said so), or with one chosen now
 $('btn-export').onclick = async () => {
   let key = V.key, salt = V.salt;
-  if (key && !confirm('書き出すファイルは、この端末で使っている合言葉で暗号化します。別の端末で読み込むときも、同じ合言葉を使います。書き出しますか？')) return;
+  if (key && !confirm('書き出すファイルは、この端末で使っているパスワードで暗号化します。別の端末で読み込むときも、同じパスワードを使います。書き出しますか？')) return;
   if (!key) {
-    const pass = await askPass({ title: '書き出すファイルの合言葉', lead: 'ファイルは暗号化します。別の端末で読み込むときに、この合言葉を使います。', confirm: true });
+    const pass = await askPass({ title: '書き出すファイルのパスワード', lead: 'ファイルは暗号化します。別の端末で読み込むときに、このパスワードを使います。', confirm: true });
     if (!pass) return;
     salt = newSalt(); key = await deriveKey(pass, salt);
   }
@@ -666,9 +673,9 @@ $('file-import').onchange = async e => {
   let d;
   try { d = JSON.parse(await f.text()); } catch (_) { return alert('Sello で書き出したファイルではないようです。'); }
   if (isBox(d)) {
-    const pass = await askPass({ title: 'ファイルを開きます', lead: '書き出したときの合言葉を入れてください。' });
+    const pass = await askPass({ title: 'ファイルを開きます', lead: '書き出したときのパスワードを入れてください。' });
     if (!pass) return;
-    try { d = await unseal(await deriveKey(pass, saltOf(d)), d); } catch (_) { return alert('合言葉が違います。'); }
+    try { d = await unseal(await deriveKey(pass, saltOf(d)), d); } catch (_) { return alert('パスワードが違います。'); }
   } else if (!d || d.app !== 'sello' || typeof d.answers !== 'object') return alert('Sello で書き出したファイルではないようです。');
   if (Object.keys(S.answers).length > 1 && !confirm('いまの答えを、ファイルの答えに置き換えますか？（いまの答えは消えます）')) return;
   S = normalize({ answers: d.answers, status: d.status || {} }); save(); renderAll(); nextCard();
@@ -686,7 +693,7 @@ async function boot() {
     if (r.mode === 'locked') V.lock(r.key, r.salt); else V.session();
     save();
   }
-  renderAll(); nextCard();
+  modeLabel(); renderAll(); nextCard();
   if (view(S.answers).route) tab('home');
 }
 boot();

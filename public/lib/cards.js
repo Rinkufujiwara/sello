@@ -29,7 +29,7 @@ export function cardMessages(fields, { title, lead = '', tips = {}, who, editing
   if (skippable.length && !editing) {
     buttons.unshift('later');
     comps.push({ id: 'later', component: 'Button', child: 'later_t', variant: 'borderless', action: { event: { name: 'later', context: { fields: skippable } } } },
-      { id: 'later_t', component: 'Text', text: 'あとで書く' });
+      { id: 'later_t', component: 'Text', text: fields.every(f => f.context) ? 'あとで決める' : 'あとで書く' });
   }
   comps.push(
     { id: 'root', component: 'Column', children },

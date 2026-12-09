@@ -6,7 +6,7 @@
 <title>Sello — 留学の書類を、質問に答えるだけで</title>
 <meta name="description" content="留学先を選んで質問に答えると、パスポートやビザの申請書を記入し、誤りをチェックする道具。手順はすべて公的機関のページを根拠に示します。答えはこの端末の外に送りません。">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/app.css?v=41">
+<link rel="stylesheet" href="/app.css?v=44">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -21,18 +21,26 @@
   </div>
   <div class="actions">
     <button type="button" id="btn-sample" class="ghost">例で試す</button>
-    <details class="menu"><summary class="ghost btnlike" aria-label="データのメニュー">…</summary>
+    <details class="menu"><summary class="ghost btnlike" aria-label="メニュー"><svg class="burger" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect x="2" y="4" width="16" height="2" rx="1"/><rect x="2" y="9" width="16" height="2" rx="1"/><rect x="2" y="14" width="16" height="2" rx="1"/></svg></summary>
       <div class="menu-list">
-        <button type="button" id="btn-export" class="ghost">書き出す（暗号化）</button>
-        <button type="button" id="btn-import" class="ghost">読み込む</button>
-        <input type="file" id="file-import" accept="application/json,.json" hidden tabindex="-1" aria-hidden="true">
-        <button type="button" id="btn-mode" class="ghost">保存のしかた</button>
-        <button type="button" id="btn-reset" class="ghost">この端末から全部消す</button>
+        <p class="menu-h" id="menu-h-save">保存</p>
+        <div class="menu-group" role="group" aria-labelledby="menu-h-save">
+          <button type="button" id="btn-mode" class="ghost">保存のしかた</button>
+          <button type="button" id="btn-export" class="ghost">書き出す（暗号化）</button>
+          <button type="button" id="btn-import" class="ghost">読み込む</button>
+          <input type="file" id="file-import" accept="application/json,.json" hidden tabindex="-1" aria-hidden="true">
+        </div>
+        <p class="menu-h" id="menu-h-priv">プライバシー</p>
+        <div class="menu-group" role="group" aria-labelledby="menu-h-priv">
+          <button type="button" id="btn-reset" class="ghost">この端末から全部消す</button>
+          <a class="ghost btnlike" href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+          <a class="ghost btnlike" href="/terms.html" target="_blank" rel="noopener">利用規約</a>
+        </div>
       </div></details>
   </div>
 </div>
 
-<details class="privacy"><summary>答えはこの端末の外に送りません</summary><p>保存も、申請書の記入も、チェックも、このブラウザの中です。<wbr>保存するときは合言葉で暗号化します。<wbr>答えは、サーバーに一切届きません。AI は使っていません。<wbr>住所のローマ字は、郵便番号の上3桁の分だけ日本郵便のデータを読み込んで作ります。<wbr><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>・<a href="/terms.html" target="_blank" rel="noopener">利用規約</a></p></details>
+<details class="privacy"><summary>答えはこの端末の外に送りません</summary><p>保存も、申請書の記入も、チェックも、このブラウザの中です。<wbr>保存するときはパスワードで暗号化します。<wbr>答えは、サーバーに一切届きません。AI は使っていません。<wbr>住所のローマ字は、郵便番号の上3桁の分だけ日本郵便のデータを読み込んで作ります。<wbr><a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>・<a href="/terms.html" target="_blank" rel="noopener">利用規約</a></p></details>
 
 <nav aria-label="画面"><div class="tabs" role="tablist" aria-label="画面">
   <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="false" tabindex="-1" data-tab="home">ホーム</button>
@@ -64,6 +72,6 @@
 <div id="sr-status" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script src="/vendor/fontkit.umd.min.js"></script>
-<script type="module" src="/app.js?v=41"></script>
+<script type="module" src="/app.js?v=44"></script>
 </body>
 </html>

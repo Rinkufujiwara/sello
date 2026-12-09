@@ -91,7 +91,7 @@ test('documents follow the route', () => {
 test('only coarse context reaches the server, and it calls no AI', async () => {
   const context = { ...cleanContext(SAMPLE), surname_roman: 'SATO', pp_number: 'TR1234567' };
   assert.ok(!('surname_roman' in cleanContext(context)) && !('pp_number' in cleanContext(context)));
-  const status = { c_country: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done', c_consulate: 'done' };
+  const status = { c_country: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done' };
   for (const id of ['surname_kana', 'given_kana', 'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital', 'father_name', 'mother_name',
     'postal_jp', 'address_jp_roman', 'phone', 'email', 'occupation', 'school_jp', 'pp_number', 'pp_issue', 'pp_expiry']) status[id] = 'done';
   const r = await nextCard(context, status);
@@ -139,7 +139,7 @@ test('every line of the Spain overview links to an official page', async () => {
 });
 test('a paper chosen in the overview asks only its own questions', async () => {
   const st = {};
-  for (const k of ['c_country', 'c_age', 'c_passport', 'c_need_passport', 'c_stay_months', 'c_consulate', 'surname_kana', 'given_kana',
+  for (const k of ['c_country', 'c_age', 'c_passport', 'c_need_passport', 'c_stay_months', 'surname_kana', 'given_kana',
     'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital']) st[k] = 'done';
   const r = await nextCard(SAMPLE, st, { doc: 'es_tie' });
   assert.deepEqual(r.fields, ['father_name', 'mother_name']);

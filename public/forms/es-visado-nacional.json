@@ -11,7 +11,6 @@
   "birth_city",
   "birth_date",
   "c_age",
-  "c_consulate",
   "course_end",
   "course_start",
   "email",
@@ -134,7 +133,7 @@
   },
   {
    "field": "27 Place",
-   "value": "{c_consulate|es_place}"
+   "value": "TOKIO"
   },
   {
    "check": "8 Male",

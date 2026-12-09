@@ -6,7 +6,6 @@ export const SAMPLE = {
  "c_passport": "valid",
  "c_need_passport": "no",
  "c_stay_months": 10,
- "c_consulate": "osaka",
  "surname_kana": "サトウ",
  "given_kana": "ヨウコ",
  "surname_roman": "SATO",

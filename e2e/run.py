@@ -359,7 +359,7 @@ def answer_cards(page: Page, route: str, res: dict, max_cards: int = 60) -> str:
 
 
 def later(page: Page, res: dict, fields: list, why: str):
-    b = page.locator('#card button', has_text='あとで書く')
+    b = page.locator('#card button', has_text=re.compile('あとで(書く|決める)'))
     if b.count():
         before = card_sig(page)
         b.first.click(); wait_card(page, before)
@@ -602,7 +602,7 @@ def run_route(browser, base: str, bname: str, route: str, mobile: bool = False) 
         tab(page, 'list')
         if 'YAMADA' not in page.inner_text('[data-panel="list"]'):
             res['issues'].append({'kind': 'answers-missing-name', 'detail': '答えの一覧 does not show YAMADA'})
-        skipped = page.eval_on_selector_all('#answers .arow', 'rs => rs.filter(r => /あとで書く|未回答/.test(r.querySelector(".v").textContent)).map(r => r.querySelector(".k").textContent + " = " + r.querySelector(".v").textContent)')
+        skipped = page.eval_on_selector_all('#answers .arow', 'rs => rs.filter(r => /あとで(書く|決める)|未回答/.test(r.querySelector(".v").textContent)).map(r => r.querySelector(".k").textContent + " = " + r.querySelector(".v").textContent)')
         res['answers_skipped_or_empty'] = skipped
         # videos (HTTP + metadata)
         check_videos(page, ctx, base, res, play=False)
@@ -706,8 +706,8 @@ def extra_export_import_reset(browser, base: str, bname: str) -> dict:
         page.wait_for_timeout(4000)
         wrong = rec.dialogs[n_dialogs:]
         res['wrong_pass_message'] = wrong
-        if not any('合言葉が違います' in x for x in wrong):
-            res['issues'].append({'kind': 'import-wrong-pass', 'detail': f'no "合言葉が違います" alert, got {wrong}'})
+        if not any('パスワードが違います' in x for x in wrong):
+            res['issues'].append({'kind': 'import-wrong-pass', 'detail': f'no "パスワードが違います" alert, got {wrong}'})
         page.locator('#file-import').set_input_files(str(f))
         page.wait_for_selector('dialog.gate[open]')
         page.locator('dialog.gate input[type=password]').first.fill(PASS)
@@ -747,7 +747,7 @@ def extra_passphrase(browser, base: str, bname: str) -> dict:
     try:
         page.goto(base + '/')
         page.wait_for_selector('dialog.gate[open]')
-        page.get_by_role('button', name=re.compile('合言葉で鍵をかけて')).click()
+        page.get_by_role('button', name=re.compile('パスワードをかけて')).click()
         pw = page.locator('dialog.gate input[type=password]')
         # too short is refused
         pw.nth(0).fill('short'); pw.nth(1).fill('short')
@@ -778,7 +778,7 @@ def extra_passphrase(browser, base: str, bname: str) -> dict:
             res['issues'].append({'kind': 'no-unlock-dialog', 'detail': page.inner_text('dialog.gate')[:200]})
         page.locator('dialog.gate input[type=password]').fill('wrong-passphrase-xx')
         page.get_by_role('button', name='開く').click()
-        page.wait_for_function('() => /合言葉が違います/.test(document.querySelector("dialog.gate")?.innerText || "")', timeout=30000)
+        page.wait_for_function('() => /パスワードが違います/.test(document.querySelector("dialog.gate")?.innerText || "")', timeout=30000)
         res['steps'].append('reload asked for the passphrase; a wrong one was refused')
         page.locator('dialog.gate input[type=password]').fill(PASS)
         page.get_by_role('button', name='開く').click()

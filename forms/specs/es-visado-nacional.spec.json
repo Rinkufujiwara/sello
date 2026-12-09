@@ -26,7 +26,7 @@
     {"field": "Postal address of educational establishment or research centre Telephone number of educational establishment or research centre", "value": "{school_abroad_address|up}"},
     {"field": "Intended starting date for study or research", "value": "{course_start|dmy}"},
     {"field": "Intended finishing date for study or research", "value": "{course_end|dmy}"},
-    {"field": "27 Place", "value": "{c_consulate|es_place}"},
+    {"field": "27 Place", "value": "TOKIO"},
     {"check": "8 Male", "when": "sex=M"},
     {"check": "8 Female", "when": "sex=F"},
     {"check": "9 Single", "when": "marital=S"},

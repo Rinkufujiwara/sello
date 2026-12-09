@@ -44,7 +44,8 @@ export function check(a, status = {}, today = new Date()) {
   for (const f of relevant(a)) {
     if (f.optional) continue;
     if (!isDone(f, a, status)) add('error', `未回答：${f.label}`, f.id, usedIn(f.id), 'missing');
-    else if (status[f.id] === 'skipped' && Object.keys(f.forms).length) add('warn', `後で書く：${f.label}（申請書では空欄にしないでください）`, f.id, usedIn(f.id), 'skipped');
+    else if (status[f.id] === 'skipped' && Object.keys(f.forms).length) add('warn', `あとで書く：${f.label}（申請書では空欄にしないでください）`, f.id, usedIn(f.id), 'skipped');
+    else if (status[f.id] === 'skipped' && f.context) add('warn', `あとで決める：${f.label}（決めると、計画と書類が変わることがあります）`, f.id, [], 'skipped_plan');
   }
 
   // ---- formats
@@ -139,6 +140,24 @@ export function check(a, status = {}, today = new Date()) {
       else if (!got) add('warn', `県名「${prov}」が見つかりません。郵便番号からは ${want} 県です。`, 'es_province', docs, 'province_unknown');
     }
   }
+
+  // a "yes" that the form wants details for, which Sello does not ask: the student writes them in by hand
+  const byHand = [
+    ['multi_nat', 'kr_visa', '「1.9 ほかの国籍」の欄に、国名', SOURCES.krForm],
+    ['kr_visited', 'kr_visa', '韓国へ行った表に、回数・目的・期間', SOURCES.krForm],
+    ['abroad_5y', 'kr_visa', '外国へ行った表に、国・目的・期間', SOURCES.krForm],
+    ['kr_family', 'kr_visa', '韓国にいる家族の表に、氏名・関係など', SOURCES.krForm],
+    ['kr_with_family', 'kr_visa', '一緒に行く家族の表に、氏名・関係など', SOURCES.krForm],
+    ['children', 'kr_visa', '子どもの欄に、人数', SOURCES.krForm],
+    ['children', 'ph_visa', '子どもの欄に、氏名と年齢', SOURCES.phEmb],
+    ['ph_visited', 'ph_visa', 'フィリピンへ行った欄に、回数・日付・目的', SOURCES.phEmb],
+    ['ph_refused', 'ph_visa', '断られた・送還された欄に、事情', SOURCES.phEmb],
+    ['decl_crime', 'hu_visa', '有罪判決の欄に、国・時期・内容', SOURCES.huApp],
+    ['schengen_permit', 'hu_visa', 'ほかのシェンゲン国の滞在許可の欄に、種類・番号・期限', SOURCES.huApp],
+  ];
+  if (docs.includes('hu_consent') && !String(a.guardian2_name || '').trim()) add('info', '親権者が1人のときは、親権者が分かる戸籍謄本と、その英訳も出します。', 'guardian2_name', ['hu_consent'], 'one_guardian', SOURCES.huApp);
+  for (const [id, doc, where, src] of byHand)
+    if (a[id] === 'yes' && docs.includes(doc)) add('info', `申請書の${where}を手で書き足してください。`, id, [doc], `hand_${id}`, src);
 
   if (docs.includes('jp_passport')) {
     if (a.pp_penalty === 'yes') add('warn', '「刑罰等関係」に「はい」がある場合、申請前に窓口へ相談してください。', 'pp_penalty', ['jp_passport'], 'penalty', SOURCES.jpPassportForm);

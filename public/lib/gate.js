@@ -36,13 +36,13 @@ const busy = (b, on, text) => { b.disabled = on; if (text) b.textContent = text;
 export function gateStart({ legacy = false, closable = false } = {}) {
   return new Promise(resolve => {
     const d = dialog(closable), box = el('div', 'a-col');
-    box.append(titled(d, el('h2', 'a-title', legacy ? '答えに鍵をかけます' : 'はじめに')));
+    box.append(titled(d, el('h2', 'a-title', legacy ? '答えにパスワードをかけます' : 'はじめに')));
     const notes = el('ul', 'gate-notes');
     for (const t of [
       'Sello は公的機関のサービスではありません。手順と条件は、各リンク先の公式ページが根拠です。申請の前に、公的機関の案内で確かめてください。',
       '答えはこの端末の外に送りません。申請書の記入とチェックも、このブラウザの中で行います。',
     ]) notes.append(el('li', '', t));
-    if (legacy) notes.prepend(el('li', '', '前に入れた答えが、この端末に鍵なしで残っています。合言葉で鍵をかけるか、タブを閉じたら消えるようにします。'));
+    if (legacy) notes.prepend(el('li', '', '前に入れた答えが、この端末にパスワードなしで残っています。パスワードをかけて保存するか、タブを閉じたら消えるようにします。'));
     const links = el('p', 'sub gate-links');
     const a1 = el('a', '', '利用規約'), a2 = el('a', '', 'プライバシーポリシー');
     a1.href = '/terms.html'; a2.href = '/privacy.html'; a1.target = a2.target = '_blank'; a1.rel = a2.rel = 'noopener';
@@ -50,11 +50,11 @@ export function gateStart({ legacy = false, closable = false } = {}) {
     box.append(notes, links, el('h3', 'gate-h', '答えの保存のしかた'));
 
     const choose = el('div', 'gate-choose');
-    const bLock = btn('合言葉で鍵をかけて、この端末に保存'), bSes = btn('保存しない（ページを閉じると消える。共用のパソコン向け）', 'ghost');
+    const bLock = btn('パスワードをかけて、この端末に保存'), bSes = btn('保存しない（ページを閉じると消える。共用のパソコン向け）', 'ghost');
     choose.append(bLock, bSes);
     const form = el('div', 'a-col'); form.hidden = true;
-    const [w1, p1] = passField(`合言葉（${MIN}文字以上）`, 'new-password'), [w2, p2] = passField('もう一度', 'new-password');
-    const hint = hintFor('短い単語より、いくつかの言葉をつないだ長い文が安全です。合言葉を忘れると、答えは開けません（Sello にも分かりません）。', p1);
+    const [w1, p1] = passField(`パスワード（${MIN}文字以上）`, 'new-password'), [w2, p2] = passField('もう一度', 'new-password');
+    const hint = hintFor('短い単語より、いくつかの単語をつないだ長いものが安全です。パスワードを忘れると、答えは開けません（Sello にも分かりません）。', p1);
     const [msg, say] = errorLine(p1, p2), row = el('div', 'a-row'), back = btn('戻る', 'ghost'), go = btn('保存を始める');
     form.append(w1, w2, hint, msg, row);
     row.append(back, go);
@@ -64,9 +64,9 @@ export function gateStart({ legacy = false, closable = false } = {}) {
     back.onclick = () => { form.hidden = true; choose.hidden = false; say(''); bLock.focus(); };
     bSes.onclick = () => { d.close(); resolve({ mode: 'session' }); };
     const submit = async () => {
-      if (p1.value.length < MIN) { say(`合言葉は${MIN}文字以上にしてください。`); p1.focus(); return; }
-      if (p1.value !== p2.value) { say('2つの合言葉が違います。'); p2.focus(); return; }
-      say(''); busy(go, true, '鍵を作っています…');
+      if (p1.value.length < MIN) { say(`パスワードは${MIN}文字以上にしてください。`); p1.focus(); return; }
+      if (p1.value !== p2.value) { say('2つのパスワードが違います。'); p2.focus(); return; }
+      say(''); busy(go, true, '暗号化しています…');
       const salt = newSalt(), key = await deriveKey(p1.value, salt);
       p1.value = p2.value = '';
       d.close(); resolve({ mode: 'locked', key, salt });
@@ -79,10 +79,10 @@ export function gateStart({ legacy = false, closable = false } = {}) {
 export function gateUnlock(box, onWipe) {
   return new Promise(resolve => {
     const d = dialog(false), col = el('div', 'a-col');
-    const [w, p] = passField('合言葉', 'current-password');
-    const [msg, say] = errorLine(p), row = el('div', 'a-row'), go = btn('開く'), forgot = btn('合言葉を忘れた', 'ghost');
+    const [w, p] = passField('パスワード', 'current-password');
+    const [msg, say] = errorLine(p), row = el('div', 'a-row'), go = btn('開く'), forgot = btn('パスワードを忘れた', 'ghost');
     row.append(forgot, go);
-    col.append(titled(d, el('h2', 'a-title', '答えを開きます')), el('p', 'a-lead', 'この端末の答えには、合言葉で鍵がかかっています。'), w, msg, row);
+    col.append(titled(d, el('h2', 'a-title', '答えを開きます')), el('p', 'a-lead', 'この端末の答えには、パスワードがかかっています。'), w, msg, row);
     d.append(col); d.showModal(); p.focus();
     const submit = async () => {
       busy(go, true, '開いています…'); say('');
@@ -90,11 +90,11 @@ export function gateUnlock(box, onWipe) {
         const salt = saltOf(box), key = await deriveKey(p.value, salt);
         const data = await unseal(key, box);
         p.value = ''; d.close(); resolve({ data, key, salt });
-      } catch (_) { say('合言葉が違います。'); busy(go, false, '開く'); p.select(); }
+      } catch (_) { say('パスワードが違います。'); busy(go, false, '開く'); p.select(); }
     };
     go.onclick = submit; p.onkeydown = e => { if (e.key === 'Enter') submit(); };
     forgot.onclick = () => {
-      if (!confirm('合言葉が分からないと、答えは開けません。この端末の答えを消して、最初から始めますか？')) return;
+      if (!confirm('パスワードが分からないと、答えは開けません。この端末の答えを消して、最初から始めますか？')) return;
       onWipe(); d.close(); resolve({ wiped: true });
     };
   });
@@ -104,7 +104,7 @@ export function gateUnlock(box, onWipe) {
 export function askPass({ title, lead, confirm: twice = false }) {
   return new Promise(resolve => {
     const d = dialog(true), col = el('div', 'a-col');
-    const [w1, p1] = passField(twice ? `合言葉（${MIN}文字以上）` : '合言葉', twice ? 'new-password' : 'current-password');
+    const [w1, p1] = passField(twice ? `パスワード（${MIN}文字以上）` : 'パスワード', twice ? 'new-password' : 'current-password');
     const [w2, p2] = passField('もう一度', 'new-password');
     const [msg, say] = errorLine(...(twice ? [p1, p2] : [p1])), row = el('div', 'a-row'), no = btn('やめる', 'ghost'), go = btn('OK');
     row.append(no, go);
@@ -114,8 +114,8 @@ export function askPass({ title, lead, confirm: twice = false }) {
     let done = false;
     d.addEventListener('close', () => { if (!done) resolve(null); });
     const submit = () => {
-      if (twice && p1.value.length < MIN) { say(`合言葉は${MIN}文字以上にしてください。`); p1.focus(); return; }
-      if (twice && p1.value !== p2.value) { say('2つの合言葉が違います。'); p2.focus(); return; }
+      if (twice && p1.value.length < MIN) { say(`パスワードは${MIN}文字以上にしてください。`); p1.focus(); return; }
+      if (twice && p1.value !== p2.value) { say('2つのパスワードが違います。'); p2.focus(); return; }
       done = true; const v = p1.value; p1.value = p2.value = ''; d.close(); resolve(v);
     };
     no.onclick = () => d.close(); go.onclick = submit;
