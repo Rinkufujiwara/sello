@@ -1,0 +1,28 @@
+# Once a month (and before each application season), open every official page Sello cites.
+# If a page is gone, moved or its text changed, open an issue listing them, so a person reads them again.
+name: Official pages check
+on:
+  schedule:
+    - cron: '0 0 1 * *'     # the 1st of every month, 09:00 JST
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the pages
+        run: node tools/check_sources.mjs --md report.md || true
+      - name: Open an issue when something needs reading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -qE '変更 [1-9]|移転 [1-9]|なくなった [1-9]' report.md; then
+            gh issue create --title "公式ページの確認 $(date +%Y-%m)" --body-file report.md --label sources || \
+            gh issue create --title "公式ページの確認 $(date +%Y-%m)" --body-file report.md
+          fi
