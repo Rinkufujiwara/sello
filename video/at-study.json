@@ -1,0 +1,60 @@
+{
+  "id": "at-study",
+  "scenes": "scenes-at-study.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "オーストリア留学 ｜ 出発前",
+    "h1": "学生の滞在許可の申請",
+    "p": "Sello の解説",
+    "say": "オーストリアの大学で学ぶための滞在許可、ステューデントを申請するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "at_how", "label": "確認 1",
+      "say": "多くの場合、入国前に、住んでいる国のオーストリア大使館で申請し、そこで決定を待ちます。許可が出たら、ビザDを取って入国します。",
+      "actions": [{ "do": "move", "to": "#embassy" }, { "do": "hl", "on": "#embassy" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "at_how", "label": "確認 2",
+      "say": "ビザなしで入国できる人は、オーストリア国内の役所で申請することもできます。ただ、ビザなしの滞在期間は超えられません。期間内に決まらなければ、日本で決定を待ちます。",
+      "actions": [{ "do": "move", "to": "#visafree" }, { "do": "hl", "on": "#visafree" }, { "do": "wait", "s": 2.4 }, { "do": "hl", "on": "#overstay" }, { "do": "wait", "s": 2.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "at_how", "label": "確認 3",
+      "say": "申請は入国の3か月前まで、できれば6か月前に出すよう勧められています。審査は90日で、書類を足すとさらに90日延びます。",
+      "actions": [{ "do": "move", "to": "#timing" }, { "do": "hl", "on": "#timing" }, { "do": "wait", "s": 3.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "at_check", "label": "書類 1",
+      "say": "生活費は、24歳未満なら月722.58ユーロ、24歳以上なら月1308.39ユーロを、12か月分示します。家賃が月386.43ユーロを超えるなら、その分も要ります。",
+      "actions": [{ "do": "move", "to": "#funds" }, { "do": "hl", "on": "#funds" }, { "do": "wait", "s": 3.6 }, { "do": "hl", "on": "#rent" }, { "do": "wait", "s": 2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "at_check", "label": "書類 2",
+      "say": "ほかに、パスポートと写真、3か月以上の住まい、すべてのリスクをカバーする健康保険が要ります。初めてなら、大学の入学許可書と、3か月以内の無犯罪証明書も出します。",
+      "actions": [{ "do": "move", "to": "#docs" }, { "do": "hl", "on": "#docs" }, { "do": "wait", "s": 4.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "at_forms", "label": "申請書",
+      "say": "申請書は、内務省の様式Bです。英語版があり、学生は説明の19番です。この様式Bは Sello で記入できます。",
+      "actions": [{ "do": "move", "to": "#formB" }, { "do": "hl", "on": "#formB" }, { "do": "wait", "s": 1.8 }, { "do": "move", "to": "#s19" }, { "do": "hl", "on": "#s19" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }, { "do": "click" }]
+    },
+    {
+      "scene": "at_check", "label": "費用",
+      "say": "申請料は218ユーロで、申請するときに払います。断られても、取り下げても、返ってきません。",
+      "actions": [{ "do": "scroll", "to": 160 }, { "do": "move", "to": "#fee" }, { "do": "hl", "on": "#fee" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "署名した申請書に書類のコピーを付け、本人が申請に行き、原本を見せます。外国の書類は認証を受け、ドイツ語に訳しておきます。手順は、OeAD とオーストリア政府の公式ページにもとづいています。",
+    "items": [
+      "滞在許可（学生）：oead.at（Residence Permit – Student (no mobility programme)）",
+      "申請書：bmi.gv.at（Application forms → B／Residence Permit Student）",
+      "日本からの申請：bmeia.gv.at（Austrian Embassy Tokyo／Settlement and Residence）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

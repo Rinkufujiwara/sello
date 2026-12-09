@@ -1,0 +1,64 @@
+{
+  "id": "ph-study",
+  "scenes": "scenes-ph-study.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "フィリピン留学 ｜ 出発前",
+    "h1": "学生ビザ 9(f) の申請",
+    "p": "Sello の解説",
+    "say": "フィリピンの学校で学ぶ学生ビザ9(f)を、東京の大使館で申請する流れです。"
+  },
+  "steps": [
+    {
+      "scene": "ph_9f_flow", "label": "確認 1",
+      "say": "まず、フィリピンの学校に直接申し込みます。学校が高等教育委員会に書類を送り、承認されると、フィリピン外務省を通して大使館に知らせが届きます。",
+      "actions": [{ "do": "move", "to": "#apply" }, { "do": "hl", "on": "#apply" }, { "do": "wait", "s": 4.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_9f_a", "label": "書類 1",
+      "say": "申請書はFA Form No. 2です。Sello では、公式のPDFにそのまま記入できます。Undertaking for Visa も記入します。",
+      "actions": [{ "do": "move", "to": "#form" }, { "do": "hl", "on": "#form" }, { "do": "wait", "s": 3 }, { "do": "hl", "on": "#undertaking" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_9f_a", "label": "書類 2",
+      "say": "パスポートは、滞在の終わりから6か月以上の期限が要ります。写真は3か月以内に撮った、白か薄い白の背景のカラー写真です。入学許可書のNOAは、原本とコピーを出します。",
+      "actions": [{ "do": "move", "to": "#passport" }, { "do": "hl", "on": "#passport" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#photo" }, { "do": "wait", "s": 2.2 }, { "do": "hl", "on": "#noa" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_9f_b", "label": "書類 3",
+      "say": "医学や歯学など制限のある課程では、高等教育委員会の証明書も要ります。日本の警察の証明書と、FA Form No. 11の健康診断書には、アポスティーユが要ります。宛先を書いた600円のレターパックも入れます。",
+      "actions": [{ "do": "move", "to": "#cae" }, { "do": "hl", "on": "#cae" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#police" }, { "do": "wait", "s": 1.4 }, { "do": "hl", "on": "#medical" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#letterpack" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_process", "label": "提出 1",
+      "say": "窓口に出すときは、予約サイトで予約を取ります。政府の事前承認が要るビザは、本人が出すよう案内されています。",
+      "actions": [{ "do": "move", "to": "#appt" }, { "do": "hl", "on": "#appt" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#prior" }, { "do": "wait", "s": 2.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_hours", "label": "提出 2",
+      "say": "窓口は月曜から金曜の午前9時から午後5時で、受付は午後4時半までです。ビザは郵送でだけ返されます。",
+      "actions": [{ "do": "move", "to": "#accept" }, { "do": "hl", "on": "#accept" }, { "do": "wait", "s": 2.6 }, { "do": "hl", "on": "#visarow" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_fees", "label": "料金",
+      "say": "学生ビザ9(f)の料金は、37,500円です。",
+      "actions": [{ "do": "move", "to": "#fee9f" }, { "do": "hl", "on": "#fee9f" }, { "do": "wait", "s": 2.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ph_visa", "label": "受け取り",
+      "say": "書類が足りない申請は受け付けられません。許可されたビザは、5営業日後に渡されます。",
+      "actions": [{ "do": "move", "to": "#reminder" }, { "do": "hl", "on": "#reminder" }, { "do": "wait", "s": 3.2 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "書類は英語か、正式な英訳を付けます。手順は予告なく変わることがあるので、出す前に公式ページを確かめてください。",
+    "items": [
+      "学生ビザ 9(f)：tokyo.philembassy.net（Non-Immigrant Visa Requirements for Long-term Regular Academic Programs / 9(F)）",
+      "申請と料金：tokyo.philembassy.net（Visa Application Process／Visa／Business Hours／Schedule of Fees）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

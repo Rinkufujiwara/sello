@@ -1,0 +1,59 @@
+{
+  "id": "ch-study",
+  "scenes": "scenes-ch-study.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "スイス留学 ｜ 出発前",
+    "h1": "90日を超える留学の手続き",
+    "p": "Sello の解説",
+    "say": "日本国籍の人が、スイスで90日を超えて学ぶときの手続きです。入国前と、着いてからの2つに分けて見ていきます。"
+  },
+  "steps": [
+    {
+      "scene": "ch_need", "label": "確認 1",
+      "say": "日本国籍なら、90日を超えて滞在する場合でも、スイスに入国するためのビザは要りません。",
+      "actions": [{ "do": "move", "to": "#jp" }, { "do": "hl", "on": "#jp" }, { "do": "wait", "s": 2.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ch_need", "label": "確認 2",
+      "say": "ただし入国する前に、住む予定の州の移民局で、滞在許可の保証を受けておく必要があります。",
+      "actions": [{ "do": "move", "to": "#assure" }, { "do": "hl", "on": "#assure" }, { "do": "wait", "s": 3.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ch_need", "label": "確認 3",
+      "say": "留学の場合は、スイスの大学が、学ぶ場所の州の移民局に直接申請します。大使館はこの手続きに関わりません。",
+      "actions": [{ "do": "scroll", "to": 220 }, { "do": "move", "to": "#student" }, { "do": "hl", "on": "#student" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ch_study", "label": "条件 1",
+      "say": "条件は、自分で暮らせるだけのお金があり、福祉の援助に頼らないこと。事故と病気の保険に入っていることです。",
+      "actions": [{ "do": "move", "to": "#req" }, { "do": "hl", "on": "#req" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ch_study", "label": "条件 2",
+      "say": "学生はさらに、学ぶ目的を書いた学習計画、入学の証明、履歴書、学業を終えたら出国するという確認書を出します。",
+      "actions": [{ "do": "move", "to": "#docs" }, { "do": "hl", "on": "#docs" }, { "do": "wait", "s": 4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ch_need", "label": "到着後 1",
+      "say": "ビザが要らない人も、スイスに着いてから14日以内に、住む場所の州の窓口で登録しなければなりません。",
+      "actions": [{ "do": "scroll", "to": 420 }, { "do": "move", "to": "#reg" }, { "do": "hl", "on": "#reg" }, { "do": "wait", "s": 3.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ch_permit", "label": "到着後 2",
+      "say": "3か月を超えてスイスにいる外国人は、許可を受けなければなりません。B許可が、滞在許可にあたります。わからないことは、住む市町村を受け持つ州の、移民か雇用の担当機関に聞きます。",
+      "actions": [{ "do": "move", "to": "#three" }, { "do": "hl", "on": "#three" }, { "do": "wait", "s": 2.2 }, { "do": "hl", "on": "#b" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#ask" }, { "do": "wait", "s": 2 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "出発前に、行き先の州の移民局のサイトも確かめましょう。州によっては、必要な書類と申請書を載せています。手順は、在日スイス大使館とスイス政府の公式ページにもとづいています。",
+    "items": [
+      "ビザと到着後の登録：schweiz-japan.eda.admin.ch（Do I need a national visa?）",
+      "学生の条件と滞在許可：ch.ch（Living as a foreign national in Switzerland without work／Permits for living in Switzerland）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

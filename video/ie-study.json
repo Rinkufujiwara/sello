@@ -1,0 +1,64 @@
+{
+  "id": "ie-study",
+  "scenes": "scenes-ie-study.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "アイルランド留学 ｜ 到着の前後",
+    "h1": "入国と在留許可の登録",
+    "p": "Sello の解説",
+    "say": "アイルランドで学ぶ日本人が、入国してから在留許可を登録するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "ie_path", "label": "確認 1",
+      "say": "留学には、在籍の証明となる手紙と、学費の支払いが要ります。90日より長く滞在するなら、到着後の登録も必要です。",
+      "actions": [{ "do": "move", "to": "#need" }, { "do": "hl", "on": "#need" }, { "do": "wait", "s": 3.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_path", "label": "確認 2",
+      "say": "国籍の一覧では、日本はビザが要らない国です。",
+      "actions": [{ "do": "move", "to": "#what" }, { "do": "pick", "on": "#what", "text": "I want to do a degree programme" }, { "do": "move", "to": "#visa" }, { "do": "pick", "on": "#visa", "text": "Non-Visa Required Country" }, { "do": "move", "to": "#japan" }, { "do": "hl", "on": "#japan" }, { "do": "wait", "s": 1.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_border", "label": "入国 1",
+      "say": "空港では、入国審査官にパスポートと搭乗券、在籍の手紙を見せます。お金や健康保険の証明、住まいの情報も役に立ちます。",
+      "actions": [{ "do": "move", "to": "#docs" }, { "do": "hl", "on": "#docs" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#useful" }, { "do": "wait", "s": 2.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_border", "label": "入国 2",
+      "say": "入国が認められると、パスポートにスタンプが押されます。滞在できる期間は、最長で3か月です。",
+      "actions": [{ "do": "scroll", "to": 260 }, { "do": "move", "to": "#stamp" }, { "do": "hl", "on": "#stamp" }, { "do": "wait", "s": 3.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_reg_info", "label": "登録 1",
+      "say": "在留許可は、到着から90日以内に登録します。予約が取れなくても許可は取り消されませんが、期間内に予約を探したことを示せるようにします。",
+      "actions": [{ "do": "move", "to": "#within90" }, { "do": "hl", "on": "#within90" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#seek" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_booking", "label": "登録 2",
+      "say": "予約は、自分のカスタマーサービス・アカウントで取ります。16歳以上は本人が予約します。料金を取る代行業者は、移民局とは関係ありません。",
+      "actions": [{ "do": "move", "to": "#first" }, { "do": "hl", "on": "#first" }, { "do": "wait", "s": 2 }, { "do": "hl", "on": "#over16" }, { "do": "wait", "s": 1.4 }, { "do": "hl", "on": "#third" }, { "do": "wait", "s": 2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_docs", "label": "登録 3",
+      "say": "予約は到着してからしか取れません。当日は、パスポート、授業が始まった日以降の日付の在籍の手紙、学費を払った証明、医療保険の原本、住所の証明を持っていきます。",
+      "actions": [{ "do": "move", "to": "#after" }, { "do": "hl", "on": "#after" }, { "do": "wait", "s": 1.6 }, { "do": "move", "to": "#degree" }, { "do": "hl", "on": "#degree" }, { "do": "wait", "s": 3 }, { "do": "hl", "on": "#all" }, { "do": "wait", "s": 1.2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "ie_docs", "label": "登録 4",
+      "say": "ビザが要らない国の人は、到着時に使えるお金も示します。8か月を超える課程なら1万ユーロ、8か月以下なら月833ユーロです。登録の手数料は300ユーロで、カードで払います。",
+      "actions": [{ "do": "scroll", "to": 220 }, { "do": "move", "to": "#funds" }, { "do": "hl", "on": "#funds" }, { "do": "wait", "s": 3 }, { "do": "move", "to": "#fee" }, { "do": "hl", "on": "#fee" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "登録の窓口は、ダブリンのバーグ・キーにあります。写真と指紋を取ったあと、在留許可カードが10営業日以内に郵送で届きます。手順は、アイルランド移民局の公式ページにもとづいています。",
+    "items": [
+      "入国とビザ（日本はビザ不要）：irishimmigration.ie（Study in Ireland – Travel Path／Entry for non-EU, non-EEA, non-Swiss and non-UK nationals）",
+      "在留許可の登録：irishimmigration.ie（Information on registering your immigration permission for the first time／Burgh Quay appointments／Required Documents）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}

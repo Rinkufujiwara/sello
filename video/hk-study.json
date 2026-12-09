@@ -1,0 +1,59 @@
+{
+  "id": "hk-study",
+  "scenes": "scenes-hk-study.js",
+  "voice": { "tts": "elevenlabs", "voice_id": "T7yYq3WpB94yAuOXraRi", "model": "eleven_v3", "speed": 1.0, "tempo": 1.25 },
+  "gap": 0.45,
+  "title": {
+    "kicker": "香港留学 ｜ 出発前",
+    "h1": "学生のビザ（入境許可）の申請",
+    "p": "Sello の解説",
+    "say": "香港で学ぶためのビザを申請し、e-Visa を受け取って入国するまでの流れです。"
+  },
+  "steps": [
+    {
+      "scene": "hk_study", "label": "確認 1",
+      "say": "学部以上で1年以内の交換留学は、学生ビザの対象です。香港の受け入れ大学か、香港に住む個人をスポンサーにします。",
+      "actions": [{ "do": "move", "to": "#exch" }, { "do": "hl", "on": "#exch" }, { "do": "wait", "s": 2.4 }, { "do": "hl", "on": "#sponsor" }, { "do": "wait", "s": 2 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "hk_study", "label": "確認 2",
+      "say": "本人はID 995A、スポンサーはID 995Bの申請書を書きます。",
+      "actions": [{ "do": "move", "to": "#forms" }, { "do": "hl", "on": "#forms" }, { "do": "wait", "s": 2.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "hk_form", "label": "申請 1",
+      "say": "ID 995Aは、入境事務処のページからPDFで取ります。先にガイドブックID(E) 996を読みます。このPDFは保護されていて、Selloでは書き込めません。Selloで答えのシートを作り、PDFに直接入力します。",
+      "actions": [{ "do": "move", "to": "#dl" }, { "do": "click" }, { "do": "wait", "s": 1.2 }, { "do": "hl", "on": "#guide" }, { "do": "wait", "s": 2.4 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "hk_guide", "label": "申請 2",
+      "say": "申請書に最近の写真を貼り、パスポートのコピーと入学許可書を付けます。大学がスポンサーなら、残高証明などお金の証明も要ります。日本語の書類には、認証を受けた英訳か中国語訳を付けます。",
+      "actions": [{ "do": "move", "to": "#docs" }, { "do": "hl", "on": "#docs" }, { "do": "wait", "s": 2.6 }, { "do": "hl", "on": "#money" }, { "do": "wait", "s": 1.8 }, { "do": "hl", "on": "#trans" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "hk_study", "label": "申請 3",
+      "say": "出し方は、オンラインで書類を上げるか、郵送です。スポンサーを通して出すこともできます。書類がそろってから、審査はふつう6週間です。",
+      "actions": [{ "do": "scroll", "to": 160 }, { "do": "move", "to": "#submit" }, { "do": "hl", "on": "#submit" }, { "do": "wait", "s": 3 }, { "do": "hl", "on": "#time" }, { "do": "wait", "s": 1.8 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "hk_guide", "label": "受け取り",
+      "say": "許可が出ると、結果の知らせに支払いのリンクが入っています。料金を払うと、e-Visaをすぐにダウンロードか印刷できます。",
+      "actions": [{ "do": "move", "to": "#pay" }, { "do": "hl", "on": "#pay" }, { "do": "wait", "s": 3 }, { "do": "unhl" }]
+    },
+    {
+      "scene": "hk_guide", "label": "到着",
+      "say": "入国審査では、パスポートとe-Visaを見せ、QRコードを読み取り機にかざします。e-Visaはスマートフォンに保存するか、A4の白い紙に印刷します。",
+      "actions": [{ "do": "scroll", "to": 200 }, { "do": "move", "to": "#arrive" }, { "do": "hl", "on": "#arrive" }, { "do": "wait", "s": 3.6 }, { "do": "unhl" }]
+    }
+  ],
+  "end": {
+    "h1": "このあと",
+    "say": "入学許可書が届いたら、スポンサーを決めて書類をそろえます。料金は料金表で確かめます。手順は、香港入境事務処の公式ページにもとづいています。",
+    "items": [
+      "学生のビザ（入境許可）：immd.gov.hk（Entry for Study／Guidebook for Entry for Study in Hong Kong ID(E) 996）",
+      "申請書：immd.gov.hk（ID 995A）",
+      "画面は公式サイトの案内をもとに再構成しています。",
+      "Voice: ElevenLabs"
+    ]
+  }
+}
