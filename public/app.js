@@ -55,6 +55,12 @@ const setCard = (...nodes) => { const w = el('div', 'card-in'); w.append(...node
 function placeInk() {
   const on = document.querySelector('.tabs [aria-selected="true"]'), ink = document.querySelector('.tabs-ink');
   if (on && ink) { ink.style.width = `${on.offsetWidth}px`; ink.style.transform = `translateX(${on.offsetLeft}px)`; }
+  // on a narrow screen the tab row scrolls: keep the selected tab in view
+  const row = on && on.parentElement;
+  if (row && row.scrollWidth > row.clientWidth) {
+    const l = on.offsetLeft - 16, r = on.offsetLeft + on.offsetWidth + 16 - row.clientWidth;
+    if (row.scrollLeft > l) row.scrollLeft = l; else if (row.scrollLeft < r) row.scrollLeft = r;
+  }
 }
 // a fold opened by hand fades its contents in (folds redrawn already open do not)
 document.addEventListener('click', e => { const s = e.target.closest && e.target.closest('summary'); if (s && s.parentElement.tagName === 'DETAILS') s.parentElement.classList.add('opened'); }, true);
