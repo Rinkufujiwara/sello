@@ -233,7 +233,6 @@ const videoBoxes = v => [].concat(v || []).map(x => {
   const vid = el('video'); vid.src = x.src; vid.controls = true; vid.preload = 'none'; vid.playsInline = true;
   d.append(vs, vid, el('p', 'sub', '画面は公式の案内をもとに再構成。入力例は架空です。')); return d;
 });
-// The intro video still shows working holidays (removed 2026-12-09); it stays hidden until it is made again.
 const INTRO = { src: '/videos/sello-intro.mp4', title: '解説動画：Sello の使い方（約1分7秒）' };
 
 function renderHome() {
