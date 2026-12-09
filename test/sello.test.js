@@ -99,7 +99,7 @@ test('only coarse context reaches the server, and it calls no AI', async () => {
   assert.ok(!JSON.stringify(r).includes('SATO') && !JSON.stringify(r).includes('TR1234567'));
   const comps = r.a2ui[1].updateComponents.components;
   assert.ok(comps.every(c => ['Column', 'Row', 'Text', 'TextField', 'DateTimeInput', 'ChoicePicker', 'Button'].includes(c.component)));
-  for (const f of ['functions/api/next.js', 'public/lib/agent.js']) {
+  for (const f of ['public/lib/agent.js']) {
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
     assert.ok(!/fetch\(|generativelanguage|GEMINI_API_KEY|console\.log/.test(src), `${f} calls nothing outside and logs nothing`);
   }

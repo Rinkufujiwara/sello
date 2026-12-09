@@ -10,8 +10,8 @@ A spec (forms/specs/*.spec.json) is written by hand, against the official PDF:
     anchor is found in the PDF's own text; "box" ticks the square just left of the anchor;
     "bracket" writes X inside the first "[ ]" after the anchor on the same line (forms like Korea's).
     "context [target]" uses only the bracketed words' position, e.g. "scholarship? [yes]".
-The tool resolves anchors to coordinates and writes forms/blueprints/<id>.json; tools/seed_blueprints.py turns those
-into a D1 migration, and the browser reads them from /api/blueprints/<id>. A missing anchor is an error: the form edition changed or the spec is wrong.
+The tool resolves anchors to coordinates and writes public/forms/<id>.json, which the browser reads as a static file.
+The blank PDF itself is never served: the student downloads it from source_url, and the browser checks its sha256. A missing anchor is an error: the form edition changed or the spec is wrong.
 
 Templates: "{surname_roman|up}", "{birth_date|y}" (year), |m (month), |d (day), |dmy, plain text, or a mix.
 Conditions: "sex=F", "marital=S|C", "insurance", "!insurance".
@@ -128,7 +128,7 @@ def main():
         sys.exit("anchors not found:\n  " + "\n  ".join(missing))
     bp = {k: spec[k] for k in ("id", "title", "kind", "source_url", "fetched_at") if k in spec}
     bp.update({"sha256": sha, "needs": needs_of(mapping), "map": mapping})
-    dest = os.path.join(ROOT, "forms", "blueprints", f'{spec["id"]}.json')
+    dest = os.path.join(ROOT, "public", "forms", f'{spec["id"]}.json')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     json.dump(bp, open(dest, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(dest, len(mapping), "entries")

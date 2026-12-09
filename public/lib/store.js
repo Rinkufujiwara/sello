@@ -32,7 +32,8 @@ export async function unseal(key, box) {
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.ct));
   return JSON.parse(td.decode(pt));
 }
-export const isBox = x => !!(x && x.app === 'sello' && x.v === 3 && x.salt && x.iv && x.ct);
+// iter must be Sello's own: a file cannot ask for a cost that hangs the tab
+export const isBox = x => !!(x && x.app === 'sello' && x.v === 3 && x.iter === ITER && x.salt && x.iv && x.ct);
 export const saltOf = box => unb64(box.salt);
 
 const read = (st, k) => { try { return JSON.parse(st.getItem(k) || 'null'); } catch (_) { return null; } };
@@ -52,14 +53,15 @@ export function vault() {
     get key() { return key; },
     get salt() { return salt; },
     lock(k, s) { mode = 'locked'; key = k; salt = s; sessionStorage.removeItem(K.session); localStorage.removeItem(K.legacy); },
-    session() { mode = 'session'; key = null; salt = null; localStorage.removeItem(K.locked); localStorage.removeItem(K.legacy); },
+    // "not saved": the answers stay in this page's memory only (sessionStorage would come back with "reopen closed tab")
+    session() { mode = 'session'; key = null; salt = null; localStorage.removeItem(K.locked); localStorage.removeItem(K.legacy); sessionStorage.removeItem(K.session); localStorage.removeItem(K.last); },
     // saves run one after another, so an older state never overwrites a newer one
     save(state) {
       const snap = JSON.parse(JSON.stringify(state));
       chain = chain.then(async () => {
-        if (mode === 'locked') localStorage.setItem(K.locked, JSON.stringify(await seal(key, salt, snap)));
-        else if (mode === 'session') sessionStorage.setItem(K.session, JSON.stringify(snap));
-        if (mode) localStorage.setItem(K.last, String(Date.now()));
+        if (mode !== 'locked') return;   // nothing touches storage in "not saved" mode, not even the date
+        localStorage.setItem(K.locked, JSON.stringify(await seal(key, salt, snap)));
+        localStorage.setItem(K.last, String(Date.now()));
       }).catch(e => console.error('save failed', e.name));
       return chain;
     },

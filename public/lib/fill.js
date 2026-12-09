@@ -1,11 +1,12 @@
 // Making the papers, in the browser. Nothing is uploaded.
-//   official PDF forms (es_visa, hu_visa): the blank forms from /api/forms/<id>, filled from their blueprints
+//   official PDF forms (es_visa, hu_visa, ...): the blank the student downloaded from the official page, filled from its blueprint
 //   fill-in sheet (others): a new A4 PDF listing every item with the answer, the documents to bring and the findings
 import { PDFDocument, rgb } from '../vendor/pdf-lib.esm.min.js';
 import { BY_ID, relevant, view, passportKind } from './fields.js';
 import { DOCS, routeOf } from './catalog.js';
 import { check } from './checks.js';
 import { fillBlueprint } from './blueprint.js';
+import { blueprint } from './blanks.js';
 
 const dmy = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}` : s || '');
 const jpDate = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? `${+s.slice(0, 4)}年${+s.slice(5, 7)}月${+s.slice(8, 10)}日` : s || '');
@@ -36,15 +37,16 @@ export function rows(doc, a, status) {
 }
 
 // ---------------------------------------------------------------- official forms, from their blueprints
-// DOCS[doc].forms lists the official PDFs (ids in the D1 register). Each is filled from its blueprint
-// (/api/blueprints/<id>) and the pages are put together into one PDF. All of it happens here, in the browser.
-export async function fillOfficial(doc, a, status = {}) {
+// DOCS[doc].forms lists the official PDFs. Each blank is the student's own download from the official page (lib/blanks.js
+// checks its sha256); its blueprint (/forms/<id>.json) says where each answer goes. The pages are put together into one PDF.
+// All of it happens here, in the browser.
+export async function fillOfficial(doc, a, status = {}, blanks) {
   const ids = DOCS[doc].forms || [];
   const out = await PDFDocument.create();
   for (const id of ids) {
-    const [bp, blank] = await Promise.all([fetch(`/api/blueprints/${id}`, { cache: 'no-cache' }), fetch(`/api/forms/${id}`)]);
-    if (!bp.ok || !blank.ok) throw new Error(`form ${id} not available`);
-    const bytes = await fillBlueprint(await bp.json(), await blank.arrayBuffer(), a, status, { fontkit: window.fontkit, fontBytes: await font() });
+    const bp = await blueprint(id), blank = blanks.get(id);
+    if (!blank) throw new Error(`form ${id}: no blank`);
+    const bytes = await fillBlueprint(bp, blank.slice(0), a, status, { fontkit: window.fontkit, fontBytes: await font() });
     if (ids.length === 1) return bytes;  // keep the form's own fields (acroform) untouched
     const src = await PDFDocument.load(bytes);
     for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p);

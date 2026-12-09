@@ -1,16 +1,5 @@
 name = "sello"
 pages_build_output_dir = "public"
 compatibility_date = "2026-11-01"
-
-# Register of official blank forms (id, title, source URL, fetched date, sha256). No user data.
-[[d1_databases]]
-binding = "CATALOG"
-database_name = "sello-catalog"
-database_id = "a6314147-0280-42d8-894b-225258ed05e9"
-migrations_dir = "migrations"
-
-# The official blank forms themselves (public government PDFs), keyed by r2_key in the register.
-# KV for now; R2 (bucket sello-forms) once R2 is enabled on the account.
-[[kv_namespaces]]
-binding = "FORMS"
-id = "3f63a7d538aa4641b9a815078702fdb1"
+# A static site: no Functions, no database. The pages, the question rules, the form maps (public/forms) and the checks
+# all run in the browser. The official blank forms are not served; students download them from the official pages.

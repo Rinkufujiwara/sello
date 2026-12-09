@@ -339,6 +339,16 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .gate-h { margin: 4px 0 0; font-size: 15px; color: var(--navy); }
 .gate-choose { display: flex; flex-direction: column; gap: 8px; }
 .gate-choose button { width: 100%; }
+/* the official blank forms the student brings in (lib/blanks.js) */
+.blank-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.blank-row { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1.5px dashed #8a93a3; border-radius: 10px; font-size: 14px; }
+.blank-row.over { border-color: var(--navy); background: #f3f6fb; }
+.blank-row.ok { border-style: solid; border-color: #2f7d4f; background: #f2faf5; }
+.blank-row.bad { border-style: solid; border-color: #b3261e; background: #fdf3f2; }
+.blank-row .a-hint { margin: 0; }
+.blank-pick { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--sub, #5c6370); }
+.blank-pick input { font: inherit; }
+.blanks .a-row { justify-content: flex-end; flex-wrap: wrap; }
 .foot a, .privacy a { color: var(--navy); }
 
 /* terms and privacy pages */

@@ -1,4 +1,4 @@
-// Form blueprints: where each answer goes on an official PDF (forms/blueprints/*.json, seeded into D1).
+// Form blueprints: where each answer goes on an official PDF (public/forms/*.json, served as static files).
 //   always: every blueprint matches its spec, uses only known answers, and each of those is asked for its paper
 //   with the official PDFs (SELLO_FORMS_DIR=<dir with <form id>.pdf>): same edition, every field exists, the fill works
 import { test } from 'node:test';
@@ -10,19 +10,19 @@ import { BY_ID } from '../public/lib/fields.js';
 import { render, holds, fillBlueprint } from '../public/lib/blueprint.js';
 
 const dir = new URL('../forms/', import.meta.url);
-const BP = Object.fromEntries(readdirSync(new URL('blueprints/', dir)).map(f => [f.replace('.json', ''), JSON.parse(readFileSync(new URL(`blueprints/${f}`, dir), 'utf8'))]));
+const PUB = new URL('../public/forms/', import.meta.url);
+const BP = Object.fromEntries(readdirSync(PUB).filter(f => f.endsWith('.json')).map(f => [f.replace('.json', ''), JSON.parse(readFileSync(new URL(f, PUB), 'utf8'))]));
 const SPEC = id => JSON.parse(readFileSync(new URL(`specs/${id}.spec.json`, dir), 'utf8'));
 const docOf = id => Object.entries(DOCS).find(([, d]) => (d.forms || []).includes(id))?.[0];
-const MIG = new URL('../migrations/', import.meta.url);
-const SEED = readdirSync(MIG).sort().map(f => readFileSync(new URL(f, MIG), 'utf8')).join('\n');
 
-test('every official form a paper uses has a blueprint, and the D1 seed is up to date', () => {
+test('every official form a paper uses has a blueprint, with its official source and edition', () => {
   for (const [doc, d] of Object.entries(DOCS)) {
     if (d.kind !== 'pdf') continue;
     assert.ok(d.forms?.length, `${doc} lists its forms`);
     for (const id of d.forms) {
       assert.ok(BP[id], `${doc}: blueprint ${id}`);
-      assert.ok(SEED.includes(`'${id}', '${BP[id].kind}', '${BP[id].sha256}'`), `${id}: run tools/seed_blueprints.py`);
+      assert.match(BP[id].sha256, /^[0-9a-f]{64}$/, `${id}: sha256 of the edition`);
+      assert.match(BP[id].source_url, /^https:\/\//, `${id}: official source`);
     }
   }
 });

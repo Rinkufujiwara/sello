@@ -6,11 +6,14 @@
 // prefill: values to put into the data model before drawing (the user's earlier answers, kept in this browser).
 // onAction(name, context, model) is called when a Button fires; context values with { path } are read from the model.
 
-const get = (obj, path) => String(path || '').split('/').filter(Boolean).reduce((o, k) => (o == null ? o : o[k]), obj);
+// paths come from cards and saved answers: a segment like __proto__ must never reach the object's prototype
+const BAD = new Set(['__proto__', 'prototype', 'constructor']);
+const keysOf = path => { const ks = String(path || '').split('/').filter(Boolean); return ks.some(k => BAD.has(k)) ? null : ks; };
+const get = (obj, path) => (keysOf(path) || []).reduce((o, k) => (o != null && Object.hasOwn(o, k) ? o[k] : undefined), keysOf(path) ? obj : undefined);
 function set(obj, path, v) {
-  const keys = String(path || '').split('/').filter(Boolean); let o = obj;
-  for (const k of keys.slice(0, -1)) o = o[k] = (o[k] && typeof o[k] === 'object') ? o[k] : {};
-  if (keys.length) o[keys[keys.length - 1]] = v;
+  const keys = keysOf(path); if (!keys || !keys.length) return; let o = obj;
+  for (const k of keys.slice(0, -1)) o = o[k] = (Object.hasOwn(o, k) && o[k] && typeof o[k] === 'object') ? o[k] : {};
+  o[keys[keys.length - 1]] = v;
 }
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
 // a field Sello just filled in ("same as", a suggestion) glows once, so the eye finds it

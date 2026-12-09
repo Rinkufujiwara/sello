@@ -1,11 +1,12 @@
-// Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or gone with the tab). The only request that carries anything
-// about the user is /api/next, and it carries only the coarse context choices and which questions are done.
-// Checks and PDFs run here.
+// Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
+// site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
 import { renderSurface } from './lib/a2ui.js?v=36';
 import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=36';
 import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=36';
 import { check } from './lib/checks.js?v=36';
 import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=36';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=36';
+import { nextCard as chooseNext } from './lib/agent.js?v=36';
 import { SAMPLE } from './sample.js?v=36';
 import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=36';
 import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=36';
@@ -23,7 +24,13 @@ const V = vault();
 let S = normalize({ answers: {}, status: {} }), editing = null;
 // Sello is for study abroad only: the purpose is always study. Answers saved when working holidays were offered
 // keep everything except a destination that has no study route, which is asked again.
+// Only known questions with plain values are kept: a file from elsewhere cannot add keys of its own (like __proto__).
 function normalize(s) {
+  const ok = v => typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || (Array.isArray(v) && v.every(x => typeof x === 'string'));
+  const answers = {}, status = {};
+  for (const [k, v] of Object.entries(s.answers || {})) if (Object.hasOwn(BY_ID, k) && ok(v)) answers[k] = v;
+  for (const [k, v] of Object.entries(s.status || {})) if (Object.hasOwn(BY_ID, k) && (v === 'done' || v === 'skipped')) status[k] = v;
+  s = { answers, status };
   s.answers.c_purpose = 'study'; delete s.status.c_purpose;
   if (s.answers.c_country && !routeOf(s.answers)) { delete s.answers.c_country; delete s.status.c_country; }
   return s;
@@ -67,11 +74,6 @@ document.addEventListener('click', e => { const s = e.target.closest && e.target
 const ctx = () => Object.fromEntries(Object.entries(S.answers).filter(([k]) => k.startsWith('c_')));
 const empty = x => x == null || x === '' || (Array.isArray(x) && !x.length);
 
-async function api(path, body) {
-  const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(`${path} ${r.status}`);
-  return r.json();
-}
 
 // ---------------------------------------------------------------- the question card
 async function nextCard(only, follow = false) {
@@ -79,11 +81,12 @@ async function nextCard(only, follow = false) {
   // a quick answer goes straight to the next card; a slow one shows that Sello is working
   const wait = setTimeout(() => vt(() => setCard(el('div', 'a-who', 'Sello · 案内役'), el('p', 'a-lead thinking', only ? '質問を開いています…' : '次に聞くことを選んでいます…'))), 250);
   let res;
-  try { res = await api('/api/next', { context: ctx(), status: S.status, only, doc: S.focus || null, follow }); }
+  // the next card is chosen here, in the browser, by fixed rules from the coarse choices only (lib/agent.js); nothing is sent
+  try { res = await chooseNext(ctx(), S.status, { only, doc: S.focus || null, follow }); }
   catch (_) { clearTimeout(wait); vt(() => setCard(el('p', 'a-lead', 'つながりませんでした。少し待ってから、もう一度。'), retryBtn())); return; }
   finally { clearTimeout(wait); }
   if (res.done && !only) {
-    // the server sees only which questions are answered; with the real answers, a follow-up may still be open
+    // the rules see only which questions are answered; with the real answers, a follow-up may still be open
     const left = pending(S.answers, S.status).filter(f => forDoc(f, S.focus)).map(f => f.id);
     if (left.length) return nextCard(left.slice(0, 5), true);
   }
@@ -190,7 +193,15 @@ function renderDocs(findings) {
 async function download(doc, btn) {
   btn.disabled = true; const t = btn.textContent; btn.textContent = '作成中…';
   try {
-    const bytes = DOCS[doc].kind === 'pdf' ? await fillOfficial(doc, S.answers, S.status)
+    // an official form: the student brings the blank from the official page (or chooses the answer sheet instead)
+    let blanks = null, as = doc;
+    if (DOCS[doc].kind === 'pdf') {
+      blanks = await getBlanks(DOCS[doc].forms, { title: DOCS[doc].name });
+      if (!blanks) return;
+      if (blanks === 'sheet') as = 'sheet';
+    }
+    const bytes = as !== doc ? await buildSheet(doc, S.answers, S.status, { attachments: DOCS[doc].needs || [] })
+      : DOCS[doc].kind === 'pdf' ? await fillOfficial(doc, S.answers, S.status, blanks)
       : DOCS[doc].kind === 'letter' ? await buildLetter(doc, S.answers)
       : await buildSheet(doc, S.answers, S.status, { attachments: DOCS[doc].needs || [] });
     const a = el('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
@@ -510,16 +521,19 @@ $('btn-sample').onclick = () => {
 };
 $('btn-reset').onclick = () => {
   if (!confirm('この端末にある Sello の答えを、すべて消します。よろしいですか？（「書き出す」で保存してからが安全です）')) return;
-  wipe(); location.reload();
+  wipe(); forgetBlanks(); location.reload();
 };
+// "Not saved" mode keeps the answers only in this page: leaving or reloading asks first
+addEventListener('beforeunload', e => { if (V.mode === 'session' && Object.keys(S.answers).length > 1) e.preventDefault(); });
 $('btn-mode').onclick = async () => {
   const r = await gateStart({ closable: true });
   if (r.mode === 'locked') V.lock(r.key, r.salt); else { V.session(); }
   save(); renderAll();
 };
-// The file is encrypted: with the passphrase in use, or with one chosen now
+// The file is encrypted: with the passphrase in use (said so), or with one chosen now
 $('btn-export').onclick = async () => {
   let key = V.key, salt = V.salt;
+  if (key && !confirm('書き出すファイルは、この端末で使っている合言葉で暗号化します。別の端末で読み込むときも、同じ合言葉を使います。書き出しますか？')) return;
   if (!key) {
     const pass = await askPass({ title: '書き出すファイルの合言葉', lead: 'ファイルは暗号化します。別の端末で読み込むときに、この合言葉を使います。', confirm: true });
     if (!pass) return;
@@ -536,7 +550,7 @@ $('file-import').onchange = async e => {
   if (isBox(d)) {
     const pass = await askPass({ title: 'ファイルを開きます', lead: '書き出したときの合言葉を入れてください。' });
     if (!pass) return;
-    try { d = await unseal(await deriveKey(pass, saltOf(d), d.iter), d); } catch (_) { return alert('合言葉が違います。'); }
+    try { d = await unseal(await deriveKey(pass, saltOf(d)), d); } catch (_) { return alert('合言葉が違います。'); }
   } else if (!d || d.app !== 'sello' || typeof d.answers !== 'object') return alert('Sello で書き出したファイルではないようです。');
   S = normalize({ answers: d.answers, status: d.status || {} }); save(); renderAll(); nextCard();
 };

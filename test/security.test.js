@@ -1,7 +1,7 @@
 // What protects the answers: encryption on the device, nothing sent out, strict headers, pinned third-party files.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { deriveKey, seal, unseal, newSalt, isBox, saltOf, ITER } from '../public/lib/store.js';
 
@@ -11,7 +11,8 @@ test('answers are sealed with AES-GCM under a passphrase key; a wrong passphrase
   assert.ok(ITER >= 600000);
   const salt = newSalt(), key = await deriveKey('correct horse', salt, 1000);
   const box = await seal(key, salt, { answers: { surname_roman: 'FUJIWARA', pp_number: 'TR1234567' } }, 1000);
-  assert.ok(isBox(box));
+  assert.ok(!isBox(box), 'a file asking for another number of rounds is refused');
+  assert.ok(isBox({ ...box, iter: ITER }));
   assert.ok(!JSON.stringify(box).includes('FUJIWARA') && !JSON.stringify(box).includes('TR1234567'));
   assert.deepEqual((await unseal(await deriveKey('correct horse', saltOf(box), box.iter), box)).answers.pp_number, 'TR1234567');
   await assert.rejects(unseal(await deriveKey('wrong horse', saltOf(box), box.iter), box));
@@ -19,7 +20,7 @@ test('answers are sealed with AES-GCM under a passphrase key; a wrong passphrase
   assert.notEqual(again.iv, (await seal(key, salt, { a: 1 }, 1000)).iv, 'a fresh IV every time');
 });
 
-test('no code in the browser or on the server sends answers anywhere else', () => {
+test('no code in the browser sends answers anywhere', () => {
   const files = ['public/app.js', ...readdirSync(new URL('../public/lib/', import.meta.url)).map(f => `public/lib/${f}`)];
   for (const f of files) {
     const src = read(f);
@@ -27,10 +28,9 @@ test('no code in the browser or on the server sends answers anywhere else', () =
     assert.ok(!/https?:\/\/(?!www\.w3\.org)[^'"`\s]*\/api/i.test(src), `${f}: no outside API`);
     assert.ok(!/navigator\.sendBeacon|new WebSocket|XMLHttpRequest/.test(src), `${f}: no other channel`);
   }
-  for (const f of readdirSync(new URL('../functions/api/', import.meta.url), { recursive: true }).filter(f => f.endsWith('.js'))) {
-    const src = read(`functions/api/${f.split(String.fromCharCode(92)).join('/')}`);
-    assert.ok(!/fetch\(|console\.(log|info|warn|error)/.test(src), `functions/api/${f}: calls nothing outside and logs nothing`);
-  }
+  // a static site: there is no server code to receive anything, and the page only reads files (GET)
+  assert.ok(!existsSync(new URL('../functions/', import.meta.url)), 'no server functions');
+  for (const f of files) assert.ok(!/method:\s*['"](POST|PUT|PATCH)/i.test(read(f)), `${f}: sends nothing`);
 });
 
 test('headers: strict CSP, same-origin connections only, no framing, HSTS, the page itself is not cached', () => {
@@ -54,4 +54,14 @@ test('third-party files are the pinned npm files', () => {
   for (const [f, x] of Object.entries(lock.files)) {
     assert.equal(createHash('sha256').update(readFileSync(new URL(`../${f}`, import.meta.url))).digest('hex'), x.sha256, f);
   }
+});
+
+test('a crafted answers file cannot reach the object prototype', async () => {
+  // a2ui.js draws with the DOM; its path helpers are checked through the source: every segment is screened
+  const src = read('public/lib/a2ui.js');
+  assert.match(src, /__proto__', 'prototype', 'constructor'/);
+  assert.match(src, /Object\.hasOwn/);
+  const app = read('public/app.js');
+  assert.match(app, /Object\.hasOwn\(BY_ID, k\)/, 'imported answers keep only known questions');
+  assert.equal({}.toString, Object.prototype.toString);
 });

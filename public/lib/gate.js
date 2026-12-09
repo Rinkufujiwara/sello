@@ -1,7 +1,7 @@
 // The dialogs around saving: the first-use notice (how to save), unlocking, and a passphrase for a file.
 import { deriveKey, newSalt, unseal, saltOf } from './store.js';
 
-const MIN = 8;
+const MIN = 12;   // at 600,000 rounds, a short word could still be guessed by someone who has the device
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
 const btn = (text, cls = '') => { const b = el('button', cls, text); b.type = 'button'; return b; };
 function passField(label, auto) {
@@ -35,12 +35,12 @@ export function gateStart({ legacy = false, closable = false } = {}) {
     box.append(notes, links, el('h3', 'gate-h', '答えの保存のしかた'));
 
     const choose = el('div', 'gate-choose');
-    const bLock = btn('合言葉で鍵をかけて、この端末に保存'), bSes = btn('保存しない（タブを閉じると消える）', 'ghost');
+    const bLock = btn('合言葉で鍵をかけて、この端末に保存'), bSes = btn('保存しない（ページを閉じると消える。共用のパソコン向け）', 'ghost');
     choose.append(bLock, bSes);
     const form = el('div', 'a-col'); form.hidden = true;
     const [w1, p1] = passField(`合言葉（${MIN}文字以上）`, 'new-password'), [w2, p2] = passField('もう一度', 'new-password');
     const msg = el('p', 'a-miss'), row = el('div', 'a-row'), back = btn('戻る', 'ghost'), go = btn('保存を始める');
-    form.append(w1, w2, el('p', 'a-hint', '合言葉を忘れると、答えは開けません（Sello にも分かりません）。'), msg, row);
+    form.append(w1, w2, el('p', 'a-hint', '短い単語より、いくつかの言葉をつないだ長い文が安全です。合言葉を忘れると、答えは開けません（Sello にも分かりません）。'), msg, row);
     row.append(back, go);
     box.append(choose, form); d.append(box); d.showModal();
 
@@ -71,7 +71,7 @@ export function gateUnlock(box, onWipe) {
     const submit = async () => {
       busy(go, true, '開いています…'); msg.textContent = '';
       try {
-        const salt = saltOf(box), key = await deriveKey(p.value, salt, box.iter);
+        const salt = saltOf(box), key = await deriveKey(p.value, salt);
         const data = await unseal(key, box);
         p.value = ''; d.close(); resolve({ data, key, salt });
       } catch (_) { msg.textContent = '合言葉が違います。'; busy(go, false, '開く'); p.select(); }
