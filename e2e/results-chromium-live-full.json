@@ -1,0 +1,5538 @@
+{
+ "base": "https://sello-b1z.pages.dev",
+ "browser": "chromium",
+ "tag": "live-full",
+ "no_view_transitions": false,
+ "started": "2026-12-09T16:24:25",
+ "routes": [
+  {
+   "route": "es",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:24:26",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months",
+      "c_consulate"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kanji",
+      "given_kanji",
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "honseki_pref",
+      "postal_jp",
+      "address_jp",
+      "phone",
+      "occupation",
+      "school_jp"
+     ]
+    },
+    {
+     "title": "緊急連絡先",
+     "fields": [
+      "emg_name",
+      "emg_relation",
+      "emg_address",
+      "emg_phone"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_unreceived",
+      "pp_penalty"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "funds",
+      "insurance"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_birth"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "address_jp_roman",
+      "email"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad",
+      "es_city",
+      "es_zip",
+      "es_province"
+     ]
+    },
+    {
+     "title": "両親の名前",
+     "fields": [
+      "father_name",
+      "mother_name"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "nie"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\es\\card-jp_form__sello-jp_passport.pdf",
+     "bytes": 51670,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 821,
+     "label": "card-jp_form",
+     "suggested": "sello-jp_passport.pdf",
+     "seconds": 55.4
+    },
+    {
+     "file": "artifacts\\chromium\\es\\card-es_form__sello-es_visa.pdf",
+     "bytes": 284124,
+     "ok": true,
+     "pages": 4,
+     "acro_fields": 84,
+     "acro_filled": 26,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 9812,
+     "label": "card-es_form",
+     "suggested": "sello-es_visa.pdf",
+     "seconds": 1.3
+    },
+    {
+     "file": "artifacts\\chromium\\es\\card-tie_form__sello-es_tie.pdf",
+     "bytes": 185455,
+     "ok": true,
+     "pages": 3,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 5933,
+     "label": "card-tie_form",
+     "suggested": "sello-es_tie.pdf",
+     "seconds": 0.8
+    },
+    {
+     "file": "artifacts\\chromium\\es\\panel-0__sello-jp_passport.pdf",
+     "bytes": 51670,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 821,
+     "label": "panel-0",
+     "suggested": "sello-jp_passport.pdf",
+     "seconds": 4.3
+    },
+    {
+     "file": "artifacts\\chromium\\es\\panel-1__sello-es_visa.pdf",
+     "bytes": 284124,
+     "ok": true,
+     "pages": 4,
+     "acro_fields": 84,
+     "acro_filled": 26,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 9812,
+     "label": "panel-1",
+     "suggested": "sello-es_visa.pdf",
+     "seconds": 4.4
+    },
+    {
+     "file": "artifacts\\chromium\\es\\panel-2__sello-es_tie.pdf",
+     "bytes": 185455,
+     "ok": true,
+     "pages": 3,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 5933,
+     "label": "panel-2",
+     "suggested": "sello-es_tie.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 169,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 1012,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 91,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 1585,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 194,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 1297,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 2
+   },
+   "videos": [
+    {
+     "src": "/videos/jp-apostille.mp4",
+     "http_error": "APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/jp-apostille.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ",
+     "ok": false,
+     "error": "Page.evaluate: Error: timeout \n    at eval (eval at evaluate (:302:30), <anonymous>:4:111)"
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "パスポート",
+     "prog": "19 / 19",
+     "st": "エラーなし"
+    },
+    {
+     "name": "スペインのビザ申請書",
+     "prog": "21 / 21",
+     "st": "エラーなし"
+    },
+    {
+     "name": "TIE（EX-17）",
+     "prog": "14 / 14",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "jp_form",
+    "es_form",
+    "tie_form"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-es_form",
+     "forms": [
+      "es-visado-nacional"
+     ],
+     "wrong_file_refused": true
+    },
+    {
+     "label": "card-tie_form",
+     "forms": [
+      "es-tie-ex17"
+     ]
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 145.2,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/jp-apostille.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": false
+  },
+  {
+   "route": "us",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:26:51",
+   "cards": [],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [],
+   "tabs": {},
+   "check": {},
+   "videos": [],
+   "issues": [
+    {
+     "kind": "exception",
+     "detail": "TimeoutError: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://sello-b1z.pages.dev/\", waiting until \"domcontentloaded\"\n",
+     "trace": "url, timeout=timeout, waitUntil=wait_until, referer=referer\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        )\n        ^\n    )\n    ^\n  File \"C:\\Users\\linkf\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\linkf\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\playwright\\_impl\\_page.py\", line 552, in goto\n    return await self._main_frame.goto(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\linkf\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\playwright\\_impl\\_frame.py\", line 153, in goto\n    await self._channel.send(\n        \"goto\", self._navigation_timeout, locals_to_params(locals())\n    )\n  File \"C:\\Users\\linkf\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 69, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\linkf\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 559, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://sello-b1z.pages.dev/\", waiting until \"domcontentloaded\"\n\n"
+    }
+   ],
+   "docs": [],
+   "screenshot": "artifacts\\chromium\\us\\failure.png",
+   "seconds": 20.2,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": false
+  },
+  {
+   "route": "ca",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:27:11",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\ca\\card-ca-study_sheet__sello-ca-study.pdf",
+     "bytes": 42324,
+     "ok": true,
+     "pages": 2,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1874,
+     "label": "card-ca-study_sheet",
+     "suggested": "sello-ca-study.pdf",
+     "seconds": 43.3
+    },
+    {
+     "file": "artifacts\\chromium\\ca\\panel-0__sello-ca-study.pdf",
+     "bytes": 42324,
+     "ok": true,
+     "pages": 2,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1874,
+     "label": "panel-0",
+     "suggested": "sello-ca-study.pdf",
+     "seconds": 4.4
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 147,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 333,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 763,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 831,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/ca-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 91.84,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "カナダ・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "ca-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 107.5,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/ca-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "uk",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:28:58",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\uk\\card-uk-study_sheet__sello-uk-study.pdf",
+     "bytes": 44553,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1397,
+     "label": "card-uk-study_sheet",
+     "suggested": "sello-uk-study.pdf",
+     "seconds": 59.3
+    },
+    {
+     "file": "artifacts\\chromium\\uk\\panel-0__sello-uk-study.pdf",
+     "bytes": 44553,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1397,
+     "label": "panel-0",
+     "suggested": "sello-uk-study.pdf",
+     "seconds": 4.4
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 135,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 323,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 745,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 832,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/uk-student.mp4",
+     "http_error": "APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/uk-student.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (K",
+     "duration": 96.88,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": false
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "イギリス・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "uk-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 108.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/uk-student.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": false
+  },
+  {
+   "route": "au",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:30:47",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\au\\card-au-study_sheet__sello-au-study.pdf",
+     "bytes": 37570,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1592,
+     "label": "card-au-study_sheet",
+     "suggested": "sello-au-study.pdf",
+     "seconds": 57.3
+    },
+    {
+     "file": "artifacts\\chromium\\au\\panel-0__sello-au-study.pdf",
+     "bytes": 37569,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1592,
+     "label": "panel-0",
+     "suggested": "sello-au-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 163,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 373,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 639,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 835,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/au-student.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 75.36,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "オーストラリア・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "au-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 106.3,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/au-student.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "ie",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:32:33",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\ie\\card-ie-study_sheet__sello-ie-study.pdf",
+     "bytes": 43499,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1886,
+     "label": "card-ie-study_sheet",
+     "suggested": "sello-ie-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\ie\\panel-0__sello-ie-study.pdf",
+     "bytes": 43499,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1886,
+     "label": "panel-0",
+     "suggested": "sello-ie-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 132,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 343,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 588,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 834,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/ie-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 105.92,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "アイルランド・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "ie-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 27.0,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/ie-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "de",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:33:00",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\de\\card-de-study_sheet__sello-de-study.pdf",
+     "bytes": 54993,
+     "ok": true,
+     "pages": 2,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 2058,
+     "label": "card-de-study_sheet",
+     "suggested": "sello-de-study.pdf",
+     "seconds": 4.3
+    },
+    {
+     "file": "artifacts\\chromium\\de\\panel-0__sello-de-study.pdf",
+     "bytes": 54993,
+     "ok": true,
+     "pages": 2,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 2058,
+     "label": "panel-0",
+     "suggested": "sello-de-study.pdf",
+     "seconds": 4.5
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 149,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 368,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 1138,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 831,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/de-berlin.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 174.48,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "ドイツ・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "de-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 25.4,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/de-berlin.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "fr",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:33:25",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\fr\\card-fr-study_sheet__sello-fr-study.pdf",
+     "bytes": 43043,
+     "ok": true,
+     "pages": 2,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1707,
+     "label": "card-fr-study_sheet",
+     "suggested": "sello-fr-study.pdf",
+     "seconds": 4.3
+    },
+    {
+     "file": "artifacts\\chromium\\fr\\panel-0__sello-fr-study.pdf",
+     "bytes": 43043,
+     "ok": true,
+     "pages": 2,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1707,
+     "label": "panel-0",
+     "suggested": "sello-fr-study.pdf",
+     "seconds": 4.4
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 123,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 414,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 973,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 832,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/fr-campus.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 102.72,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    },
+    {
+     "src": "/videos/fr-visas.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 142.52,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "フランス・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "fr-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 26.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/fr-campus.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     },
+     {
+      "url": "https://sello-b1z.pages.dev/videos/fr-visas.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "hu",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:33:51",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months",
+      "c_parent_account"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman",
+      "surname_birth"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital",
+      "education"
+     ]
+    },
+    {
+     "title": "両親の名前",
+     "fields": [
+      "mother_surname_birth",
+      "mother_given_birth"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "phone",
+      "home_city",
+      "home_street",
+      "email"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "occupation"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_place",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "host_level",
+      "prev_school",
+      "prev_school_address",
+      "lang2"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "lang2_level",
+      "course_start",
+      "course_end",
+      "entry_date",
+      "entry_point",
+      "transport"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "have_ticket"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad",
+      "hu_zip",
+      "hu_city",
+      "hu_street",
+      "hu_street_type",
+      "hu_no"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "hu_floor",
+      "hu_door",
+      "housing_title"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance",
+      "hu_funds",
+      "means_self",
+      "means_family",
+      "family_name",
+      "family_rel"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "scholarship"
+     ]
+    },
+    {
+     "title": "申請書の質問",
+     "fields": [
+      "decl_crime",
+      "decl_expelled",
+      "schengen_permit",
+      "permit_refused",
+      "decl_disease"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "guarantor_pp",
+      "guarantor_address",
+      "guarantor_phone"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\hu\\card-hu_form__sello-hu_visa.pdf",
+     "bytes": 702003,
+     "ok": true,
+     "pages": 8,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 17865,
+     "label": "card-hu_form",
+     "suggested": "sello-hu_visa.pdf",
+     "seconds": 4.4
+    },
+    {
+     "file": "artifacts\\chromium\\hu\\card-hu_guarantee__sello-hu_guarantee.pdf",
+     "bytes": 9998,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 723,
+     "label": "card-hu_guarantee",
+     "suggested": "sello-hu_guarantee.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\hu\\panel-0__sello-hu_visa.pdf",
+     "bytes": 702003,
+     "ok": true,
+     "pages": 8,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 17865,
+     "label": "panel-0",
+     "suggested": "sello-hu_visa.pdf",
+     "seconds": 4.9
+    },
+    {
+     "file": "artifacts\\chromium\\hu\\panel-1__sello-hu_guarantee.pdf",
+     "bytes": 9998,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 723,
+     "label": "panel-1",
+     "suggested": "sello-hu_guarantee.pdf",
+     "seconds": 4.2
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 174,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 868,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 616,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 1778,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [],
+   "issues": [],
+   "docs": [
+    {
+     "name": "ハンガリーのビザ申請書",
+     "prog": "46 / 46",
+     "st": "エラーなし"
+    },
+    {
+     "name": "保証レター",
+     "prog": "11 / 11",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "hu_form",
+    "hu_guarantee"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-hu_form",
+     "forms": [
+      "hu-visa-application",
+      "hu-visa-appendix"
+     ],
+     "wrong_file_refused": true
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 37.8,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "at",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:34:29",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman",
+      "surname_birth"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital",
+      "education"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "phone",
+      "home_city",
+      "home_street",
+      "email"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "at_insurance",
+      "insurance",
+      "at_funds",
+      "at_funds_source",
+      "at_funds_own",
+      "at_liability"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "occupation"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad",
+      "at_zip",
+      "at_street",
+      "at_city"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "at_rent"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\at\\card-at-study_at_rp__sello-at_rp.pdf",
+     "bytes": 534623,
+     "ok": true,
+     "pages": 8,
+     "acro_fields": 158,
+     "acro_filled": 41,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 15862,
+     "label": "card-at-study_at_rp",
+     "suggested": "sello-at_rp.pdf",
+     "seconds": 3.5
+    },
+    {
+     "file": "artifacts\\chromium\\at\\panel-0__sello-at_rp.pdf",
+     "bytes": 534623,
+     "ok": true,
+     "pages": 8,
+     "acro_fields": 158,
+     "acro_filled": 41,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 15862,
+     "label": "panel-0",
+     "suggested": "sello-at_rp.pdf",
+     "seconds": 5.0
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 144,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 362,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 89,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 606,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 1103,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/at-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 106.44,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "滞在許可の申請書",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "at-study_at_rp"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-at-study_at_rp",
+     "forms": [
+      "at-residence-permit"
+     ],
+     "wrong_file_refused": true
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 24.4,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/at-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "ch",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:34:54",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\ch\\card-ch-study_sheet__sello-ch-study.pdf",
+     "bytes": 36092,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1243,
+     "label": "card-ch-study_sheet",
+     "suggested": "sello-ch-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\ch\\panel-0__sello-ch-study.pdf",
+     "bytes": 36091,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1243,
+     "label": "panel-0",
+     "suggested": "sello-ch-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 125,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 297,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 421,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 831,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/ch-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 88,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "スイス・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "ch-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 23.9,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/ch-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "se",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:35:18",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\se\\card-se-study_sheet__sello-se-study.pdf",
+     "bytes": 38904,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1390,
+     "label": "card-se-study_sheet",
+     "suggested": "sello-se-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\se\\panel-0__sello-se-study.pdf",
+     "bytes": 38904,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1390,
+     "label": "panel-0",
+     "suggested": "sello-se-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 131,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 342,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 613,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 834,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/se-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 80.4,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "スウェーデン・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "se-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 22.8,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/se-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "fi",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:35:40",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\fi\\card-fi-study_sheet__sello-fi-study.pdf",
+     "bytes": 37947,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1234,
+     "label": "card-fi-study_sheet",
+     "suggested": "sello-fi-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\fi\\panel-0__sello-fi-study.pdf",
+     "bytes": 37949,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1234,
+     "label": "panel-0",
+     "suggested": "sello-fi-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 127,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 336,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 455,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 834,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/fi-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 94.52,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "フィンランド・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "fi-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 23.2,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/fi-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "sg",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:36:04",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\sg\\card-sg-study_sheet__sello-sg-study.pdf",
+     "bytes": 34986,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1346,
+     "label": "card-sg-study_sheet",
+     "suggested": "sello-sg-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\sg\\panel-0__sello-sg-study.pdf",
+     "bytes": 34986,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1346,
+     "label": "panel-0",
+     "suggested": "sello-sg-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 139,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 308,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 665,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 834,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/sg-student.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 84.72,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "シンガポール・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "sg-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 24.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/sg-student.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "cn",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:36:28",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\cn\\card-cn-study_sheet__sello-cn-study.pdf",
+     "bytes": 39199,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1662,
+     "label": "card-cn-study_sheet",
+     "suggested": "sello-cn-study.pdf",
+     "seconds": 4.4
+    },
+    {
+     "file": "artifacts\\chromium\\cn\\panel-0__sello-cn-study.pdf",
+     "bytes": 39199,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1662,
+     "label": "panel-0",
+     "suggested": "sello-cn-study.pdf",
+     "seconds": 4.4
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 155,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 343,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 718,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 830,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/cn-x1.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 118.72,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "中国・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "cn-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 27.6,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/cn-x1.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "hk",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:36:55",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\hk\\card-hk-study_sheet__sello-hk-study.pdf",
+     "bytes": 38194,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1295,
+     "label": "card-hk-study_sheet",
+     "suggested": "sello-hk-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\hk\\panel-0__sello-hk-study.pdf",
+     "bytes": 38194,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1295,
+     "label": "panel-0",
+     "suggested": "sello-hk-study.pdf",
+     "seconds": 4.5
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 141,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 334,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 559,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 830,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/hk-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 102.2,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "香港・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "hk-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 24.0,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/hk-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "tw",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:37:20",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\tw\\card-tw-study_sheet__sello-tw-study.pdf",
+     "bytes": 34838,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1244,
+     "label": "card-tw-study_sheet",
+     "suggested": "sello-tw-study.pdf",
+     "seconds": 4.3
+    },
+    {
+     "file": "artifacts\\chromium\\tw\\panel-0__sello-tw-study.pdf",
+     "bytes": 34839,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1244,
+     "label": "panel-0",
+     "suggested": "sello-tw-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 145,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 340,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 533,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 830,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/tw-form.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 107.04,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "台湾・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "tw-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 23.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/tw-form.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "kr",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:37:43",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kanji",
+      "given_kanji",
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "honseki_pref",
+      "postal_jp",
+      "address_jp",
+      "phone",
+      "occupation"
+     ]
+    },
+    {
+     "title": "緊急連絡先",
+     "fields": [
+      "emg_name",
+      "emg_relation",
+      "emg_address",
+      "emg_phone"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_unreceived",
+      "pp_penalty"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "course_start",
+      "course_end"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_birth"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "marital",
+      "education",
+      "multi_nat",
+      "children"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "address_jp_roman",
+      "email",
+      "school_jp",
+      "school_jp_address",
+      "school_jp_phone"
+     ]
+    },
+    {
+     "title": "緊急連絡先",
+     "fields": [
+      "emg_name_roman",
+      "emg_rel_en"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_place",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "prev_school",
+      "prev_school_address",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "kr_address",
+      "kr_phone"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "kr_cost_usd",
+      "kr_payer"
+     ]
+    },
+    {
+     "title": "申請書の質問",
+     "fields": [
+      "kr_visited",
+      "abroad_5y",
+      "kr_family",
+      "kr_with_family",
+      "kr_invite"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "family_name",
+      "family_rel",
+      "guarantor_phone"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\kr\\card-jp_form__sello-jp_passport.pdf",
+     "bytes": 51669,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 821,
+     "label": "card-jp_form",
+     "suggested": "sello-jp_passport.pdf",
+     "seconds": 5.9
+    },
+    {
+     "file": "artifacts\\chromium\\kr\\card-kr-study_kr_visa__sello-kr_visa.pdf",
+     "bytes": 297059,
+     "ok": true,
+     "pages": 5,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 13424,
+     "label": "card-kr-study_kr_visa",
+     "suggested": "sello-kr_visa.pdf",
+     "seconds": 2.0
+    },
+    {
+     "file": "artifacts\\chromium\\kr\\panel-0__sello-jp_passport.pdf",
+     "bytes": 51669,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 821,
+     "label": "panel-0",
+     "suggested": "sello-jp_passport.pdf",
+     "seconds": 4.3
+    },
+    {
+     "file": "artifacts\\chromium\\kr\\panel-1__sello-kr_visa.pdf",
+     "bytes": 297059,
+     "ok": true,
+     "pages": 5,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 13424,
+     "label": "panel-1",
+     "suggested": "sello-kr_visa.pdf",
+     "seconds": 5.1
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 127,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 584,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 88,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 859,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 1747,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/kr-d2.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 104.36,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "パスポート",
+     "prog": "19 / 19",
+     "st": "エラーなし"
+    },
+    {
+     "name": "査証発給申請書",
+     "prog": "37 / 37",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "jp_form",
+    "kr-study_kr_visa"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-kr-study_kr_visa",
+     "forms": [
+      "kr-visa-application"
+     ],
+     "wrong_file_refused": true
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 40.3,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/kr-d2.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "th",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:38:23",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "email",
+      "occupation"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\th\\card-th-study_sheet__sello-th-study.pdf",
+     "bytes": 37966,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1332,
+     "label": "card-th-study_sheet",
+     "suggested": "sello-th-study.pdf",
+     "seconds": 4.2
+    },
+    {
+     "file": "artifacts\\chromium\\th\\panel-0__sello-th-study.pdf",
+     "bytes": 37967,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 1332,
+     "label": "panel-0",
+     "suggested": "sello-th-study.pdf",
+     "seconds": 4.3
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 143,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 323,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 86,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 480,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 830,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/th-ed.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 82.28,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "タイ・記入シート",
+     "prog": "20 / 20",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "th-study_sheet"
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 23.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/th-ed.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "ph",
+   "browser": "chromium",
+   "mobile": false,
+   "started": "2026-12-09T16:38:46",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital",
+      "children"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "honseki",
+      "occupation"
+     ]
+    },
+    {
+     "title": "両親の名前",
+     "fields": [
+      "father_full",
+      "mother_full"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_place",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad",
+      "ph_port",
+      "ph_address"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    },
+    {
+     "title": "申請書の質問",
+     "fields": [
+      "ph_visited",
+      "ph_refused"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\ph\\card-ph-study_ph_visa__sello-ph_visa.pdf",
+     "bytes": 105025,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 3557,
+     "label": "card-ph-study_ph_visa",
+     "suggested": "sello-ph_visa.pdf",
+     "seconds": 3.3
+    },
+    {
+     "file": "artifacts\\chromium\\ph\\panel-0__sello-ph_visa.pdf",
+     "bytes": 105025,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 3557,
+     "label": "panel-0",
+     "suggested": "sello-ph_visa.pdf",
+     "seconds": 4.2
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 148,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "plan": {
+     "chars": 461,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "ask": {
+     "chars": 94,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "route": {
+     "chars": 695,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    },
+    "list": {
+     "chars": 1080,
+     "overflowX": false,
+     "scrollWidth": 1280,
+     "clientWidth": 1280
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/ph-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 99.4,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "FA Form No. 2",
+     "prog": "23 / 23",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "ph-study_ph_visa"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-ph-study_ph_visa",
+     "forms": [
+      "ph-visa-application"
+     ],
+     "wrong_file_refused": true
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "seconds": 24.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/ph-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "es",
+   "browser": "chromium",
+   "mobile": true,
+   "started": "2026-12-09T16:39:10",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months",
+      "c_consulate"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kanji",
+      "given_kanji",
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "honseki_pref",
+      "postal_jp",
+      "address_jp",
+      "phone",
+      "occupation",
+      "school_jp"
+     ]
+    },
+    {
+     "title": "緊急連絡先",
+     "fields": [
+      "emg_name",
+      "emg_relation",
+      "emg_address",
+      "emg_phone"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_unreceived",
+      "pp_penalty"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "funds",
+      "insurance"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_birth"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_city",
+      "marital"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "address_jp_roman",
+      "email"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad",
+      "es_city",
+      "es_zip",
+      "es_province"
+     ]
+    },
+    {
+     "title": "両親の名前",
+     "fields": [
+      "father_name",
+      "mother_name"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "nie"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\es-mobile\\card-jp_form__sello-jp_passport.pdf",
+     "bytes": 51669,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 821,
+     "label": "card-jp_form",
+     "suggested": "sello-jp_passport.pdf",
+     "seconds": 6.7
+    },
+    {
+     "file": "artifacts\\chromium\\es-mobile\\card-es_form__sello-es_visa.pdf",
+     "bytes": 284124,
+     "ok": true,
+     "pages": 4,
+     "acro_fields": 84,
+     "acro_filled": 26,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 9812,
+     "label": "card-es_form",
+     "suggested": "sello-es_visa.pdf",
+     "seconds": 1.1
+    },
+    {
+     "file": "artifacts\\chromium\\es-mobile\\card-tie_form__sello-es_tie.pdf",
+     "bytes": 185455,
+     "ok": true,
+     "pages": 3,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 5933,
+     "label": "card-tie_form",
+     "suggested": "sello-es_tie.pdf",
+     "seconds": 0.8
+    },
+    {
+     "file": "artifacts\\chromium\\es-mobile\\panel-0__sello-jp_passport.pdf",
+     "bytes": 51669,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 821,
+     "label": "panel-0",
+     "suggested": "sello-jp_passport.pdf",
+     "seconds": 4.3
+    },
+    {
+     "file": "artifacts\\chromium\\es-mobile\\panel-1__sello-es_visa.pdf",
+     "bytes": 284124,
+     "ok": true,
+     "pages": 4,
+     "acro_fields": 84,
+     "acro_filled": 26,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 9812,
+     "label": "panel-1",
+     "suggested": "sello-es_visa.pdf",
+     "seconds": 4.5
+    },
+    {
+     "file": "artifacts\\chromium\\es-mobile\\panel-2__sello-es_tie.pdf",
+     "bytes": 185455,
+     "ok": true,
+     "pages": 3,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 5933,
+     "label": "panel-2",
+     "suggested": "sello-es_tie.pdf",
+     "seconds": 4.4
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 169,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "plan": {
+     "chars": 928,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "ask": {
+     "chars": 91,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "route": {
+     "chars": 1585,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "check": {
+     "chars": 194,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "list": {
+     "chars": 1297,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 2
+   },
+   "videos": [
+    {
+     "src": "/videos/jp-apostille.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 125,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "パスポート",
+     "prog": "19 / 19",
+     "st": "エラーなし"
+    },
+    {
+     "name": "スペインのビザ申請書",
+     "prog": "21 / 21",
+     "st": "エラーなし"
+    },
+    {
+     "name": "TIE（EX-17）",
+     "prog": "14 / 14",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "jp_form",
+    "es_form",
+    "tie_form"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-es_form",
+     "forms": [
+      "es-visado-nacional"
+     ],
+     "wrong_file_refused": true
+    },
+    {
+     "label": "card-tie_form",
+     "forms": [
+      "es-tie-ex17"
+     ]
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "mobile_checks": {
+    "tabs_row": {
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "small_tap_targets": [
+     {
+      "t": "答えはこの端末の外に送りません",
+      "w": 343,
+      "h": 21
+     },
+     {
+      "t": "プライバシーポリシー",
+      "w": 96,
+      "h": 17
+     },
+     {
+      "t": "利用規約",
+      "w": 52,
+      "h": 17
+     },
+     {
+      "t": "▶ 動画：外務省のアポスティーユ（約2分",
+      "w": 343,
+      "h": 30
+     },
+     {
+      "t": "動画の内容（文字）",
+      "w": 343,
+      "h": 30
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     }
+    ]
+   },
+   "seconds": 42.7,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/jp-apostille.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  },
+  {
+   "route": "ph",
+   "browser": "chromium",
+   "mobile": true,
+   "started": "2026-12-09T16:39:53",
+   "cards": [
+    {
+     "title": "どこへ留学しますか",
+     "fields": [
+      "c_country",
+      "c_age",
+      "c_passport"
+     ]
+    },
+    {
+     "title": "計画",
+     "fields": [
+      "c_need_passport",
+      "c_stay_months"
+     ]
+    },
+    {
+     "title": "名前",
+     "fields": [
+      "surname_kana",
+      "given_kana",
+      "surname_roman",
+      "given_roman"
+     ]
+    },
+    {
+     "title": "生まれと身分",
+     "fields": [
+      "birth_date",
+      "sex",
+      "birth_city",
+      "marital",
+      "children"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "postal_jp",
+      "address_jp",
+      "address_jp_roman",
+      "phone",
+      "honseki",
+      "occupation"
+     ]
+    },
+    {
+     "title": "両親の名前",
+     "fields": [
+      "father_full",
+      "mother_full"
+     ]
+    },
+    {
+     "title": "日本の住所と連絡先",
+     "fields": [
+      "school_jp"
+     ]
+    },
+    {
+     "title": "パスポート",
+     "fields": [
+      "pp_number",
+      "pp_issue",
+      "pp_place",
+      "pp_expiry"
+     ]
+    },
+    {
+     "title": "学校と日程",
+     "fields": [
+      "school_abroad",
+      "school_abroad_address",
+      "course_start",
+      "course_end",
+      "entry_date"
+     ]
+    },
+    {
+     "title": "現地の住所",
+     "fields": [
+      "addr_abroad",
+      "ph_port",
+      "ph_address"
+     ]
+    },
+    {
+     "title": "お金と保険",
+     "fields": [
+      "insurance"
+     ]
+    },
+    {
+     "title": "申請書の質問",
+     "fields": [
+      "ph_visited",
+      "ph_refused"
+     ]
+    }
+   ],
+   "fallbacks": [],
+   "unanswered": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\ph-mobile\\card-ph-study_ph_visa__sello-ph_visa.pdf",
+     "bytes": 105024,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 3557,
+     "label": "card-ph-study_ph_visa",
+     "suggested": "sello-ph_visa.pdf",
+     "seconds": 2.3
+    },
+    {
+     "file": "artifacts\\chromium\\ph-mobile\\panel-0__sello-ph_visa.pdf",
+     "bytes": 105023,
+     "ok": true,
+     "pages": 1,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {
+      "YAMADA": true,
+      "TARO": true
+     },
+     "unfilled_marks": 0,
+     "text_chars": 3557,
+     "label": "panel-0",
+     "suggested": "sello-ph_visa.pdf",
+     "seconds": 4.2
+    }
+   ],
+   "tabs": {
+    "home": {
+     "chars": 148,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "plan": {
+     "chars": 451,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "ask": {
+     "chars": 94,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "route": {
+     "chars": 695,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "check": {
+     "chars": 23,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "list": {
+     "chars": 1080,
+     "overflowX": false,
+     "scrollWidth": 375,
+     "clientWidth": 375
+    }
+   },
+   "check": {
+    "lead": "書類を止めるような誤りは見つかりませんでした。",
+    "error": [],
+    "warn": [],
+    "info": 0
+   },
+   "videos": [
+    {
+     "src": "/videos/ph-study.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 99.4,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "ok": true
+    }
+   ],
+   "issues": [],
+   "docs": [
+    {
+     "name": "FA Form No. 2",
+     "prog": "23 / 23",
+     "st": "エラーなし"
+    }
+   ],
+   "first_end": "準備ができました",
+   "tasks_with_paper": [
+    "ph-study_ph_visa"
+   ],
+   "_wrong_tried": true,
+   "blank_dialogs": [
+    {
+     "label": "card-ph-study_ph_visa",
+     "forms": [
+      "ph-visa-application"
+     ],
+     "wrong_file_refused": true
+    }
+   ],
+   "answers_skipped_or_empty": [],
+   "mobile_checks": {
+    "tabs_row": {
+     "scrollWidth": 375,
+     "clientWidth": 375
+    },
+    "small_tap_targets": [
+     {
+      "t": "答えはこの端末の外に送りません",
+      "w": 343,
+      "h": 21
+     },
+     {
+      "t": "プライバシーポリシー",
+      "w": 96,
+      "h": 17
+     },
+     {
+      "t": "利用規約",
+      "w": 52,
+      "h": 17
+     },
+     {
+      "t": "▶ 動画：学生ビザ 9(f) の申請（約",
+      "w": 343,
+      "h": 30
+     },
+     {
+      "t": "動画の内容（文字）",
+      "w": 343,
+      "h": 30
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "↗",
+      "w": 24,
+      "h": 24
+     },
+     {
+      "t": "募集ページ（新しいタブ）",
+      "w": 55,
+      "h": 24
+     },
+     {
+      "t": "誤りを報告（新しいタブ）",
+      "w": 57,
+      "h": 24
+     },
+     {
+      "t": "PDF",
+      "w": 45,
+      "h": 30
+     },
+     {
+      "t": "利用規約",
+      "w": 50,
+      "h": 16
+     }
+    ]
+   },
+   "seconds": 22.1,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/ph-study.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  }
+ ],
+ "extras": [
+  {
+   "name": "export-import-reset",
+   "browser": "chromium",
+   "steps": [
+    "answered the US route",
+    "exported an encrypted file",
+    "reset wiped the answers and showed the first-use dialog",
+    "imported the file back (wrong passphrase refused, right one restored the answers)"
+   ],
+   "issues": [],
+   "export": {
+    "bytes": 1799,
+    "keys": [
+     "app",
+     "ct",
+     "iter",
+     "iv",
+     "kdf",
+     "salt",
+     "v"
+    ],
+    "iter": 600000,
+    "suggested": "sello-answers.sello.json"
+   },
+   "after_reset_storage": {
+    "ls": [],
+    "ss": []
+   },
+   "wrong_pass_message": [
+    "alert: 合言葉が違います。"
+   ],
+   "junk_import_message": [
+    "alert: Sello で書き出したファイルではないようです。"
+   ],
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [],
+    "dialogs": [
+     "confirm: この端末にある Sello の答えを、すべて消します。よろしいですか？（「書き出す」で保存してからが安全です）",
+     "alert: 合言葉が違います。",
+     "alert: Sello で書き出したファイルではないようです。"
+    ],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "sub_issues": [],
+   "seconds": 15.7,
+   "pass": true
+  },
+  {
+   "name": "passphrase-mode",
+   "browser": "chromium",
+   "steps": [
+    "created a passphrase",
+    "answered the start cards (Korea); localStorage holds ciphertext only",
+    "reload asked for the passphrase; a wrong one was refused",
+    "the right passphrase restored the answers",
+    "switching to 保存しない removed the encrypted copy"
+   ],
+   "issues": [],
+   "after_switch_to_session": {
+    "v3": false,
+    "v3s": false
+   },
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "sub_issues": [],
+   "seconds": 10.1,
+   "pass": true
+  },
+  {
+   "name": "video",
+   "browser": "chromium",
+   "videos": [
+    {
+     "where": "home (intro)",
+     "src": "/videos/sello-intro.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 66.92,
+     "played": 1.967133,
+     "w": 1920,
+     "h": 1080,
+     "ok": true
+    },
+    {
+     "src": "/videos/us-f1.mp4",
+     "http": 200,
+     "type": "video/mp4",
+     "duration": 125.76,
+     "w": 1920,
+     "h": 1080,
+     "readyState": 1,
+     "played": 1.46405,
+     "ok": true,
+     "where": "route tab (us)"
+    }
+   ],
+   "issues": [],
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [
+     {
+      "url": "https://sello-b1z.pages.dev/videos/us-f1.mp4",
+      "method": "GET",
+      "failure": "net::ERR_ABORTED",
+      "type": "media"
+     }
+    ],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "seconds": 10.7,
+   "pass": true
+  },
+  {
+   "name": "answer-sheet-and-leave",
+   "browser": "chromium",
+   "issues": [],
+   "pdfs": [
+    {
+     "file": "artifacts\\chromium\\extras\\answer-sheet__sello-kr_visa.pdf",
+     "bytes": 64416,
+     "ok": true,
+     "pages": 3,
+     "acro_fields": 0,
+     "acro_filled": 0,
+     "found": {},
+     "unfilled_marks": 39,
+     "text_chars": 2158
+    }
+   ],
+   "blank_dialogs": [
+    {
+     "label": "sheet-choice",
+     "forms": [
+      "kr-visa-application"
+     ]
+    }
+   ],
+   "dialogs_on_reload": [
+    "beforeunload: "
+   ],
+   "beforeunload_asked": true,
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [],
+    "dialogs": [
+     "beforeunload: "
+    ],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "seconds": 7.1,
+   "pass": true
+  },
+  {
+   "name": "static-pages",
+   "browser": "chromium",
+   "pages": [
+    {
+     "path": "/privacy.html",
+     "status": 200
+    },
+    {
+     "path": "/terms.html",
+     "status": 200
+    },
+    {
+     "path": "/icon.svg",
+     "status": 200
+    }
+   ],
+   "issues": [],
+   "log": {
+    "console_errors": [],
+    "console_warnings": [],
+    "page_errors": [],
+    "failed_requests": [],
+    "bad_responses": [],
+    "dialogs": [],
+    "pii_leaks": [],
+    "api_next_calls": 0
+   },
+   "pass": true
+  }
+ ],
+ "blanks": {
+  "mode": "dialog",
+  "source": {
+   "es-visado-nacional": "cache",
+   "es-tie-ex17": "cache",
+   "hu-visa-application": "cache",
+   "hu-visa-appendix": "cache",
+   "kr-visa-application": "cache",
+   "at-residence-permit": "cache",
+   "ph-visa-application": "cache"
+  }
+ },
+ "version": "147.0.7727.15",
+ "finished": "2026-12-09T16:41:00"
+}
