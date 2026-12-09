@@ -407,6 +407,8 @@ a.src.big { font-size: 15px; font-weight: 600; }
 /* the question card: the frame changes height, what is inside cross-fades */
 #card { view-transition-name: card; }
 .card-in { view-transition-name: card-in; }
+/* without View Transitions (WebKit, older browsers): the tab shown and each new card fade in */
+.plain-motion [data-panel]:not([hidden]), .plain-motion .card-in { animation: fade var(--t-m) var(--ease); }
 ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--t-m); animation-timing-function: var(--ease); }
 ::view-transition-group(card) { animation-duration: 180ms; }
 

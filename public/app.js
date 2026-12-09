@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=40';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=40';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=40';
-import { check } from './lib/checks.js?v=40';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=40';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=40';
-import { nextCard as chooseNext } from './lib/agent.js?v=40';
-import { SAMPLE } from './sample.js?v=40';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=40';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=40';
-import { citaMail, DAYS } from './lib/mail.js?v=40';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=40';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=40';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=40';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=40';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=41';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=41';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=41';
+import { check } from './lib/checks.js?v=41';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=41';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=41';
+import { nextCard as chooseNext } from './lib/agent.js?v=41';
+import { SAMPLE } from './sample.js?v=41';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=41';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=41';
+import { citaMail, DAYS } from './lib/mail.js?v=41';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=41';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=41';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=41';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=41';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -42,8 +42,13 @@ const save = () => V.save(S);
 // Without the API, or with reduced motion, fn just runs. Nested calls join the running one. Resolves once the DOM is updated.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let inVT = false, vtBusy = false;
+// WebKit (Safari, and every browser on iPhone) crashed inside View Transitions in our tests, so there the plain path
+// runs and CSS fades the new tab and card in instead (html.plain-motion). Same look, without the frame morph.
+const ua = navigator.userAgent, webkit = /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg)\//.test(ua);
+const useVT = !!document.startViewTransition && !webkit;
+if (!useVT) document.documentElement.classList.add('plain-motion');
 function vt(fn) {
-  if (inVT || !document.startViewTransition || still.matches || document.hidden) { fn(); if (!inVT) growSoon(); return Promise.resolve(); }
+  if (inVT || !useVT || still.matches || document.hidden) { fn(); if (!inVT) growSoon(); return Promise.resolve(); }
   vtBusy = true;
   const t = document.startViewTransition(() => { inVT = true; try { fn(); } finally { inVT = false; } });
   // a transition that starts while another runs skips the older one: its promises reject (AbortError), which is fine

@@ -1,7 +1,7 @@
 // Read the passport's MRZ from a photo, in this browser. The photo is never sent or saved: it is drawn on a canvas in
 // memory, read by Tesseract (WebAssembly, served from this site: public/vendor/ocr), and dropped. Nothing is filled in
 // until the person sees the values and presses "入れる".
-import { readMRZ } from './mrz.js?v=40';
+import { readMRZ } from './mrz.js?v=41';
 
 export const MRZ_IDS = ['surname_roman', 'given_roman', 'sex', 'birth_date', 'pp_number', 'pp_expiry'];
 const LABEL = { surname_roman: '姓（ローマ字）', given_roman: '名（ローマ字）', sex: '性別', birth_date: '生年月日', pp_number: '旅券番号', pp_expiry: '有効期間満了日' };
