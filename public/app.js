@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=45';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=45';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=45';
-import { check } from './lib/checks.js?v=45';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=45';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=45';
-import { nextCard as chooseNext } from './lib/agent.js?v=45';
-import { SAMPLE } from './sample.js?v=45';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=45';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=45';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=45';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=45';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=45';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=45';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=45';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=46';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=46';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=46';
+import { check } from './lib/checks.js?v=46';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=46';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=46';
+import { nextCard as chooseNext } from './lib/agent.js?v=46';
+import { SAMPLE } from './sample.js?v=46';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=46';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=46';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=46';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=46';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=46';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=46';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=46';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -307,9 +307,31 @@ function renderRoute() {
 
 // ---------------------------------------------------------------- the overview: goals → documents → how to get each
 function lines(list, cls = 'pl-lines') {
-  const ul = el('ul', cls);
-  for (const [t, u] of list || []) { const li = el('li'); li.append(el('span', '', t), document.createTextNode(' '), link(u, '↗', t)); ul.append(li); }
+  const ul = el('ul', cls), seen = new Set();
+  for (const [t, u] of list || []) { const li = el('li'), tips = []; li.append(glossed(t, seen, tips), document.createTextNode(' '), link(u, '↗', t), ...tips); ul.append(li); }
   return ul;
+}
+// Words that are hard on first reading get a small "?" (once per list): pressing it shows a plain explanation under the line.
+const GLOSS = {
+  '住民登録のある都道府県': '住民票がある都道府県のことです。進学で今は別の県に住んでいても、住民票を移していなければ、元の県になります。',
+  'アポスティーユ': '日本の役所が出した書類が本物であることを、外務省が証明するものです。外国に出す書類に付けます。',
+};
+let glossN = 0;
+function glossed(text, seen, tips) {
+  const span = el('span'); let rest = text;
+  while (rest) {
+    let hit = null;
+    for (const w of Object.keys(GLOSS)) { const i = rest.indexOf(w); if (i >= 0 && !seen.has(w) && (!hit || i < hit.i)) hit = { w, i }; }
+    if (!hit) { span.append(rest); break; }
+    seen.add(hit.w);
+    const id = `gloss-${++glossN}`, b = el('button', 'gloss', '?'); b.type = 'button';
+    b.setAttribute('aria-label', `「${hit.w}」とは`); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+    const tip = el('span', 'gloss-tip', GLOSS[hit.w]); tip.id = id; tip.hidden = true; tip.setAttribute('role', 'note');
+    b.onclick = () => { const on = tip.hidden; tip.hidden = !on; b.setAttribute('aria-expanded', String(on)); };
+    b.onkeydown = e => { if (e.key === 'Escape' && !tip.hidden) { e.stopPropagation(); tip.hidden = true; b.setAttribute('aria-expanded', 'false'); } };
+    span.append(rest.slice(0, hit.i + hit.w.length), b); tips.push(tip); rest = rest.slice(hit.i + hit.w.length);
+  }
+  return span;
 }
 // ---------------------------------------------------------------- task state: 未着手 / 進行中 / 完了 (kept in this browser)
 const ST = { todo: '未着手', doing: '進行中', done: '完了' };
@@ -416,6 +438,7 @@ function renderHome() {
 }
 
 // ---------------------------------------------------------------- overview: the journey (numbered steps, tasks with state)
+const lastPart = new Map();  // each step's line length when last drawn, so a change grows from there
 function renderPlan() {
   // folds the user opened stay open when the overview is redrawn (a state change, the prefecture)
   const wasOpen = new Set([...document.querySelectorAll('#plan details[data-fold][open]')].map(d => d.dataset.fold)), k = focusKey();
@@ -426,10 +449,17 @@ function renderPlan() {
   box.append(el('p', 'kick', `${r ? `${COUNTRIES[r.country]}・留学` : ''}までの道のり`));
   steps.forEach((g, n) => {
     const st = el('section', 'a-step');
+    // the green line toward the next step grows with this step's progress (an item in progress counts half)
+    const part = g.complete ? 1 : g.all ? g.items.reduce((s, i) => s + ({ done: 1, doing: 0.5 }[stOf(i.id)] || 0), 0) / g.all : 0;
+    const was = lastPart.get(g.id) ?? part; lastPart.set(g.id, part);
+    st.style.setProperty('--p', String(was));
+    if (was !== part) requestAnimationFrame(() => requestAnimationFrame(() => st.style.setProperty('--p', String(part))));
     st.append(el('span', `a-num${g.complete ? ' done' : ''}`, g.complete ? '✓' : String(n + 1)));
     const body = el('div', 'a-body');
     body.append(el('h2', '', g.name), el('p', 'when', g.due ? `${jpd(g.due.date)}までに（${g.due.why}）` : g.short || ''));
     if (g.due && g.short) body.append(el('p', 'sub a-short', g.short));
+    // the one thing to do first, above everything else in the step
+    if (g.first && !g.held && !g.complete) { const f = el('p', 'first-do'); f.append(el('b', '', 'まず'), el('span', '', g.first[0]), document.createTextNode(' '), link(g.first[1], '↗', g.first[0])); body.append(f); }
     const meta = el('div', 'goal-meta');
     for (const [t, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
       if (list && list.length) { meta.append(el('div', 'k', t)); meta.append(lines(list)); }

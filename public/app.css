@@ -327,6 +327,8 @@ a.src.big { font-size: 15px; font-weight: 600; }
 /* ---------------- overview (A): numbered steps, tasks with state */
 .a-step { display: grid; grid-template-columns: 32px 1fr; gap: 0 14px; position: relative; max-width: 760px; }
 .a-step:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+.a-step:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 32px; width: 2px; height: calc((100% - 32px) * var(--p, 0)); background: var(--ok);
+  transition: height .6s cubic-bezier(.2, .7, .2, 1); }
 .a-num { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center;
   font-weight: 700; font-size: 15px; position: relative; z-index: 1; }
 .a-num.done { background: var(--ok); border-color: var(--ok); color: #fff; }
@@ -443,3 +445,10 @@ a.src.big { font-size: 15px; font-weight: 600; }
 /* a note from experience (not an official rule), with the e-mail that asks */
 .ask-note { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--navy-3); background: var(--soft); border-radius: 0 var(--r) var(--r) 0; }
 .ask-note > p { margin: 0 0 6px; }
+.gloss { display: inline-grid; place-items: center; width: 20px; height: 20px; min-height: 0; margin: 0 2px 0 3px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--navy-3); background: #fff; color: var(--navy); font-size: 11px; font-weight: 700; line-height: 1; vertical-align: 2px; cursor: pointer; }
+.gloss[aria-expanded="true"] { background: var(--navy); color: #fff; }
+.gloss-tip { display: block; margin: 6px 0 4px; padding: 8px 10px; border-radius: var(--r); background: var(--soft); color: var(--ink, inherit); font-size: 13px; }
+.gloss-tip[hidden] { display: none; }
+.first-do { display: flex; gap: 10px; align-items: baseline; margin: 10px 0 4px; padding: 10px 12px; border-radius: var(--r); background: var(--soft); border-left: 3px solid var(--navy); }
+.first-do > b { flex: none; color: var(--navy); font-size: 13px; }

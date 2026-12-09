@@ -76,6 +76,7 @@ const ES_STUDY = {
   goals: [
     {
       id: 'jp_passport', name: 'パスポート', short: '都道府県の窓口で。いちばん先に', when: a => a.c_need_passport === 'yes', phase: '出発の前（最初に）',
+      first: ['書類（新規なら戸籍謄本と写真）をそろえ、住民登録のある都道府県のパスポート窓口に出す', SRC.jpPassport],
       video: { src: '/videos/jp-passport.mp4', title: '解説動画：ダウンロード申請書の作り方（約2分5秒）' },
       where: [['住民登録のある都道府県のパスポート窓口。マイナポータルの電子申請もある', SRC.jpPassport]],
       notes: [['犯罪経歴証明書にはパスポート番号が載るので、パスポートの切替は先に済ませる', SRC.osakaPolice]],
@@ -90,6 +91,7 @@ const ES_STUDY = {
     },
     {
       id: 'es_visa', name: '留学ビザ', short: '授業の2か月前までに、大使館で本人が（予約制）', phase: '出発の前',
+      first: ['東京の大使館にメールで予約する（下の「予約メールを作る」で文面ができる）', SRC.esCita],
       where: [['在日スペイン大使館（東京）の領事部に、本人か代理人が出す。大阪は名誉領事館で、ビザの申請は受け付けない', SRC.esOsaka]],
       deadline: [['授業が始まる日の2か月前までに申請する', SRC.hoja1], ['審査は申請の翌日から1か月が基本。ビザは通知から2か月以内に受け取る', SRC.hoja1]],
       booking: [
@@ -126,6 +128,7 @@ const ES_STUDY = {
     },
     {
       id: 'es_tie', name: '外国人カード（TIE）', short: '入国から1か月以内に、住む県の警察で（予約制）', video: { src: '/videos/es-tie.mp4', title: '解説動画：TIE の予約と、手数料の払込書（約2分20秒）' }, when: a => !(Number(a.c_stay_months) > 0 && Number(a.c_stay_months) <= 6), phase: 'スペインに着いてから',
+      first: ['スペインに着いたら、警察の予約サイト（Cita previa Extranjería）で TIE の予約を取る', SRC.icp],
       where: [['住む地域の外国人事務所（Oficina de Extranjería）または警察署に、本人が出す', S.esTie]],
       deadline: [['入国から1か月以内に申請する', SRC.hoja1]],
       booking: [
@@ -152,6 +155,7 @@ const HU_STUDY = {
   goals: [
     {
       id: 'hu_visa', name: '長期ビザ（D）', short: '出発の3か月前〜5週間前に、大使館で本人が（予約制）', phase: '出発の前',
+      first: ['大使館の予約サイト（Konzinfo Booking）で、申請の日を予約する', SRC.huVisa],
       video: { src: '/videos/hu-booking.mp4', title: '解説動画：大使館の予約（Konzinfo Booking）' },
       where: [['90日を超える留学は長期ビザが必要。駐日ハンガリー大使館の窓口で申請する', SRC.huVisa]],
       deadline: [['出発の3か月前から5週間前まで（できれば2か月前まで）', SRC.huVisa], ['5週間を切ったら、ハンガリーで直接滞在許可を申請する', SRC.huVisa]],
@@ -182,6 +186,7 @@ const HU_STUDY = {
     },
     {
       id: 'hu_rp', name: '滞在許可', short: '入国後30日以内に、移民局で（ビザだけでは長く住めない）', phase: 'ハンガリーに着いてから',
+      first: ['着いたら、オンラインの Enter Hungary で申請する', SRC.huEu],
       video: { src: '/videos/hu-enter.mp4', title: '解説動画：着いてからの滞在許可の申請（約1分40秒）' },
       where: [['オンラインの Enter Hungary、または住む地域の外国人警察（NDGAP）の地方局', SRC.huEu]],
       deadline: [['入国後30日以内に、ビザを滞在許可証に切り替える', SRC.huVisa]],
@@ -203,6 +208,7 @@ const HU_STUDY = {
 const months = a => Number(a.c_stay_months) || 0;
 const JP_LEAVE = {
   id: 'jp_leave', name: '日本での届けと手続き', short: '在留届・住民票・年金・保険。出発の前に', phase: '出発の前', japan: true,
+  first: a => months(a) >= 3 ? ['在留届をオンライン（ORRネット）で出し、市区町村の窓口で転出届と年金の手続きをする', SRC.rrnet] : ['たびレジに登録する', SRC.tabireg],
   where: [['届けは外務省（オンライン）と、住んでいる市区町村の窓口', SRC.zaigai]],
   notes: [['大学の留学の手続き（募集要項・誓約書・保険の加入）は、大学の案内に従う', SRC.nuGuide],
     ['行き先の危険レベルと安全情報は、外務省の海外安全ホームページで確かめる', SRC.anzen]],
@@ -254,7 +260,7 @@ export function goalsFor(a) {
   const p = planFor(a);
   let goals = p ? p.goals.filter(g => !g.when || g.when(a)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) })) : [{
     id: r.id, name: r.visa, short: { form: '申請書を書いて出す', paper: '書類を窓口・郵送で出す', online: 'オンラインで申請', school: '学校を通して手続き', after: '入国してから現地で申請' }[r.method] || '',
-    phase: PHASE[r.method] || '出発の前', where: r.steps, generic: true, video: r.video || null,
+    phase: PHASE[r.method] || '出発の前', where: r.steps, generic: true, video: r.video || null, first: r.steps[0],
     items: [
       ...r.docs.map(d => (d === 'sheet'
         ? { id: `${r.id}_sheet`, name: '申請の記入シート', doc: 'sheet', need: [['申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）', r.steps[0][1]]], get: [] }
@@ -274,7 +280,7 @@ export function goalsFor(a) {
     else goals.unshift({ id: 'jp_passport', name: 'パスポート', held: true, phase: 'いま', short: 'いまのパスポートを使う。有効期限が足りるか確認',
       where: [], items: [], notes: [['足りなければ「計画」でパスポートの申請も準備する', S.jpPassport]] });
   }
-  return goals;
+  return goals.map(g => (typeof g.first === 'function' ? { ...g, first: g.first(a) } : g));
 }
 export const allSources = () => {
   const out = [];
