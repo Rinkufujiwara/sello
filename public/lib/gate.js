@@ -4,11 +4,26 @@ import { deriveKey, newSalt, unseal, saltOf } from './store.js';
 const MIN = 12;   // at 600,000 rounds, a short word could still be guessed by someone who has the device
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
 const btn = (text, cls = '') => { const b = el('button', cls, text); b.type = 'button'; return b; };
+let n = 0;
+const uid = () => `gate-${++n}`;
 function passField(label, auto) {
   const w = el('label', 'a-field'), i = el('input', 'in');
-  i.type = 'password'; i.autocomplete = auto; i.minLength = MIN; i.spellcheck = false;
+  i.type = 'password'; i.autocomplete = auto; i.minLength = MIN; i.spellcheck = false; i.id = uid();
   w.append(el('span', 'lbl', label), i); return [w, i];
 }
+// a message that is read out when it appears (role=alert), linked to the fields it is about
+function errorLine(...inputs) {
+  const msg = el('p', 'a-miss'); msg.id = uid(); msg.setAttribute('role', 'alert');
+  const set = text => {
+    msg.textContent = text || '';
+    for (const i of inputs) { if (text) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }
+  };
+  for (const i of inputs) i.setAttribute('aria-describedby', [i.getAttribute('aria-describedby'), msg.id].filter(Boolean).join(' '));
+  return [msg, set];
+}
+// a dialog is named by its title
+const titled = (d, h) => { h.id = h.id || uid(); d.setAttribute('aria-labelledby', h.id); return h; };
+const hintFor = (text, ...inputs) => { const p = el('p', 'a-hint', text); p.id = uid(); for (const i of inputs) i.setAttribute('aria-describedby', [i.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' ')); return p; };
 function dialog(closable) {
   const d = el('dialog', 'gate');
   d.addEventListener('cancel', e => { if (!closable) e.preventDefault(); });
@@ -21,7 +36,7 @@ const busy = (b, on, text) => { b.disabled = on; if (text) b.textContent = text;
 export function gateStart({ legacy = false, closable = false } = {}) {
   return new Promise(resolve => {
     const d = dialog(closable), box = el('div', 'a-col');
-    box.append(el('h2', 'a-title', legacy ? '答えに鍵をかけます' : 'はじめに'));
+    box.append(titled(d, el('h2', 'a-title', legacy ? '答えに鍵をかけます' : 'はじめに')));
     const notes = el('ul', 'gate-notes');
     for (const t of [
       'Sello は公的機関のサービスではありません。手順と条件は、各リンク先の公式ページが根拠です。申請の前に、公的機関の案内で確かめてください。',
@@ -39,18 +54,19 @@ export function gateStart({ legacy = false, closable = false } = {}) {
     choose.append(bLock, bSes);
     const form = el('div', 'a-col'); form.hidden = true;
     const [w1, p1] = passField(`合言葉（${MIN}文字以上）`, 'new-password'), [w2, p2] = passField('もう一度', 'new-password');
-    const msg = el('p', 'a-miss'), row = el('div', 'a-row'), back = btn('戻る', 'ghost'), go = btn('保存を始める');
-    form.append(w1, w2, el('p', 'a-hint', '短い単語より、いくつかの言葉をつないだ長い文が安全です。合言葉を忘れると、答えは開けません（Sello にも分かりません）。'), msg, row);
+    const hint = hintFor('短い単語より、いくつかの言葉をつないだ長い文が安全です。合言葉を忘れると、答えは開けません（Sello にも分かりません）。', p1);
+    const [msg, say] = errorLine(p1, p2), row = el('div', 'a-row'), back = btn('戻る', 'ghost'), go = btn('保存を始める');
+    form.append(w1, w2, hint, msg, row);
     row.append(back, go);
     box.append(choose, form); d.append(box); d.showModal();
 
     bLock.onclick = () => { choose.hidden = true; form.hidden = false; p1.focus(); };
-    back.onclick = () => { form.hidden = true; choose.hidden = false; msg.textContent = ''; };
+    back.onclick = () => { form.hidden = true; choose.hidden = false; say(''); bLock.focus(); };
     bSes.onclick = () => { d.close(); resolve({ mode: 'session' }); };
     const submit = async () => {
-      if (p1.value.length < MIN) { msg.textContent = `合言葉は${MIN}文字以上にしてください。`; return; }
-      if (p1.value !== p2.value) { msg.textContent = '2つの合言葉が違います。'; return; }
-      busy(go, true, '鍵を作っています…');
+      if (p1.value.length < MIN) { say(`合言葉は${MIN}文字以上にしてください。`); p1.focus(); return; }
+      if (p1.value !== p2.value) { say('2つの合言葉が違います。'); p2.focus(); return; }
+      say(''); busy(go, true, '鍵を作っています…');
       const salt = newSalt(), key = await deriveKey(p1.value, salt);
       p1.value = p2.value = '';
       d.close(); resolve({ mode: 'locked', key, salt });
@@ -64,17 +80,17 @@ export function gateUnlock(box, onWipe) {
   return new Promise(resolve => {
     const d = dialog(false), col = el('div', 'a-col');
     const [w, p] = passField('合言葉', 'current-password');
-    const msg = el('p', 'a-miss'), row = el('div', 'a-row'), go = btn('開く'), forgot = btn('合言葉を忘れた', 'ghost');
+    const [msg, say] = errorLine(p), row = el('div', 'a-row'), go = btn('開く'), forgot = btn('合言葉を忘れた', 'ghost');
     row.append(forgot, go);
-    col.append(el('h2', 'a-title', '答えを開きます'), el('p', 'a-lead', 'この端末の答えには、合言葉で鍵がかかっています。'), w, msg, row);
+    col.append(titled(d, el('h2', 'a-title', '答えを開きます')), el('p', 'a-lead', 'この端末の答えには、合言葉で鍵がかかっています。'), w, msg, row);
     d.append(col); d.showModal(); p.focus();
     const submit = async () => {
-      busy(go, true, '開いています…'); msg.textContent = '';
+      busy(go, true, '開いています…'); say('');
       try {
         const salt = saltOf(box), key = await deriveKey(p.value, salt);
         const data = await unseal(key, box);
         p.value = ''; d.close(); resolve({ data, key, salt });
-      } catch (_) { msg.textContent = '合言葉が違います。'; busy(go, false, '開く'); p.select(); }
+      } catch (_) { say('合言葉が違います。'); busy(go, false, '開く'); p.select(); }
     };
     go.onclick = submit; p.onkeydown = e => { if (e.key === 'Enter') submit(); };
     forgot.onclick = () => {
@@ -90,16 +106,16 @@ export function askPass({ title, lead, confirm: twice = false }) {
     const d = dialog(true), col = el('div', 'a-col');
     const [w1, p1] = passField(twice ? `合言葉（${MIN}文字以上）` : '合言葉', twice ? 'new-password' : 'current-password');
     const [w2, p2] = passField('もう一度', 'new-password');
-    const msg = el('p', 'a-miss'), row = el('div', 'a-row'), no = btn('やめる', 'ghost'), go = btn('OK');
+    const [msg, say] = errorLine(...(twice ? [p1, p2] : [p1])), row = el('div', 'a-row'), no = btn('やめる', 'ghost'), go = btn('OK');
     row.append(no, go);
-    col.append(el('h2', 'a-title', title), el('p', 'a-lead', lead), w1);
+    col.append(titled(d, el('h2', 'a-title', title)), el('p', 'a-lead', lead), w1);
     if (twice) col.append(w2);
     col.append(msg, row); d.append(col); d.showModal(); p1.focus();
     let done = false;
     d.addEventListener('close', () => { if (!done) resolve(null); });
     const submit = () => {
-      if (twice && p1.value.length < MIN) { msg.textContent = `合言葉は${MIN}文字以上にしてください。`; return; }
-      if (twice && p1.value !== p2.value) { msg.textContent = '2つの合言葉が違います。'; return; }
+      if (twice && p1.value.length < MIN) { say(`合言葉は${MIN}文字以上にしてください。`); p1.focus(); return; }
+      if (twice && p1.value !== p2.value) { say('2つの合言葉が違います。'); p2.focus(); return; }
       done = true; const v = p1.value; p1.value = p2.value = ''; d.close(); resolve(v);
     };
     no.onclick = () => d.close(); go.onclick = submit;

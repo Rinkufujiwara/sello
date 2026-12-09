@@ -2,6 +2,7 @@
   --ink: #14181f;
   --sub: #5b6472;
   --line: #e3e6eb;
+  --field: #7d8696;   /* borders of inputs and buttons: 3.6:1 on white (WCAG 1.4.11) */
   --bg: #ffffff;
   --soft: #f5f7fa;
   --navy: #002a6b;
@@ -47,10 +48,18 @@ button, .btnlike {
 }
 button:hover, .btnlike:hover { filter: brightness(1.15); }
 button:disabled { opacity: .5; cursor: default; }
-button.ghost, .btnlike.ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+button.ghost, .btnlike.ghost { background: #fff; color: var(--navy); border-color: var(--field); }
 button.ghost:hover, .btnlike.ghost:hover { border-color: var(--navy); filter: none; }
 button.small { min-height: 30px; padding: 3px 10px; font-size: 13px; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+/* on the navy card, the ring is white so it can be seen */
+.h-next :focus-visible { outline-color: #fff; }
+/* hidden on screen, read by screen readers */
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: var(--r); text-decoration: none; }
+.skip:focus { top: 8px; }
+main:focus { outline: none; }
+[role=tabpanel]:focus-visible { outline-offset: 6px; }
 
 .privacy {
   margin: 0; padding: 10px clamp(16px, 4vw, 40px); background: var(--soft); color: var(--sub); font-size: 13px;
@@ -99,17 +108,20 @@ h2 { font-size: 16px; margin: 28px 0 12px; }
 .a-field { display: flex; flex-direction: column; gap: 6px; }
 .a-field .lbl { font-size: 14px; font-weight: 600; }
 .in {
-  width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r); background: #fff;
+  width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: var(--r); background: #fff;
   font-size: 16px;
 }
-.in:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px var(--navy-3); }
+.in:focus { outline: 2px solid var(--navy); outline-offset: 1px; border-color: var(--navy); }
 .a-date .in { max-width: 220px; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.choices button { background: #fff; color: var(--ink); border-color: var(--line); min-height: 40px; }
+.choices button { background: #fff; color: var(--ink); border-color: var(--field); min-height: 40px; }
 .choices button:hover { border-color: var(--navy); filter: none; }
 .choices button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
 .a-field.bad .in, .a-field.bad .choices button:not(.on) { border-color: var(--bad); }
 .a-field.bad .lbl { color: var(--bad); }
+.a-field.bad .lbl::before { content: '⚠ '; }
+.a-err { margin: 0; color: var(--bad); font-size: 13px; font-weight: 600; }
+.opt { color: var(--sub); font-weight: 400; font-size: 12.5px; margin-left: 4px; }
 .a-miss { margin: 0; color: var(--bad); font-size: 13px; }
 .thinking { color: var(--sub); }
 
@@ -163,7 +175,8 @@ h2 { font-size: 16px; margin: 28px 0 12px; }
 .route-h { font-size: 15px; margin: 24px 0 8px; }
 .steps { margin: 0; padding-left: 1.4em; }
 .steps li { margin: 0 0 8px; }
-a.src { color: var(--navy); font-size: 12.5px; white-space: nowrap; text-underline-offset: 2px; }
+a.src { color: var(--navy); font-size: 12.5px; white-space: nowrap; text-underline-offset: 2px;
+  display: inline-block; min-width: 24px; min-height: 24px; line-height: 24px; text-align: center; }
 a.src:hover { color: var(--navy-2); }
 .links { margin: 0; padding-left: 1.2em; font-size: 13px; }
 .links li { margin: 3px 0; }
@@ -236,7 +249,8 @@ details.privacy p { margin: 6px 0 2px; max-width: 760px; }
 .goal-more .goal-meta { margin-top: 6px; }
 .mailer > summary { font-weight: 600; }
 .mailer:not([open]) { padding-top: 10px; padding-bottom: 10px; }
-a.src { font-size: 12px; text-decoration: none; padding: 0 2px; }
+a.src { font-size: 12px; text-decoration: underline; text-decoration-color: var(--navy-2); text-underline-offset: 3px; padding: 0 2px; }
+a.src.arrow { text-decoration: none; }
 .howto video { margin-top: 6px; }
 
 /* header menu */
@@ -285,7 +299,7 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .kick { margin: 0 0 4px; color: var(--sub); font-size: 12.5px; }
 .h-next { background: var(--navy); color: #fff; border-radius: 16px; padding: 20px 22px; max-width: 620px; }
 .h-next .kick { color: #c9d6ec; }
-.h-next h3 { margin: 2px 0 6px; font-size: 21px; line-height: 1.4; }
+.h-next h2 { margin: 2px 0 6px; font-size: 21px; line-height: 1.4; }
 .h-next p { margin: 0 0 14px; color: #dfe7f4; font-size: 14px; }
 .h-stats { display: flex; gap: 10px; margin-bottom: 14px; }
 .h-stats div { flex: 1; background: rgba(255, 255, 255, .12); border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; color: #c9d6ec; }
@@ -297,8 +311,11 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .bar.big { height: 10px; border-radius: 5px; margin: 0 0 12px; }
 .bar.big i { border-radius: 5px; }
 .h-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.h-steps li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
-.h-steps li:hover .h-name { color: var(--navy); }
+.h-steps li { border-bottom: 1px solid var(--line); }
+.h-steps button { width: 100%; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 10px 2px; min-height: 44px;
+  background: none; color: var(--ink); border: 0; border-radius: 0; text-align: left; white-space: normal; }
+.h-steps button:hover { filter: none; }
+.h-steps button:hover .h-name { color: var(--navy); }
 .h-steps li.done .gnum { background: var(--ok); }
 .h-name { font-weight: 600; }
 
@@ -309,7 +326,7 @@ a.src.big { font-size: 15px; font-weight: 600; }
   font-weight: 700; font-size: 15px; position: relative; z-index: 1; }
 .a-num.done { background: var(--ok); border-color: var(--ok); color: #fff; }
 .a-body { padding-bottom: 22px; min-width: 0; }
-.a-body h3 { font-size: 18px; margin: 4px 0 2px; color: var(--ink); }
+.a-body h2 { font-size: 18px; margin: 4px 0 2px; color: var(--ink); }
 .a-body .when { font-size: 14px; color: var(--ink); margin: 0 0 2px; font-weight: 600; }
 .a-body .a-short { margin: 0 0 4px; }
 .a-tasks { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -338,7 +355,7 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .gate-links { margin: 0; }
 .gate-h { margin: 4px 0 0; font-size: 15px; color: var(--navy); }
 .gate-choose { display: flex; flex-direction: column; gap: 8px; }
-.gate-choose button { width: 100%; }
+.gate-choose button { width: 100%; white-space: normal; text-align: center; }
 /* the official blank forms the student brings in (lib/blanks.js) */
 .blank-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .blank-row { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1.5px dashed #8a93a3; border-radius: 10px; font-size: 14px; }
@@ -374,8 +391,18 @@ a.src.big { font-size: 15px; font-weight: 600; }
 /* the selected tab's underline: one line that moves between tabs */
 .tabs { position: relative; }
 .tabs button[aria-selected="true"] { border-bottom-color: transparent; }
-.tabs-ink { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--navy); pointer-events: none; view-transition-name: tabs-ink; }
+.tabs-ink { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: var(--navy); pointer-events: none; view-transition-name: tabs-ink; }
 .tabs button { transition: color var(--t-s) var(--ease); }
+/* on a narrow phone every tab is in sight: the row wraps instead of scrolling */
+@media (max-width: 400px) { .tabs { flex-wrap: wrap; overflow-x: visible; padding: 0 8px; gap: 0; } .tabs button { padding: 0 10px; } }
+/* the e-mail body can be scrolled with the keyboard */
+.mail-body:focus-visible { outline-offset: 0; }
+/* the words of a video */
+.tx { margin-top: 8px; max-width: 720px; }
+.tx > summary { cursor: pointer; color: var(--navy); font-size: 13.5px; padding: 4px 0; }
+.tx ol { margin: 6px 0 0; padding-left: 1.4em; font-size: 14px; }
+.tx li { margin: 0 0 6px; }
+.tx p { margin: 6px 0 0; font-size: 14px; }
 
 /* the question card: the frame changes height, what is inside cross-fades */
 #card { view-transition-name: card; }

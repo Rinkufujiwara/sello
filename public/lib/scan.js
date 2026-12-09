@@ -8,7 +8,7 @@ const LABEL = { surname_roman: '姓（ローマ字）', given_roman: '名（ロ�
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
 const btn = (text, cls = '') => { const b = el('button', cls, text); b.type = 'button'; return b; };
 
-let workerP = null;
+let workerP = null, n = 0;
 async function worker() {
   if (!workerP) workerP = (async () => {
     const { createWorker } = (await import('/vendor/ocr/tesseract.esm.min.js')).default;
@@ -64,25 +64,31 @@ export function scanButton(apply) {
     const f = inp.files[0]; inp.value = ''; if (!f) return;
     const d = el('dialog', 'gate'); document.body.append(d); d.addEventListener('close', () => d.remove());
     const col = el('div', 'a-col'); d.append(col);
-    col.append(el('h2', 'a-title', 'パスポートを読んでいます'), el('p', 'a-lead thinking', '写真はこの端末の中で読み、送りも保存もしません。初回は読み取りの部品（約10MB）を読み込みます。'));
+    // the dialog is named by its title; when the content changes, the new title takes focus so it is read out
+    const head = text => { const h = el('h2', 'a-title', text); h.id = `scan-h-${++n}`; h.tabIndex = -1; d.setAttribute('aria-labelledby', h.id); return h; };
+    d.setAttribute('aria-busy', 'true');
+    col.append(head('パスポートを読んでいます'), el('p', 'a-lead thinking', '写真はこの端末の中で読み、送りも保存もしません。初回は読み取りの部品（約10MB）を読み込みます。'));
     d.showModal();
     let r;
     try { r = await readPassportPhoto(f); } catch (e) { r = { ok: false, errors: ['読み取りの部品を読み込めませんでした。'] }; }
-    col.replaceChildren();
+    col.replaceChildren(); d.removeAttribute('aria-busy');
     if (!r || !r.ok) {
-      col.append(el('h2', 'a-title', '読み取れませんでした'));
+      const h = head('読み取れませんでした'); col.append(h);
       const ul = el('ul', 'gate-notes'); for (const e of (r && r.errors) || []) ul.append(el('li', '', e));
       col.append(ul, el('p', 'a-lead', '顔写真のページの下にある2行（<< が並ぶ行）が、まっすぐ・大きく・影なく写るように撮り直してください。手で入れても大丈夫です。'));
       const row = el('div', 'a-row'), no = btn('閉じる'); no.onclick = () => d.close(); row.append(no); col.append(row);
+      h.focus();
       return;
     }
-    col.append(el('h2', 'a-title', '読み取った内容'), el('p', 'a-lead', '検査用の数字がすべて合いました。パスポートと見比べてから入れてください。'));
+    const h = head('読み取った内容');
+    col.append(h, el('p', 'a-lead', '検査用の数字がすべて合いました。パスポートと見比べてから入れてください。'));
     const dl = el('dl', 'scan-list');
     for (const id of MRZ_IDS) if (r.fields[id]) dl.append(el('dt', '', LABEL[id]), el('dd', '', id === 'sex' ? (r.fields[id] === 'F' ? '女' : '男') : r.fields[id]));
     col.append(dl, el('p', 'a-hint', '発行年月日は MRZ にないので、手で入れます。'));
     const row = el('div', 'a-row'), no = btn('やめる', 'ghost'), go = btn('入れる');
     no.onclick = () => d.close(); go.onclick = () => { d.close(); apply(r.fields); };
     row.append(no, go); col.append(row);
+    h.focus();
   };
   wrap.append(b, inp);
   return wrap;

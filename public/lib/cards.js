@@ -9,10 +9,13 @@ const PLACEHOLDER = { kana: 'カタカナで', roman: 'ローマ字（大文字�
 
 function field(f, tip, v) {
   const value = { path: `/answers/${f.id}` }, label = labelOf(f, v), out = [];
-  if (f.type === 'choice') out.push({ id: `f_${f.id}`, component: 'ChoicePicker', label, variant: 'mutuallyExclusive', ...(f.options.length > 6 ? { displayStyle: 'dropdown' } : {}), options: f.options.map(([value_, l, kw]) => ({ label: l, value: value_, ...(kw ? { keywords: kw } : {}) })), value });
-  else if (f.type === 'date') out.push({ id: `f_${f.id}`, component: 'DateTimeInput', label, enableDate: true, enableTime: false, value });
-  else out.push({ id: `f_${f.id}`, component: 'TextField', label, textFieldType: f.type === 'number' ? 'number' : 'shortText', placeholder: PLACEHOLDER[f.type] || '', value, ...(f.suggest ? { suggest: f.suggest } : {}), ...(f.same ? { same: f.same.map(([ids, label]) => ({ paths: ids.split('+').map(id => `/answers/${id}`), label })) } : {}) });
+  // Sello extensions for accessibility: optional fields say （任意）, the hint below is linked to the field, and the
+  // answers that are the user's own carry an autocomplete token (WCAG 1.3.5)
   const note = tip || f.hint;
+  const a11y = { ...(f.optional ? { optional: true } : {}), ...(note ? { describedBy: [`h_${f.id}`] } : {}), ...(f.autocomplete ? { autocomplete: f.autocomplete } : {}) };
+  if (f.type === 'choice') out.push({ id: `f_${f.id}`, component: 'ChoicePicker', label, variant: 'mutuallyExclusive', ...(f.options.length > 6 ? { displayStyle: 'dropdown' } : {}), options: f.options.map(([value_, l, kw]) => ({ label: l, value: value_, ...(kw ? { keywords: kw } : {}) })), value, ...a11y });
+  else if (f.type === 'date') out.push({ id: `f_${f.id}`, component: 'DateTimeInput', label, enableDate: true, enableTime: false, value, ...a11y });
+  else out.push({ id: `f_${f.id}`, component: 'TextField', label, textFieldType: f.type === 'number' ? 'number' : 'shortText', placeholder: PLACEHOLDER[f.type] || '', value, ...a11y, ...(['tel', 'email'].includes(f.type) ? { inputType: f.type } : {}), ...(f.suggest ? { suggest: f.suggest } : {}), ...(f.same ? { same: f.same.map(([ids, label]) => ({ paths: ids.split('+').map(id => `/answers/${id}`), label })) } : {}) });
   if (note) out.push({ id: `h_${f.id}`, component: 'Text', text: note, variant: 'caption' });
   return out;
 }

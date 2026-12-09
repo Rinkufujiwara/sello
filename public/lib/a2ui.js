@@ -21,6 +21,48 @@ const flash = inp => { inp.classList.remove('flash'); void inp.offsetWidth; inp.
 const str = v => (v && typeof v === 'object' && 'literalString' in v ? v.literalString : v == null ? '' : String(v));
 let uid = 0;
 
+// ---------------------------------------------------------------- accessibility helpers
+// aria-describedby is a list of ids: add or drop one
+export function describe(node, id, on = true) {
+  if (!node || !id) return;
+  const ids = (node.getAttribute('aria-describedby') || '').split(/\s+/).filter(x => x && x !== id);
+  if (on) ids.push(id);
+  if (ids.length) node.setAttribute('aria-describedby', ids.join(' ')); else node.removeAttribute('aria-describedby');
+}
+// a field's own control (input, combobox or the group of choices) carries data-ctl
+export const controlOf = wrap => wrap && wrap.querySelector('[data-ctl]');
+// mark a field as missing or wrong: aria-invalid on its control, and the message as text linked to it (not colour only);
+// msg null clears it
+export function setInvalid(wrap, msg) {
+  if (!wrap) return;
+  const ctl = controlOf(wrap); let err = wrap.querySelector(':scope > .a-err');
+  if (!msg) {
+    wrap.classList.remove('bad');
+    if (ctl) { ctl.removeAttribute('aria-invalid'); if (err) describe(ctl, err.id, false); }
+    if (err) err.remove();
+    return;
+  }
+  wrap.classList.add('bad');
+  if (!err) { err = el('p', 'a-err'); err.id = `a2ui-err-${++uid}`; const lab = wrap.querySelector(':scope > .lbl'); lab ? lab.after(err) : wrap.prepend(err); }
+  err.textContent = msg;
+  if (ctl) { ctl.setAttribute('aria-invalid', 'true'); describe(ctl, err.id, true); }
+}
+const clear = wrap => setInvalid(wrap, null);
+// one choice among buttons (role=radio): one tab stop, arrow keys move and choose (WAI-ARIA radio group)
+export function rovingRadio(group) {
+  const items = () => [...group.querySelectorAll('[role=radio]')];
+  const sync = () => { const all = items(), on = all.find(b => b.getAttribute('aria-checked') === 'true') || all[0]; all.forEach(b => { b.tabIndex = b === on ? 0 : -1; }); };
+  group.addEventListener('keydown', e => {
+    const all = items(), i = all.indexOf(document.activeElement); if (i < 0) return;
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to == null) return;
+    e.preventDefault();
+    const b = all[(to + all.length) % all.length]; b.focus(); b.click();
+  });
+  sync();
+  return sync;
+}
+
 export function readSurface(messages) {
   const s = { surfaceId: '', components: new Map(), model: {} };
   for (const m of messages || []) {
@@ -43,6 +85,16 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
   for (const [k, v] of Object.entries(prefill)) if (get(model, `/answers/${k}`) !== undefined && v != null) set(model, `/answers/${k}`, structuredClone(v));
   const root = el('div', 'a2ui');
 
+  // the text under a field (a hint) is linked to it; ids are unique to this surface
+  const pid = `a2ui-${++uid}`, tid = id => `${pid}-${id}`;
+  const opt = (lab, c) => { if (c.optional) lab.appendChild(el('span', 'opt', '（任意）')); };
+  // control: the input or group that is the field; marks it required, links its hint, and names it for error messages
+  const ctl = (node, c) => {
+    node.dataset.ctl = '';
+    if (!c.optional) node.setAttribute('aria-required', 'true');
+    for (const h of [].concat(c.describedBy || [])) if (s.components.has(h)) describe(node, tid(h));
+    return node;
+  };
   const fieldBox = (c, cls) => {
     const wrap = el('div', 'a-field ' + (cls || ''));
     const path = c.value && c.value.path;
@@ -50,27 +102,34 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
     return wrap;
   };
   function combo(c, wrap, gid, path) {
-    const lab = el('label', 'lbl', str(c.label)); lab.htmlFor = gid; wrap.appendChild(lab);
+    const lab = el('label', 'lbl', str(c.label)); lab.htmlFor = gid; lab.id = `${gid}-lbl`; opt(lab, c); wrap.appendChild(lab);
     const box = el('div', 'cb'), inp = el('input', 'in'), list = el('ul', 'cb-list');
-    const lid = `${gid}-list`; list.id = lid; list.setAttribute('role', 'listbox'); list.hidden = true;
+    const lid = `${gid}-list`; list.id = lid; list.setAttribute('role', 'listbox'); list.setAttribute('aria-labelledby', lab.id); list.hidden = true;
+    ctl(inp, c);
     inp.id = gid; inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = '入力して絞り込む（例：すぺ、spain）';
     inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-controls', lid); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-autocomplete', 'list');
     const opts = (c.options || []).map(o => ({ value: o.value, label: str(o.label), keys: kata([str(o.label), o.value, ...(o.keywords || [])].join(' ')) }));
     const chosen = opts.find(o => o.value === get(model, path)); if (chosen) inp.value = chosen.label;
     let shown = [], active = -1;
-    const open = on => { list.hidden = !on; inp.setAttribute('aria-expanded', String(on)); };
-    const pick = o => { inp.value = o.label; set(model, path, o.value); wrap.classList.remove('bad'); open(false); };
-    const paint = () => list.querySelectorAll('li').forEach((li, i) => { li.classList.toggle('active', i === active); li.setAttribute('aria-selected', String(i === active)); if (i === active) li.scrollIntoView({ block: 'nearest' }); });
+    // the option the arrow keys are on is told to screen readers with aria-activedescendant (focus stays in the box)
+    const open = on => { list.hidden = !on; inp.setAttribute('aria-expanded', String(on)); if (!on) inp.removeAttribute('aria-activedescendant'); };
+    const pick = o => { inp.value = o.label; set(model, path, o.value); clear(wrap); open(false); };
+    const paint = () => {
+      list.querySelectorAll('li[role=option]:not([aria-disabled])').forEach((li, i) => { li.classList.toggle('active', i === active); li.setAttribute('aria-selected', String(i === active)); if (i === active) li.scrollIntoView({ block: 'nearest' }); });
+      if (active >= 0 && !list.hidden) inp.setAttribute('aria-activedescendant', `${lid}-${active}`); else inp.removeAttribute('aria-activedescendant');
+    };
     const fill = () => {
       const q = kata(inp.value.trim()), cur = opts.find(o => o.value === get(model, path));
       const starts = o => o.keys.split(' ').some(k => k.startsWith(q));
       shown = !q || (cur && cur.label === inp.value) ? opts : [...opts.filter(starts), ...opts.filter(o => !starts(o) && o.keys.includes(q))];
       list.replaceChildren(); active = shown.length ? 0 : -1;
-      if (!shown.length) list.appendChild(el('li', 'cb-none', '見つかりません'));
-      shown.forEach((o, i) => { const li = el('li', '', o.label); li.setAttribute('role', 'option'); li.id = `${lid}-${i}`; li.onmousedown = e => { e.preventDefault(); pick(o); }; list.appendChild(li); });
-      paint(); open(true);
+      if (!shown.length) { const none = el('li', 'cb-none', '見つかりません'); none.setAttribute('role', 'option'); none.setAttribute('aria-disabled', 'true'); none.id = `${lid}-none`; list.appendChild(none); }
+      shown.forEach((o, i) => { const li = el('li', '', o.label); li.setAttribute('role', 'option'); li.id = `${lid}-${i}`; li.onmousedown = e => e.preventDefault(); li.onclick = () => pick(o); list.appendChild(li); });
+      open(true); paint();
+      if (!shown.length) inp.setAttribute('aria-activedescendant', `${lid}-none`);
     };
-    inp.onfocus = fill; inp.onclick = fill;
+    // focus moved here by Sello (a missing answer) does not open the list over the messages; typing or a click does
+    inp.onfocus = () => { if (inp.dataset.quiet) delete inp.dataset.quiet; else fill(); }; inp.onclick = fill;
     inp.oninput = () => { set(model, path, ''); fill(); const exact = opts.find(o => o.label === inp.value.trim()); if (exact) set(model, path, exact.value); };
     inp.onkeydown = e => {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (list.hidden) fill(); active = Math.max(0, Math.min(shown.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); paint(); }
@@ -80,7 +139,7 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
     inp.onblur = () => { open(false); const cur = opts.find(o => o.value === get(model, path)); inp.value = cur ? cur.label : (shown.length === 1 ? (pick(shown[0]), shown[0].label) : inp.value); };
     box.append(inp, list); wrap.appendChild(box); return wrap;
   }
-  const labelFor = (wrap, c, id) => { if (c.label) { const l = el('label', 'lbl', str(c.label)); if (id) l.htmlFor = id; wrap.appendChild(l); } };
+  const labelFor = (wrap, c, id) => { if (c.label) { const l = el('label', 'lbl', str(c.label)); if (id) l.htmlFor = id; opt(l, c); wrap.appendChild(l); } };
 
   function draw(id, depth = 0) {
     const c = s.components.get(id); if (!c || depth > 6) return null;
@@ -92,8 +151,9 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
       }
       case 'Text': {
         const v = c.variant;
-        if (v === 'h3') return el('h3', 'a-title', str(c.text));
-        if (v === 'caption') return el('div', c.id === 'who' ? 'a-who' : 'a-hint', str(c.text));
+        // the card's title is the page's second level (h1 is Sello); it takes focus when a new card arrives
+        if (v === 'h3') { const h = el('h2', 'a-title', str(c.text)); h.tabIndex = -1; return h; }
+        if (v === 'caption') { const t = el('div', c.id === 'who' ? 'a-who' : 'a-hint', str(c.text)); t.id = tid(c.id); return t; }
         return el('p', 'a-lead', str(c.text));
       }
       case 'ChoicePicker': {
@@ -101,48 +161,57 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
         const multi = c.variant === 'multipleSelection', path = c.value && c.value.path;
         const gid = `a2ui-${++uid}`;
         if (!multi && c.displayStyle === 'dropdown') return combo(c, wrap, gid, path);
-        const head = el('div', 'lbl', str(c.label)); head.id = gid; wrap.appendChild(head);
+        const head = el('div', 'lbl', str(c.label)); head.id = gid; opt(head, c); wrap.appendChild(head);
         const seg = el('div', 'choices'); seg.setAttribute('role', multi ? 'group' : 'radiogroup'); seg.setAttribute('aria-labelledby', gid);
+        ctl(seg, c);
         const cur = () => { const v = get(model, path); return multi ? (Array.isArray(v) ? v : []) : v; };
-        const paint = () => seg.querySelectorAll('button').forEach(b => {
-          const on = multi ? cur().includes(b.dataset.value) : cur() === b.dataset.value;
-          b.classList.toggle('on', on); b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
-        });
+        let sync = null;
+        const paint = () => {
+          seg.querySelectorAll('button').forEach(b => {
+            const on = multi ? cur().includes(b.dataset.value) : cur() === b.dataset.value;
+            b.classList.toggle('on', on); b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
+          });
+          if (sync) sync();
+        };
         for (const o of (c.options || []).slice(0, 40)) {
           const b = el('button', '', str(o.label)); b.type = 'button'; b.dataset.value = o.value;
           if (!multi) b.setAttribute('role', 'radio');
           b.onclick = () => {
             if (multi) { const v = cur(); set(model, path, v.includes(o.value) ? v.filter(x => x !== o.value) : [...v, o.value]); }
             else set(model, path, o.value);
-            wrap.classList.remove('bad'); paint();
+            clear(wrap); paint();
           };
           seg.appendChild(b);
         }
+        if (!multi) sync = rovingRadio(seg);
         paint(); wrap.appendChild(seg); return wrap;
       }
       case 'DateTimeInput': {
         const wrap = fieldBox(c, 'a-date'), iid = `a2ui-${++uid}`;
         labelFor(wrap, c, iid);
         const inp = el('input', 'in'); inp.type = 'date'; inp.id = iid; inp.value = get(model, c.value && c.value.path) || '';
-        inp.min = '1920-01-01'; inp.max = '2045-12-31';
-        inp.onchange = () => { set(model, c.value && c.value.path, inp.value); wrap.classList.remove('bad'); };
+        inp.min = '1920-01-01'; inp.max = '2045-12-31'; ctl(inp, c);
+        if (c.autocomplete) inp.autocomplete = c.autocomplete;
+        inp.onchange = () => { set(model, c.value && c.value.path, inp.value); clear(wrap); };
         wrap.appendChild(inp); return wrap;
       }
       case 'TextField': {
         const wrap = fieldBox(c), iid = `a2ui-${++uid}`;
         labelFor(wrap, c, iid);
         const inp = el('input', 'in'); inp.id = iid; inp.maxLength = 200;
-        inp.type = c.textFieldType === 'number' ? 'number' : 'text';
+        // Sello extension: inputType (tel / email) and an autocomplete token, only where the answer is the user's own
+        inp.type = c.textFieldType === 'number' ? 'number' : ['tel', 'email'].includes(c.inputType) ? c.inputType : 'text';
         if (c.textFieldType === 'number') inp.inputMode = 'decimal';
         inp.placeholder = str(c.placeholder); inp.value = get(model, c.value && c.value.path) ?? '';
-        inp.autocomplete = 'off';
-        inp.oninput = () => { set(model, c.value && c.value.path, inp.value); wrap.classList.remove('bad'); if (sug) sug.mine = inp.value !== sug.last; };
+        inp.autocomplete = c.autocomplete || 'off'; ctl(inp, c);
+        inp.oninput = () => { set(model, c.value && c.value.path, inp.value); clear(wrap); if (sug) sug.mine = inp.value !== sug.last; };
         wrap.appendChild(inp);
         // Sello extension: a suggested value (romaji from katakana, or from the postcode and kanji address). It never
         // overwrites what the user typed; the note says it is a suggestion and can be changed.
         let sug = null;
         if (c.suggest && suggest) {
-          const note = el('div', 'a-sug'); note.hidden = true; wrap.appendChild(note);
+          const note = el('div', 'a-sug'); note.hidden = true; note.id = `${iid}-sug`; note.setAttribute('role', 'status'); wrap.appendChild(note);
+          describe(inp, note.id);
           sug = { spec: c.suggest, inp, note, path: c.value.path, last: '', mine: !!inp.value };
           suggesters.push(sug);
         }
@@ -157,7 +226,7 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
               const v = (o.paths || []).map(p => String(get(vals, p) ?? '').trim()).filter(Boolean).join(', ');
               if (!v || v === inp.value.trim()) continue;
               const b = el('button', 'ghost small', `${str(o.label)}：${v}`); b.type = 'button';
-              b.onclick = () => { inp.value = v; flash(inp); set(model, c.value.path, v); wrap.classList.remove('bad'); if (sug) sug.mine = true; fill(); };
+              b.onclick = () => { inp.value = v; flash(inp); set(model, c.value.path, v); clear(wrap); if (sug) sug.mine = true; fill(); };
               row.appendChild(b);
             }
             row.hidden = !row.childElementCount;

@@ -28,7 +28,8 @@ export async function getBlanks(ids, { title = '公式の申請書' } = {}) {
     const d = el('dialog', 'gate blanks'), box = el('div', 'a-col');
     let result = null;
     d.addEventListener('close', () => { d.remove(); resolve(result); });
-    box.append(el('h2', 'a-title', title),
+    const h = el('h2', 'a-title', title); h.id = `blanks-h-${Date.now()}`; d.setAttribute('aria-labelledby', h.id);
+    box.append(h,
       el('p', 'sub', '申請書は、公式ページから取った PDF にそのまま書き込みます。下のリンクから PDF を保存し、ここに入れてください。PDF はこのブラウザの中で記入し、どこにも送りません。'));
     const rows = el('ol', 'blank-list');
     const go = btn('記入する'), sheet = btn('回答シートにする', 'ghost'), cancel = btn('閉じる', 'ghost');
@@ -36,19 +37,20 @@ export async function getBlanks(ids, { title = '公式の申請書' } = {}) {
     bps.forEach((bp, i) => {
       const id = ids[i], li = el('li', 'blank-row');
       const a = el('a', 'src', '公式ページで PDF を開く ↗'); a.href = bp.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', `${bp.title}：公式ページで PDF を開く（新しいタブ）`);
       const pick = el('label', 'blank-pick'), input = el('input'); input.type = 'file'; input.accept = 'application/pdf,.pdf';
       pick.append(el('span', '', '保存した PDF を選ぶ'), input);
       const msg = el('p', 'a-hint', have.has(id) ? '入れてあります。' : `Sello が対応している版：${ymd(bp.fetched_at)} に公式ページから取ったもの`);
-      msg.setAttribute('role', 'status');
+      msg.setAttribute('role', 'status'); msg.id = `blanks-m-${i}-${Date.now()}`; input.setAttribute('aria-describedby', msg.id);
       const take = async file => {
         if (!file) return;
         const buf = await file.arrayBuffer();
         if (await sha256(buf) !== bp.sha256) {
-          li.classList.add('bad');
+          li.classList.add('bad'); input.setAttribute('aria-invalid', 'true');
           msg.textContent = `この PDF は、Sello が対応している版（${ymd(bp.fetched_at)}）と違います。上のリンクから取り直してください。公式の様式が新しくなっていたら、回答シートで準備できます。`;
           return;
         }
-        have.set(id, buf); li.classList.remove('bad'); li.classList.add('ok');
+        have.set(id, buf); li.classList.remove('bad'); li.classList.add('ok'); input.removeAttribute('aria-invalid');
         msg.textContent = '確かめました。対応している版です。'; ready();
       };
       input.onchange = () => take(input.files[0]);
