@@ -3,12 +3,13 @@
 const BADGE = '<style>#badge{font-size:0}#badge::after{content:"Sello の実際の画面です";font-size:18px}</style>';
 const pic = (img, h, boxes) => `${BADGE}<div style="position:relative;width:1280px;height:${h}px"><img src="${img}" style="width:1280px;display:block">${Object.entries(boxes).map(([id, [x, y, w, hh]]) => `<div id="${id}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px"></div>`).join('')}</div>`;
 export const SCENES = {
+  intro_gate: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-gate.png', 566, {"lock": [405, 367, 470, 36], "session": [405, 412, 470, 36], "notes": [405, 159, 470, 118]}) },
   intro_start: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-start.png', 566, {"country": [65, 336, 340, 44]}) },
   intro_typed: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-typed.png', 566, {"country": [65, 336, 340, 44], "spain": [70, 389, 330, 40]}) },
-  intro_answered: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-answered.png', 566, {"study": [65, 172, 58, 40], "adult": [65, 255, 87, 40], "pp": [65, 337, 126, 40], "next": [580, 397, 55, 36]}) },
+  intro_answered: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-answered.png', 566, {"adult": [65, 422, 87, 40], "pp": [65, 505, 126, 40], "next": [580, 565, 55, 36]}) },
   intro_plan: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-plan.png', 566, {"card": [40, 187, 620, 477], "months": [65, 411, 570, 44], "tokyo": [65, 521, 111, 40], "later": [484, 605, 85, 36], "next": [580, 605, 55, 36]}) },
-  intro_overview: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-overview.png', 1367, {"visa": [40, 187, 67, 30], "visa_short": [40, 233, 728, 24], "phase": [119, 194, 66, 22], "form_row": [79, 311, 68, 24], "docs": [800, 187, 280, 260], "visa_card": [815, 232, 127, 24], "pdf": [1020, 280, 45, 30]}) },
-  intro_sources: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-sources.png', 1268, {"steps": [40, 331, 728, 136], "link1": [61, 360, 16, 16], "official": [40, 907, 728, 24]}) },
-  intro_check: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-check.png', 566, {"finding": [121, 241, 576, 72], "fix": [707, 241, 46, 30], "src": [166, 118, 90, 44]}) },
+  intro_overview: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-overview.png', 1507, {"visa": [86, 336, 682, 29], "visa_short": [86, 391, 682, 21], "form_row": [88, 464, 68, 24], "docs": [800, 187, 280, 260], "visa_card": [815, 232, 127, 24], "pdf": [1020, 280, 45, 30]}) },
+  intro_sources: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-sources.png', 1331, {"steps": [40, 374, 728, 136], "link1": [61, 403, 16, 16], "official": [40, 950, 728, 24]}) },
+  intro_check: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-check.png', 566, {"finding": [121, 241, 576, 72], "fix": [707, 241, 46, 30], "src": [225, 118, 90, 44]}) },
   intro_private: { url: 'https://sello-b1z.pages.dev/', html: () => pic('shots/intro-private.png', 566, {"note": [40, 88, 1200, 21]}) },
 };

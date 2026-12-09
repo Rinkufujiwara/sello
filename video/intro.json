@@ -52,7 +52,7 @@
       "actions": [
         {
           "do": "move",
-          "to": "#study"
+          "to": "#adult"
         },
         {
           "do": "click"
@@ -172,17 +172,32 @@
       ]
     },
     {
-      "scene": "intro_private",
+      "scene": "intro_gate",
       "label": "安心",
       "say": "答えは、この端末の外に送りません。保存するときは、合言葉で暗号化します。",
       "actions": [
         {
           "do": "hl",
-          "on": "#note"
+          "on": "#notes"
         },
         {
           "do": "wait",
-          "s": 1.0
+          "s": 0.8
+        },
+        {
+          "do": "move",
+          "to": "#lock"
+        },
+        {
+          "do": "hl",
+          "on": "#lock"
+        },
+        {
+          "do": "wait",
+          "s": 0.8
+        },
+        {
+          "do": "unhl"
         }
       ]
     }
