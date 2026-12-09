@@ -4,8 +4,8 @@
 //   locked  — localStorage, encrypted with AES-GCM (256-bit). The key is derived from the user's passphrase with
 //             PBKDF2-SHA256, 600,000 rounds (OWASP Password Storage Cheat Sheet). The passphrase and the key are
 //             never stored; someone who opens the same browser later sees only ciphertext.
-//   session — sessionStorage: gone when the tab is closed. For shared computers.
-// Not using Sello for 90 days deletes what this browser keeps.
+//   session — memory only: nothing is written to the device; gone when the page is closed. For shared computers.
+// A locked box not used for 90 days is deleted the next time Sello is opened.
 // An exported file is encrypted the same way, so it can be carried to another device without being readable.
 
 export const ITER = 600000;

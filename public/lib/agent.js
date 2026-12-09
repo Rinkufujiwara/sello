@@ -1,6 +1,5 @@
-// The guide: which questions to ask next, by fixed rules (no AI). Shared by the Pages Function and the tests.
-// The server sees only the coarse context (country, 18 or over, passport, months) and which questions are
-// answered, never an answer's value. Sello calls no AI service: the Gemini API terms require users to be 18
+// The guide: which questions to ask next, by fixed rules (no AI). Runs in the browser (and in the tests).
+// Nothing is sent anywhere: the rules read the answers in the browser. Sello calls no AI service: the Gemini API terms require users to be 18
 // or over, and Sello is used by students under 18 too (security notes, 2026-12-06).
 import { FIELDS, BY_ID, GROUPS, pending, progress, view, forDoc } from './fields.js';
 import { ROUTE } from './catalog.js';
