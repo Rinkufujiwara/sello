@@ -1,13 +1,13 @@
 // Every question, asked once, and the papers it fills.
 //
 // forms: { doc id: label on that paper }. when(v): a condition on the context (v.docs, v.route, v.age ...).
-// context: a coarse choice the AI may see (country, purpose, 18 or over, months). Nothing else ever leaves the browser,
-// except to nobody: the PDFs are filled here too.
-import { ROUTE, COUNTRIES, COUNTRY_EN, PURPOSES } from './catalog.js';
+// context: a coarse choice the question server may see (country, 18 or over, passport, months). No answer value ever
+// leaves the browser: the PDFs are filled here too.
+import { COUNTRIES, COUNTRY_EN, routeOf } from './catalog.js';
 
 // The documents for these answers: the route's papers, plus the passport application if asked for
 export function docsFor(a) {
-  const r = ROUTE[`${a.c_country}-${a.c_purpose}`];
+  const r = routeOf(a);
   if (!r) return [];
   const docs = [...r.docs];
   if (a.c_need_passport === 'yes') docs.unshift('jp_passport');
@@ -18,8 +18,8 @@ export function docsFor(a) {
   return docs;
 }
 export function view(a) {
-  const route = ROUTE[`${a.c_country}-${a.c_purpose}`] || null;
-  return { ...a, route, docs: docsFor(a), minor: a.c_age === 'minor', study: a.c_purpose === 'study' };
+  const route = routeOf(a);
+  return { ...a, c_purpose: 'study', route, docs: docsFor(a), minor: a.c_age === 'minor', study: true };
 }
 const has = d => v => v.docs.includes(d);
 const any = (...ds) => v => ds.some(d => v.docs.includes(d));
@@ -38,7 +38,6 @@ const F = (id, label, group, type = 'text', o = {}) => ({ id, label, group, type
 export const FIELDS = [
   // ---------------------------------------------------------------- where and why (context: the AI may see these)
   F('c_country', 'どこの国に行きますか', 'start', 'choice', { context: true, options: Object.entries(COUNTRIES).map(([v, l]) => [v, l, COUNTRY_EN[v].split(' ')]) }),
-  F('c_purpose', '何のために行きますか', 'start', 'choice', { context: true, options: Object.entries(PURPOSES).map(([v, l]) => [v, l]) }),
   F('c_age', '申請する日に、18歳以上ですか', 'start', 'choice', { context: true, options: [['adult', '18歳以上'], ['minor', '18歳未満']] }),
   F('c_passport', 'いまパスポートを持っていますか', 'start', 'choice', { context: true, options: [['valid', '有効なものがある'], ['expired', '期限切れのものがある'], ['none', '持ったことがない']] }),
   F('c_need_passport', 'パスポートの申請（新規・切替）も準備しますか', 'plan', 'choice', { context: true, when: routeSet, options: [['yes', '準備する'], ['no', 'しない']],
@@ -142,7 +141,6 @@ export const FIELDS = [
   F('entry_point', '入国する空港・国境（英語で）', 'school', 'roman', { when: hu, hint: '例：BUDAPEST AIRPORT', forms: { hu_visa: 'border crossing point' } }),
   F('transport', '帰国（または次の国へ）の交通手段', 'school', 'choice', { when: hu, options: [['air', '飛行機'], ['train', '鉄道'], ['bus', 'バス'], ['car', '車']], forms: { hu_visa: 'means of transport' } }),
   F('have_ticket', '帰りの航空券などは用意してありますか', 'school', 'choice', { when: hu, options: [['yes', 'ある'], ['no', 'まだ']], forms: { hu_visa: 'ticket(s)' } }),
-  F('leave_date', '出国する予定日', 'school', 'date', { when: v => !!v.route && !v.study, forms: { sheet: 'Intended date of departure' } }),
   F('addr_abroad', '現地の住所（決まっていれば）', 'abroad', 'roman', { when: routeSet, optional: true, hint: '例：CALLE CRUZ CONDE 12, 3o B',
     forms: { es_visa: '23 Domicilio en España', es_tie: 'Domicilio en España', sheet: 'Address abroad' } }),
   F('es_city', 'その市町村', 'abroad', 'roman', { when: any('es_visa', 'es_tie'), forms: { es_visa: '23 Localidad', es_tie: 'Localidad' } }),

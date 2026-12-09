@@ -3,7 +3,7 @@
 // Checks and PDFs run here.
 import { renderSurface } from './lib/a2ui.js?v=30';
 import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=30';
-import { COUNTRIES, PURPOSES, DOCS, NU, ROUTE, OFF_NOTE, offline } from './lib/catalog.js?v=30';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=30';
 import { check } from './lib/checks.js?v=30';
 import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=30';
 import { SAMPLE } from './sample.js?v=30';
@@ -19,8 +19,15 @@ const METHOD = { form: '申請書（PDF・紙）で出す', paper: '書類を窓
 
 let S = load(), editing = null;
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.answers) return s; } catch (_) {}
-  return { answers: {}, status: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.answers) return normalize(s); } catch (_) {}
+  return normalize({ answers: {}, status: {} });
+}
+// Sello is for study abroad only: the purpose is always study. Answers saved when working holidays were offered
+// keep everything except a destination that has no study route, which is asked again.
+function normalize(s) {
+  s.answers.c_purpose = 'study'; delete s.status.c_purpose;
+  if (s.answers.c_country && !routeOf(s.answers)) { delete s.answers.c_country; delete s.status.c_country; }
+  return s;
 }
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const ctx = () => Object.fromEntries(Object.entries(S.answers).filter(([k]) => k.startsWith('c_')));
@@ -65,14 +72,9 @@ function act(name, c, fields) {
     const missing = fields.filter(id => !BY_ID[id].optional && empty(vals[id]));
     document.querySelectorAll('#card .a-field').forEach(w => w.classList.toggle('bad', missing.includes(w.dataset.field)));
     if (missing.length) return miss('赤い枠の質問に答えてください。分からなければ「あとで書く」で先に進めます。');
-    const country = vals.c_country ?? S.answers.c_country, purpose = vals.c_purpose ?? S.answers.c_purpose;
-    if (fields.includes('c_country') || fields.includes('c_purpose')) {
-      if (!ROUTE[`${country}-${purpose}`]) {
-        const ok = Object.keys(PURPOSES).filter(p => ROUTE[`${country}-${p}`]).map(p => PURPOSES[p]);
-        return miss(`${COUNTRIES[country]}の${PURPOSES[purpose]}は、まだ入っていません。${ok.length ? `${COUNTRIES[country]}は「${ok.join('・')}」を選べます。` : ''}`);
-      }
-    }
-    if (fields.includes('c_country') || fields.includes('c_purpose')) S.goal = null;
+    const country = vals.c_country ?? S.answers.c_country;
+    if (fields.includes('c_country') && !routeOf({ c_country: country })) return miss(`${COUNTRIES[country] || 'その国'}への留学は、まだ入っていません。`);
+    if (fields.includes('c_country')) S.goal = null;
     for (const id of fields) {
       const v = vals[id];
       S.answers[id] = typeof v === 'string' ? v.trim() : v;
@@ -148,7 +150,7 @@ async function download(doc, btn) {
       : DOCS[doc].kind === 'letter' ? await buildLetter(doc, S.answers)
       : await buildSheet(doc, S.answers, S.status, { attachments: DOCS[doc].needs || [] });
     const a = el('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    a.download = `sello-${doc === 'sheet' ? `${S.answers.c_country}-${S.answers.c_purpose}` : doc}.pdf`;
+    a.download = `sello-${doc === 'sheet' ? `${S.answers.c_country}-study` : doc}.pdf`;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   } catch (e) { alert('PDF を作れませんでした。もう一度試してください。'); console.error(e); }
   finally { btn.disabled = false; btn.textContent = t; }
@@ -159,8 +161,8 @@ function link(url, text) { const a = el('a', 'src', text || new URL(url).hostnam
 function renderRoute() {
   const box = $('route'), v = view(S.answers), r = v.route;
   box.replaceChildren();
-  if (!r) { box.append(el('p', 'sub', '最初の質問で、行き先と目的を選ぶと、ここに手順と根拠が出ます。')); return; }
-  box.append(el('p', 'kicker', `${COUNTRIES[r.country]}・${PURPOSES[r.purpose]}`), el('h2', 'route-title', r.visa), el('p', 'sub', METHOD[r.method] || ''));
+  if (!r) { box.append(el('p', 'sub', '最初の質問で行き先を選ぶと、ここに手順と根拠が出ます。')); return; }
+  box.append(el('p', 'kicker', `${COUNTRIES[r.country]}・留学`), el('h2', 'route-title', r.visa), el('p', 'sub', METHOD[r.method] || ''));
   const list = (title, items) => {
     if (!items.length) return;
     box.append(el('h3', 'route-h', title));
@@ -273,9 +275,9 @@ function renderHome() {
 function renderPlan() {
   const box = $('plan'); box.replaceChildren();
   const steps = journey();
-  if (!steps.length) { box.append(el('p', 'sub', '最初の質問で、行き先と目的を選ぶと、ここに道のりが出ます。')); return; }
+  if (!steps.length) { box.append(el('p', 'sub', '最初の質問で行き先を選ぶと、ここに道のりが出ます。')); return; }
   const r = view(S.answers).route;
-  box.append(el('p', 'kick', `${r ? `${COUNTRIES[r.country]}・${PURPOSES[r.purpose]}` : ''}までの道のり`));
+  box.append(el('p', 'kick', `${r ? `${COUNTRIES[r.country]}・留学` : ''}までの道のり`));
   steps.forEach((g, n) => {
     const st = el('section', 'a-step');
     st.append(el('span', `a-num${g.complete ? ' done' : ''}`, g.complete ? '✓' : String(n + 1)));
@@ -443,12 +445,12 @@ function tab(name) {
 document.querySelectorAll('.tabs [role=tab]').forEach(b => { b.onclick = () => tab(b.dataset.tab); });
 $('btn-sample').onclick = () => {
   if (Object.keys(S.answers).length && !confirm('いまの答えを消して、例（架空の学生）を読み込みますか？')) return;
-  S = { answers: structuredClone(SAMPLE), status: Object.fromEntries(Object.entries(SAMPLE).map(([k, x]) => [k, x === '' ? 'skipped' : 'done'])) };
+  S = normalize({ answers: structuredClone(SAMPLE), status: Object.fromEntries(Object.entries(SAMPLE).map(([k, x]) => [k, x === '' ? 'skipped' : 'done'])) });
   save(); renderAll(); nextCard(); tab('home');
 };
 $('btn-reset').onclick = () => {
   if (!confirm('答えをすべて消します。よろしいですか？（「書き出す」で保存してからが安全です）')) return;
-  S = { answers: {}, status: {} }; save(); renderAll(); tab('ask'); nextCard();
+  S = normalize({ answers: {}, status: {} }); save(); renderAll(); tab('ask'); nextCard();
 };
 $('btn-export').onclick = () => {
   const blob = new Blob([JSON.stringify({ app: 'sello', version: 2, ...S }, null, 2)], { type: 'application/json' });
@@ -459,7 +461,7 @@ $('file-import').onchange = async e => {
   try {
     const d = JSON.parse(await f.text());
     if (!d || d.app !== 'sello' || typeof d.answers !== 'object') throw new Error();
-    S = { answers: d.answers, status: d.status || {} }; save(); renderAll(); nextCard();
+    S = normalize({ answers: d.answers, status: d.status || {} }); save(); renderAll(); nextCard();
   } catch (_) { alert('Sello で書き出したファイルではないようです。'); }
   e.target.value = '';
 };

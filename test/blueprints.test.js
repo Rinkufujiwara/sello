@@ -44,6 +44,7 @@ test('a blueprint uses only answers Sello asks for, and asks them in that paper\
     const doc = docOf(id);
     assert.ok(doc, `${id} belongs to a paper`);
     for (const k of bp.needs) {
+      if (k === 'c_purpose') continue;   // always "study": the app sets it, no question asks it
       const f = BY_ID[k];
       assert.ok(f, `${id}: unknown answer "${k}"`);
       assert.ok(f.group === 'start' || f.group === 'plan' || f.forms[doc] || (f.helps || []).includes(doc), `${id}: "${k}" is not asked for ${doc}`);

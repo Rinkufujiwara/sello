@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { romanize, accepted } from '../public/lib/hepburn.js';
 import { check, nieOk } from '../public/lib/checks.js';
-import { ROUTES, DOCS, OFFICIAL, NU } from '../public/lib/catalog.js';
+import { ROUTES, DOCS, OFFICIAL, NU, PURPOSES, COUNTRIES, routeOf } from '../public/lib/catalog.js';
 import { FIELDS, relevant, docsFor } from '../public/lib/fields.js';
 import { nextCard, cleanContext } from '../public/lib/agent.js';
 import { SAMPLE } from '../public/sample.js';
@@ -25,10 +25,9 @@ test('every step and requirement links to an official page', () => {
   for (const list of Object.values(NU)) for (const [, s] of list) assert.ok(official(s));
 });
 
-test('every Nihon University exchange country and every working-holiday country has a route', () => {
+test('every Nihon University exchange country has a study route', () => {
   for (const c of ['us', 'ca', 'uk', 'ie', 'au', 'de', 'fr', 'es', 'hu', 'at', 'ch', 'se', 'fi', 'sg', 'cn', 'hk', 'tw', 'kr', 'th', 'ph'])
     assert.ok(ROUTES.some(r => r.id === `${c}-study`), c);
-  for (const c of ['au', 'nz', 'ca', 'uk', 'ie', 'de', 'fr', 'kr', 'tw']) assert.ok(ROUTES.some(r => r.id === `${c}-wh`), c);
 });
 
 // ---------------------------------------------------------------- Hepburn and NIE
@@ -63,19 +62,17 @@ test('Spain: passport, money, postcode', () => {
   assert.ok(!codes({ ...SAMPLE, es_zip: '14003', es_province: 'Córdoba' }, done(SAMPLE)).has('zip_province'));
   assert.ok(codes({ ...SAMPLE, es_city: 'コルドバ' }, done(SAMPLE)).has('not_latin'));
 });
-test('New Zealand working holiday: age, money, passport 3 months beyond', () => {
-  const nz = { ...SAMPLE, c_country: 'nz', c_purpose: 'wh', funds: 5000, entry_date: '2027-09-01', leave_date: '2028-08-31', pp_expiry: '2028-10-01' };
-  const st = done(nz);
-  assert.ok(codes(nz, st).has('pp_short'));                                        // needs 2028-11-30 or later
-  assert.ok(!codes({ ...nz, pp_expiry: '2029-01-01' }, st).has('pp_short'));
-  assert.ok(codes({ ...nz, funds: 3000 }, st).has('funds'));
-  assert.ok(codes({ ...nz, birth_date: '1995-01-01' }, st).has('age_range'));
-  assert.ok(!codes(nz, st).has('age_range'));
+test('Sello is for study abroad only', () => {
+  assert.deepEqual(Object.keys(PURPOSES), ['study']);
+  assert.ok(ROUTES.every(r => r.purpose === 'study'));
+  for (const c of Object.keys(COUNTRIES)) assert.ok(routeOf({ c_country: c }), `${c} has a study route`);
+  assert.ok(!FIELDS.some(f => f.id === 'c_purpose' || f.id === 'leave_date'));
+  assert.equal(routeOf({ c_country: 'nz' }), null);
 });
 test('a route without an official amount does not check money', () => {
-  const au = { ...SAMPLE, c_country: 'au', c_purpose: 'wh', funds: 1 };
-  assert.ok(!relevant(au).some(f => f.id === 'funds'));
-  assert.ok(!codes(au, done(au)).has('funds'));
+  const ph = { ...SAMPLE, c_country: 'ph', funds: 1 };
+  assert.ok(!relevant(ph).some(f => f.id === 'funds'));
+  assert.ok(!codes(ph, done(ph)).has('funds'));
 });
 test('missing and skipped answers', () => {
   const a = { ...SAMPLE }; delete a.email;
@@ -86,30 +83,31 @@ test('missing and skipped answers', () => {
 test('documents follow the route', () => {
   assert.deepEqual(docsFor(SAMPLE), ['es_visa', 'es_tie']);
   assert.deepEqual(docsFor({ ...SAMPLE, c_stay_months: 5 }), ['es_visa']);
-  assert.deepEqual(docsFor({ ...SAMPLE, c_country: 'ca', c_purpose: 'wh', c_need_passport: 'yes' }), ['jp_passport', 'sheet']);
+  assert.deepEqual(docsFor({ ...SAMPLE, c_country: 'ca', c_need_passport: 'yes' }), ['jp_passport', 'sheet']);
   assert.ok(relevant({ ...SAMPLE, c_age: 'minor' }).some(f => f.id === 'guardian_name'));
 });
 
 // ---------------------------------------------------------------- the agent sees only the context
-test('only coarse context reaches the AI, unknown ids are dropped', async () => {
-  let seen = null;
-  const ask = async (instruction, payload) => { seen = payload; return { ask: ['course_start', 'course_end', 'nope'], title: '日程', lead: '先に日程を。', tips: { course_start: '合格通知に' } }; };
+test('only coarse context reaches the server, and it calls no AI', async () => {
   const context = { ...cleanContext(SAMPLE), surname_roman: 'SATO', pp_number: 'TR1234567' };
-  const status = { c_country: 'done', c_purpose: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done', c_consulate: 'done' };
+  assert.ok(!('surname_roman' in cleanContext(context)) && !('pp_number' in cleanContext(context)));
+  const status = { c_country: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done', c_consulate: 'done' };
   for (const id of ['surname_kana', 'given_kana', 'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital', 'father_name', 'mother_name',
     'postal_jp', 'address_jp_roman', 'phone', 'email', 'occupation', 'school_jp', 'pp_number', 'pp_issue', 'pp_expiry']) status[id] = 'done';
-  const r = await nextCard(context, status, { ask });
-  assert.ok(!JSON.stringify(seen).includes('SATO') && !JSON.stringify(seen).includes('TR1234567'));
-  assert.equal(r.engine, 'gemini'); assert.deepEqual(r.fields, ['course_start', 'course_end']);
+  const r = await nextCard(context, status);
+  assert.equal(r.engine, 'rules');
+  assert.ok(!JSON.stringify(r).includes('SATO') && !JSON.stringify(r).includes('TR1234567'));
   const comps = r.a2ui[1].updateComponents.components;
   assert.ok(comps.every(c => ['Column', 'Row', 'Text', 'TextField', 'DateTimeInput', 'ChoicePicker', 'Button'].includes(c.component)));
-  assert.ok(comps.some(c => c.text === '合格通知に'));
+  for (const f of ['functions/api/next.js', 'public/lib/agent.js']) {
+    const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    assert.ok(!/fetch\(|generativelanguage|GEMINI_API_KEY|console\.log/.test(src), `${f} calls nothing outside and logs nothing`);
+  }
 });
-test('rules when the AI fails; the first card asks where and why', async () => {
+test('the first card asks where to study; then the plan', async () => {
   const first = await nextCard({}, {});
   assert.deepEqual(first.fields, FIELDS.filter(f => f.group === 'start').map(f => f.id));
-  const r = await nextCard({ c_country: 'ie', c_purpose: 'wh', c_age: 'adult', c_passport: 'valid' }, { c_country: 'done', c_purpose: 'done', c_age: 'done', c_passport: 'done' },
-    { ask: async () => { throw new Error('down'); } });
+  const r = await nextCard({ c_country: 'ie', c_age: 'adult', c_passport: 'valid' }, { c_country: 'done', c_age: 'done', c_passport: 'done' });
   assert.equal(r.engine, 'rules'); assert.equal(r.fields[0], 'c_need_passport');
 });
 
@@ -141,7 +139,7 @@ test('every line of the Spain overview links to an official page', async () => {
 });
 test('a paper chosen in the overview asks only its own questions', async () => {
   const st = {};
-  for (const k of ['c_country', 'c_purpose', 'c_age', 'c_passport', 'c_need_passport', 'c_stay_months', 'c_consulate', 'surname_kana', 'given_kana',
+  for (const k of ['c_country', 'c_age', 'c_passport', 'c_need_passport', 'c_stay_months', 'c_consulate', 'surname_kana', 'given_kana',
     'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital']) st[k] = 'done';
   const r = await nextCard(SAMPLE, st, { doc: 'es_tie' });
   assert.deepEqual(r.fields, ['father_name', 'mother_name']);

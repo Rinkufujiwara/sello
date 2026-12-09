@@ -7,7 +7,7 @@
 //
 // The same rule as catalog.js: every line carries an official source, and test/sello.test.js checks the domains.
 // Spain (study) first. Checked in November 2026.
-import { SOURCES as S, ROUTE, DOCS } from './catalog.js';
+import { SOURCES as S, DOCS, routeOf } from './catalog.js';
 
 export const SRC = {
   ...S,
@@ -190,7 +190,7 @@ const HU_STUDY = {
 };
 
 export const PLANS = { 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
-export const planFor = a => PLANS[`${a.c_country}-${a.c_purpose}`] || null;
+export const planFor = a => PLANS[`${a.c_country}-study`] || null;
 
 // ---------------------------------------------------------------- dates: each step's deadline, from the user's own dates
 const day = v => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? new Date(`${v}T00:00:00Z`) : null);
@@ -211,7 +211,7 @@ const PHASE = { form: '出発の前', paper: '出発の前', online: '出発の�
 const POINTER = /の(ページ|案内|FAQ)|(ページ|案内)$/;   // a need that only points to a page goes to the notes
 const shortName = t => String(t).split(/[：、（(。]/)[0].replace(/は$/, '').slice(0, 24);
 export function goalsFor(a) {
-  const r = ROUTE[`${a.c_country}-${a.c_purpose}`];
+  const r = routeOf(a);
   if (!r) return [];
   const p = planFor(a);
   let goals = p ? p.goals.filter(g => !g.when || g.when(a)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) })) : [{

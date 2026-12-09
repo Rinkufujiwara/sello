@@ -7,7 +7,7 @@
 // Checked in November 2026. Rules change: the app tells the user to confirm on the linked page.
 
 export const OFFICIAL = [
-  'gob.es', 'go.jp', 'state.gov', 'usembassy.gov', 'canada.ca', 'gov.uk', 'gov.au', 'govt.nz', 'ireland.ie',
+  'gob.es', 'go.jp', 'state.gov', 'usembassy.gov', 'canada.ca', 'gov.uk', 'gov.au', 'ireland.ie',
   'irishimmigration.ie', 'dfa.ie', 'diplo.de', 'auswaertiges-amt.de', 'berlin.de', 'muenchen.de', 'gouv.fr',
   'campusfrance.org', 'oif.gov.hu', 'europa.eu', 'oead.at', 'bmi.gv.at', 'admin.ch', 'migrationsverket.se', 'migri.fi',
   'ica.gov.sg', 'visaforchina.cn', 'immd.gov.hk', 'roc-taiwan.org', 'mofa.go.kr', 'mfa.go.th', 'thaievisa.go.th',
@@ -53,18 +53,7 @@ const S = {
   thEd: 'https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf',
   thEvisa: 'https://www.thaievisa.go.th/',
   phEmb: 'https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/',
-  mofaWH: 'https://www.mofa.go.jp/mofaj/toko/visa/working_h.html',
-  auWH: 'https://japan.embassy.gov.au/tkyo/info_faq.html',
-  nzWH: 'https://www.immigration.govt.nz/visas/japan-working-holiday-visa/',
-  caIEC: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/eligibility/eligibility-by-country.html',
-  ukYMS: 'https://www.gov.uk/youth-mobility',
-  ieWH: 'https://www.ireland.ie/en/japan/tokyo/services/visas/working-holiday-programme/',
-  deWH: 'https://hongkong.diplo.de/resource/blob/2584748/642ce201c469c5aa8e78b8eb827a4b39/working-holiday-data.pdf',
-  frWH: 'https://france-visas.gouv.fr/en/web/france-visas/jeunes-voyageurs',
-  frWHmofa: 'https://www.mofa.go.jp/mofaj/erp/we/fr/page24_000643.html',
-  krWH: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758488',
   krForm: 'https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758476&page=1',
-  twWH: 'https://www.roc-taiwan.org/jp_ja/post/72781.html',
   jpPassport: 'https://www.mofa.go.jp/mofaj/toko/passport/index.html',
   jpPassportForm: 'https://www.pref.aichi.jp/site/passport/kinyurei.html',
   nuEnglish: 'https://www.nihon-u.ac.jp/international/study_abroad/english/',
@@ -77,15 +66,16 @@ const S = {
 export const SOURCES = S;
 
 export const COUNTRIES = {
-  es: 'スペイン', us: 'アメリカ', ca: 'カナダ', uk: 'イギリス', ie: 'アイルランド', au: 'オーストラリア', nz: 'ニュージーランド',
+  es: 'スペイン', us: 'アメリカ', ca: 'カナダ', uk: 'イギリス', ie: 'アイルランド', au: 'オーストラリア',
   de: 'ドイツ', fr: 'フランス', hu: 'ハンガリー', at: 'オーストリア', ch: 'スイス', se: 'スウェーデン', fi: 'フィンランド',
   sg: 'シンガポール', cn: '中国', hk: '香港', tw: '台湾', kr: '韓国', th: 'タイ', ph: 'フィリピン',
 };
 // English names, so the country box also finds "spain", "france" ...
 export const COUNTRY_EN = { es: 'spain espana', us: 'united states usa america', ca: 'canada', uk: 'united kingdom uk britain england', ie: 'ireland',
-  au: 'australia', nz: 'new zealand', de: 'germany deutschland', fr: 'france', hu: 'hungary', at: 'austria', ch: 'switzerland', se: 'sweden',
+  au: 'australia', de: 'germany deutschland', fr: 'france', hu: 'hungary', at: 'austria', ch: 'switzerland', se: 'sweden',
   fi: 'finland', sg: 'singapore', cn: 'china', hk: 'hong kong', tw: 'taiwan', kr: 'korea', th: 'thailand', ph: 'philippines' };
-export const PURPOSES = { study: '留学', wh: 'ワーキングホリデー' };
+// Sello is for study abroad only (working holidays were removed on 2026-12-09)
+export const PURPOSES = { study: '留学' };
 
 // Nihon University partner universities (2026), from the university's and the College of Economics' pages
 export const NU = {
@@ -296,94 +286,11 @@ export const ROUTES = [
     rules: { ageMin: 18 },
     docs: ['ph_visa'],
   }),
-
-  // ---------------------------------------------------------------- working holiday
-  R('au', 'wh', {
-    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
-    visa: 'Working Holiday（subclass 417）', method: 'online',
-    steps: [['ImmiAccount の「New Application」から、自分でオンライン申請できる', S.auWH]],
-    needs: [['条件と資金は在日オーストラリア大使館の FAQ と移民局のページ', S.auWH]],
-    docs: ['sheet'],
-  }),
-  R('nz', 'wh', {
-    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
-    visa: 'Japan Working Holiday Visa', method: 'online',
-    steps: [['移民局のサイトでオンライン申請する。滞在は最長12か月', S.nzWH]],
-    needs: [
-      ['18〜30歳の日本国籍', S.nzWH],
-      ['生活費として NZD 4,200 以上', S.nzWH],
-      ['パスポートは、ビザの期限の3か月後まで有効', S.nzWH],
-    ],
-    rules: { ageMin: 18, ageMax: 30, funds: { amount: 4200, cur: 'NZD', per: 'total', src: S.nzWH }, passport: { rule: 'plus3m', src: S.nzWH } },
-    docs: ['sheet'],
-  }),
-  R('ca', 'wh', {
-    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
-    visa: 'International Experience Canada（Working Holiday）', method: 'online',
-    steps: [['IEC のプールに登録し、招待（ITA）を受けてから申請する。年齢は招待を受けた日で判断', S.caIEC]],
-    needs: [['国ごとの条件は IEC のページ', S.caIEC]],
-    docs: ['sheet'],
-  }),
-  R('uk', 'wh', {
-    video: { src: '/videos/wh-online.mp4', title: '解説動画：オンラインで申請する4か国のワーホリ（約1分55秒）' },
-    visa: 'Youth Mobility Scheme visa', method: 'online',
-    steps: [['gov.uk でオンライン申請する', S.ukYMS]],
-    needs: [['£2,530 の貯金', S.ukYMS]],
-    rules: { funds: { amount: 2530, cur: 'GBP', per: 'total', src: S.ukYMS } },
-    docs: ['sheet'],
-  }),
-  R('ie', 'wh', {
-    video: { src: '/videos/ie-wh.mp4', title: '解説動画：メールでの申請と、入国後の在留登録（約1分30秒）' },
-    visa: 'Working Holiday Authorisation', method: 'form',
-    steps: [
-      ['申請期間に、申請書を大使館のサイトからダウンロードして書き、メールで送る（郵送は不可）', S.ieWH],
-      ['受付のメールが来たら、必要書類を VFS サービシズ・ジャパンに郵送する', S.ieWH],
-      ['入国後、移民局で在留カード（IRP）を受ける', S.ieWH],
-    ],
-    needs: [
-      ['18〜30歳（申請受理の時点）、日本在住の日本国籍', S.ieWH],
-      ['50万円以上の預金（本人名義の残高証明・英文）', S.ieWH],
-      ['パスポートは、アイルランドを出る時点で6か月以上の残り', S.ieWH],
-      ['履歴書（英文）、最終学歴の卒業・在学証明（英文）、医療保険、航空券', S.ieWH],
-    ],
-    rules: { ageMin: 18, ageMax: 30, funds: { amount: 500000, cur: 'JPY', per: 'total', src: S.ieWH }, passport: { rule: 'plus6m', src: S.ieWH } },
-    docs: ['sheet'], unsupported: true,
-  }),
-  R('de', 'wh', {
-    visa: 'ワーキングホリデーの滞在許可', method: 'after',
-    steps: [['日本国籍は、ドイツに入国してから住む町の外国人局でワーキングホリデーの滞在許可を申請できる', S.deWH]],
-    needs: [['条件は在外ドイツ公館の案内と外務省のページ', S.mofaWH]],
-    docs: ['sheet'],
-  }),
-  R('fr', 'wh', {
-    visa: 'Visa vacances-travail', method: 'form',
-    steps: [
-      ['日本在住の日本国籍は、在日フランス大使館・総領事館に申請する', S.frWHmofa],
-      ['申請は France-Visas の「Jeunes voyageurs」の案内に沿って行う', S.frWH],
-    ],
-    needs: [['滞在は入国から最長1年。延長・資格の変更はできない', S.frWHmofa]],
-    docs: ['sheet'], unsupported: true,
-  }),
-  R('kr', 'wh', {
-    visa: 'ワーキングホリデー（H-1）', method: 'paper',
-    steps: [['相談・書類審査・申請日の予約は、大使館指定のワーキングホリデー相談窓口を通してだけ受け付ける（個人のオンライン予約や旅行会社の代理は不可）', S.krWH]],
-    needs: [['パスポート、犯罪経歴証明書、健康診断書、保険証書、居住予定の証明、観光就業活動計画書、査証発給申請書', S.krWH]],
-    docs: ['kr_visa'],
-  }),
-  R('tw', 'wh', {
-    visa: 'ワーキングホリデービザ', method: 'paper',
-    steps: [
-      ['申請時に日本在住の日本国籍で、18〜30歳。2026年2月から参加は一生に2回まで', S.twWH],
-      ['現住所を担当する代表処・弁事処に本人が申請する', S.twWH],
-    ],
-    needs: [], rules: { ageMin: 18, ageMax: 30 },
-    docs: ['sheet'],
-  }),
 ];
 
 export const ROUTE = Object.fromEntries(ROUTES.map(r => [r.id, r]));
-export const purposesFor = c => Object.keys(PURPOSES).filter(p => ROUTE[`${c}-${p}`]);
-export const countriesFor = p => Object.keys(COUNTRIES).filter(c => ROUTE[`${c}-${p}`]);
+// The route for these answers. The purpose is always study.
+export const routeOf = a => ROUTE[`${a && a.c_country}-study`] || null;
 
 // The papers Sello can produce. unsupported: the official form could not be fetched, so Sello makes only a sheet to copy from.
 export const OFF_NOTE = '公式の申請書を Sello では取得できなかったため、直接の記入は対応外です。記入シートを見ながら公式の様式に書き写してください。';

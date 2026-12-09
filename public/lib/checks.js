@@ -76,9 +76,9 @@ export function check(a, status = {}, today = new Date()) {
 
   // ---- dates and age
   const born = day(a.birth_date), issue = day(a.pp_issue), expiry = day(a.pp_expiry);
-  const start = day(a.course_start), end = day(a.course_end), entry = day(a.entry_date), leave = day(a.leave_date);
+  const start = day(a.course_start), end = day(a.course_end), entry = day(a.entry_date);
   const months = num(a.c_stay_months);
-  const stayEnd = (v.study ? end : leave) || (entry && months ? addMonths(entry, months) : null);
+  const stayEnd = end || (entry && months ? addMonths(entry, months) : null);
   if (born) {
     if (born >= t) add('error', '生年月日が今日より後です。', 'birth_date', docs, 'birth_future');
     else {
@@ -95,7 +95,6 @@ export function check(a, status = {}, today = new Date()) {
   if (issue && issue > t) add('error', 'パスポートの発行日が未来の日付です。', 'pp_issue', docs, 'pp_dates');
   if (expiry && a.c_passport === 'valid' && expiry < t) add('error', 'パスポートは期限が切れています。「期限切れ」を選び、パスポートの申請も準備してください。', 'c_passport', docs, 'pp_expired');
   if (start && end && start >= end) add('error', '授業の終わる日が、始まる日より前です。', 'course_end', docs, 'course_dates');
-  if (entry && leave && entry >= leave) add('error', '出国の予定日が、入国の予定日より前です。', 'leave_date', docs, 'stay_dates');
   if (entry && start && entry > start) add('warn', '入国予定日が授業の始まりより後です。', 'entry_date', docs, 'entry_late');
   if (start && end && months) {
     const real = (end - start) / 864e5 / 30.4;

@@ -3,7 +3,7 @@
 //   fill-in sheet (others): a new A4 PDF listing every item with the answer, the documents to bring and the findings
 import { PDFDocument, rgb } from '../vendor/pdf-lib.esm.min.js';
 import { BY_ID, relevant, view, passportKind } from './fields.js';
-import { DOCS, ROUTE } from './catalog.js';
+import { DOCS, routeOf } from './catalog.js';
 import { check } from './checks.js';
 import { fillBlueprint } from './blueprint.js';
 
@@ -81,7 +81,7 @@ export async function buildSheet(doc, a, status = {}, { attachments = [] } = {})
   const need = h => { if (y - h < M) { footer(page); page = pdf.addPage([W, H]); y = H - M; } };
   const text = (s, x, size, color = rgb(0, 0, 0)) => page.drawText(s, { x, y, size, font: f, color });
 
-  const title = doc === 'sheet' && route ? `記入シート：${route.visa}（${({ study: '留学', wh: 'ワーキングホリデー' })[route.purpose]}）` : `記入シート：${info.name}`;
+  const title = doc === 'sheet' && route ? `記入シート：${route.visa}（留学）` : `記入シート：${info.name}`;
   for (const l of wrap(title, f, 15, W - 2 * M)) { text(l, M, 15, navy); y -= 20; }
   y -= 2;
   for (const l of wrap(`公式：${info.official}　／　提出先：${info.where}`, f, 8.5, W - 2 * M)) { text(l, M, 8.5, sub); y -= 12; }
@@ -139,7 +139,7 @@ export async function buildSheet(doc, a, status = {}, { attachments = [] } = {})
   return pdf.save();
 }
 
-export const usedRoute = a => ROUTE[`${a.c_country}-${a.c_purpose}`];
+export const usedRoute = a => routeOf(a);
 export { BY_ID };
 
 // ---------------------------------------------------------------- letters with no official format (Hungary)
