@@ -52,7 +52,7 @@ export function check(a, status = {}, today = new Date()) {
     const s = String(a[f.id] ?? '').trim();
     if (!s || status[f.id] === 'skipped') continue;
     const d = usedIn(f.id);
-    if (f.type === 'roman' && !/^[A-Za-z0-9ºª .,'/\-ÁÉÍÓÚÜÑáéíóúüñ]+$/.test(s)) add('error', `「${f.label}」はローマ字（英字・数字）で書いてください。外国の申請書は日本語の文字を受け付けません。`, f.id, d, 'not_latin');
+    if (f.type === 'roman' && !/^[\p{Script=Latin}0-9ºª .,'/()&\-]+$/u.test(s)) add('error', `「${f.label}」はローマ字（英字・数字）で書いてください。外国の申請書は日本語の文字を受け付けません。`, f.id, d, 'not_latin');
     if (f.type === 'kana' && !isKana(s)) add('warn', `「${f.label}」はカタカナで入れてください（ローマ字の確認に使います）。`, f.id, [], 'not_kana');
     if (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(s)) add('error', 'メールアドレスの形が正しくありません。', f.id, d, 'email');
     if (f.type === 'tel' && !/^\+?[\d\- ()]{9,17}$/.test(s)) add('warn', `「${f.label}」は数字で、9〜15桁ほどのはずです。`, f.id, d, 'tel');

@@ -1,20 +1,20 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=38';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=38';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=38';
-import { check } from './lib/checks.js?v=38';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=38';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=38';
-import { nextCard as chooseNext } from './lib/agent.js?v=38';
-import { SAMPLE } from './sample.js?v=38';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=38';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=38';
-import { citaMail, DAYS } from './lib/mail.js?v=38';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=38';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=38';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=38';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=38';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=39';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=39';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=39';
+import { check } from './lib/checks.js?v=39';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=39';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=39';
+import { nextCard as chooseNext } from './lib/agent.js?v=39';
+import { SAMPLE } from './sample.js?v=39';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=39';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=39';
+import { citaMail, DAYS } from './lib/mail.js?v=39';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=39';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=39';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=39';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=39';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -102,7 +102,7 @@ async function nextCard(only, follow = false) {
   finally { clearTimeout(wait); }
   if (res.done && !only) {
     // the rules see only which questions are answered; with the real answers, a follow-up may still be open
-    const left = pending(S.answers, S.status).filter(f => forDoc(f, S.focus)).map(f => f.id);
+    const left = pending(S.answers, S.status).filter(f => forDoc(f, S.focus, view(S.answers).docs)).map(f => f.id);
     if (left.length) return nextCard(left.slice(0, 5), true);
   }
   if (res.done) { editing = null; await vt(() => { renderAll(); finished(); }); return focusCard(); }
@@ -633,10 +633,11 @@ $('btn-sample').onclick = () => {
 };
 $('btn-reset').onclick = () => {
   if (!confirm('この端末にある Sello の答えを、すべて消します。よろしいですか？（「書き出す」で保存してからが安全です）')) return;
-  wipe(); forgetBlanks(); location.reload();
+  wipe(); forgetBlanks(); leaving = true; location.reload();
 };
 // "Not saved" mode keeps the answers only in this page: leaving or reloading asks first
-addEventListener('beforeunload', e => { if (V.mode === 'session' && Object.keys(S.answers).length > 1) e.preventDefault(); });
+let leaving = false;
+addEventListener('beforeunload', e => { if (!leaving && V.mode === 'session' && Object.keys(S.answers).length > 1) e.preventDefault(); });
 $('btn-mode').onclick = async () => {
   const r = await gateStart({ closable: true });
   if (r.mode === 'locked') V.lock(r.key, r.salt); else { V.session(); }

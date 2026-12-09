@@ -266,7 +266,10 @@ export function goalsFor(a) {
   const at = goals.findIndex(g => !/出発の前|いま/.test(g.phase || ''));
   goals.splice(at < 0 ? goals.length : at, 0, leave);
   if (!goals.some(g => g.id === 'jp_passport')) {
-    goals.unshift({ id: 'jp_passport', name: 'パスポート', held: true, phase: 'いま', short: 'いまのパスポートを使う。有効期限が足りるか確認',
+    // a new passport to apply for: the same goal as in the Spanish plan (it is not about the destination)
+    const apply = a.c_need_passport === 'yes' && ES_STUDY.goals.find(g => g.id === 'jp_passport');
+    if (apply) goals.unshift({ ...apply, items: apply.items.filter(i => !i.when || i.when(a)) });
+    else goals.unshift({ id: 'jp_passport', name: 'パスポート', held: true, phase: 'いま', short: 'いまのパスポートを使う。有効期限が足りるか確認',
       where: [], items: [], notes: [['足りなければ「計画」でパスポートの申請も準備する', S.jpPassport]] });
   }
   return goals;

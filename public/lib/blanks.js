@@ -36,8 +36,8 @@ export async function getBlanks(ids, { title = '公式の申請書' } = {}) {
     const ready = () => { go.disabled = !ids.every(id => have.has(id)); };
     bps.forEach((bp, i) => {
       const id = ids[i], li = el('li', 'blank-row');
-      const a = el('a', 'src', '公式ページで PDF を開く ↗'); a.href = bp.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.setAttribute('aria-label', `${bp.title}：公式ページで PDF を開く（新しいタブ）`);
+      const a = el('a', 'src', bp.pdf_url ? '公式の PDF を開く ↗' : '公式ページを開く（PDF はページの中）↗'); a.href = bp.pdf_url || bp.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', `${bp.title}：${bp.pdf_url ? '公式の PDF' : '公式ページ'}を開く（新しいタブ）`);
       const pick = el('label', 'blank-pick'), input = el('input'); input.type = 'file'; input.accept = 'application/pdf,.pdf';
       pick.append(el('span', '', '保存した PDF を選ぶ'), input);
       const msg = el('p', 'a-hint', have.has(id) ? '入れてあります。' : `Sello が対応している版：${ymd(bp.fetched_at)} に公式ページから取ったもの`);

@@ -215,8 +215,10 @@ export function isDone(f, a, status = {}) {
   return Array.isArray(x) ? x.length > 0 : x != null && x !== '';
 }
 export const pending = (a, status) => relevant(a).filter(f => !isDone(f, a, status));
-// doc: the questions for one paper (the overview's "Sello で記入する"), plus helper questions without a paper
-export const forDoc = (f, doc) => !doc || f.group === 'start' || f.group === 'plan' || !!f.forms[doc] || (f.helps || []).includes(doc) || !Object.keys(f.forms).length;
+// doc: the questions for one paper (the overview's "Sello で記入する"), plus helper questions without a paper.
+// docs: the route's papers. A question that none of them uses (the checks still need it) comes with every paper.
+export const forDoc = (f, doc, docs = null) => !doc || f.group === 'start' || f.group === 'plan' || !!f.forms[doc] || (f.helps || []).includes(doc)
+  || (docs ? !Object.keys(f.forms).some(d => docs.includes(d)) : !Object.keys(f.forms).length);
 export function progress(a, status) {
   const v = view(a), out = {};
   for (const d of v.docs) {

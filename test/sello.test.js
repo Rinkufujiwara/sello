@@ -180,11 +180,11 @@ test('a follow-up that depends on an answer\'s value is still asked (the server 
   const ctx = { c_country: 'hu', c_purpose: 'study', c_age: 'adult', c_passport: 'valid', c_need_passport: 'no', c_stay_months: 6 };
   const answers = { ...ctx, means_family: 'yes' };
   const status = {};
-  for (const f of FIELDS.filter(f => forDoc(f, 'hu_visa'))) if (!['family_name', 'family_rel'].includes(f.id)) status[f.id] = 'done';
+  for (const f of FIELDS.filter(f => forDoc(f, 'hu_visa', view(ctx).docs))) if (!['family_name', 'family_rel'].includes(f.id)) status[f.id] = 'done';
   for (const id of Object.keys(ctx)) status[id] = 'done';
   assert.ok((await nextCard(ctx, status, { doc: 'hu_visa' })).done, 'the server cannot see means_family = yes');
   for (const id of Object.keys(status)) if (!(id in answers)) answers[id] = 'X';
-  const left = pending(answers, status).filter(f => forDoc(f, 'hu_visa')).map(f => f.id);
+  const left = pending(answers, status).filter(f => forDoc(f, 'hu_visa', view(ctx).docs)).map(f => f.id);
   assert.deepEqual(left.sort(), ['family_name', 'family_rel']);
   const card = await nextCard(ctx, status, { only: left, follow: true });
   assert.equal(card.engine, 'edit');
@@ -230,4 +230,32 @@ test('a person or an address already given is offered with "same as", and the �
   const msgs = cardMessages([BY_ID.guardian_name], { title: 't', view: view(SAMPLE) });
   const tf = msgs[1].updateComponents.components.find(c => c.id === 'f_guardian_name');
   assert.ok(tf.same.some(o => o.paths[0] === '/answers/father_full'));
+});
+
+// Every question the checks need is asked by some paper's questions: answering each paper in turn leaves nothing
+// unanswered (end-to-end tests found questions that no card asked, then reported as missing).
+test('answering every paper leaves no question unasked, on every route', async () => {
+  const { pending, forDoc } = await import('../public/lib/fields.js');
+  const val = f => (SAMPLE[f.id] != null ? SAMPLE[f.id] : Array.isArray(f.options) && f.options.length ? f.options[0][0]
+    : ({ date: '2027-09-01', number: '10', email: 'taro@example.com', tel: '090-1234-5678', zip_jp: '231-0021', zip_es: '14003' })[f.type] || 'YAMADA');
+  for (const r of ROUTES) {
+    for (const need of ['no', 'yes']) {
+      const a = { c_country: r.id.split('-')[0], c_age: 'adult', c_passport: 'valid', c_need_passport: need, c_stay_months: '10' };
+      for (let round = 0; round < 6; round++) {
+        for (const doc of view(a).docs) for (const f of pending(a, {}).filter(f => forDoc(f, doc, view(a).docs))) a[f.id] = val(f);
+      }
+      const left = pending(a, {}).filter(f => !f.optional).map(f => f.id);
+      assert.deepEqual(left, [], `${r.id} (passport ${need}): never asked ${left.join(', ')}`);
+      const missing = check(a, {}, TODAY).filter(x => x.code === 'missing').map(x => x.field);
+      assert.deepEqual(missing, [], `${r.id}: reported missing ${missing.join(', ')}`);
+    }
+  }
+});
+
+test('the roman-letter check accepts the hints Sello gives', () => {
+  for (const id of Object.keys(BY_ID).filter(id => BY_ID[id].type === 'roman' && /例：/.test(BY_ID[id].hint || ''))) {
+    const ex = BY_ID[id].hint.split('例：')[1].split(/[、。（]/)[0].trim();
+    const a = { ...SAMPLE, [id]: ex };
+    assert.ok(!check(a, {}, TODAY).some(x => x.code === 'not_latin' && x.field === id), `${id}: hint "${ex}" rejected`);
+  }
 });

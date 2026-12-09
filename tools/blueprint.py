@@ -126,7 +126,7 @@ def main():
     mapping, missing = resolve(spec, pdf_path)
     if missing:
         sys.exit("anchors not found:\n  " + "\n  ".join(missing))
-    bp = {k: spec[k] for k in ("id", "title", "kind", "source_url", "fetched_at") if k in spec}
+    bp = {k: spec[k] for k in ("id", "title", "kind", "source_url", "pdf_url", "fetched_at") if k in spec}
     bp.update({"sha256": sha, "needs": needs_of(mapping), "map": mapping})
     dest = os.path.join(ROOT, "public", "forms", f'{spec["id"]}.json')
     os.makedirs(os.path.dirname(dest), exist_ok=True)

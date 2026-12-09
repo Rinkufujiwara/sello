@@ -40,7 +40,7 @@ export async function nextCard(ctx, status, { only = null, doc = null, follow = 
         : cardMessages(fs, { title: fs.length === 1 ? '直す' : GROUPS[fs[0].group], who: 'Sello · 回答を直す', editing: true, view: v }) };
   }
   if (doc && !v.docs.includes(doc)) doc = null;
-  const pend = pending(a, status).filter(f => forDoc(f, doc));
+  const pend = pending(a, status).filter(f => forDoc(f, doc, v.docs));
   if (!pend.length) return { done: true, progress: prog };
   if (pend[0].group === 'start') {
     const fs = FIELDS.filter(f => f.group === 'start');
