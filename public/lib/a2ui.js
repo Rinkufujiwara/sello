@@ -13,6 +13,8 @@ function set(obj, path, v) {
   if (keys.length) o[keys[keys.length - 1]] = v;
 }
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+// a field Sello just filled in ("same as", a suggestion) glows once, so the eye finds it
+const flash = inp => { inp.classList.remove('flash'); void inp.offsetWidth; inp.classList.add('flash'); inp.addEventListener('animationend', () => inp.classList.remove('flash'), { once: true }); };
 const str = v => (v && typeof v === 'object' && 'literalString' in v ? v.literalString : v == null ? '' : String(v));
 let uid = 0;
 
@@ -152,7 +154,7 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
               const v = (o.paths || []).map(p => String(get(vals, p) ?? '').trim()).filter(Boolean).join(', ');
               if (!v || v === inp.value.trim()) continue;
               const b = el('button', 'ghost small', `${str(o.label)}：${v}`); b.type = 'button';
-              b.onclick = () => { inp.value = v; set(model, c.value.path, v); wrap.classList.remove('bad'); if (sug) sug.mine = true; fill(); };
+              b.onclick = () => { inp.value = v; flash(inp); set(model, c.value.path, v); wrap.classList.remove('bad'); if (sug) sug.mine = true; fill(); };
               row.appendChild(b);
             }
             row.hidden = !row.childElementCount;
@@ -180,6 +182,7 @@ export function renderSurface(messages, { onAction, prefill = {}, context = {}, 
       const vals = { ...context, ...(model.answers || {}) };
       const v = await suggest(g.spec, vals);
       if (!v || g.mine) continue;
+      if (v !== g.inp.value) flash(g.inp);
       g.last = v; g.inp.value = v; set(model, g.path, v);
       g.note.textContent = g.spec.kind === 'pref' ? '本籍の都道府県から提案しました。違っていたら直してください。' : g.spec.kind === 'address' ? '郵便番号と住所から提案しました。違っていたら直してください。' : 'カタカナから提案しました（パスポートのヘボン式）。違っていたら直してください。';
       g.note.hidden = false;

@@ -1,19 +1,19 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or gone with the tab). The only request that carries anything
 // about the user is /api/next, and it carries only the coarse context choices and which questions are done.
 // Checks and PDFs run here.
-import { renderSurface } from './lib/a2ui.js?v=35';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=35';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=35';
-import { check } from './lib/checks.js?v=35';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=35';
-import { SAMPLE } from './sample.js?v=35';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=35';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=35';
-import { citaMail, DAYS } from './lib/mail.js?v=35';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=35';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=35';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=35';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=35';
+import { renderSurface } from './lib/a2ui.js?v=36';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=36';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=36';
+import { check } from './lib/checks.js?v=36';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=36';
+import { SAMPLE } from './sample.js?v=36';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=36';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=36';
+import { citaMail, DAYS } from './lib/mail.js?v=36';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=36';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=36';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=36';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=36';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -29,6 +29,35 @@ function normalize(s) {
   return s;
 }
 const save = () => V.save(S);
+
+// ---------------------------------------------------------------- motion: screens hand over instead of jumping
+// vt(fn) runs a DOM change inside a View Transition (a short cross-fade; the card frame and the tab underline move).
+// Without the API, or with reduced motion, fn just runs. Nested calls join the running one. Resolves once the DOM is updated.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let inVT = false, vtBusy = false;
+function vt(fn) {
+  if (inVT || !document.startViewTransition || still.matches || document.hidden) { fn(); if (!inVT) growSoon(); return Promise.resolve(); }
+  vtBusy = true;
+  const t = document.startViewTransition(() => { inVT = true; try { fn(); } finally { inVT = false; } });
+  t.finished.finally(() => { vtBusy = false; growBars(); });
+  return t.updateCallbackDone.catch(() => {});
+}
+// progress bars grow from the width they had before the screen was redrawn
+const barWas = new Map();
+function bar(key, pct, cls = 'bar') {
+  const b = el('div', cls), f = el('i'); f.style.width = `${barWas.get(key) ?? 0}%`; f.dataset.to = pct; f.dataset.key = key; b.append(f); return b;
+}
+// only bars on screen grow; one on a hidden tab waits, so it grows when that tab is opened
+function growBars() { document.querySelectorAll('.bar i[data-to]').forEach(f => { if (!f.offsetParent) return; f.style.width = `${f.dataset.to}%`; barWas.set(f.dataset.key, +f.dataset.to); delete f.dataset.to; }); }
+const growSoon = () => { if (!vtBusy) requestAnimationFrame(() => requestAnimationFrame(growBars)); };
+const setCard = (...nodes) => { const w = el('div', 'card-in'); w.append(...nodes); $('card').replaceChildren(w); };
+// the tab underline sits under the selected tab
+function placeInk() {
+  const on = document.querySelector('.tabs [aria-selected="true"]'), ink = document.querySelector('.tabs-ink');
+  if (on && ink) { ink.style.width = `${on.offsetWidth}px`; ink.style.transform = `translateX(${on.offsetLeft}px)`; }
+}
+// a fold opened by hand fades its contents in (folds redrawn already open do not)
+document.addEventListener('click', e => { const s = e.target.closest && e.target.closest('summary'); if (s && s.parentElement.tagName === 'DETAILS') s.parentElement.classList.add('opened'); }, true);
 const ctx = () => Object.fromEntries(Object.entries(S.answers).filter(([k]) => k.startsWith('c_')));
 const empty = x => x == null || x === '' || (Array.isArray(x) && !x.length);
 
@@ -41,22 +70,26 @@ async function api(path, body) {
 // ---------------------------------------------------------------- the question card
 async function nextCard(only, follow = false) {
   const card = $('card');
-  card.replaceChildren(el('div', 'a-who', 'Sello · 案内役'), el('p', 'a-lead thinking', only ? '質問を開いています…' : '次に聞くことを選んでいます…'));
+  // a quick answer goes straight to the next card; a slow one shows that Sello is working
+  const wait = setTimeout(() => vt(() => setCard(el('div', 'a-who', 'Sello · 案内役'), el('p', 'a-lead thinking', only ? '質問を開いています…' : '次に聞くことを選んでいます…'))), 250);
   let res;
   try { res = await api('/api/next', { context: ctx(), status: S.status, only, doc: S.focus || null, follow }); }
-  catch (_) { card.replaceChildren(el('p', 'a-lead', 'つながりませんでした。少し待ってから、もう一度。'), retryBtn()); return; }
-  renderAll();
+  catch (_) { clearTimeout(wait); vt(() => setCard(el('p', 'a-lead', 'つながりませんでした。少し待ってから、もう一度。'), retryBtn())); return; }
+  finally { clearTimeout(wait); }
   if (res.done && !only) {
     // the server sees only which questions are answered; with the real answers, a follow-up may still be open
     const left = pending(S.answers, S.status).filter(f => forDoc(f, S.focus)).map(f => f.id);
     if (left.length) return nextCard(left.slice(0, 5), true);
   }
-  if (res.done) { editing = null; return finished(); }
+  if (res.done) { editing = null; return vt(() => { renderAll(); finished(); }); }
   editing = only && !follow ? res.fields : null;
-  card.replaceChildren(renderSurface(res.a2ui, { prefill: S.answers, context: S.answers, suggest: suggestFor, onAction: (name, c) => act(name, c, res.fields) }));
+  await vt(() => {
+  renderAll();
+  setCard(renderSurface(res.a2ui, { prefill: S.answers, context: S.answers, suggest: suggestFor, onAction: (name, c) => act(name, c, res.fields) }));
   card.dataset.engine = res.engine || '';
   // a card that asks what the passport's MRZ holds can be filled from a photo (read on this device)
   if (res.fields.some(id => MRZ_IDS.includes(id)) && S.answers.c_passport !== 'none') card.querySelector('.a-col')?.insertBefore(scanButton(fromPassport), card.querySelector('.a-field'));
+  });
   const first = card.querySelector('input'); if (first && !matchMedia('(pointer: coarse)').matches) first.focus();
 }
 const suggestFor = async (spec, v) => (spec.kind === 'name' ? suggestName(v[spec.from[0]]) : spec.kind === 'pref' ? suggestPref(v[spec.from[0]]) : spec.kind === 'address' ? suggestAddress(v.postal_jp, v.address_jp)
@@ -94,7 +127,7 @@ function act(name, c, fields) {
   const was = editing; editing = null;
   if (was) renderAll();
   const planned = () => FIELDS.filter(f => (f.group === 'start' || f.group === 'plan') && f.when(view(S.answers))).every(f => S.status[f.id]);
-  if (!was && goalsFor(S.answers).length && !S.focus && fields.some(id => ['start', 'plan'].includes(BY_ID[id].group)) && planned()) { renderAll(); pickFirst(); return tab('home'); }
+  if (!was && goalsFor(S.answers).length && !S.focus && fields.some(id => ['start', 'plan'].includes(BY_ID[id].group)) && planned()) return vt(() => { renderAll(); pickFirst(); tab('home'); });
   nextCard();
 }
 // With a plan, the questions wait until a paper is chosen in the overview
@@ -103,7 +136,7 @@ function pickFirst() {
   box.append(el('div', 'a-who', 'Sello · 案内役'), el('h3', 'a-title', '準備ができました'),
     el('p', 'a-lead', '「ホーム」に次にやること、「全体図」に道のり全体があります。'));
   const row = el('div', 'a-row'), b = el('button', '', 'ホームへ'); b.type = 'button'; b.onclick = () => tab('home');
-  row.append(b); box.append(row); $('card').replaceChildren(box);
+  row.append(b); box.append(row); setCard(box);
 }
 
 function finished() {
@@ -114,7 +147,7 @@ function finished() {
     const row = el('div', 'a-row');
     const back = el('button', 'ghost', '全体図に戻る'); back.type = 'button'; back.onclick = () => { S.focus = null; save(); tab('plan'); };
     const dl = el('button', '', 'PDF をダウンロード'); dl.type = 'button'; dl.onclick = () => download(d, dl);
-    row.append(back, dl); box.append(row); $('card').replaceChildren(box); return;
+    row.append(back, dl); box.append(row); setCard(box); return;
   }
   if (goalsFor(S.answers).length) return pickFirst();
   const box = el('div', 'a-col');
@@ -124,7 +157,7 @@ function finished() {
   const r = el('button', 'ghost', '手順と根拠'); r.type = 'button'; r.onclick = () => tab('route');
   const b = el('button', '', 'チェックを見る'); b.type = 'button'; b.onclick = () => tab('check');
   row.append(r, b); box.append(row);
-  $('card').replaceChildren(box);
+  setCard(box);
 }
 
 // ---------------------------------------------------------------- documents and PDFs
@@ -137,13 +170,13 @@ function renderDocs(findings) {
     const errs = findings.filter(x => x.level === 'error' && x.docs.includes(d)).length;
     const row = el('div', 'doc'), head = el('div', 'doc-head');
     head.append(el('b', '', d === 'sheet' ? `${COUNTRIES[v.c_country]}・${info.short}` : info.short), el('span', 'sub', `${p.done} / ${p.total}`));
-    const bar = el('div', 'bar'), fill = el('i'); fill.style.width = `${p.total ? Math.round(p.done / p.total * 100) : 0}%`; bar.append(fill);
+    const bar0 = bar(`doc-${d}`, p.total ? Math.round(p.done / p.total * 100) : 0);
     const foot = el('div', 'doc-foot');
     foot.append(el('span', errs ? 'st bad' : 'st ok', errs ? `要修正 ${errs}` : 'エラーなし'));
     const kind = el('span', 'sub', { pdf: '公式様式に記入', letter: '英文の手紙' }[info.kind] || '記入シート');
     const btn = el('button', 'ghost small', 'PDF'); btn.type = 'button'; btn.onclick = () => download(d, btn);
     const right = el('div', 'doc-btns'); right.append(kind, btn);
-    foot.append(right); row.append(head, bar, foot);
+    foot.append(right); row.append(head, bar0, foot);
     if (offline(d, v.route)) row.append(el('p', 'off-note', OFF_NOTE));
     box.append(row);
   }
@@ -263,8 +296,7 @@ function renderHome() {
   box.append(c);
   const prog = el('section', 'h-prog');
   const head = el('div', 'h-prog-head'); head.append(el('b', '', '全体の進み具合'), el('span', 'sub', `${done} / ${items.length}（${pct}%）`));
-  const bar = el('div', 'bar big'), f = el('i'); f.style.width = `${pct}%`; bar.append(f);
-  prog.append(head, bar);
+  prog.append(head, bar('home', pct, 'bar big'));
   const ul = el('ul', 'h-steps');
   steps.forEach((g, n) => {
     const li = el('li', g.complete ? 'done' : '');
@@ -335,7 +367,7 @@ function taskRow(it) {
   const seg = el('div', 'choices st-seg'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', '状態');
   for (const [v, label] of Object.entries(ST)) {
     const b = el('button', stOf(it.id) === v ? 'on' : '', label); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(stOf(it.id) === v));
-    b.onclick = () => { setSt(it.id, v); S.open = it.id; renderAll(); };
+    b.onclick = () => { setSt(it.id, v); S.open = it.id; vt(renderAll); };
     seg.append(b);
   }
   row.append(seg); body.append(row);
@@ -371,7 +403,7 @@ function mailer() {
   const row = el('div', 'choices'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', '希望の曜日');
   for (const [d, j] of DAYS) {
     const b = el('button', days.includes(d) ? 'on' : '', `${j}曜日`); b.type = 'button'; b.setAttribute('aria-pressed', String(days.includes(d)));
-    b.onclick = () => { const cur = (S.mail && S.mail.days) || []; S.mail = { open: true, days: cur.includes(d) ? cur.filter(x => x !== d) : [...cur, d] }; save(); renderPlan(); };
+    b.onclick = () => { const cur = (S.mail && S.mail.days) || []; S.mail = { open: true, days: cur.includes(d) ? cur.filter(x => x !== d) : [...cur, d] }; save(); vt(renderPlan); };
     row.append(b);
   }
   box.append(el('div', 'k', '希望の曜日（いくつでも）'), row);
@@ -438,15 +470,19 @@ function renderAnswers() {
 
 function renderAll() {
   const findings = view(S.answers).route ? check(S.answers, S.status) : [];
-  renderDocs(findings); renderRoute(); renderHome(); renderPlan(); renderFindings(findings); renderAnswers();
+  renderDocs(findings); renderRoute(); renderHome(); renderPlan(); renderFindings(findings); renderAnswers(); growSoon();
 }
 
 // ---------------------------------------------------------------- tabs and buttons
 function tab(name) {
-  document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
-  document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== name; });
-  renderAll();
+  return vt(() => {
+    document.querySelectorAll('.tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== name; });
+    renderAll(); placeInk();
+  });
 }
+document.querySelector('.tabs').append(Object.assign(el('span', 'tabs-ink'), { ariaHidden: 'true' }));
+placeInk(); addEventListener('resize', placeInk); document.fonts && document.fonts.ready.then(placeInk);
 document.querySelectorAll('.tabs [role=tab]').forEach(b => { b.onclick = () => tab(b.dataset.tab); });
 $('btn-sample').onclick = () => {
   if (Object.keys(S.answers).length && !confirm('いまの答えを消して、例（架空の学生）を読み込みますか？')) return;

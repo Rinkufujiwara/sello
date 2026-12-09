@@ -111,15 +111,13 @@ h2 { font-size: 16px; margin: 28px 0 12px; }
 .a-field.bad .in, .a-field.bad .choices button:not(.on) { border-color: var(--bad); }
 .a-field.bad .lbl { color: var(--bad); }
 .a-miss { margin: 0; color: var(--bad); font-size: 13px; }
-.thinking { color: var(--sub); animation: pulse 1.4s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .thinking { animation: none; } }
+.thinking { color: var(--sub); }
 
 /* documents */
 .doc { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; margin-bottom: 10px; }
 .doc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .bar { height: 6px; background: var(--soft); border-radius: 3px; margin: 8px 0 10px; overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--navy); border-radius: 3px; transition: width .4s; }
+.bar i { display: block; height: 100%; background: var(--navy); border-radius: 3px; transition: width .4s var(--ease); }
 .doc-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .st { font-size: 12.5px; }
 .st.ok { color: var(--ok); }
@@ -356,3 +354,40 @@ a.src.big { font-size: 15px; font-weight: 600; }
 .scan-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
 .scan-list dt { color: var(--sub); }
 .scan-list dd { margin: 0; font-weight: 600; letter-spacing: .02em; }
+
+/* ---------------- motion: quiet and fade-led; screens hand over to each other instead of jumping (app.js vt()) */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --t-s: 120ms; --t-m: 160ms; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--navy-3); background-color: #f3f6fc; } }
+@keyframes sweep { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
+
+/* the selected tab's underline: one line that moves between tabs */
+.tabs { position: relative; }
+.tabs button[aria-selected="true"] { border-bottom-color: transparent; }
+.tabs-ink { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--navy); pointer-events: none; view-transition-name: tabs-ink; }
+.tabs button { transition: color var(--t-s) var(--ease); }
+
+/* the question card: the frame changes height, what is inside cross-fades */
+#card { view-transition-name: card; }
+.card-in { view-transition-name: card-in; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--t-m); animation-timing-function: var(--ease); }
+::view-transition-group(card) { animation-duration: 180ms; }
+
+/* waiting: a thin line sweeps under the words */
+.thinking::after { content: ''; display: block; height: 2px; margin-top: 10px; max-width: 220px; border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--navy-2), transparent) no-repeat, var(--soft);
+  background-size: 40% 100%, 100% 100%; animation: sweep 1.3s ease-in-out infinite; }
+.gate .thinking::after { max-width: none; }
+
+/* things that appear: fade in, no travel */
+.cb-list, .menu[open] .menu-list, details.opened[open] > :not(summary), .a-miss, .a-sug:not([hidden]), .gate .a-col > *, .gate-choose,
+.gate[open], .gate[open]::backdrop { animation: fade var(--t-m) var(--ease); }
+
+/* small state changes ease instead of snapping */
+.in, .choices button, .chip, .gbtn, .cb-list li, button.ghost, .btnlike.ghost { transition: border-color var(--t-m) var(--ease), background-color var(--t-m) var(--ease), color var(--t-m) var(--ease), box-shadow var(--t-m) var(--ease); }
+.in.flash { animation: flash .45s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  .thinking::after { display: none; }
+}
