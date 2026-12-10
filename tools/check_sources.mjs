@@ -24,7 +24,7 @@ function collect() {
     // a URL inside a single-quoted JS string may hold an escaped apostrophe (student\'s-pass)
     for (const m of text.matchAll(/https:\/\/(?:[^'"`\s)<>\\]|\\')+/g)) {
       const url = m[0].replace(/\\'/g, "'").replace(/[.,;]+$/, '');
-      if (/^https:\/\/(github\.com|a2ui\.org|sello-b1z\.pages\.dev)/.test(url)) continue;
+      if (/^https:\/\/(github\.com|a2ui\.org|sello-b1z\.pages\.dev|sello\.rinkufujiwara\.com)/.test(url)) continue;
       if (!where.has(url)) where.set(url, new Set());
       where.get(url).add(f);
     }

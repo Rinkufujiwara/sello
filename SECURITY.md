@@ -6,7 +6,7 @@ Sello keeps no personal data on any server: answers stay in the student's browse
 Please do not open a public issue for a vulnerability.
 
 - We reply within 5 days, and fix serious issues (anything that could expose a student's answers or change what the page does) as soon as we can, usually within 14 days.
-- In scope: https://sello-b1z.pages.dev and this repository.
+- In scope: https://sello.rinkufujiwara.com and this repository.
 - Please do not test with real personal data, and do not run load tests against the site.
 - We will credit you in the fix unless you ask us not to.
 

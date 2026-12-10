@@ -1,4 +1,4 @@
-"""End-to-end test suite for Sello (https://sello-b1z.pages.dev).
+"""End-to-end test suite for Sello (https://sello.rinkufujiwara.com).
 
 Drives the real site in Playwright (chromium / webkit / firefox): for each of the 20 study routes it starts a fresh
 browser context, chooses session storage, picks the destination, answers every A2UI question card with test data,
@@ -996,7 +996,7 @@ def write_report():
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('base', nargs='?', default='https://sello-b1z.pages.dev')
+    ap.add_argument('base', nargs='?', default='https://sello.rinkufujiwara.com')
     ap.add_argument('--browser', default='chromium', help='chromium | webkit | firefox | all')
     ap.add_argument('--routes', default=','.join(ROUTES))
     ap.add_argument('--no-extras', action='store_true')

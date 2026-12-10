@@ -3,7 +3,7 @@
 **Study-abroad paperwork, by answering questions.**
 Pick where you are going. Sello asks a few questions at a time, fills in the papers you need, checks them for mistakes, and shows every step of the procedure with a link to the official page it comes from.
 
-**Live:** https://sello-b1z.pages.dev
+**Live:** https://sello.rinkufujiwara.com (the old https://sello-b1z.pages.dev moves here)
 
 - **Destinations:** 20 for study: every country in Nihon University's university-wide and College of Economics exchanges. (Working holidays were removed on 2026-12-09; Sello is for study abroad only.)
 - **Papers:** the Japanese passport application; official forms filled on the PDF itself for Spain (national visa, EX-17 for the TIE), Hungary (residence permit and appendix), Korea (visa), the Philippines (visa) and Austria (residence permit); an answer sheet for everything else and for online applications.
