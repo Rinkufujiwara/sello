@@ -1,6 +1,6 @@
 # Sello E2E report
 
-Generated 2026-12-09T16:43:10 from results-chromium-fix.json, results-chromium-live-extras.json, results-chromium-live-full.json, results-chromium-live-rerun.json, results-chromium-live.json, results-chromium-local-extras.json, results-chromium-local-full.json, results-chromium-local.json, results-firefox-live.json, results-firefox-local-extras.json, results-firefox-local.json, results-webkit-live-novt.json, results-webkit-live.json, results-webkit-local-novt.json, results-webkit-local.json.
+Generated 2026-12-09T20:50:20 from results-chromium-fix.json, results-chromium-live-extras.json, results-chromium-live-full.json, results-chromium-live-rerun.json, results-chromium-live-v41.json, results-chromium-live-v41b.json, results-chromium-live.json, results-chromium-local-extras.json, results-chromium-local-full.json, results-chromium-local-v41.json, results-chromium-local-v43.json, results-chromium-local-v44.json, results-chromium-local-v45.json, results-chromium-local-v46.json, results-chromium-local-v47.json, results-chromium-local-v48.json, results-chromium-local.json, results-firefox-live.json, results-firefox-local-extras.json, results-firefox-local.json, results-webkit-live-novt.json, results-webkit-live.json, results-webkit-local-novt.json, results-webkit-local.json.
 
 ## Runs
 
@@ -8,9 +8,18 @@ Generated 2026-12-09T16:43:10 from results-chromium-fix.json, results-chromium-l
 - `chromium-live-extras`: https://sello-b1z.pages.dev — chromium 147.0.7727.15, blanks: legacy, 2026-12-09T15:33:56
 - `chromium-live-full`: https://sello-b1z.pages.dev — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T16:24:25
 - `chromium-live-rerun`: https://sello-b1z.pages.dev — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T16:41:26
+- `chromium-live-v41`: https://sello-b1z.pages.dev — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T18:16:34
+- `chromium-live-v41b`: https://sello-b1z.pages.dev — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T18:28:45
 - `chromium-live`: https://sello-b1z.pages.dev — chromium 147.0.7727.15, blanks: legacy, 2026-12-09T15:02:35
 - `chromium-local-extras`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T16:01:56
 - `chromium-local-full`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T16:13:28
+- `chromium-local-v41`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T18:25:42
+- `chromium-local-v43`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T19:42:25
+- `chromium-local-v44`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T19:53:23
+- `chromium-local-v45`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T20:01:35
+- `chromium-local-v46`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T20:08:20
+- `chromium-local-v47`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T20:16:05
+- `chromium-local-v48`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T20:46:49
 - `chromium-local`: http://localhost:8856 — chromium 147.0.7727.15, blanks: dialog, 2026-12-09T15:23:34
 - `firefox-live`: https://sello-b1z.pages.dev — firefox 148.0.2, blanks: legacy, 2026-12-09T15:02:52
 - `firefox-local-extras`: http://localhost:8856 — firefox 148.0.2, blanks: dialog, 2026-12-09T16:03:04
@@ -22,40 +31,40 @@ Generated 2026-12-09T16:43:10 from results-chromium-fix.json, results-chromium-l
 
 ## Route x browser
 
-| route | chromium-fix | chromium-live-extras | chromium-live-full | chromium-live-rerun | chromium-live | chromium-local-extras | chromium-local-full | chromium-local | firefox-live | firefox-local-extras | firefox-local | webkit-live-novt | webkit-live | webkit-local-novt | webkit-local |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| es | PASS (39.2s, 6/6 PDF) | - | FAIL (145.2s, 6/6 PDF) | PASS (40.4s, 6/6 PDF) | FAIL (30.0s, 6/6 PDF) | - | PASS (39.2s, 6/6 PDF) | FAIL (40.8s, 6/6 PDF) | FAIL (45.8s, 6/6 PDF) | - | FAIL (43.8s, 6/6 PDF) | FAIL (162.4s, 6/6 PDF) | FAIL (22.0s, 0/0 PDF) | FAIL (197.3s, 6/6 PDF) | FAIL (9.7s, 0/0 PDF) |
-| us | PASS (34.2s, 4/4 PDF) | - | FAIL (20.2s, 0/0 PDF) | PASS (35.0s, 4/4 PDF) | FAIL (22.4s, 3/3 PDF) | - | PASS (34.0s, 4/4 PDF) | FAIL (26.0s, 3/3 PDF) | FAIL (29.9s, 3/3 PDF) | - | FAIL (26.0s, 3/3 PDF) | FAIL (65.0s, 3/3 PDF) | FAIL (51.8s, 0/0 PDF) | FAIL (61.3s, 3/3 PDF) | FAIL (11.1s, 0/0 PDF) |
-| ca | - | - | PASS (107.5s, 2/2 PDF) | - | FAIL (23.3s, 2/2 PDF) | - | PASS (21.7s, 2/2 PDF) | FAIL (21.9s, 2/2 PDF) | - | - | - | - | - | - | - |
-| uk | - | - | FAIL (108.1s, 2/2 PDF) | PASS (22.3s, 2/2 PDF) | FAIL (21.9s, 2/2 PDF) | - | PASS (21.6s, 2/2 PDF) | FAIL (21.9s, 2/2 PDF) | - | - | - | - | - | - | - |
-| au | - | - | PASS (106.3s, 2/2 PDF) | - | FAIL (21.4s, 2/2 PDF) | - | PASS (21.6s, 2/2 PDF) | FAIL (26.3s, 2/2 PDF) | - | - | - | - | - | - | - |
-| ie | - | - | PASS (27.0s, 2/2 PDF) | - | FAIL (47.9s, 2/2 PDF) | - | PASS (21.7s, 2/2 PDF) | FAIL (22.9s, 2/2 PDF) | - | - | - | - | - | - | - |
-| de | - | - | PASS (25.4s, 2/2 PDF) | - | FAIL (28.9s, 2/2 PDF) | - | PASS (22.0s, 2/2 PDF) | FAIL (21.6s, 2/2 PDF) | - | - | - | - | - | - | - |
-| fr | - | - | PASS (26.1s, 2/2 PDF) | - | FAIL (40.8s, 2/2 PDF) | - | PASS (22.1s, 2/2 PDF) | FAIL (24.0s, 2/2 PDF) | - | - | - | - | - | - | - |
-| hu | PASS (35.1s, 4/4 PDF) | - | PASS (37.8s, 4/4 PDF) | - | FAIL (68.6s, 4/4 PDF) | - | PASS (33.5s, 4/4 PDF) | FAIL (37.2s, 4/4 PDF) | - | - | - | - | - | - | - |
-| at | PASS (21.3s, 2/2 PDF) | - | PASS (24.4s, 2/2 PDF) | - | FAIL (52.2s, 2/2 PDF) | - | PASS (21.3s, 2/2 PDF) | FAIL (20.3s, 2/2 PDF) | - | - | - | - | - | - | - |
-| ch | - | - | PASS (23.9s, 2/2 PDF) | - | FAIL (32.1s, 2/2 PDF) | - | PASS (21.9s, 2/2 PDF) | FAIL (22.1s, 2/2 PDF) | - | - | - | - | - | - | - |
-| se | - | - | PASS (22.8s, 2/2 PDF) | - | FAIL (28.4s, 2/2 PDF) | - | PASS (21.8s, 2/2 PDF) | FAIL (21.7s, 2/2 PDF) | - | - | - | - | - | - | - |
-| fi | - | - | PASS (23.2s, 2/2 PDF) | - | FAIL (22.4s, 2/2 PDF) | - | PASS (21.9s, 2/2 PDF) | FAIL (22.9s, 2/2 PDF) | - | - | - | - | - | - | - |
-| sg | - | - | PASS (24.1s, 2/2 PDF) | - | FAIL (24.3s, 2/2 PDF) | - | PASS (22.0s, 2/2 PDF) | FAIL (22.5s, 2/2 PDF) | - | - | - | - | - | - | - |
-| cn | - | - | PASS (27.6s, 2/2 PDF) | - | FAIL (20.0s, 2/2 PDF) | - | PASS (22.0s, 2/2 PDF) | FAIL (22.1s, 2/2 PDF) | - | - | - | - | - | - | - |
-| hk | - | - | PASS (24.0s, 2/2 PDF) | - | FAIL (20.3s, 2/2 PDF) | - | PASS (22.2s, 2/2 PDF) | FAIL (22.0s, 2/2 PDF) | - | - | - | - | - | - | - |
-| tw | - | - | PASS (23.1s, 2/2 PDF) | - | FAIL (20.4s, 2/2 PDF) | - | PASS (21.9s, 2/2 PDF) | FAIL (21.9s, 2/2 PDF) | - | - | - | - | - | - | - |
-| kr | PASS (36.5s, 4/4 PDF) | - | PASS (40.3s, 4/4 PDF) | - | FAIL (33.9s, 3/3 PDF) | - | PASS (36.9s, 4/4 PDF) | FAIL (31.6s, 3/3 PDF) | FAIL (38.8s, 3/3 PDF) | - | FAIL (29.8s, 3/3 PDF) | FAIL (69.8s, 3/3 PDF) | FAIL (14.4s, 0/0 PDF) | FAIL (80.9s, 3/3 PDF) | FAIL (8.4s, 0/0 PDF) |
-| th | - | - | PASS (23.1s, 2/2 PDF) | - | FAIL (20.3s, 2/2 PDF) | - | PASS (21.4s, 2/2 PDF) | FAIL (22.7s, 2/2 PDF) | - | - | - | - | - | - | - |
-| ph | PASS (19.9s, 2/2 PDF) | - | PASS (24.1s, 2/2 PDF) | - | FAIL (23.9s, 2/2 PDF) | - | PASS (20.6s, 2/2 PDF) | FAIL (23.4s, 2/2 PDF) | FAIL (36.4s, 2/2 PDF) | - | FAIL (21.5s, 2/2 PDF) | FAIL (57.9s, 2/2 PDF) | FAIL (14.3s, 0/0 PDF) | FAIL (60.5s, 2/2 PDF) | FAIL (7.5s, 0/0 PDF) |
-| es-mobile | - | - | PASS (42.7s, 6/6 PDF) | - | FAIL (38.4s, 6/6 PDF) | - | PASS (41.5s, 6/6 PDF) | FAIL (44.4s, 6/6 PDF) | FAIL (81.4s, 6/6 PDF) | - | FAIL (44.2s, 6/6 PDF) | FAIL (188.3s, 6/6 PDF) | FAIL (310.3s, 6/6 PDF) | FAIL (191.6s, 6/6 PDF) | FAIL (2.1s, 0/0 PDF) |
-| ph-mobile | - | - | PASS (22.1s, 2/2 PDF) | - | FAIL (31.4s, 2/2 PDF) | - | PASS (20.8s, 2/2 PDF) | FAIL (20.8s, 2/2 PDF) | FAIL (54.9s, 2/2 PDF) | - | FAIL (19.6s, 2/2 PDF) | FAIL (64.1s, 2/2 PDF) | FAIL (5.8s, 0/0 PDF) | FAIL (65.0s, 2/2 PDF) | FAIL (2.1s, 0/0 PDF) |
+| route | chromium-fix | chromium-live-extras | chromium-live-full | chromium-live-rerun | chromium-live-v41 | chromium-live-v41b | chromium-live | chromium-local-extras | chromium-local-full | chromium-local-v41 | chromium-local-v43 | chromium-local-v44 | chromium-local-v45 | chromium-local-v46 | chromium-local-v47 | chromium-local-v48 | chromium-local | firefox-live | firefox-local-extras | firefox-local | webkit-live-novt | webkit-live | webkit-local-novt | webkit-local |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| es | PASS (39.2s, 6/6 PDF) | - | FAIL (145.2s, 6/6 PDF) | PASS (40.4s, 6/6 PDF) | FAIL (20.3s, 0/0 PDF) | FAIL (150.5s, 6/6 PDF) | FAIL (30.0s, 6/6 PDF) | - | PASS (39.2s, 6/6 PDF) | PASS (38.6s, 6/6 PDF) | PASS (39.0s, 6/6 PDF) | PASS (38.0s, 6/6 PDF) | PASS (38.4s, 6/6 PDF) | PASS (38.6s, 6/6 PDF) | PASS (39.9s, 6/6 PDF) | PASS (39.9s, 6/6 PDF) | FAIL (40.8s, 6/6 PDF) | FAIL (45.8s, 6/6 PDF) | - | FAIL (43.8s, 6/6 PDF) | FAIL (162.4s, 6/6 PDF) | FAIL (22.0s, 0/0 PDF) | FAIL (197.3s, 6/6 PDF) | FAIL (9.7s, 0/0 PDF) |
+| us | PASS (34.2s, 4/4 PDF) | - | FAIL (20.2s, 0/0 PDF) | PASS (35.0s, 4/4 PDF) | FAIL (104.9s, 4/4 PDF) | FAIL (152.3s, 4/4 PDF) | FAIL (22.4s, 3/3 PDF) | - | PASS (34.0s, 4/4 PDF) | PASS (33.7s, 4/4 PDF) | - | - | - | PASS (33.4s, 4/4 PDF) | - | PASS (33.8s, 4/4 PDF) | FAIL (26.0s, 3/3 PDF) | FAIL (29.9s, 3/3 PDF) | - | FAIL (26.0s, 3/3 PDF) | FAIL (65.0s, 3/3 PDF) | FAIL (51.8s, 0/0 PDF) | FAIL (61.3s, 3/3 PDF) | FAIL (11.1s, 0/0 PDF) |
+| ca | - | - | PASS (107.5s, 2/2 PDF) | - | - | - | FAIL (23.3s, 2/2 PDF) | - | PASS (21.7s, 2/2 PDF) | - | - | PASS (21.7s, 2/2 PDF) | - | - | - | - | FAIL (21.9s, 2/2 PDF) | - | - | - | - | - | - | - |
+| uk | - | - | FAIL (108.1s, 2/2 PDF) | PASS (22.3s, 2/2 PDF) | - | - | FAIL (21.9s, 2/2 PDF) | - | PASS (21.6s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (21.9s, 2/2 PDF) | - | - | - | - | - | - | - |
+| au | - | - | PASS (106.3s, 2/2 PDF) | - | - | - | FAIL (21.4s, 2/2 PDF) | - | PASS (21.6s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (26.3s, 2/2 PDF) | - | - | - | - | - | - | - |
+| ie | - | - | PASS (27.0s, 2/2 PDF) | - | - | - | FAIL (47.9s, 2/2 PDF) | - | PASS (21.7s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.9s, 2/2 PDF) | - | - | - | - | - | - | - |
+| de | - | - | PASS (25.4s, 2/2 PDF) | - | - | - | FAIL (28.9s, 2/2 PDF) | - | PASS (22.0s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (21.6s, 2/2 PDF) | - | - | - | - | - | - | - |
+| fr | - | - | PASS (26.1s, 2/2 PDF) | - | - | - | FAIL (40.8s, 2/2 PDF) | - | PASS (22.1s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (24.0s, 2/2 PDF) | - | - | - | - | - | - | - |
+| hu | PASS (35.1s, 4/4 PDF) | - | PASS (37.8s, 4/4 PDF) | - | - | - | FAIL (68.6s, 4/4 PDF) | - | PASS (33.5s, 4/4 PDF) | - | PASS (34.8s, 4/4 PDF) | PASS (33.7s, 4/4 PDF) | PASS (34.0s, 4/4 PDF) | PASS (34.4s, 4/4 PDF) | - | PASS (34.7s, 4/4 PDF) | FAIL (37.2s, 4/4 PDF) | - | - | - | - | - | - | - |
+| at | PASS (21.3s, 2/2 PDF) | - | PASS (24.4s, 2/2 PDF) | - | - | - | FAIL (52.2s, 2/2 PDF) | - | PASS (21.3s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (20.3s, 2/2 PDF) | - | - | - | - | - | - | - |
+| ch | - | - | PASS (23.9s, 2/2 PDF) | - | - | - | FAIL (32.1s, 2/2 PDF) | - | PASS (21.9s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.1s, 2/2 PDF) | - | - | - | - | - | - | - |
+| se | - | - | PASS (22.8s, 2/2 PDF) | - | - | - | FAIL (28.4s, 2/2 PDF) | - | PASS (21.8s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (21.7s, 2/2 PDF) | - | - | - | - | - | - | - |
+| fi | - | - | PASS (23.2s, 2/2 PDF) | - | - | - | FAIL (22.4s, 2/2 PDF) | - | PASS (21.9s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.9s, 2/2 PDF) | - | - | - | - | - | - | - |
+| sg | - | - | PASS (24.1s, 2/2 PDF) | - | - | - | FAIL (24.3s, 2/2 PDF) | - | PASS (22.0s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.5s, 2/2 PDF) | - | - | - | - | - | - | - |
+| cn | - | - | PASS (27.6s, 2/2 PDF) | - | - | - | FAIL (20.0s, 2/2 PDF) | - | PASS (22.0s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.1s, 2/2 PDF) | - | - | - | - | - | - | - |
+| hk | - | - | PASS (24.0s, 2/2 PDF) | - | - | - | FAIL (20.3s, 2/2 PDF) | - | PASS (22.2s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.0s, 2/2 PDF) | - | - | - | - | - | - | - |
+| tw | - | - | PASS (23.1s, 2/2 PDF) | - | - | - | FAIL (20.4s, 2/2 PDF) | - | PASS (21.9s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (21.9s, 2/2 PDF) | - | - | - | - | - | - | - |
+| kr | PASS (36.5s, 4/4 PDF) | - | PASS (40.3s, 4/4 PDF) | - | FAIL (116.9s, 4/4 PDF) | FAIL (127.7s, 4/4 PDF) | FAIL (33.9s, 3/3 PDF) | - | PASS (36.9s, 4/4 PDF) | PASS (35.7s, 4/4 PDF) | PASS (35.7s, 4/4 PDF) | PASS (35.9s, 4/4 PDF) | - | PASS (36.1s, 4/4 PDF) | - | - | FAIL (31.6s, 3/3 PDF) | FAIL (38.8s, 3/3 PDF) | - | FAIL (29.8s, 3/3 PDF) | FAIL (69.8s, 3/3 PDF) | FAIL (14.4s, 0/0 PDF) | FAIL (80.9s, 3/3 PDF) | FAIL (8.4s, 0/0 PDF) |
+| th | - | - | PASS (23.1s, 2/2 PDF) | - | - | - | FAIL (20.3s, 2/2 PDF) | - | PASS (21.4s, 2/2 PDF) | - | - | - | - | - | - | - | FAIL (22.7s, 2/2 PDF) | - | - | - | - | - | - | - |
+| ph | PASS (19.9s, 2/2 PDF) | - | PASS (24.1s, 2/2 PDF) | - | - | - | FAIL (23.9s, 2/2 PDF) | - | PASS (20.6s, 2/2 PDF) | - | PASS (19.7s, 2/2 PDF) | - | - | - | - | - | FAIL (23.4s, 2/2 PDF) | FAIL (36.4s, 2/2 PDF) | - | FAIL (21.5s, 2/2 PDF) | FAIL (57.9s, 2/2 PDF) | FAIL (14.3s, 0/0 PDF) | FAIL (60.5s, 2/2 PDF) | FAIL (7.5s, 0/0 PDF) |
+| es-mobile | - | - | PASS (42.7s, 6/6 PDF) | - | FAIL (166.8s, 1/2 PDF) | PASS (138.9s, 6/6 PDF) | FAIL (38.4s, 6/6 PDF) | - | PASS (41.5s, 6/6 PDF) | PASS (38.3s, 6/6 PDF) | PASS (38.3s, 6/6 PDF) | PASS (38.3s, 6/6 PDF) | - | PASS (38.3s, 6/6 PDF) | - | PASS (39.0s, 6/6 PDF) | FAIL (44.4s, 6/6 PDF) | FAIL (81.4s, 6/6 PDF) | - | FAIL (44.2s, 6/6 PDF) | FAIL (188.3s, 6/6 PDF) | FAIL (310.3s, 6/6 PDF) | FAIL (191.6s, 6/6 PDF) | FAIL (2.1s, 0/0 PDF) |
+| ph-mobile | - | - | PASS (22.1s, 2/2 PDF) | - | PASS (106.1s, 2/2 PDF) | PASS (22.2s, 2/2 PDF) | FAIL (31.4s, 2/2 PDF) | - | PASS (20.8s, 2/2 PDF) | PASS (19.9s, 2/2 PDF) | PASS (20.0s, 2/2 PDF) | PASS (19.6s, 2/2 PDF) | - | PASS (19.7s, 2/2 PDF) | - | PASS (20.0s, 2/2 PDF) | FAIL (20.8s, 2/2 PDF) | FAIL (54.9s, 2/2 PDF) | - | FAIL (19.6s, 2/2 PDF) | FAIL (64.1s, 2/2 PDF) | FAIL (5.8s, 0/0 PDF) | FAIL (65.0s, 2/2 PDF) | FAIL (2.1s, 0/0 PDF) |
 
 ## Extra scenarios
 
-| scenario | chromium-fix | chromium-live-extras | chromium-live-full | chromium-live-rerun | chromium-live | chromium-local-extras | chromium-local-full | chromium-local | firefox-live | firefox-local-extras | firefox-local | webkit-live-novt | webkit-live | webkit-local-novt | webkit-local |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| export-import-reset | - | PASS | PASS | - | FAIL | PASS | PASS | PASS | PASS | PASS | FAIL | PASS | FAIL | PASS | FAIL |
-| passphrase-mode | - | PASS | PASS | - | PASS | PASS | PASS | FAIL | PASS | PASS | FAIL | PASS | FAIL | PASS | FAIL |
-| video | - | PASS | PASS | - | FAIL | PASS | PASS | PASS | FAIL | PASS | PASS | PASS | FAIL | PASS | FAIL |
-| answer-sheet-and-leave | - | PASS | PASS | - | - | PASS | PASS | PASS | - | PASS | PASS | PASS | - | PASS | FAIL |
-| static-pages | - | PASS | PASS | - | PASS | PASS | PASS | PASS | FAIL | PASS | FAIL | PASS | PASS | PASS | PASS |
+| scenario | chromium-fix | chromium-live-extras | chromium-live-full | chromium-live-rerun | chromium-live-v41 | chromium-live-v41b | chromium-live | chromium-local-extras | chromium-local-full | chromium-local-v41 | chromium-local-v43 | chromium-local-v44 | chromium-local-v45 | chromium-local-v46 | chromium-local-v47 | chromium-local-v48 | chromium-local | firefox-live | firefox-local-extras | firefox-local | webkit-live-novt | webkit-live | webkit-local-novt | webkit-local |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| export-import-reset | - | PASS | PASS | - | - | - | FAIL | PASS | PASS | - | PASS | PASS | PASS | PASS | - | PASS | PASS | PASS | PASS | FAIL | PASS | FAIL | PASS | FAIL |
+| passphrase-mode | - | PASS | PASS | - | - | - | PASS | PASS | PASS | - | PASS | PASS | PASS | PASS | - | PASS | FAIL | PASS | PASS | FAIL | PASS | FAIL | PASS | FAIL |
+| video | - | PASS | PASS | - | - | - | FAIL | PASS | PASS | - | PASS | PASS | PASS | PASS | - | PASS | PASS | FAIL | PASS | PASS | PASS | FAIL | PASS | FAIL |
+| answer-sheet-and-leave | - | PASS | PASS | - | - | - | - | PASS | PASS | - | PASS | PASS | PASS | PASS | - | PASS | PASS | - | PASS | PASS | PASS | - | PASS | FAIL |
+| static-pages | - | PASS | PASS | - | - | - | PASS | PASS | PASS | - | PASS | PASS | PASS | PASS | - | PASS | PASS | FAIL | PASS | FAIL | PASS | PASS | PASS | PASS |
 
 ## Problems found (per run)
 
@@ -71,6 +80,45 @@ Call log:
 
 ### chromium-live-full / uk
 - video /videos/uk-student.mp4: {'src': '/videos/uk-student.mp4', 'http_error': 'APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/uk-student.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (K', 'duration': 96.88, 'w': 1920, 'h': 1080, 'readyState': 1, 'ok': False}
+
+### chromium-live-v41 / es
+- exception: TimeoutError: Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to "https://sello-b1z.pages.dev/", waiting until "domcontentloaded"
+
+
+### chromium-live-v41 / us
+- video /videos/us-f1.mp4: {'src': '/videos/us-f1.mp4', 'http_error': 'APIRequestContext.get: read ECONNRESET\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/us-f1.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Geck', 'duration': 125.76, 'w': 1920, 'h': 1080, 'readyState': 1, 'ok': False}
+
+### chromium-live-v41 / kr
+- video /videos/kr-d2.mp4: {'src': '/videos/kr-d2.mp4', 'http_error': 'APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/kr-d2.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,', 'duration': 104.36, 'w': 1920, 'h': 1080, 'readyState': 1, 'ok': False}
+
+### chromium-live-v41 / es-mobile
+- exception: TimeoutError: Locator.click: Timeout 20000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="全体図に戻る")
+    - locator resolved to <button class="ghost" type="button">全体図に戻る</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="a-col">…</div> from <dialog open="" class="gate blanks" aria-labelledby="blanks-h-1796836898472">…</dialog> subtree intercepts pointer events
+  - retrying click action
+    - waiting for element to
+- PDF card-es_form: no download: Timeout 90000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+
+### chromium-live-v41b / es
+- video /videos/jp-apostille.mp4: {'src': '/videos/jp-apostille.mp4', 'http_error': 'APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/jp-apostille.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ', 'duration': 125, 'w': 1920, 'h': 1080, 'readyState': 1, 'ok': False}
+
+### chromium-live-v41b / us
+- video /videos/us-f1.mp4: {'src': '/videos/us-f1.mp4', 'http_error': 'APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/us-f1.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,', 'duration': 125.76, 'w': 1920, 'h': 1080, 'readyState': 1, 'ok': False}
+
+### chromium-live-v41b / kr
+- video /videos/kr-d2.mp4: {'src': '/videos/kr-d2.mp4', 'http_error': 'APIRequestContext.get: Timeout 30000ms exceeded.\nCall log:\n  - → GET https://sello-b1z.pages.dev/videos/kr-d2.mp4\n    - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,', 'duration': 104.36, 'w': 1920, 'h': 1080, 'readyState': 1, 'ok': False}
 
 ### chromium-live / es
 - never-asked: check says "未回答：日本で通う学校・勤め先（ローマ字）" although every card was answered (no card asked it)
@@ -727,8 +775,17 @@ Call log:
 - chromium-fix: total 186.2, mean 31.0, max 39.2
 - chromium-live-full: total 949.0, mean 43.1, max 145.2
 - chromium-live-rerun: total 97.7, mean 32.6, max 40.4
+- chromium-live-v41: total 515.0, mean 103.0, max 166.8
+- chromium-live-v41b: total 591.6, mean 118.3, max 152.3
 - chromium-live: total 673.2, mean 30.6, max 68.6
 - chromium-local-full: total 553.6, mean 25.2, max 41.5
+- chromium-local-v41: total 166.2, mean 33.2, max 38.6
+- chromium-local-v43: total 187.5, mean 31.2, max 39.0
+- chromium-local-v44: total 187.2, mean 31.2, max 38.3
+- chromium-local-v45: total 72.4, mean 36.2, max 38.4
+- chromium-local-v46: total 200.5, mean 33.4, max 38.6
+- chromium-local-v47: total 39.9, mean 39.9, max 39.9
+- chromium-local-v48: total 167.4, mean 33.5, max 39.9
 - chromium-local: total 561.0, mean 25.5, max 44.4
 - firefox-live: total 287.2, mean 47.9, max 81.4
 - firefox-local: total 184.9, mean 30.8, max 44.2
