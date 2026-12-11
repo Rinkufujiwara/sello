@@ -1,0 +1,135 @@
+/* Sello in IBM Carbon (white theme) — comparison version. Same markup, look only.
+   Values from carbondesignsystem.com foundations (colour, type, spacing, motion). */
+:root {
+  --ink: #161616;
+  --sub: #525252;
+  --line: #e0e0e0;
+  --field: #8d8d8d;
+  --bg: #ffffff;
+  --soft: #f4f4f4;
+  --navy: #0f62fe;
+  --navy-2: #4589ff;
+  --navy-3: #a6c8ff;
+  --ok: #198038;
+  --ok-bg: #defbe6;
+  --warn: #8e6a00;
+  --warn-bg: #fcf4d6;
+  --bad: #da1e28;
+  --bad-bg: #fff1f1;
+  --r: 0;
+  --ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  font-family: "IBM Plex Sans JP", "IBM Plex Sans", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, system-ui, sans-serif;
+  font-size: 15px;
+}
+
+/* UI shell: black 48px header */
+.top { background: #161616; color: #f4f4f4; padding: 0 0 0 16px; min-height: 48px; border-bottom: 0; }
+.mark { width: 24px; height: 24px; color: #f4f4f4; }
+.brand { gap: 10px; }
+.brand h1 { color: #f4f4f4; font-size: 14px; font-weight: 600; letter-spacing: .16px; }
+.tag { color: #c6c6c6; font-size: 12px; letter-spacing: .32px; margin: 0; }
+.top .actions { gap: 0; align-self: stretch; }
+.top button.ghost, .top .btnlike.ghost { color: #f4f4f4; background: transparent; border: 0; min-height: 48px; height: 100%; padding: 0 16px; }
+.top button.ghost:hover, .top .btnlike.ghost:hover { background: #353535; }
+.burger { fill: #f4f4f4; }
+.menu-list { border-radius: 0; background: #262626; color: #f4f4f4; border: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.menu-list .ghost, .menu-list .btnlike.ghost { color: #f4f4f4 !important; justify-content: flex-start; min-height: 40px; }
+.menu-list .ghost:hover { background: #393939 !important; }
+.menu-h { color: #a8a8a8; font-size: 12px; letter-spacing: .32px; }
+
+.privacy { background: #edf5ff; color: #161616; border-bottom: 0; border-left: 3px solid #0043ce; font-size: 13px; }
+
+/* tabs: Carbon line tabs */
+.tabs { border-bottom: 1px solid var(--line); gap: 0; }
+.tabs button { color: var(--sub); font-size: 14px; letter-spacing: .16px; min-height: 48px; padding: 0 16px; }
+.tabs button:hover { color: var(--ink); background: #e8e8e8; }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.tabs-ink { height: 2px; background: var(--navy); }
+
+/* buttons: square, 48px, label left */
+button, .btnlike { border-radius: 0; min-height: 40px; padding: 8px 16px; font-size: 14px; letter-spacing: .16px; background: var(--navy); border-color: var(--navy);
+  justify-content: flex-start; transition: background 70ms var(--ease); }
+button:hover, .btnlike:hover { background: #0050e6; filter: none; }
+button.ghost, .btnlike.ghost { background: transparent; border-color: transparent; color: var(--navy); }
+button.ghost:hover, .btnlike.ghost:hover { background: #e8e8e8; }
+button.small { min-height: 32px; padding: 4px 12px; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+
+/* card = tile on layer grey */
+.card { border: 0; border-radius: 0; box-shadow: none; background: var(--soft); padding: 24px; }
+.a-who { font-size: 12px; letter-spacing: .32px; color: var(--sub); }
+.a-title { font-weight: 300; font-size: 28px; line-height: 36px; }
+.a-field .lbl { font-size: 12px; letter-spacing: .32px; color: var(--sub); font-weight: 400; }
+
+/* fields: grey with a strong bottom border */
+.in { border: 0; border-bottom: 1px solid var(--field); border-radius: 0; background: #fff; min-height: 40px; font-size: 15px; }
+.card .in { background: #fff; }
+.in:focus { outline: 2px solid var(--navy); outline-offset: -2px; border-color: transparent; }
+.choices button { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 0; min-height: 40px; }
+.choices button:hover { background: #e8e8e8; border-color: var(--line); }
+.choices button.on { background: #161616; color: #fff; border-color: #161616; }
+.a-field.bad .in { border-bottom: 2px solid var(--bad); outline: 0; }
+
+/* overview: Carbon progress indicator (vertical) */
+.kick { font-size: 12px; letter-spacing: .32px; color: var(--sub); text-transform: none; }
+.a-step:not(:last-child)::before { left: 11px; top: 24px; width: 1px; background: var(--field); }
+.a-step:not(:last-child)::after { left: 11px; top: 24px; height: calc((100% - 24px) * var(--p, 0)); width: 2px; background: var(--navy);
+  background: var(--ok); transition: height 400ms var(--ease); }
+.a-step { grid-template-columns: 24px 1fr; gap: 0 16px; }
+.a-num { width: 24px; height: 24px; border: 1px solid var(--navy); color: var(--navy); background: #fff; font-size: 12px; font-weight: 400; }
+.a-num.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.a-body h2 { font-size: 20px; font-weight: 400; line-height: 28px; margin-top: 0; }
+.a-body .when { font-weight: 600; font-size: 14px; }
+.first-do { border-radius: 0; background: #edf5ff; border: 0; border-left: 3px solid #0043ce; }
+.first-do > b { background: #0043ce; color: #fff; border-radius: 0; }
+.self-note { border: 0; border-left: 3px solid #f1c21b; background: #fcf4d6; border-radius: 0; }
+.self-note h2 { font-weight: 600; font-size: 14px; }
+.task-name { color: var(--navy); text-decoration: none; font-weight: 400; }
+.task-name:hover { text-decoration: underline; }
+
+/* tags: Carbon pills */
+.chip { border-radius: 24px; border: 0; background: #e0e0e0; color: #161616; font-size: 12px; padding: 2px 8px; }
+.chip.st.todo { background: #e0e0e0; color: #161616; }
+.chip.st.doing { background: #d0e2ff; color: #0043ce; }
+.chip.st.done { background: #a7f0ba; color: #0e6027; }
+.badge { border-radius: 24px; background: var(--bad); }
+
+/* side column, documents, findings */
+aside h2, h2 { font-weight: 400; }
+.doc { border-radius: 0; }
+.bar { border-radius: 0; background: #e0e0e0; height: 4px; }
+.bar i { border-radius: 0; background: var(--navy); }
+.finding { border-radius: 0; border: 0; border-left: 3px solid var(--line); background: var(--soft); }
+.finding.bad { border-left-color: var(--bad); background: #fff1f1; }
+.finding.warn { border-left-color: #f1c21b; background: #fcf4d6; }
+.tag2 { border-radius: 24px; }
+
+/* modal */
+.gate { border: 0; border-radius: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); padding: 24px 24px 0; }
+.gate::backdrop { background: rgba(22, 22, 22, .5); }
+.gate .a-title { font-weight: 400; font-size: 20px; line-height: 28px; }
+.gate-choose { gap: 1px !important; margin: 16px -24px 0 !important; }
+.gate-choose button { min-height: 64px; align-items: flex-start; padding: 14px 16px; width: 100%; }
+.gate-choose button.ghost { background: #393939; color: #fff; }
+.gate-choose button.ghost:hover { background: #4c4c4c; }
+
+.gloss { border-radius: 50%; }
+.gloss-tip { border-radius: 0; background: var(--soft); border-left: 3px solid #0043ce; }
+.legal .toc { border-radius: 0; background: var(--soft); }
+details.privacy summary::after { color: #0043ce; }
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+
+/* square everything else (Carbon: corners 0 except tags and round indicators) */
+.mailer, .howto video, .h-next, .h-stats div, .blank-row, .cb-list li, .off-note, .police, .doc, .bar.big, .bar.big i, .ask-note, .goal-phase { border-radius: 0 !important; }
+.doc { border: 0; background: var(--soft); }
+.mailer { border: 0; }
+.h-next { background: #161616; }
+.h-next .kick { color: #c6c6c6; }
+.h-next h2 { font-weight: 300; font-size: 24px; line-height: 32px; }
+.h-stats div { background: #393939; color: #c6c6c6; }
+.btn-w { border-radius: 0; }
+.gate .a-title { color: var(--ink); }
+.blank-row { border-width: 1px; }
+.gbtn { border-radius: 0; border: 0; background: var(--soft); } .gbtn:hover { background: #e8e8e8; }
+@media (max-width: 400px) { .tabs button { padding: 0 9px; } }

@@ -1,0 +1,711 @@
+{
+ "id": "kr-visa-application",
+ "title": "査証発給申請書 VISA APPLICATION FORM（出入国管理法施行規則 別紙第17号書式、2022.2.7 改正）— Embassy of the Republic of Korea in Japan",
+ "kind": "overlay",
+ "source_url": "https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758476&page=1",
+ "fetched_at": "2026-11-30",
+ "sha256": "1ba3935fdaab49ef5459a500a8f85a4bccd378edc4483b1342587fd595e8dffa",
+ "needs": [
+  "abroad_5y",
+  "address_jp_roman",
+  "birth_date",
+  "c_purpose",
+  "c_stay_months",
+  "children",
+  "education",
+  "email",
+  "emg_name_roman",
+  "emg_phone",
+  "emg_rel_en",
+  "entry_date",
+  "family_name",
+  "family_rel",
+  "given_kanji",
+  "given_roman",
+  "guarantor_phone",
+  "kr_address",
+  "kr_cost_usd",
+  "kr_family",
+  "kr_invite",
+  "kr_payer",
+  "kr_phone",
+  "kr_visited",
+  "kr_with_family",
+  "marital",
+  "multi_nat",
+  "occupation",
+  "phone",
+  "pp_expiry",
+  "pp_issue",
+  "pp_number",
+  "pp_place",
+  "prev_school",
+  "prev_school_address",
+  "school_abroad",
+  "school_abroad_address",
+  "school_jp",
+  "school_jp_address",
+  "school_jp_phone",
+  "sex",
+  "surname_birth",
+  "surname_kanji",
+  "surname_roman"
+ ],
+ "map": [
+  {
+   "page": 0,
+   "value": "{surname_roman|up}",
+   "x": 176.3,
+   "y": 541.6,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{given_roman|up}",
+   "x": 374.0,
+   "y": 541.6,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "{surname_kanji} {given_kanji}",
+   "x": 253.5,
+   "y": 526.3,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "when": "sex=M",
+   "x": 428.4,
+   "y": 513.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "sex=F",
+   "x": 524.3,
+   "y": 513.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "value": "{birth_date|y}/{birth_date|m}/{birth_date|d}",
+   "x": 153.8,
+   "y": 484.2,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "JAPANESE",
+   "x": 351.9,
+   "y": 484.2,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "JAPAN",
+   "x": 153.8,
+   "y": 456.5,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "when": "!surname_birth",
+   "x": 146.8,
+   "y": 403.3,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "multi_nat=no",
+   "x": 458.2,
+   "y": 375.7,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "when": "multi_nat=yes",
+   "x": 519.0,
+   "y": 375.7,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "x": 284.3,
+   "y": 307.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 0,
+   "value": "D-2",
+   "when": "c_purpose=study",
+   "x": 373.7,
+   "y": 302.5,
+   "size": 11,
+   "align": "left"
+  },
+  {
+   "page": 0,
+   "value": "H-1",
+   "when": "c_purpose=wh",
+   "x": 373.7,
+   "y": 302.5,
+   "size": 11,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "x": 210.4,
+   "y": 735.4,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{pp_number|up}",
+   "x": 58.2,
+   "y": 697.6,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "JAPAN",
+   "x": 219.4,
+   "y": 698.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{pp_place|up}",
+   "x": 380.6,
+   "y": 697.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{pp_issue|y}/{pp_issue|m}/{pp_issue|d}",
+   "x": 58.2,
+   "y": 671.8,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{pp_expiry|y}/{pp_expiry|m}/{pp_expiry|d}",
+   "x": 219.4,
+   "y": 672.4,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "x": 465.1,
+   "y": 657.4,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "{address_jp_roman|up}",
+   "max": 470,
+   "x": 58.2,
+   "y": 520.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{phone|trim}",
+   "x": 58.2,
+   "y": 464.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{email|trim}",
+   "x": 380.6,
+   "y": 464.7,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{emg_name_roman|up}",
+   "max": 100,
+   "x": 213.3,
+   "y": 433.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "JAPAN",
+   "x": 478.1,
+   "y": 433.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{emg_phone|trim}",
+   "max": 100,
+   "x": 207.0,
+   "y": 419.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{emg_rel_en|up}",
+   "max": 75,
+   "x": 481.6,
+   "y": 419.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "when": "marital=C",
+   "x": 148.3,
+   "y": 363.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "marital=D",
+   "x": 316.5,
+   "y": 363.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "marital=S",
+   "x": 473.8,
+   "y": 363.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "children=no",
+   "x": 161.3,
+   "y": 217.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "children=yes",
+   "x": 324.6,
+   "y": 217.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "education=master",
+   "x": 260.0,
+   "y": 162.8,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "education=tertiary",
+   "x": 482.4,
+   "y": 162.8,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "education=secondary",
+   "x": 236.8,
+   "y": 148.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "when": "education=college|primary",
+   "x": 454.7,
+   "y": 148.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 1,
+   "value": "COLLEGE / VOCATIONAL SCHOOL",
+   "when": "education=college",
+   "x": -89.0,
+   "y": 123.0,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "JUNIOR HIGH SCHOOL",
+   "when": "education=primary",
+   "x": -89.0,
+   "y": 123.0,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{prev_school|up}",
+   "max": 215,
+   "x": 58.2,
+   "y": 99.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 1,
+   "value": "{prev_school_address|up}",
+   "max": 255,
+   "x": 279.6,
+   "y": 100.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "when": "occupation=student",
+   "x": 361.0,
+   "y": 736.3,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "occupation=employee",
+   "x": 522.8,
+   "y": 751.5,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "occupation=other",
+   "x": 199.8,
+   "y": 721.7,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "value": "{school_jp|up}",
+   "max": 310,
+   "x": 66.2,
+   "y": 667.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{occupation|job}",
+   "x": 388.5,
+   "y": 667.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{school_jp_address|up}",
+   "max": 310,
+   "x": 66.2,
+   "y": 643.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{school_jp_phone|trim}",
+   "x": 388.7,
+   "y": 643.9,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "when": "c_purpose=study",
+   "x": 361.6,
+   "y": 570.6,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "c_purpose=wh",
+   "x": 361.6,
+   "y": 513.0,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "value": "{c_stay_months} MONTHS",
+   "x": 58.2,
+   "y": 456.2,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{entry_date|y}/{entry_date|m}/{entry_date|d}",
+   "x": 300.0,
+   "y": 457.1,
+   "size": 10,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{kr_address|up}",
+   "max": 310,
+   "x": 58.2,
+   "y": 424.0,
+   "size": 8,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "value": "{kr_phone|trim}",
+   "x": 380.6,
+   "y": 422.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 2,
+   "when": "kr_visited=no",
+   "x": 162.7,
+   "y": 389.1,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "kr_visited=yes",
+   "x": 245.4,
+   "y": 389.1,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "abroad_5y=no",
+   "x": 325.3,
+   "y": 214.5,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 2,
+   "when": "abroad_5y=yes",
+   "x": 409.5,
+   "y": 214.5,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "kr_family=no",
+   "x": 275.9,
+   "y": 772.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "kr_family=yes",
+   "x": 355.3,
+   "y": 772.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "kr_with_family=no",
+   "x": 175.3,
+   "y": 628.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "kr_with_family=yes",
+   "x": 275.7,
+   "y": 628.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "kr_invite=no",
+   "x": 131.9,
+   "y": 456.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "when": "kr_invite=school",
+   "x": 195.8,
+   "y": 456.2,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  },
+  {
+   "page": 3,
+   "value": "{school_abroad|up}",
+   "when": "kr_invite=school",
+   "max": 470,
+   "x": 66.2,
+   "y": 414.1,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{school_abroad_address|up}",
+   "when": "kr_invite=school",
+   "max": 320,
+   "x": 66.2,
+   "y": 357.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{kr_cost_usd} USD",
+   "x": 58.2,
+   "y": 307.4,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{surname_roman|up} {given_roman|up}",
+   "when": "kr_payer=self",
+   "max": 310,
+   "x": 66.2,
+   "y": 238.4,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{family_name|up}",
+   "when": "kr_payer=family",
+   "max": 310,
+   "x": 66.2,
+   "y": 238.4,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{family_rel|up}",
+   "when": "kr_payer=family",
+   "x": 390.1,
+   "y": 237.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "SELF",
+   "when": "kr_payer=self",
+   "x": 390.1,
+   "y": 237.3,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "TUITION AND LIVING EXPENSES",
+   "when": "kr_payer",
+   "x": 215.6,
+   "y": 223.3,
+   "size": 8.5,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{phone|trim}",
+   "when": "kr_payer=self",
+   "x": 390.3,
+   "y": 195.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "value": "{guarantor_phone|trim}",
+   "when": "kr_payer=family",
+   "x": 390.3,
+   "y": 195.5,
+   "size": 9,
+   "align": "left"
+  },
+  {
+   "page": 3,
+   "x": 399.7,
+   "y": 141.0,
+   "size": 9,
+   "align": "left",
+   "value": "X"
+  }
+ ]
+}
