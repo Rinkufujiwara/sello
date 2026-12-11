@@ -3,3 +3,4 @@ node_modules/
 .dev.vars
 *.log
 video/out/
+variants/carbon/

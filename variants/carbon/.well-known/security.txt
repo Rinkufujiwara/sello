@@ -1,5 +1,0 @@
-Contact: https://github.com/Rinkufujiwara/sello/security/advisories/new
-Expires: 2027-12-31T23:59:59.000Z
-Preferred-Languages: ja, en
-Policy: https://github.com/Rinkufujiwara/sello/blob/main/SECURITY.md
-Canonical: https://sello.rinkufujiwara.com/.well-known/security.txt
