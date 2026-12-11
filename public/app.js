@@ -1,20 +1,21 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=48';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=48';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=48';
-import { check } from './lib/checks.js?v=48';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=48';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=48';
-import { nextCard as chooseNext } from './lib/agent.js?v=48';
-import { SAMPLE } from './sample.js?v=48';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=48';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=48';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=48';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=48';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=48';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=48';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=48';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=49';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=49';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=49';
+import { check } from './lib/checks.js?v=49';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=49';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=49';
+import { nextCard as chooseNext } from './lib/agent.js?v=49';
+import { SAMPLE } from './sample.js?v=49';
+import { PRIVATE } from './lib/private.js?v=49';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=49';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=49';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=49';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=49';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=49';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=49';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=49';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -448,7 +449,15 @@ function renderPlan() {
   const steps = journey();
   if (!steps.length) { box.append(el('p', 'sub', '最初の質問で行き先を選ぶと、ここに道のりが出ます。')); return; }
   const r = view(S.answers).route;
-  box.append(el('p', 'kick', `${r ? `${COUNTRIES[r.country]}・留学` : ''}までの道のり`));
+  box.append(el('p', 'kick', `${r ? `${COUNTRIES[r.country]}・${S.answers.c_kind === 'self' ? '自分で手配する留学' : '留学'}` : ''}までの道のり`));
+  if (r && S.answers.c_kind === 'self') {
+    // what changes when the student arranges the study themself (exchange-only rules do not apply)
+    const sb = el('section', 'self-note'), facts = PRIVATE[r.country] || [];
+    sb.append(el('h2', '', '自分で手配する留学で変わること'));
+    if (facts.length) sb.append(lines(facts));
+    else sb.append(el('p', 'sub', `${COUNTRIES[r.country]}の、自分で手配する留学の条件は、Sello ではまだ公式ページで確かめられていません。下の道のりは交換留学のものです。受け入れ校と大使館の案内で確かめてください。`));
+    box.append(sb);
+  }
   steps.forEach((g, n) => {
     const st = el('section', 'a-step');
     // the green line toward the next step grows with this step's progress (an item in progress counts half)

@@ -1,0 +1,241 @@
+{
+  "es": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "自費留学も交換留学と同じ「留学ビザ（estancia por estudios）」。受け入れ校のフルタイム課程への入学許可が要る", "url": "https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx", "verified": true },
+      { "ja": "滞在が90日未満なら留学ビザは要らない（国籍によっては短期ビザ）", "url": "https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx", "verified": true },
+      { "ja": "語学コースで申請するときは、入学許可書に授業期間・時間割・授業料と支払い証明が要る。語学コースはスペイン語（または共同公用語）に限り、公式語学学校かセルバンテス協会認定校での対面授業。申請者の母語・公用語は対象外。週15時間以上のフルタイム要件を示す領事館もある（他国の領事館の案内で、東京の案内には書かれていない）", "url": "https://www.exteriores.gob.es/Consulados/SAOPAULO/es/ServiciosConsulares/Documents/Requisitos%20Visados%20estudios.pdf", "verified": false }
+    ],
+    "exchange_only": [],
+    "note": "東京の案内ページは語学コース・授業料の払い込み証明について何も書いていない。inclusion.gob.es（Hoja informativa）は403で取得できず。語学コースの条件は他国の領事館の公式PDF（検索結果の要約）からで、東京の領事部に要確認。"
+  },
+  "us": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "自分で手配した留学は F-1 ビザ。学校（SEVP認定校）が出す Form I-20 を使う。交換留学の J-1 は国務省が指定した団体が出す DS-2019", "url": "https://studyinthestates.dhs.gov/2015/01/which-visa-classification-right-me", "verified": true },
+      { "ja": "F-1 は語学学校（言語研修プログラム）も対象。M-1（職業・技術系）は語学研修が対象外", "url": "https://studyinthestates.dhs.gov/2015/01/which-visa-classification-right-me", "verified": true },
+      { "ja": "ビザ免除（ESTA）は F-1・M-1 の学生には使えない。学生ビザが要る", "url": "https://studyinthestates.dhs.gov/2015/01/which-visa-classification-right-me", "verified": true },
+      { "ja": "F-1 のフルタイム要件：英語研修は教室授業が中心なら週18時間以上、教室外が中心なら22時間以上。オンライン授業は数えない", "url": "https://studyinthestates.dhs.gov/guide/f-1/f-1-english-language-training", "verified": true },
+      { "ja": "I-20 は学校の指定担当者（DSO）が入学許可のあとに出す。SEVIS 費（I-901）は I-20 を受け取ってから払い、面接に I-20 の原本を持っていく", "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "カタログの「I-20 または DS-2019」「J-1」は交換留学の書き方。自費留学は I-20 と F-1 だけ", "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html", "verified": true }
+    ],
+    "note": "travel.state.gov と大使館のページは403で取得できず。資金証明の金額は公式ページで確認できなかった（各校の I-20 に書かれる）。"
+  },
+  "ca": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "自費留学は州・準州の証明書（PAL/TAL）が要る。学校（DLI）が出す。免除は、交換留学で受け入れ校に学費を払わない人、修士・博士（公立DLI）など。ケベック州は PAL/TAL でなく CAQ", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html", "verified": true },
+      { "ja": "資金証明：生活費（単身、ケベック州外）は年 CAD 23,448（2026年9月1日以降の申請）。学費と交通費は別で、1年目の学費・住居費の領収書などが要る", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html", "verified": true },
+      { "ja": "6か月以内のプログラムは学生許可が要らない（働けない）", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility/study-without-permit.html", "verified": true },
+      { "ja": "6か月を超えて滞在するなら健康診断が要ることがある。志望理由書（letter of explanation）をつけるのが勧められている", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "交換留学で学費を受け入れ校に払わない場合の PAL/TAL 免除と、交換留学の証明書", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html", "verified": true }
+    ],
+    "note": "語学学校だけの課程の特別な規則は公式ページに見つからなかった（6か月以内かどうかで判断）。"
+  },
+  "uk": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "6か月を超える課程は学生ビザ（Student visa）。免許を持つ学校（licensed student sponsor）の CAS が要る。交換留学も自費も同じ", "url": "https://www.gov.uk/student-visa/documents-you-must-provide", "verified": true },
+      { "ja": "6か月以内の課程（英語コースを含む）は Standard Visitor で学べる。英語コースで最長11か月は学生ビザでなく Short-term study visa", "url": "https://www.gov.uk/standard-visitor/visit-to-study", "verified": true },
+      { "ja": "申請料 £558。医療の追加料金（IHS）は別。ふつう国外からなら3週間", "url": "https://www.gov.uk/student-visa", "verified": true },
+      { "ja": "修士以上などは ATAS 証明が要ることがある。過去12か月に費用を出した資金提供者がいれば、その人の同意書が要る", "url": "https://www.gov.uk/student-visa/documents-you-must-provide", "verified": true },
+      { "ja": "学費の支払い済み証明が要るかは、このページには書かれていない", "url": "https://www.gov.uk/student-visa/documents-you-must-provide", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "Short-term study visa の個別ページ（推測したURL）は404。訪問者ページの記述のみ確認。語学学校が認定校（sponsor）かどうかは、入学前に学校に確認する必要がある。"
+  },
+  "ie": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "英語コースは、移民局の英語プログラム一覧（ILEP）に載った課程だけが対象。Stamp 2 で最長8か月、最長3回（合計2年）まで", "url": "https://www.irishimmigration.ie/english-language-students-stamp-2-bridging-permission-2026-update/", "verified": false },
+      { "ja": "英語コースの条件：25週以上、週15時間以上、出席85%以上、課程終了時の試験", "url": "https://www.irishimmigration.ie/english-language-students-stamp-2-bridging-permission-2026-update/", "verified": false },
+      { "ja": "授業料が €6,000 を超えるときは、登録・更新の前に €6,000 以上を払っている必要がある", "url": "https://www.irishimmigration.ie/english-language-students-stamp-2-bridging-permission-2026-update/", "verified": false },
+      { "ja": "Stamp 2A は私立の中等学校の生徒向けで、英語学校の学生は対象ではない", "url": "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/", "verified": false }
+    ],
+    "exchange_only": [],
+    "note": "irishimmigration.ie のページは本文が途中で切れて取得できず、上の事実は検索結果の要約（公式ページ由来）。要確認。現在のカタログの「8か月を超えるなら €10,000、8か月以下なら月 €833」は今回の検索では確認できなかった。語学学校の課程は ILEP 掲載が前提。"
+  },
+  "au": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "自費でも交換（Study Abroad / Exchange の非学位コース）でも、同じ学生ビザ（subclass 500）。入学して CoE を受け取ってから申請する", "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500", "verified": true },
+      { "ja": "英語集中コース（ELICOS）も学生ビザの対象コース", "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500", "verified": true },
+      { "ja": "留学生用の医療保険（OSHC）が必要。免除される場合を除く", "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500", "verified": true },
+      { "ja": "2024年3月23日以降の申請は「Genuine Student」の審査。資金は渡航費・1年分の授業料・1年分の生活費を示す（金額は内務省の最新ページで確認）", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500", "verified": false },
+      { "ja": "2026年10月2日から規則の変更があると、公式ページに注記がある", "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "immi.homeaffairs.gov.au は403で取得できず、資金額・Genuine Student は検索結果の要約。3か月以内の短期学習を訪問者ビザでできるかは公式ページで確認できなかった。"
+  },
+  "de": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "日本国籍は、自費の留学でもビザなしで入国して、入国後に外国人局で滞在許可を申請できる。大学などの入学許可が要る", "url": "https://www.auswaertiges-amt.de/de/08-studentenvisum/606218", "verified": true },
+      { "ja": "入学許可がまだない人向けに、受験者ビザ（Studienbewerbervisum）がある", "url": "https://www.auswaertiges-amt.de/de/08-studentenvisum/606218", "verified": true },
+      { "ja": "言語コース・予備課程（Studienkolleg）は、フルタイムの学習先が決まっている場合に限り学生の滞在許可の対象（ミュンヘン市の案内）", "url": "https://stadt.muenchen.de/service/info/studenten/1089339/", "verified": true },
+      { "ja": "ドイツ語コースだけの滞在には別の語学研修ビザ（週18コマ以上の集中コース。夜間・週末コースは不可）", "url": "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/language-acquisition", "verified": false },
+      { "ja": "ミュンヘン：生活費は封鎖口座 €11,904 以上など。健康保険は法定保険、または1年以上の民間保険（旅行保険は不可）", "url": "https://stadt.muenchen.de/service/info/studenten/1089339/", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "語学研修ビザの情報は make-it-in-germany.com（連邦政府のポータル）で、catalog.js の OFFICIAL にないドメイン。使うなら追加が要る。ほかに公式の語学ビザのページは今回確認できなかった。"
+  },
+  "fr": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "認定留学・休学しての留学は交換留学に当たらない。「個人留学」の手続き", "url": "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree", "verified": true },
+      { "ja": "個人留学の Campus France 手続き料金は20,800円（交換は15,600円）。銀行振込で返金なし", "url": "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-individuelle", "verified": true },
+      { "ja": "対象は、フランスの高等教育機関の入学許可、語学学校の入学許可、入試の受験票のいずれかを持つ人", "url": "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-individuelle", "verified": true },
+      { "ja": "語学学習は、大学入学や DELF/DALF・TCF などの資格が目的なら Études en France の手続きが要る。入学が主目的でない語学学習は対象外", "url": "https://www.japon.campusfrance.org/ja/qu-est-ce-que-la-procedure-etudes-en-france", "verified": true },
+      { "ja": "ビザの前に Études en France を済ませる。生活費の目安は月877.50ユーロ（滞在許可の条件として案内）", "url": "https://www.japon.campusfrance.org/ja/la-demande-de-visa-etudiant", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "Campus France の面接免除と手続き料金15,600円は、日仏の大学間協定などによる交換留学の人だけ", "url": "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree", "verified": true }
+    ],
+    "note": "個人留学の面接の有無と書類の一覧は、PDF（ビザ申請前手続き〈個人留学〉）に書かれているが取得できなかった。面接があるかは断定しない。"
+  },
+  "hu": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "フルタイムの学生として認可された教育機関に受け入れられていること。入学許可書または学生であることの証明が要る", "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en", "verified": true },
+      { "ja": "授業の言語の能力を、公式の語学証明書か、外国語での学歴で示す", "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en", "verified": true },
+      { "ja": "滞在費・帰国費用の資金、健康保険、宿泊先の証明が要る。在外公館への申請料は €110", "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en", "verified": true },
+      { "ja": "授業料がかかる課程は、授業料の支払い証明も出す", "url": "https://oif.gov.hu/index.php/factsheets/for-higher-education-institutions", "verified": false }
+    ],
+    "exchange_only": [],
+    "note": "駐日ハンガリー大使館の留学ビザページは本文が取得できなかった。交換留学と自費留学で書類が違うかは公式ページで確認できず。EU のページは日本国籍のビザ免除には触れていない。"
+  },
+  "at": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "交換（学生の移動プログラム）の滞在許可は、EU・多国間のプログラムか大学間協定で学ぶ人向けで、有効2年。提出するのは参加・入学の確認書", "url": "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-mobility-programme", "verified": true },
+      { "ja": "プログラム外の自費留学は、学位課程への入学許可書（Zulassungsbescheid）が要る", "url": "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme", "verified": true },
+      { "ja": "単科の聴講だけでは足りない。非学位でも40 ECTS 以上の課程で、語学だけが目的の課程は対象外", "url": "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme", "verified": true },
+      { "ja": "資金（2026年）は24歳未満が月 €722.58、24歳以上が月 €1,308.39。12か月分を先に、自分名義で、オーストリアから使える口座に。申請料 €218", "url": "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme", "verified": true },
+      { "ja": "6か月未満は Visa C（90日以内）または Visa D（91日〜6か月）で、受け入れ校の入学通知、資金、旅行保険（€30,000以上）、宿泊の証明が要る", "url": "https://oead.at/en/to-austria/entry-and-residence/visa-c-or-visa-d", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "「1学期の交換留学は滞在許可が要らないことがある」の根拠は、移動プログラムの許可の別ページ。自費留学は当てはめない", "url": "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-mobility-programme", "verified": true }
+    ],
+    "note": "移動プログラムのページは資金を「2年先」と書き、プログラム外のページは「12か月」。食い違うので OeAD に確認が要る。ビザなしで6か月は、ページでは家族の項に書かれ、日本国籍の学生に当てはまるか不明。"
+  },
+  "ch": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "日本国籍はビザなしで入国できるが、90日を超えるなら入国前に滞在許可の保証（Assurance）が要る。大学が州の移民局に申請する", "url": "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa", "verified": true },
+      { "ja": "語学学校については、公式ページに書かれていない。州の移民局に聞く", "url": "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "自費留学と交換留学で違う点は大使館のページに載っていない。州ごとの移民局の案内が必要（州は住む場所による）。"
+  },
+  "se": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "授業料がある課程は、申請の前に授業料を払う。払って初めて「最終的に入学が認められた」扱いになる", "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/important-to-know.html", "verified": true },
+      { "ja": "語学だけの独立した学習には在留許可が出ない", "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html", "verified": false },
+      { "ja": "1年未満の留学は、全期間をカバーする医療保険が要る。3か月未満なら在留許可は申請しない", "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/important-to-know.html", "verified": true },
+      { "ja": "生活費は月 SEK 10,656 以上（2026年の申請）", "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/important-to-know.html", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "生活費の証明は、大学や交換留学の団体が住居や食事を無料で出すときだけ減らせる", "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/important-to-know.html", "verified": true }
+    ],
+    "note": "交換留学は授業料が不要なことが多いが、公式ページにそうは書かれていない。語学だけの学習の項は検索結果の要約。"
+  },
+  "fi": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "授業料の支払い証明か奨学金の証明を申請に添える。あとで払う場合は、その額が申請時に口座にあること", "url": "https://migri.fi/en/residence-permit-for-studies", "verified": true },
+      { "ja": "語学だけ、または入試準備だけの目的では在留許可は出ない。本課程に受け入れられている人が、前に語学を学ぶ許可は出る", "url": "https://migri.fi/en/residence-permit-for-studies", "verified": true },
+      { "ja": "生活費は月800ユーロ、1年以上は9,600ユーロ。電子申請の手数料は €600", "url": "https://migri.fi/en/residence-permit-for-studies", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "交換留学生は B 許可（一時的な許可）。学位や就労の証明書は要らない", "url": "https://migri.fi/en/residence-permit-for-studies", "verified": true }
+    ],
+    "note": ""
+  },
+  "sg": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "Student's Pass は、承認された教育機関のフルタイム課程が対象。パートタイム・夜間・週末の課程は対象外", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass", "verified": true },
+      { "ja": "私立校は EduTrust 認証を受けた学校だけが外国人学生を受け入れられる。認証のない私立校は、フルタイムの外国人学生を受け入れられない", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/approved-private-education-institutions", "verified": true },
+      { "ja": "短期ビザ（STVP）で、30日以内の単独モジュールの短期コースなら Student's Pass は不要。複数モジュールの課程は要る", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass", "verified": true },
+      { "ja": "申請は S$45、発行時に S$60。承認で出る IPA は在留資格ではない", "url": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "語学学校専用の規則は公式ページに見つからなかった。私立校（PEI）のページは、申請者本人がオンラインで出すと書いている（現在のカタログの「学校が始める」と食い違う可能性）。交換留学に触れたページはなし。"
+  },
+  "cn": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "180日を超える留学は X1。中国側の入学通知書と JW201 または JW202 が要る", "url": "https://pdf.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503640.html", "verified": true },
+      { "ja": "180日以内の短期留学は X2。東京の案内では、入学通知書が要る。DQ 表（短期来華留学生信息表）は該当する場合のみ", "url": "https://visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503651.html", "verified": true },
+      { "ja": "東京の X2 のページには JW201/JW202 の記載がない。X1 は入国後30日以内に居留許可へ切り替える", "url": "https://visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503651.html", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "JW201 と JW202 のどちらが自費留学用かは、取得したページに書かれていない（断定しない）。X2 に JW202 が要るかは、ページごとに食い違う。東京センター（tokyocenter@visaforchina.org）に確認。"
+  },
+  "hk": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "学生ビザは、登録された私立校か、認可されたフルタイムの高等教育課程が対象。香港の保証人（ふつうは受け入れ校）、入学許可書、学費と生活費の資金証明が要る", "url": "https://www.immd.gov.hk/eng/services/visas/study.html", "verified": true },
+      { "ja": "審査はふつう6週間。許可は入境事務処の裁量で、条件を満たしても断られることがある", "url": "https://www.immd.gov.hk/eng/services/visas/study.html", "verified": true },
+      { "ja": "交換留学でない学部生は、学内で週20時間まで、夏（6月1日〜8月31日）に働ける場合がある", "url": "https://www.immd.gov.hk/eng/services/visas/study.html", "verified": true },
+      { "ja": "語学コースについては、公式ページに書かれていない。入境事務処か学校に確認する", "url": "https://www.immd.gov.hk/eng/services/visas/study.html", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "交換留学の扱い：準学位は6か月まで、学部以上は1年まで。学内での就労などの規定からは除かれる", "url": "https://www.immd.gov.hk/eng/services/visas/study.html", "verified": true }
+    ],
+    "note": "短期学習の特例（180日以内）は中国本土・マカオ・台湾の居住者向けで、日本国籍には当てはまらない。"
+  },
+  "tw": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "正規留学の居留ビザ：入学許可書、最高学歴の卒業証明書と全学年の成績証明書、健康診断書（3か月以内）、銀行の残高証明書（50万円以上）", "url": "https://origin-www.roc-taiwan.org/jp_ja/post/25157.html", "verified": false },
+      { "ja": "語学（華語センター）での留学は、学習計画書と教育部認定の語学センターの一覧表などを出す。横浜分処の案内", "url": "https://www.roc-taiwan.org/jpyok_ja/post/7619.html", "verified": false },
+      { "ja": "20歳以下は父母の同意書と保護者の身分証明書", "url": "https://www.roc-taiwan.org/jpyok_ja/post/7619.html", "verified": false }
+    ],
+    "exchange_only": [
+      { "ja": "交換留学は、卒業証明書と成績証明書が要らない。半年未満は停留ビザ、半年以上は居留ビザ（健康診断書が加わる）", "url": "https://www.roc-taiwan.org/jp_ja/post/117330.html", "verified": false }
+    ],
+    "note": "代表処のページは取得時に403・接続拒否で、上の内容は検索結果の要約（公式ページの抜粋）。要確認。残高証明の金額は、本処の案内50万円と、旧い那覇分処の55万円とで食い違う。"
+  },
+  "kr": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "交換留学は正規課程と同じ D-2 の対象。自費の語学研修は D-4（D-4-1）。D-4 で90日以内の滞在は C-3-1", "url": "https://overseas.mofa.go.kr/jp-kobe-ja/brd/m_36/view.do?seq=760607&page=1", "verified": true },
+      { "ja": "D-4 は、大学に付属する語学院などが対象で、授業は平日に週4日以上、週15時間以上、半期300時間以上（2018年4月適用の案内）", "url": "https://overseas.mofa.go.kr/jp-kobe-ja/brd/m_36/view.do?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&company_cd=&company_nm=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&page=2&seq=741072&srchFr=&srchTo=&srchWord=", "verified": true },
+      { "ja": "財政証明は銀行の残高証明書で、年度別の1人世帯住宅給付基準額×12か月分、3か月以上預けていること。2018年の案内は110万円以上", "url": "https://overseas.mofa.go.kr/jp-kobe-ja/brd/m_36/view.do?seq=760607&page=1", "verified": true },
+      { "ja": "書類は標準入学許可書（韓国の教育機関発行）と事業者登録証、最終学歴の証明、住民票など", "url": "https://overseas.mofa.go.kr/jp-fukuoka-ja/brd/m_20723/view.do?seq=2&page=1", "verified": true },
+      { "ja": "2026年7月22日から日本国籍の留学ビザの問い合わせは KOEN（gks@koen.or.jp）", "url": "https://jp.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758605&page=1", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "東京の D-2 のページ（m_1111）は転送の繰り返しで取得できず。D-4 の時間と110万円は2018年の神戸総領事館の案内で、現行の金額は書かれていない。要確認。"
+  },
+  "th": {
+    "same_as_exchange": true,
+    "facts": [
+      { "ja": "Non-Immigrant ED。語学の短期コースの受講も対象で、入国後の滞在は3か月、手数料11,000円（e-Visa のカード払い、返金なし）", "url": "https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf", "verified": true },
+      { "ja": "学費と生活費をまかなう財務証明：30,000バーツ以上の銀行残高証明（本人または保護者名義）", "url": "https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf", "verified": true },
+      { "ja": "語学の短期コースは、タイの学校の入学許可書か招聘状と、教育省などのレターが要る", "url": "https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf", "verified": true },
+      { "ja": "学士以上は、在籍大学の推薦状とタイの大学の入学許可書が要る。休学して自分で行く場合に在籍大学が推薦状を出すかは書かれていない", "url": "https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf", "verified": true }
+    ],
+    "exchange_only": [],
+    "note": "在福岡タイ王国総領事館の案内（2025年1月20日更新）。交換留学と自費留学の区別は書かれていない。"
+  },
+  "ph": {
+    "same_as_exchange": false,
+    "facts": [
+      { "ja": "9(f) 学生ビザは、18歳以上で、高校より上の課程を、入国管理局が外国人の受け入れを認めた学校で学ぶ人が対象", "url": "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/", "verified": true },
+      { "ja": "学校が入学許可（NOA）を出し、CHED を通じて外務省へ送り、大使館がビザを出す。大使館は学校への入学を斡旋しない", "url": "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/", "verified": true },
+      { "ja": "定員制限のある課程（医学・歯学など）は CHED の CAE も要る", "url": "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/", "verified": true },
+      { "ja": "学生ビザの対象にならない人は特別就学許可（SSP）。語学コースや6か月以内の課程が対象かは書かれていない", "url": "https://immigration.gov.ph/special-study-permit/", "verified": true }
+    ],
+    "exchange_only": [
+      { "ja": "「1学期の交換留学がどちらになるかは、受け入れ校に聞く」の項は交換留学向け。自費留学は同じ方法で決められない", "url": "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/", "verified": true }
+    ],
+    "note": "語学学校のコースが 9(f)（高校より上の課程）に当たるかは、公式ページに書かれていない。SSP の料金表は2014年版。"
+  }
+}

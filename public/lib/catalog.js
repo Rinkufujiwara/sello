@@ -7,7 +7,7 @@
 // Checked in November 2026. Rules change: the app tells the user to confirm on the linked page.
 
 export const OFFICIAL = [
-  'gob.es', 'go.jp', 'state.gov', 'usembassy.gov', 'canada.ca', 'gov.uk', 'gov.au', 'ireland.ie',
+  'gob.es', 'go.jp', 'state.gov', 'dhs.gov', 'usembassy.gov', 'canada.ca', 'gov.uk', 'gov.au', 'ireland.ie',
   'irishimmigration.ie', 'dfa.ie', 'diplo.de', 'auswaertiges-amt.de', 'berlin.de', 'muenchen.de', 'gouv.fr',
   'campusfrance.org', 'oif.gov.hu', 'europa.eu', 'oead.at', 'bmi.gv.at', 'admin.ch', 'migrationsverket.se', 'migri.fi',
   'ica.gov.sg', 'visaforchina.cn', 'immd.gov.hk', 'roc-taiwan.org', 'mofa.go.kr', 'mfa.go.th', 'thaievisa.go.th',

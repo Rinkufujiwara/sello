@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { romanize, accepted } from '../public/lib/hepburn.js';
 import { check, nieOk } from '../public/lib/checks.js';
 import { ROUTES, DOCS, OFFICIAL, NU, PURPOSES, COUNTRIES, routeOf } from '../public/lib/catalog.js';
+import { PRIVATE } from '../public/lib/private.js';
 import { FIELDS, BY_ID, view, relevant, docsFor } from '../public/lib/fields.js';
 import { nextCard, cleanContext } from '../public/lib/agent.js';
 import { SAMPLE } from '../public/sample.js';
@@ -23,6 +24,7 @@ test('every step and requirement links to an official page', () => {
   }
   for (const d of Object.values(DOCS)) for (const [, s] of d.needs || []) assert.ok(official(s));
   for (const list of Object.values(NU)) for (const [, s] of list) assert.ok(official(s));
+  for (const [c, list] of Object.entries(PRIVATE)) { assert.ok(COUNTRIES[c]); for (const [t, s] of list) assert.ok(official(s), `private ${c}: "${t}" → ${s}`); }
 });
 
 test('every Nihon University exchange country has a study route', () => {
