@@ -91,7 +91,7 @@ test('documents follow the route', () => {
 test('only coarse context reaches the server, and it calls no AI', async () => {
   const context = { ...cleanContext(SAMPLE), surname_roman: 'SATO', pp_number: 'TR1234567' };
   assert.ok(!('surname_roman' in cleanContext(context)) && !('pp_number' in cleanContext(context)));
-  const status = { c_country: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done' };
+  const status = { c_country: 'done', c_kind: 'done', c_age: 'done', c_passport: 'done', c_need_passport: 'done', c_stay_months: 'done' };
   for (const id of ['surname_kana', 'given_kana', 'surname_roman', 'given_roman', 'surname_birth', 'birth_date', 'sex', 'birth_city', 'marital', 'father_name', 'mother_name',
     'postal_jp', 'address_jp_roman', 'phone', 'email', 'occupation', 'school_jp', 'pp_number', 'pp_issue', 'pp_expiry']) status[id] = 'done';
   const r = await nextCard(context, status);
@@ -107,7 +107,7 @@ test('only coarse context reaches the server, and it calls no AI', async () => {
 test('the first card asks where to study; then the plan', async () => {
   const first = await nextCard({}, {});
   assert.deepEqual(first.fields, FIELDS.filter(f => f.group === 'start').map(f => f.id));
-  const r = await nextCard({ c_country: 'ie', c_age: 'adult', c_passport: 'valid' }, { c_country: 'done', c_age: 'done', c_passport: 'done' });
+  const r = await nextCard({ c_country: 'ie', c_kind: 'exchange', c_age: 'adult', c_passport: 'valid' }, { c_country: 'done', c_kind: 'done', c_age: 'done', c_passport: 'done' });
   assert.equal(r.engine, 'rules'); assert.equal(r.fields[0], 'c_need_passport');
 });
 

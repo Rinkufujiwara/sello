@@ -42,6 +42,7 @@ export const FIELDS = [
   F('c_country', 'どこの国に行きますか', 'start', 'choice', { context: true, options: Object.entries(COUNTRIES)
     .sort(([x, a], [y, b]) => (YOMI[x] || a).localeCompare(YOMI[y] || b, 'ja'))
     .map(([v, l]) => [v, l, COUNTRY_EN[v].split(' ')]) }),
+  F('c_kind', 'どの留学ですか', 'start', 'choice', { context: true, options: [['exchange', '大学の交換留学'], ['self', '自分で手配する留学（認定留学・休学など）']] }),
   F('c_age', '申請する日に、18歳以上ですか', 'start', 'choice', { context: true, options: [['adult', '18歳以上'], ['minor', '18歳未満']] }),
   F('c_passport', 'いまパスポートを持っていますか', 'start', 'choice', { context: true, options: [['valid', '有効なものがある'], ['expired', '期限切れのものがある'], ['none', '持ったことがない']] }),
   F('c_need_passport', 'パスポートの申請書も Sello で作りますか', 'plan', 'choice', { context: true, when: routeSet, options: [['yes', '作る'], ['no', '作らない']] }),

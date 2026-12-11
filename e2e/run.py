@@ -89,7 +89,7 @@ def prepare_blanks(base: str):
 
 # ------------------------------------------------------------------ test data (a made-up student)
 DATA = {
-    'c_age': 'adult', 'c_passport': 'valid', 'c_stay_months': '10', 'c_parent_account': 'parent', 'c_consulate': 'tokyo',
+    'c_kind': 'exchange', 'c_age': 'adult', 'c_passport': 'valid', 'c_stay_months': '10', 'c_parent_account': 'parent', 'c_consulate': 'tokyo',
     'surname_kanji': '山田', 'given_kanji': '太郎', 'surname_kana': 'ヤマダ', 'given_kana': 'タロウ',
     'surname_roman': 'YAMADA', 'given_roman': 'TARO', 'surname_birth': '',
     'birth_date': '2000-01-01', 'sex': 'M', 'birth_city': 'TOKYO', 'marital': 'S', 'education': 'secondary',

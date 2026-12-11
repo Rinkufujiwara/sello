@@ -2,6 +2,7 @@
 export const SAMPLE = {
  "c_country": "es",
  "c_purpose": "study",
+ "c_kind": "exchange",
  "c_age": "adult",
  "c_passport": "valid",
  "c_need_passport": "no",

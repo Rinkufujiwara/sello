@@ -286,7 +286,7 @@ function renderRoute() {
   const srcs = [...new Set([...r.steps, ...r.needs].map(([, s]) => s))];
   box.append(el('h3', 'route-h', '公式ページ'));
   const ul = el('ul', 'links'); for (const s of srcs) { const li = el('li'); li.append(link(s, s)); ul.append(li); } box.append(ul);
-  if (r.purpose === 'study' && NU[r.country]) {
+  if (r.purpose === 'study' && NU[r.country] && S.answers.c_kind !== 'self') {
     box.append(el('h3', 'route-h', '日本大学の協定校（2026年度）'));
     const u = el('ul', 'links'); for (const [n, s] of NU[r.country]) { const li = el('li'); li.append(el('span', '', `${n}　`), link(s, '募集ページ')); u.append(li); } box.append(u);
   }
