@@ -1,4 +1,4 @@
-/* Sello in IBM Carbon (white theme) — comparison version. Same markup, look only.
+/* Sello in IBM Carbon (white theme). Loaded after app.css; look only, same markup.
    Values from carbondesignsystem.com foundations (colour, type, spacing, motion). */
 :root {
   --ink: #161616;
