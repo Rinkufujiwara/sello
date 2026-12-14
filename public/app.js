@@ -1,22 +1,23 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=54';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=54';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=54';
-import { check, formatProblem } from './lib/checks.js?v=54';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=54';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=54';
-import { nextCard as chooseNext } from './lib/agent.js?v=54';
-import { SAMPLE } from './sample.js?v=54';
-import { PRIVATE } from './lib/private.js?v=54';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=54';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=54';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=54';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=54';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=54';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=54';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=54';
-import { toKatakana } from './lib/hepburn.js?v=54';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=55';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=55';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=55';
+import { check, formatProblem } from './lib/checks.js?v=55';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=55';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=55';
+import { nextCard as chooseNext } from './lib/agent.js?v=55';
+import { SAMPLE } from './sample.js?v=55';
+import { PRIVATE } from './lib/private.js?v=55';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=55';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=55';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=55';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=55';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=55';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=55';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=55';
+import { toKatakana } from './lib/hepburn.js?v=55';
+import { tipsFor } from './lib/tips.js?v=55';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -534,7 +535,6 @@ let openedTask = null;
 const ASK_APOSTILLE = { es_criminal: 'criminal', es_medical: 'medical', es_funds: 'funds' };
 function askApostille(id) {
   const box = el('div', 'ask-note');
-  box.append(el('p', '', '学生のビザでは、アポスティーユは要らないと大使館に言われた例があります（利用者の経験。公式ページには「要る」とあります）。費用をかける前に、大使館にメールで聞いてみましょう。'));
   const d = el('details', 'goal-more mailer'), sm = el('summary', '', '✉ 大使館に聞くメールを作る'); d.append(sm);
   const m = apostilleAsk(S.answers, Object.values(ASK_APOSTILLE));
   const pre = el('pre', 'mail-body'); pre.tabIndex = 0; pre.setAttribute('role', 'region'); pre.setAttribute('aria-label', 'メールの文面');
@@ -546,6 +546,12 @@ function askApostille(id) {
   copy.onclick = async () => { try { await navigator.clipboard.writeText(m.body); copy.textContent = 'コピーしました'; } catch (_) { copy.textContent = 'コピーできませんでした'; } announce(copy.textContent); };
   acts.append(open, copy); d.append(pre, acts, el('p', 'sub', 'あなたのメールアプリから送ります。名前はメールの最後に入ります。'));
   box.append(d); return box;
+}
+// a tip from a student who went before: kept apart from the official lines, and says it is not official
+function tipBox(t) {
+  const box = el('aside', 'tip'); box.setAttribute('aria-label', '先輩の tips');
+  box.append(el('div', 'tip-h', '先輩の tips（公式の情報ではありません）'), el('p', 'tip-t', t.text), el('p', 'tip-who', `— ${t.who}`));
+  return box;
 }
 function taskRow(it) {
   const li = el('li'), d = el('details', `task st-${stOf(it.id)}`); d.dataset.task = it.id; d.dataset.fold = `task:${it.id}`;
@@ -564,6 +570,7 @@ function taskRow(it) {
   }
   if (it.doc && offline(it.doc, view(S.answers).route)) body.append(el('p', 'off-note', OFF_NOTE));
   if (it.police) body.append(policeBox());
+  for (const t of tipsFor(it.id)) body.append(tipBox(t));
   if (ASK_APOSTILLE[it.id] && (it.after || []).some(p => p.startsWith('apostille'))) body.append(askApostille(it.id));
   for (const p of it.after || []) { const P = PROCESSES[p]; body.append(el('div', 'k', `そのあと：${P.name}`)); body.append(lines([...P.what, ...P.steps])); }
   const row = el('div', 'a-row left task-acts');

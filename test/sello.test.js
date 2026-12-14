@@ -283,3 +283,15 @@ test('each Sello document shows once in the plan, for every country and stay len
     assert.equal(new Set(ids).size, ids.length, `${r.id} ${m} months: ${ids.filter((x, k) => ids.indexOf(x) !== k)}`);
   }
 });
+
+test('tips: each is about an item that exists, says whose experience, and names no one', async () => {
+  const { goalsFor } = await import('../public/lib/plans.js');
+  const { TIPS } = await import('../public/lib/tips.js');
+  const ids = new Set();
+  for (const r of ROUTES.filter(x => x.purpose === 'study')) for (const m of [2, 4, 8, 12]) for (const np of ['yes', 'no'])
+    goalsFor({ ...SAMPLE, c_country: r.country, c_stay_months: String(m), c_need_passport: np }).forEach(g => g.items.forEach(i => ids.add(i.id)));
+  for (const [id, list] of Object.entries(TIPS)) {
+    assert.ok(ids.has(id), `tip for unknown item ${id}`);
+    for (const t of list) { assert.ok(t.text && t.who, id); assert.ok(!/@|\d{3}-\d{4}/.test(t.who + t.text), `${id}: no contact details`); }
+  }
+});
