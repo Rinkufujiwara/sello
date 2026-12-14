@@ -1,0 +1,427 @@
+{
+ "route": "sg-study",
+ "goals": [
+  {
+   "id": "sg_apply",
+   "name": "シンガポールの学生パス（Student's Pass）を申請する",
+   "short": "出発の前。学生パスの申請",
+   "phase": "出発の前",
+   "first": [
+    "コースが始まる2〜3か月前に、ICAのオンライン窓口で学生パスを申請する",
+    "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+   ],
+   "where": [
+    [
+     "外国人は、フルタイムの留学のために学生パスの申請が必要",
+     "https://www.ica.gov.sg/reside/STP/apply"
+    ],
+    [
+     "パートタイム、夜間、週末のコースでは、学生パスを申請できない",
+     "https://www.ica.gov.sg/reside/STP/apply"
+    ],
+    [
+     "高等教育機関（IHL）の学生は、ICAのオンライン窓口で新規申請と状況確認をする",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ]
+   ],
+   "deadline": [
+    [
+     "コースの開始の2〜3か月前に申請する",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ],
+    [
+     "処理は1週間以内。ビザが要る場合は2週間以内。もっと長くかかることもある",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ],
+    [
+     "申請中は、シンガポールで滞在を延ばせない。ICAは、到着の前に申請することを勧める",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "申請中は、日本にいてよい",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ],
+    [
+     "学生パスは、学校が受け入れても、ICAが発行する",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ],
+    [
+     "それぞれの申請は、個別に審査される",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ],
+    [
+     "日本は、ビザが要る国の一覧に載っていない",
+     "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+    ]
+   ],
+   "items": [
+    {
+     "id": "sg_a_pass",
+     "name": "パスポートの情報",
+     "need": [
+      [
+       "旅券の顔写真ページが必要。出生証明書は、該当する場合に必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ],
+     "get": [
+      [
+       "原本を用意する。英語でない書類は、公式の翻訳が必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ]
+    },
+    {
+     "id": "sg_a_info",
+     "name": "個人の情報",
+     "need": [
+      [
+       "過去の居住国、学歴、職歴、経済的な支援の情報が必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ],
+      [
+       "親、配偶者、きょうだいの個人情報が必要。該当する場合のみ",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ],
+      [
+       "シンガポールの住所と連絡先、メールアドレスが必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ],
+     "get": [
+      [
+       "オンラインの申請フォームに入力する。入力は15〜20分ほど",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ]
+    },
+    {
+     "id": "sg_a_photo",
+     "name": "顔写真",
+     "need": [
+      [
+       "パスポートサイズのカラーの電子写真で、撮影から3か月以内のものが必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ],
+     "get": [
+      [
+       "ICAの写真の基準（Photo Guidelines）に合わせて撮る",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ]
+    },
+    {
+     "id": "sg_a_trans",
+     "name": "翻訳",
+     "need": [
+      [
+       "英語でない書類は、公式の翻訳が必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ],
+     "get": [
+      [
+       "翻訳は、発行国の大使館か、シンガポールまたはその国の公証人から受けられる。ICAは、民間の翻訳会社を推薦しない",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ]
+    },
+    {
+     "id": "sg_a_fee",
+     "name": "申請料",
+     "need": [
+      [
+       "返金されない申請料が45シンガポールドル",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ],
+     "get": [
+      [
+       "Visa、Mastercard、AMEX、インターネット・ダイレクトデビット、PayNowで払える",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_ipa",
+   "name": "シンガポールの入国前に、IPAの手続きを終える",
+   "short": "出発の前。IPAのあとの手続き",
+   "phase": "出発の前",
+   "first": [
+    "IPA（In-Principle Approval）の手紙を受け取ったら、ICAのオンライン窓口で必要な手続きを進める",
+    "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+   ],
+   "where": [
+    [
+     "高等教育機関（IHL）の学生は、ICAのオンライン窓口にログインして進める",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ]
+   ],
+   "deadline": [
+    [
+     "手続きは、すべてIPAの有効期間内に終える。切れたら新しく申請し直す",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "コースが始まる日の1か月前より早くは入国できない",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "IPAは入国や滞在の許可ではない。滞在の法的な根拠にはならない",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "入国審査でIPAの手紙を見せる。見せても入国が保証されるわけではない",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "入国審査官が審査し、Visit Passを出す",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "Visit Passの期限を確かめる。手続きが終わらないまま切れそうなら、延長を申請する",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ]
+   ],
+   "items": [
+    {
+     "id": "sg_i_tasks",
+     "name": "IPAのあとの作業",
+     "need": [
+      [
+       "必要な作業を終え、学生パスの利用条件に同意する。必要な場合は健康診断も受ける。これはIPAの期限内に行う",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "IPAの手紙を受け取ったら、ICAのオンライン窓口にログインする",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_i_med",
+     "name": "健康診断",
+     "need": [
+      [
+       "必要な場合のみ、健康診断を受ける",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "ICAの健康診断の記入ガイドを見る",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_i_arrive",
+     "name": "入国日",
+     "need": [
+      [
+       "入国は、コースの開始日の1か月前より後にする",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "例として、8月1日開始のコースなら、7月1日より前には入国できない",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_i_card",
+     "name": "SGアライバルカード",
+     "need": [
+      [
+       "入国する人はSGアライバルカード（SGAC）を出す。陸路のウッドランズかトゥアスを通る長期パス所持者は除く",
+       "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+      ]
+     ],
+     "get": [
+      [
+       "到着の日を含めて3日前から、オンラインか、MyICAモバイルアプリで出す。無料",
+       "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+      ]
+     ]
+    },
+    {
+     "id": "sg_i_pass",
+     "name": "IPAの手紙",
+     "need": [
+      [
+       "入国審査で、IPAの手紙を見せる",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "入国審査官に、IPAの手紙を見せる",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sg_arrive",
+   "name": "シンガポールで学生パスの手続きを終える",
+   "short": "着いてから。パスの発行と住所の届け",
+   "phase": "シンガポールに着いてから",
+   "first": [
+    "手数料を払い、ICAのオンライン窓口で、来所が要るかを知らせる手紙をダウンロードする",
+    "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+   ],
+   "where": [
+    [
+     "来所が要る場合は、ICAのサービスセンターで指紋などの登録と手続きを行う",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "学校が現地での登録をまとめて手配する場合は、学校が知らせる日時と場所に行く",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ]
+   ],
+   "deadline": [
+    [
+     "手続きは、すべてIPAの有効期間内に終える",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "手数料は、期限までに払う。遅れると申請が取り下げられる",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "住所が変わったら、14日以内にICAに届ける",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+    ]
+   ],
+   "booking": [
+    [
+     "学校が手配しない場合は、ICAサービスセンターのeアポイントメントを予約する",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "予約には、申請者のFINと、IPAの1ページ目の申請IDの下3桁が要る",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ]
+   ],
+   "notes": [
+    [
+     "来所が要らない場合は、予約なしでデジタルの学生パスをダウンロードできる",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "パスが発行されると、ICAがFileSG経由でメールを送る。受け取り方の案内がある",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "Singpassのアカウントは、ICAがパスを正式に発行した3営業日後から登録できる",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "学生パスの所持者は、人材開発省（MOM）の条件を満たせば働ける",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ]
+   ],
+   "items": [
+    {
+     "id": "sg_r_fee",
+     "name": "発行料",
+     "need": [
+      [
+       "学生パスの発行料が60シンガポールドル。必要なら、複数回査証（Multiple Journey Visa）が30シンガポールドル",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "ICAが申請を「Completed」にしたあとに払う。Visa、Mastercard、AMEX、インターネット・ダイレクトデビット、PayNowが使える",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_r_visit",
+     "name": "来所の要否",
+     "need": [
+      [
+       "払ったあとダウンロードする手紙に、来所が要るかどうかが書かれる",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "手紙を確かめる。来所が要るなら、必要な書類をすべて持っていく。どの書類かはページに書かれていない",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_r_appt",
+     "name": "ICAの予約",
+     "need": [
+      [
+       "来所が要り、学校の手配がない場合は、eアポイントメントが必要",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "予約ページで、FINと予約ID（IPAの申請IDの下3桁）を入れて予約する",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_r_pass",
+     "name": "デジタル学生パス",
+     "need": [
+      [
+       "発行後、ICAがFileSG経由でメールを送る",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ],
+     "get": [
+      [
+       "メールの案内に従って、デジタルの学生パスを受け取る。Singpassのアプリからも見られる",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ]
+     ]
+    },
+    {
+     "id": "sg_r_addr",
+     "name": "住所の届け",
+     "need": [
+      [
+       "住所が変わったら、14日以内にICAに届ける",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+      ],
+      [
+       "賃貸契約書、通信・インターネットの請求書、公共料金の請求書を用意する。原本とコピーを求められることがある",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+      ]
+     ],
+     "get": [
+      [
+       "SingpassでICAの「Update Address」を開き、オンラインで更新する。ICAは、書類がそろえば5営業日以内に処理する",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,518 @@
+{
+ "route": "fi-study",
+ "goals": [
+  {
+   "id": "fi_short",
+   "name": "フィンランドの短期留学（90日以内）",
+   "short": "出発の前。90日以内の滞在",
+   "phase": "出発の前",
+   "first": [
+    "90日以内の滞在なら、学ぶための滞在許可は要らない",
+    "https://migri.fi/en/information-for-students"
+   ],
+   "where": [
+    [
+     "日本のパスポートは、シェンゲン圏とフィンランドへビザなしで入れる",
+     "https://finlandabroad.fi/web/jpn/find-out-if-you-need-a-visa"
+    ]
+   ],
+   "deadline": [
+    [
+     "滞在が90日を超えるなら、期間全体の滞在許可が必要",
+     "https://migri.fi/en/information-for-students"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "ビザは、90日を超えない短期か一時の滞在のための入国許可",
+     "https://migri.fi/en/visiting-finland"
+    ],
+    [
+     "留学が90日を超える場合は、日本にいるうちに最初の滞在許可を申請する",
+     "https://migri.fi/en/visiting-finland"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fi_s_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "フィンランドの当局は、日本の通常のパスポートを受け付ける",
+       "https://finlandabroad.fi/web/jpn/find-out-if-you-need-a-visa"
+      ]
+     ],
+     "get": [
+      [
+       "手元の有効なパスポートを使う",
+       "https://finlandabroad.fi/web/jpn/find-out-if-you-need-a-visa"
+      ]
+     ]
+    },
+    {
+     "id": "fi_s_permit",
+     "name": "滞在許可の要否",
+     "need": [
+      [
+       "90日以内の滞在には、留学のための滞在許可は要らない",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "90日を超える留学には、留学期間全体の滞在許可が必要",
+       "https://migri.fi/en/information-for-students"
+      ]
+     ],
+     "get": [
+      [
+       "予定の滞在日数を数え、90日を超えるなら「長期留学の申請」に進む",
+       "https://migri.fi/en/information-for-students"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 3
+  },
+  {
+   "id": "fi_apply",
+   "name": "フィンランドの長期留学の滞在許可を申請する（90日超）",
+   "short": "出発の前。留学の滞在許可を申請",
+   "phase": "出発の前",
+   "first": [
+    "滞在許可は日本にいるうちにEnter Finlandで申請する",
+    "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+   ],
+   "where": [
+    [
+     "オンラインの申請は Enter Finland（enterfinland.fi）で行う。紙の申請書もある",
+     "https://migri.fi/en/residence-permit-for-studies"
+    ],
+    [
+     "最初の滞在許可は、ふつう国外から申請する。フィンランドに着いてから申請する形ではない",
+     "https://migri.fi/en/residence-permit-for-studies"
+    ]
+   ],
+   "deadline": [
+    [
+     "処理期間は、ほとんどの場合1か月",
+     "https://migri.fi/en/processing-times"
+    ],
+    [
+     "一部の場合は6か月。法律で決まる上限は3か月",
+     "https://migri.fi/en/processing-times"
+    ],
+    [
+     "許可の開始日は、学ぶ権利と保険が始まる日より前にはならない",
+     "https://migri.fi/en/residence-permit-for-studies"
+    ]
+   ],
+   "booking": [
+    [
+     "オンラインで申請を入力したあと、本人確認の予約をとる",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ]
+   ],
+   "notes": [
+    [
+     "交換留学生にも、留学のための滞在許可が必要",
+     "https://migri.fi/en/information-for-students"
+    ],
+    [
+     "交換留学生にはB許可が出る。B許可は一時的な許可",
+     "https://migri.fi/en/residence-permit-for-studies"
+    ],
+    [
+     "交換プログラムでの留学では、授業料を払わなくてよい",
+     "https://migri.fi/en/information-for-students"
+    ],
+    [
+     "許可の期間中は、平均で週30時間まで働ける",
+     "https://migri.fi/en/residence-permit-for-studies"
+    ],
+    [
+     "申請に有料の代理人は要らない",
+     "https://migri.fi/en/residence-permit-for-studies"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fi_a_place",
+     "name": "受け入れの証明",
+     "need": [
+      [
+       "受け入れ機関が出す、入学または在籍の証明書が必要",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ機関に証明書を出してもらい、申請に添付する",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ]
+    },
+    {
+     "id": "fi_a_money",
+     "name": "資金の証明",
+     "need": [
+      [
+       "生活費として、自由に使える額が月800ユーロ以上必要",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "留学が1年未満なら、留学の月数ぶん（月800ユーロ）が必要。1年以上なら、申請時に口座に9,600ユーロが必要",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "銀行の取引明細は、過去6か月ぶんが必要",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "親族や知人、雇い主との援助の合意書は、受け付けない",
+       "https://migri.fi/en/information-for-students"
+      ]
+     ],
+     "get": [
+      [
+       "親や保護者との共同口座も使える。ただし、明細で本人に使う権利があると分かる必要がある",
+       "https://migri.fi/en/information-for-students"
+      ]
+     ]
+    },
+    {
+     "id": "fi_a_ins",
+     "name": "保険",
+     "need": [
+      [
+       "私的な保険は、滞在の全期間で有効で、医療費と薬代をカバーする必要がある",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "自己負担額は300ユーロまで",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "2年未満の留学は、医療費を120,000ユーロまでカバーする保険が必要",
+       "https://migri.fi/en/information-for-students"
+      ],
+      [
+       "90日までの旅行しかカバーしない旅行保険は、条件を満たさない",
+       "https://migri.fi/en/information-for-students"
+      ]
+     ],
+     "get": [
+      [
+       "保険の証明書を申請に添付する",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ],
+      [
+       "Kelaカード、EHIC、英国のGHICがあれば、別の保険は要らない",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ]
+    },
+    {
+     "id": "fi_a_pass",
+     "name": "パスポートと写真",
+     "need": [
+      [
+       "有効なパスポートが必要。顔写真のページと、印のあるすべてのページのカラーコピーを添付する",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ],
+      [
+       "警察の条件に合う証明写真が必要。撮影から6か月以内のもの",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ],
+     "get": [
+      [
+       "写真屋の写真コードも使える",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ]
+    },
+    {
+     "id": "fi_a_fee",
+     "name": "申請料",
+     "need": [
+      [
+       "オンライン申請は600ユーロ。紙の申請は750ユーロ",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ],
+     "get": [
+      [
+       "オンラインでは、申請のときにクレジットカードかフィンランドのネットバンキングで払う",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ]
+    },
+    {
+     "id": "fi_a_trans",
+     "name": "翻訳と認証",
+     "need": [
+      [
+       "必要な書類は、翻訳や認証（legalisation）が要ることがある",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ],
+     "get": [
+      [
+       "Migriの翻訳・認証の案内を確かめる",
+       "https://migri.fi/en/residence-permit-for-studies"
+      ]
+     ]
+    },
+    {
+     "id": "fi_a_dvisa",
+     "name": "D査証",
+     "need": [
+      [
+       "ビザが要らない国の国籍の人は、D査証が要らない。日本はビザなしの国",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ],
+     "get": [
+      [
+       "D査証を申請する必要はない",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  },
+  {
+   "id": "fi_id",
+   "name": "フィンランドの滞在許可の本人確認（VFS東京）",
+   "short": "出発の前。本人確認に行く",
+   "phase": "出発の前",
+   "first": [
+    "Enter Finlandで申請を入力したあと、本人確認の予約をとる",
+    "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+   ],
+   "where": [
+    [
+     "東京のVFS Globalの申請センターで、滞在許可を申請する",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    [
+     "在日フィンランド大使館の窓口は予約制。所在地は 3-5-39 Minami-Azabu, Minato-ku, Tokyo 106-8561",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    [
+     "国外では、フィンランドの公館かVFS Globalの申請センターで本人確認をする",
+     "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+    ]
+   ],
+   "deadline": [],
+   "booking": [
+    [
+     "本人確認の予約は、申請の入力のあとにとる。詳しい案内は予約のときに届く",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    [
+     "大使館の窓口の受付日時は、月・火・木・金の9時から12時と、水の13時から17時",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ]
+   ],
+   "notes": [
+    [
+     "申請料は、本人確認のときに払うか、Enter Finlandでオンライン払いにする。VFSのサービス料が別にかかることもある",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    [
+     "申請料は、取り下げても却下されても返らない",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    [
+     "許可が出ると、許可証カードは、申請を出した場所に届く",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    [
+     "VFSの職員にだけ本人確認をした場合は、フィンランドの住民情報システムに自動では登録されない。個人識別番号は、あとでDVVに頼む",
+     "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fi_i_pass",
+     "name": "パスポート",
+     "need": [
+      [
+       "本人確認では、有効なパスポートか、ほかの有効な渡航書類を見せる",
+       "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+      ]
+     ],
+     "get": [
+      [
+       "予約の案内に、ほかに求められる書類が書かれる。確かめる",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ]
+    },
+    {
+     "id": "fi_i_book",
+     "name": "本人確認の予約",
+     "need": [
+      [
+       "申請者本人が申請する。本人確認の予約が必要",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ],
+     "get": [
+      [
+       "Enter Finlandでの入力が終わったあとに予約する",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ]
+    },
+    {
+     "id": "fi_i_pay",
+     "name": "支払い",
+     "need": [
+      [
+       "申請料と、VFSのサービス料がかかることがある",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ],
+     "get": [
+      [
+       "オンライン払いか、本人確認の場で払う",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ]
+    },
+    {
+     "id": "fi_i_card",
+     "name": "許可証カード",
+     "need": [
+      [
+       "許可が出ると、カードは申請を出した場所に届く",
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+      ]
+     ],
+     "get": [
+      [
+       "決定のお知らせを待ち、届いたカードを受け取る",
+       "https://migri.fi/en/information-for-students"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  },
+  {
+   "id": "fi_dvv",
+   "name": "フィンランドで個人識別番号と住民登録をとる",
+   "short": "着いてから。DVVで番号と登録",
+   "phase": "フィンランドに着いてから",
+   "first": [
+    "個人識別番号は、DVVのオンライン書式で申請する",
+    "https://dvv.fi/en/foreigner-registration"
+   ],
+   "where": [
+    [
+     "番号の申請には、オンライン書式を使う。認証は要らない。紙の書式もある",
+     "https://dvv.fi/en/foreigner-registration"
+    ],
+    [
+     "番号を頼む人は、全員が窓口へ行く",
+     "https://dvv.fi/en/foreigner-registration"
+    ]
+   ],
+   "deadline": [
+    [
+     "書式を出してから1か月以内に、窓口で面会する",
+     "https://dvv.fi/en/foreigner-registration"
+    ],
+    [
+     "処理期間は、仕事か留学の場合は面会から2〜3週間",
+     "https://dvv.fi/en/foreigner-registration"
+    ]
+   ],
+   "booking": [
+    [
+     "窓口の面会は予約が必要",
+     "https://dvv.fi/en/foreigner-registration"
+    ]
+   ],
+   "notes": [
+    [
+     "個人識別番号があると、学校が成績証明書を出せる。フィンランドの行政サービスも使える",
+     "https://dvv.fi/en/foreigner-registration"
+    ],
+    [
+     "費用はかからない",
+     "https://dvv.fi/en/foreigner-registration"
+    ],
+    [
+     "市町村登録（municipality of residence）は、1年以上フィンランドに住むつもりであることなどが条件",
+     "https://dvv.fi/en/municipality-of-residence"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fi_d_code",
+     "name": "個人識別番号",
+     "need": [
+      [
+       "フィンランドに合法的に住んでいて、留学などの理由があることが必要",
+       "https://dvv.fi/en/foreigner-registration"
+      ],
+      [
+       "窓口には、有効なパスポート、滞在許可証カード、留学の証明を持っていく",
+       "https://dvv.fi/en/foreigner-registration"
+      ]
+     ],
+     "get": [
+      [
+       "オンライン書式を出し、1か月以内に窓口へ行く",
+       "https://dvv.fi/en/foreigner-registration"
+      ]
+     ]
+    },
+    {
+     "id": "fi_d_muni",
+     "name": "市町村登録",
+     "need": [
+      [
+       "フィンランドに着いていて、少なくとも1年住むつもりで、合法的に滞在していることが必要",
+       "https://dvv.fi/en/municipality-of-residence"
+      ],
+      [
+       "B許可（一時の許可）は、期間が1年以上あることに加えて、追加の条件を満たす必要がある",
+       "https://dvv.fi/en/municipality-of-residence"
+      ]
+     ],
+     "get": [
+      [
+       "オンライン書式で申請する。条件を満たせない間は、一時の住所変更の届けを郵便局に出せる。この場合、個人識別番号が必要",
+       "https://dvv.fi/en/municipality-of-residence"
+      ]
+     ]
+    },
+    {
+     "id": "fi_d_vfs",
+     "name": "VFSだけで確認",
+     "need": [
+      [
+       "VFSの職員にだけ本人確認をした人は、番号が自動では出ない",
+       "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+      ]
+     ],
+     "get": [
+      [
+       "DVVのウェブサイトで、登録を頼む",
+       "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  }
+ ],
+ "docsOn": [
+  "fi_apply"
+ ]
+}

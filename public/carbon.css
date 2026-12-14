@@ -133,3 +133,15 @@ details.privacy summary::after { color: #0043ce; }
 .blank-row { border-width: 1px; }
 .gbtn { border-radius: 0; border: 0; background: var(--soft); } .gbtn:hover { background: #e8e8e8; }
 @media (max-width: 400px) { .tabs button { padding: 0 9px; } }
+/* the first thing to do: an arrow instead of a word badge (screen readers still hear 「まず」) */
+.first-do { align-items: center; }
+.first-do > b.first-ic { background: none; color: #0f62fe; font-size: 20px; line-height: 1; font-weight: 400; padding: 0; }
+/* 前へ: Carbon secondary button, on the left of the card's buttons */
+.a-row > .a-back { background: #393939; border-color: #393939; color: #fff; margin-right: auto; }
+.a-row > .a-back:hover { background: #4c4c4c; }
+/* the "?" next to hard words: drawn like the ⓘ mark (thin ring, text colour), sitting on the text line */
+button.gloss { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; min-height: 0;
+  margin: 0 2px 0 3px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent;
+  color: var(--ink); font-size: 10px; font-weight: 600; line-height: 1; letter-spacing: 0; vertical-align: -1px; }
+button.gloss:hover { background: #e8e8e8; }
+button.gloss[aria-expanded="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }

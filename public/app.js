@@ -1,21 +1,22 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=52';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=52';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=52';
-import { check } from './lib/checks.js?v=52';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=52';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=52';
-import { nextCard as chooseNext } from './lib/agent.js?v=52';
-import { SAMPLE } from './sample.js?v=52';
-import { PRIVATE } from './lib/private.js?v=52';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=52';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=52';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=52';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=52';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=52';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=52';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=52';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=54';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=54';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=54';
+import { check, formatProblem } from './lib/checks.js?v=54';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=54';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=54';
+import { nextCard as chooseNext } from './lib/agent.js?v=54';
+import { SAMPLE } from './sample.js?v=54';
+import { PRIVATE } from './lib/private.js?v=54';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=54';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=54';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=54';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=54';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=54';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=54';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=54';
+import { toKatakana } from './lib/hepburn.js?v=54';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -98,8 +99,12 @@ const empty = x => x == null || x === '' || (Array.isArray(x) && !x.length);
 
 
 // ---------------------------------------------------------------- the question card
+// the cards shown in this flow, so 前へ can open the one before (answers kept; that card then saves and comes back)
+let trail = [], pos = -1, goingBack = false;
+const goBack = () => { if (pos < 1) return; pos -= 1; goingBack = true; nextCard(trail[pos].split(' ')); };
 async function nextCard(only, follow = false) {
   const card = $('card');
+  const back = goingBack; goingBack = false;
   // a quick answer goes straight to the next card; a slow one shows that Sello is working
   const wait = setTimeout(() => { announce('考えています…'); vt(() => setCard(el('div', 'a-who', 'Sello · 案内役'), el('p', 'a-lead thinking', only ? '質問を開いています…' : '次に聞くことを選んでいます…'))); }, 250);
   let res;
@@ -114,10 +119,15 @@ async function nextCard(only, follow = false) {
   }
   if (res.done) { editing = null; await vt(() => { renderAll(); finished(); }); return focusCard(); }
   editing = only && !follow ? res.fields : null;
+  // a card reached by 次へ (or 前へ) joins the trail; a card opened from elsewhere (a document, the check) does not
+  const key = res.fields.join(' ');
+  if (!back && !editing) { if (trail[pos] !== key) { trail = trail.slice(0, pos + 1); trail.push(key); pos = trail.length - 1; } }
+  const canBack = (back || !editing) && pos > 0;
   await vt(() => {
   renderAll();
   setCard(renderSurface(res.a2ui, { prefill: S.answers, context: S.answers, suggest: suggestFor, onAction: (name, c) => act(name, c, res.fields) }));
   card.dataset.engine = res.engine || '';
+  if (canBack) { const b = el('button', 'a-back', '前へ'); b.type = 'button'; b.onclick = goBack; card.querySelector('.a-row')?.prepend(b); }
   // a card that asks what the passport's MRZ holds can be filled from a photo (read on this device)
   if (res.fields.some(id => MRZ_IDS.includes(id)) && S.answers.c_passport !== 'none') card.querySelector('.a-col')?.insertBefore(scanButton(fromPassport), card.querySelector('.a-field'));
   });
@@ -154,6 +164,14 @@ function markMissing(missing, text = '答えてください') {
   if (first && first.getAttribute('role') === 'combobox') first.dataset.quiet = '1';
   if (first) (first.getAttribute('role') === 'radiogroup' ? first.querySelector('[tabindex="0"]') || first.querySelector('button') : first).focus();
 }
+const softSeen = new Set();   // probable mistakes already shown once (次へ again keeps the answer)
+// leaving a text field: say at once if it is in the wrong kind of letters (the same rule as 次へ)
+document.getElementById('card').addEventListener('change', e => {
+  const w = e.target.closest && e.target.closest('.a-field');
+  if (!w || !BY_ID[w.dataset.field] || !('value' in e.target) || e.target.getAttribute('role') === 'combobox') return;
+  const p = formatProblem(BY_ID[w.dataset.field], e.target.value);
+  setInvalid(w, p ? p.msg : null);
+});
 function act(name, c, fields) {
   const vals = (c && c.answers) || {};
   if (name === 'answer') {
@@ -164,6 +182,20 @@ function act(name, c, fields) {
       return markMissing(missing);
     }
     markMissing([]);
+    // answers in the wrong kind of letters (kana where the koseki kanji goes, hiragana where katakana goes):
+    // each says what to write, in red under its label; a probable mistake lets 次へ again keep it
+    const wrong = [];
+    for (const id of fields) {
+      const p = formatProblem(BY_ID[id], vals[id]), key = `${id}\u0000${String(vals[id] ?? '').trim()}`;
+      if (p && (p.hard || !softSeen.has(key))) { wrong.push([id, p.msg]); if (!p.hard) softSeen.add(key); }
+    }
+    if (wrong.length) {
+      miss(wrong.length === 1 ? wrong[0][1] : '赤字の質問を直してください');
+      let first = null;
+      document.querySelectorAll('#card .a-field').forEach(w => { const hit = wrong.find(([id]) => id === w.dataset.field); setInvalid(w, hit ? hit[1] : null); if (hit && !first) first = controlOf(w); });
+      if (first) first.focus();
+      return;
+    }
     const country = vals.c_country ?? S.answers.c_country;
     if (fields.includes('c_country') && !routeOf({ c_country: country })) {
       const t = `${COUNTRIES[country] || 'その国'}への留学は、まだ入っていません。`;
@@ -172,7 +204,7 @@ function act(name, c, fields) {
     if (fields.includes('c_country')) S.goal = null;
     for (const id of fields) {
       const v = vals[id];
-      S.answers[id] = typeof v === 'string' ? v.trim() : v;
+      S.answers[id] = typeof v === 'string' ? (BY_ID[id].type === 'kana' ? toKatakana(v.trim()) : v.trim()) : v;
       S.status[id] = empty(v) && BY_ID[id].optional ? 'skipped' : 'done';
     }
   } else if (name === 'later') {
@@ -470,7 +502,7 @@ function renderPlan() {
     body.append(el('h2', '', g.name), el('p', 'when', g.due ? `${jpd(g.due.date)}までに（${g.due.why}）` : g.short || ''));
     if (g.due && g.short) body.append(el('p', 'sub a-short', g.short));
     // the one thing to do first, above everything else in the step
-    if (g.first && !g.held && !g.complete) { const f = el('p', 'first-do'); f.append(el('b', '', 'まず'), el('span', '', g.first[0]), document.createTextNode(' '), link(g.first[1], '↗', g.first[0])); body.append(f); }
+    if (g.first && !g.held && !g.complete) { const f = el('p', 'first-do'); const ic = el('b', 'first-ic'); ic.setAttribute('aria-hidden', 'true'); ic.textContent = '→'; f.append(ic, el('span', 'vh', 'まず：'), el('span', '', g.first[0]), document.createTextNode(' '), link(g.first[1], '↗', g.first[0])); body.append(f); }
     const meta = el('div', 'goal-meta');
     for (const [t, list] of [['出す所', g.where], ['期限', g.deadline], ['予約', g.booking], ['注意', g.notes]]) {
       if (list && list.length) { meta.append(el('div', 'k', t)); meta.append(lines(list)); }

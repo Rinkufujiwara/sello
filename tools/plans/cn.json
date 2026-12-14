@@ -1,0 +1,347 @@
+{
+ "route": "cn-study",
+ "goals": [
+  {
+   "id": "cn_x2",
+   "name": "中国の短期留学のビザ（X2・180日以内）",
+   "short": "出発の前。X2ビザを申請する",
+   "phase": "出発の前",
+   "first": [
+    "中国の受け入れ機関から「录取通知书」をもらう",
+    "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+   ],
+   "where": [
+    [
+     "申請先は東京中国ビザ申請サービスセンター。住所は東京都江東区有明3-7-26 有明フロンティアビルB棟12階",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+    ],
+    [
+     "申請は代理店を通すか、センターに本人が行く",
+     "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国予定日のおよそ1か月前に申請する。3か月より前には申請しない",
+     "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+    ],
+    [
+     "申請と支払いの受付は、月〜金曜日の9時〜15時（祝日を除く）",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+    ]
+   ],
+   "booking": [
+    [
+     "2025年6月30日から、センターのサイトでオンライン申請表を作り、書類をアップロードする。オンライン審査に通ったあと、パスポートなどをセンターに出して料金を払う。予約は要らない",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ]
+   ],
+   "notes": [
+    [
+     "領事が追加の書類や面接を求めることがある",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    [
+     "ビザを出すかどうか、有効期間、入国回数、滞在期間は領事が決める",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    [
+     "問い合わせは電話03-3599-5515（平日9時〜15時）かメールtokyocenter@visaforchina.org",
+     "https://www.visaforchina.cn/TYO4_EN"
+    ],
+    [
+     "DQ表（短期来華留学生信息表）は、持っている場合に一緒に出す",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "cn_x2_adm",
+     "name": "入学通知書",
+     "need": [
+      [
+       "中国の受け入れ機関が出す「录取通知书」（入学通知書）が必要",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学に発行してもらう",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x2_dq",
+     "name": "DQ表",
+     "need": [
+      [
+       "「短期来華留学生信息表」（DQ表）を、持っている場合は出す",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学に、DQ表があるか確かめる",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x2_pass",
+     "name": "パスポート",
+     "need": [
+      [
+       "申請日から6か月以上有効で、査証欄の空白が2ページ以上あるパスポートが必要",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ],
+      [
+       "過去5年以内の旧パスポートや他国籍のパスポートがあれば、あわせて出す",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの残り期間と空白ページを確かめる。足りなければ先に更新する",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x2_photo",
+     "name": "顔写真",
+     "need": [
+      [
+       "6か月以内に撮った正面のカラー写真が必要。白背景・無帽・48mm×33mm",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ],
+      [
+       "オンライン申請でアップロードが通らなければ、条件に合う紙の写真を持っていく",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ],
+     "get": [
+      [
+       "条件に合う写真を撮る",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x2_online",
+     "name": "オンライン申請",
+     "need": [
+      [
+       "センターのサイトで申請表を作り、書類をアップロードする",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ],
+     "get": [
+      [
+       "オンライン審査に通ってから、パスポートなどをセンターに出す。予約は要らない",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 6
+  },
+  {
+   "id": "cn_x1",
+   "name": "中国の長期留学のビザ（X1・180日超）",
+   "short": "出発の前。X1ビザを申請する",
+   "phase": "出発の前",
+   "first": [
+    "中国の受け入れ機関から「录取通知书」とJW201またはJW202をもらう",
+    "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+   ],
+   "where": [
+    [
+     "申請先は東京中国ビザ申請サービスセンター。住所は東京都江東区有明3-7-26 有明フロンティアビルB棟12階",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+    ],
+    [
+     "申請は代理店を通すか、センターに本人が行く",
+     "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国予定日のおよそ1か月前に申請する。3か月より前には申請しない",
+     "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+    ],
+    [
+     "申請と支払いの受付は、月〜金曜日の9時〜15時（祝日を除く）",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+    ]
+   ],
+   "booking": [
+    [
+     "2025年6月30日から、センターのサイトでオンライン申請表を作り、書類をアップロードする。オンライン審査に通ったあと、パスポートなどをセンターに出して料金を払う。予約は要らない",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ]
+   ],
+   "notes": [
+    [
+     "領事が追加の書類や面接を求めることがある",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    [
+     "ビザを出すかどうか、有効期間、入国回数、滞在期間は領事が決める",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    [
+     "問い合わせは電話03-3599-5515（平日9時〜15時）かメールtokyocenter@visaforchina.org",
+     "https://www.visaforchina.cn/TYO4_EN"
+    ],
+    [
+     "在籍校の在学証明書を求められることがある",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    [
+     "入国後30日以内に、滞在許可証の申請が必要",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "cn_x1_adm",
+     "name": "入学通知書",
+     "need": [
+      [
+       "中国の受け入れ機関が出す「录取通知书」（入学通知書）が必要",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学に発行してもらう",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x1_jw",
+     "name": "JW201・JW202",
+     "need": [
+      [
+       "「外国留学人员来华确认表」（JW201またはJW202）が必要",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学に発行してもらう",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x1_pass",
+     "name": "パスポート",
+     "need": [
+      [
+       "申請日から6か月以上有効で、査証欄の空白が2ページ以上あるパスポートが必要",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ],
+      [
+       "過去5年以内の旧パスポートや他国籍のパスポートがあれば、あわせて出す",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの残り期間と空白ページを確かめる。足りなければ先に更新する",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x1_photo",
+     "name": "顔写真",
+     "need": [
+      [
+       "6か月以内に撮った正面のカラー写真が必要。白背景・無帽・48mm×33mm",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ],
+      [
+       "オンライン申請でアップロードが通らなければ、条件に合う紙の写真を持っていく",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+      ]
+     ],
+     "get": [
+      [
+       "条件に合う写真を撮る",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ]
+    },
+    {
+     "id": "cn_x1_online",
+     "name": "オンライン申請",
+     "need": [
+      [
+       "センターのサイトで申請表を作り、書類をアップロードする",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ],
+     "get": [
+      [
+       "オンライン審査に通ってから、パスポートなどをセンターに出す。予約は要らない",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  },
+  {
+   "id": "cn_resident",
+   "name": "中国での滞在許可証の申請（X1）",
+   "short": "着いてから。30日以内に申請する",
+   "phase": "中国に着いてから",
+   "first": [
+    "入国後30日以内に、住む予定の地の公安機関の出入国管理部門で、滞在許可証を申請する",
+    "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+   ],
+   "where": [
+    [
+     "申請先は、住む予定の地の県級以上の人民政府の公安機関の出入国管理部門",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "ビザを持つ人は、中国に入国してから30日以内に申請する",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "持っていく書類は、受け入れ大学か公安機関に確かめる",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "cn_r_apply",
+     "name": "滞在許可証の申請",
+     "need": [
+      [
+       "入国後30日以内の申請が必要",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ],
+     "get": [
+      [
+       "住む予定の地の公安機関の出入国管理部門に行く。持っていく書類は大学か窓口に確かめる",
+       "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  }
+ ]
+}

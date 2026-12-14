@@ -1,0 +1,258 @@
+{
+ "route": "hk-study",
+ "goals": [
+  {
+   "id": "hk_visa",
+   "name": "香港の留学ビザ（入境許可）",
+   "short": "出発の前。留学ビザを申請する",
+   "phase": "出発の前",
+   "first": [
+    "香港の受け入れ機関から入学許可書（school acceptance letter）をもらい、現地の保証人（sponsor）を決める",
+    "https://www.immd.gov.hk/eng/services/visas/study.html"
+   ],
+   "where": [
+    [
+     "申請は入境事務処（Immigration Department）に出す。申請者が保証人を指名する。保証人は受け入れ機関でも個人でもよい",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "審査は、書類がそろってから通常およそ6週間かかる",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "承認は入境事務処の裁量で決まる",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ],
+    [
+     "授業料・生活費・住居の費用を、働かず公的資金も使わずに払えることが必要",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ],
+    [
+     "中国語か英語以外の書類は、認証された翻訳が必要",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "hk_v_letter",
+     "name": "入学許可書",
+     "need": [
+      [
+       "受け入れ機関の入学許可書が必要",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ機関に出してもらう",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    },
+    {
+     "id": "hk_v_form",
+     "name": "申請書ID995A",
+     "need": [
+      [
+       "申請書 Form ID 995A が必要",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "入境事務処のサイトから入手して記入する",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    },
+    {
+     "id": "hk_v_sponsor",
+     "name": "保証人",
+     "need": [
+      [
+       "保証人が個人の場合は、Form ID 995B・保証人の香港IDカードの写し・経済力の証明と扶養の誓約が必要",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ],
+      [
+       "保証人が受け入れ機関の場合は、これらは要らない",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ機関が保証人になるか、大学に確かめる",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    },
+    {
+     "id": "hk_v_docs",
+     "name": "写真と渡航書類",
+     "need": [
+      [
+       "最近の写真と、有効な渡航書類（パスポート）の写しが必要",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートをコピーする",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    },
+    {
+     "id": "hk_v_funds",
+     "name": "資金の証明",
+     "need": [
+      [
+       "保証人が受け入れ機関の場合は、申請者の資金援助の証明が必要",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "使える書類は、受け入れ機関か入境事務処に確かめる",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    },
+    {
+     "id": "hk_v_evisa",
+     "name": "e-Visaの受け取り",
+     "need": [
+      [
+       "承認されると、支払いのリンクつきの通知が届く",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "オンラインで払ったあと、e-Visaを自分でダウンロードか印刷する。入境事務処の窓口で払うと、A4の紙に印刷されたe-Visaをその場でもらえる",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hk_arrive",
+   "name": "香港への入境",
+   "short": "着いてから。e-Visaで入境する",
+   "phase": "香港に着いてから",
+   "first": [
+    "入境時に、渡航書類とe-Visaを出し、入境カウンターでQRコードをスキャンする",
+    "https://www.immd.gov.hk/eng/services/visas/study.html"
+   ],
+   "where": [
+    [
+     "香港の入境カウンター",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "ビザ（入境許可）はe-Visaの形で出される",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "hk_a_evisa",
+     "name": "e-Visaの提示",
+     "need": [
+      [
+       "渡航書類とe-Visaが必要",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ],
+     "get": [
+      [
+       "e-Visaを印刷するか端末に入れて持っていく",
+       "https://www.immd.gov.hk/eng/services/visas/study.html"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hk_hkid",
+   "name": "香港IDカードの登録（HKID）",
+   "short": "着いてから。180日超なら30日以内",
+   "phase": "香港に着いてから",
+   "first": [
+    "180日を超えて滞在を許された11歳以上の人は、到着から30日以内にIDカードを登録する",
+    "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+   ],
+   "where": [
+    [
+     "登録は入境事務処の人物登記所（Registration of Persons Office）で行う",
+     "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "到着から30日以内に登録する",
+     "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+    ],
+    [
+     "滞在を許された期間が180日以内の人は、申請しなくてよい",
+     "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+    ]
+   ],
+   "booking": [
+    [
+     "予約は、インターネット、入境事務処のアプリ、電話（2598 0888）でとる",
+     "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+    ],
+    [
+     "予約は96営業日先までとれる",
+     "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+    ]
+   ],
+   "notes": [],
+   "items": [
+    {
+     "id": "hk_h_docs",
+     "name": "登録の書類",
+     "need": [
+      [
+       "香港の外で生まれた人は、出生証明書、入境許可やパスポートなどの在留資格の証明、以前のIDカードがあればそのカードが必要",
+       "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+      ]
+     ],
+     "get": [
+      [
+       "出生証明書とパスポート、入境許可（e-Visa）を持っていく",
+       "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+      ]
+     ]
+    },
+    {
+     "id": "hk_h_appt",
+     "name": "登録の予約",
+     "need": [
+      [
+       "予約をとる",
+       "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+      ]
+     ],
+     "get": [
+      [
+       "gov.hk/icbookingのオンライン予約か、アプリ、電話2598 0888でとる",
+       "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  }
+ ]
+}

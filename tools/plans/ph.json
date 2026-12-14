@@ -1,0 +1,428 @@
+{
+ "route": "ph-study",
+ "goals": [
+  {
+   "id": "ph_9f",
+   "name": "フィリピンの大学の留学ビザ（9(f)）",
+   "short": "出発の前。9(f)学生ビザを申請する",
+   "phase": "出発の前",
+   "first": [
+    "志望するフィリピンの学校に直接申し込み、入学通知書（Notice of Admission）をもらう",
+    "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+   ],
+   "where": [
+    [
+     "9(f)は、高校より上の課程を学ぶ、18歳以上の人が対象。入国を許可された学校で学ぶ場合に限る",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+    ],
+    [
+     "学校が書類をフィリピンの高等教育委員会（CHED）に送り、CHEDが外務省（DFA）に回し、DFAが在日フィリピン大使館に伝える。大使館がビザを出して本人に知らせる",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+    ],
+    [
+     "9(f)は、在日フィリピン大使館に、本人が行く・代理人が出す・郵送のいずれかで申請する。郵送は、先にメールで事前審査を受ける",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "deadline": [
+    [
+     "ビザが要る人は、出発の予定日の少なくとも3週間前に申請する",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "booking": [
+    [
+     "本人か代理人が大使館に出す場合は、予約が必要。予約は tokyopeconsularappointment.setmore.com/bookappointment でとる",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ],
+    [
+     "郵送の場合は、必要書類を1つのPDFにして tokyope.visa@dfa.gov.ph にメールする。件名は「氏名 Visa-Pre-Evaluation」。担当官が5営業日以内に返信する",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "notes": [
+    [
+     "在日フィリピン大使館は、学校への入学申し込みを取り次がない",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+    ],
+    [
+     "ビザは、受け取り用の返信用レターパック（600円）に入れて、日本国内の住所へ郵送される。海外の住所は使えない",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ],
+    [
+     "書類は英語か、公式の英訳つきにする。書類がそろっていない申請は返される",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ],
+    [
+     "申込書のうそや偽造書類は、ビザが出ない理由になる",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ],
+    [
+     "ビザの料金は、大使館の料金表（Schedule of Fees）を見る",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+    ],
+    [
+     "日本人は、観光・商用なら30日以内のビザなし入国ができる。ただし、ビザなし入国の対象に留学は書かれていない。留学は9(f)の区分",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-free-entry-for-temporary-visits/"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ph_f_noa",
+     "name": "入学通知書",
+     "need": [
+      [
+       "受け入れ先の学校の入学通知書（Notice of Admission）の原本とコピーが必要",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "フィリピンの学校に直接申し込んでもらう",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_cae",
+     "name": "CHEDの入学適格証明",
+     "need": [
+      [
+       "医学・歯学などの制限のある課程だけ、CHEDが出すCAE（Certificate of Admission and Eligibility）の原本とコピーが必要",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "自分の課程が制限のある課程か、受け入れ先の学校に確かめる",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "パスポートの原本と、顔写真のページのコピーが必要",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ],
+      [
+       "有効期間が、フィリピンに滞在する予定の期間より6か月以上長く残っている必要がある",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "残りの有効期間が足りなければ、先にパスポートを更新する",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_form",
+     "name": "申込書と誓約書",
+     "need": [
+      [
+       "記入して署名したFA Form No. 2と、記入したUndertaking for Visa（誓約書）が必要。署名はパスポートと同じにする",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ],
+      [
+       "A4で印刷し、空欄を作らず、当てはまらない欄には「NA」と書く",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ],
+     "get": [
+      [
+       "大使館の「Downloadable Forms」のページから申込書をダウンロードする",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_photo",
+     "name": "顔写真",
+     "need": [
+      [
+       "直近3か月以内に撮ったパスポートサイズのカラー写真が必要。背景は白かオフホワイト、無表情で、眼鏡や装飾品はつけない",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "条件に合う写真を撮り、申込書の枠に貼る",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_police",
+     "name": "無犯罪証明",
+     "need": [
+      [
+       "日本の警察が出す無犯罪証明（police clearance）が必要。アポスティーユ（Apostille）の認証つき",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "日本の警察から証明を取り、アポスティーユの認証を受ける。取り方は、このページには書かれていない",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_medical",
+     "name": "健康診断書",
+     "need": [
+      [
+       "医師（General Practitioner）が記入したMedical Certificate（FA Form No. 11）の原本とコピーが必要。X線の結果（CD）と検査報告書もつける。アポスティーユの認証つき",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ],
+      [
+       "診断書は、検査の日から6か月以内のものだけ受け付ける",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "FA Form No. 11を持って医療機関で受診し、アポスティーユの認証を受ける",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_f_letterpack",
+     "name": "返信用レターパック",
+     "need": [
+      [
+       "宛先を書いた600円のレターパックが必要",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+      ]
+     ],
+     "get": [
+      [
+       "日本国内の住所を書いたレターパックを、書類といっしょに出す",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ph_short",
+   "name": "フィリピンの短期・非学位コースのビザ（9(a)）",
+   "short": "出発の前。短期・学位でないコースはこちら",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ先の学校から、在籍証明書（certificate of enrollment）をもらう",
+    "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+   ],
+   "where": [
+    [
+     "短期コースや非学位コース（英語コースを含む）で学ぶ人は、在日フィリピン大使館に、本人が行く・代理人が出す・郵送のいずれかで9(a)を申請する",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+    ],
+    [
+     "9(a)、9(b)、9(f)などの申請は、本人が行く・代理人が出す・郵送のどれか。本人が行くのが原則で、担当官が免除することもある",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "deadline": [
+    [
+     "出発の予定日の少なくとも3週間前に申請する",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "booking": [
+    [
+     "本人か代理人が出す場合は、予約が必要。予約は tokyopeconsularappointment.setmore.com/bookappointment でとる",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "notes": [
+    [
+     "9(a)のビザは、フィリピン入国管理局（BI）の許可なしに、フィリピンで学ぶことはできない。許可は「Study Permit」か「Special Work Permit」",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+    ],
+    [
+     "e-Visaは、ほかの種類のビザへの切り替えも、滞在の延長もできない",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+    ],
+    [
+     "日本人は、観光・商用なら30日以内のビザなし入国ができる。ただし、ビザなし入国の対象に留学は書かれていない",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-free-entry-for-temporary-visits/"
+    ],
+    [
+     "9(a)のビザシールの処理は、通常12営業日、急ぎなら7営業日。急ぎは追加で1,500円。ビザは日本国内の住所へ郵送される",
+     "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ph_s_enrol",
+     "name": "在籍証明書",
+     "need": [
+      [
+       "学校のレターヘッドつきの在籍証明書が必要。本人の情報、コースの期間、必要なら宿泊の情報が載る",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ先の学校に出してもらう",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_s_permit",
+     "name": "学校の営業許可",
+     "need": [
+      [
+       "学校の有効なフィリピンの営業許可（business permit）のコピーが必要",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ先の学校に、コピーを出してもらう",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_s_student",
+     "name": "日本の在学証明",
+     "need": [
+      [
+       "日本で学生の人は、学校が出す在学証明書（Certificate of Enrollment）が必要",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+      ]
+     ],
+     "get": [
+      [
+       "自分の大学に在学証明書を出してもらう",
+       "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_s_form",
+     "name": "申込書",
+     "need": [
+      [
+       "大使館の申込書を、A4で印刷して記入する。空欄を作らず、当てはまらない欄には「NA」と書く。署名はパスポートと同じにする",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ],
+     "get": [
+      [
+       "大使館の「Downloadable Forms」のページから、申込書をダウンロードする",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_s_letterpack",
+     "name": "返信用レターパック",
+     "need": [
+      [
+       "ビザの受け取り用に、宛先を書いた600円のレターパックが必要。宛先は日本国内の住所",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ],
+     "get": [
+      [
+       "日本国内の住所を書いたレターパックを、書類といっしょに出す",
+       "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ph_bi",
+   "name": "フィリピンの入国管理局（BI）の手続き",
+   "short": "着いてから。ACR I-Cardと学習許可",
+   "phase": "フィリピンに着いてから",
+   "first": [
+    "学生ビザ（9(f)）の場合は、BIの学生ビザのページで、ビザの手続きとACR I-Cardの申請の流れを確かめる",
+    "https://immigration.gov.ph/student-visa-9f"
+   ],
+   "where": [
+    [
+     "BIの本庁（Main Office）か、この手続きを扱う入国管理事務所に申請する",
+     "https://immigration.gov.ph/student-visa-9f"
+    ],
+    [
+     "学生ビザの対象外の人は、特別学習許可（Special Study Permit）を、BIの本庁に申請する",
+     "https://immigration.gov.ph/special-study-permit/"
+    ]
+   ],
+   "deadline": [
+    [
+     "ACR I-Cardは、ビザの申請といっしょに出す",
+     "https://immigration.gov.ph/acr-i-card-issuance/"
+    ],
+    [
+     "観光ビザなどの訪問者ビザの人でフィリピンに59日を超えて滞在する人は、ACR I-Cardの申請の対象",
+     "https://immigration.gov.ph/acr-i-card-issuance/"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "大使館で9(f)を受けた人の、着いてからの手続きは、受け入れ先の学校かBIに確かめる",
+     "https://immigration.gov.ph/student-visa-9f"
+    ],
+    [
+     "料金は、BIの各ページの料金表を見る",
+     "https://immigration.gov.ph/special-study-permit/"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ph_b_ssp",
+     "name": "特別学習許可",
+     "need": [
+      [
+       "学生ビザの対象外の人は、特別学習許可（SSP）を申請できる。必要書類のチェックリストと申込書（CGAF）が要る",
+       "https://immigration.gov.ph/special-study-permit/"
+      ]
+     ],
+     "get": [
+      [
+       "BI本庁の窓口（PIAU）か公式サイトで申込書をもらう。書類の事前審査（CRU）を受け、支払い票をもらって料金を払い、領収書のコピーを出す",
+       "https://immigration.gov.ph/special-study-permit/"
+      ],
+      [
+       "領収書に書かれた日時と場所で、聴聞と顔写真・指紋の撮影を受ける。承認されたら、許可とACR I-Cardを受け取る",
+       "https://immigration.gov.ph/special-study-permit/"
+      ]
+     ]
+    },
+    {
+     "id": "ph_b_9f",
+     "name": "学生ビザへの切り替え",
+     "need": [
+      [
+       "高校より上の課程を学ぶ18歳以上の外国人は、BIで学生ビザへの切り替えを申請できる。チェックリストと申込書（CGAF）が要る",
+       "https://immigration.gov.ph/student-visa-9f"
+      ]
+     ],
+     "get": [
+      [
+       "BI本庁で申込書をもらい、事前審査を受け、料金を払い、領収書のコピーを出す。そのあと顔写真・指紋の撮影の窓口でACR I-Cardを申請する",
+       "https://immigration.gov.ph/student-visa-9f"
+      ],
+      [
+       "承認されたかどうかはBIのサイトで確かめる。承認されたらパスポートを出してビザを実施してもらい、ACR I-Cardを受け取る",
+       "https://immigration.gov.ph/student-visa-9f"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

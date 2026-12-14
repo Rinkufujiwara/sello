@@ -275,3 +275,11 @@ test('researched country plans: official sources, Sello documents kept, UK route
   assert.ok(uk(4).includes('uk_short') && !uk(4).includes('uk_visa'));
   assert.ok(uk(10).includes('uk_visa') && !uk(10).includes('uk_short'));
 });
+
+test('each Sello document shows once in the plan, for every country and stay length', async () => {
+  const { goalsFor } = await import('../public/lib/plans.js');
+  for (const r of ROUTES.filter(x => x.purpose === 'study')) for (const m of [2, 4, 8, 12]) {
+    const ids = goalsFor({ ...SAMPLE, c_country: r.country, c_stay_months: String(m) }).flatMap(g => g.items.map(i => i.id));
+    assert.equal(new Set(ids).size, ids.length, `${r.id} ${m} months: ${ids.filter((x, k) => ids.indexOf(x) !== k)}`);
+  }
+});

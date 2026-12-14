@@ -1,0 +1,297 @@
+{
+ "route": "se-study",
+ "goals": [
+  {
+   "id": "se_short",
+   "name": "スウェーデンの短期留学（3か月未満）",
+   "short": "出発の前。3か月未満の留学",
+   "phase": "出発の前",
+   "first": [
+    "3か月未満の留学では、滞在許可は申請しない。入国のビザが要るかを確かめる",
+    "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+   ],
+   "where": [
+    [
+     "3か月未満の留学では、滞在許可を申請しない。ビザが要る場合がある",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    [
+     "ビザが要らない人は、滞在許可もビザもなしで、3か月まで学べる",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "ビザが要るかは、移民局のビザが要る国籍の一覧で確かめる",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "se_s_visa",
+     "name": "ビザの要否の確認",
+     "need": [
+      [
+       "3か月未満の留学では、滞在許可は申請しない。国籍によっては入国のビザが要る",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "渡航の前に、移民局の「入国ビザが要る国籍」の一覧で、日本が載っているかを確かめる",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 3
+  },
+  {
+   "id": "se_prep",
+   "name": "スウェーデンの長期留学の準備（3か月以上）",
+   "short": "出発の前。留学の滞在許可を申請",
+   "phase": "出発の前",
+   "first": [
+    "入学の決定を受け、学費がある場合は払ってから、移民局に滞在許可を申請する",
+    "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+   ],
+   "where": [
+    [
+     "申請はオンライン（e-service）。紙の申請は、居住国にあるスウェーデンの大使館か総領事館に出す",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "滞在許可は、スウェーデンに行く前に出ている必要がある",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    [
+     "入学の決定を受け、学費を払ったら、すぐ申請する。申請は届いた順に処理され、優先はできない",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    [
+     "最近の決定のうち、75%は3か月以内に決まった",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "booking": [
+    [
+     "大使館の予約が要るのは、移民局がパスポートの提示を求めたとき、面接に呼ばれたとき、ビザが要って指紋と写真を出すときだけ",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "notes": [
+    [
+     "申請手数料は、日本国籍の人は免除される",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    [
+     "交換留学と移動学習の学生は、すでに別のEU国の移動の許可で滞在をカバーしている場合、スウェーデンの滞在許可は要らない。移民局に通知すればよい",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    [
+     "申請の後、多くの人にアプリでのパスポート確認のメールが届く。できないときや望まないときは、メールのリンクから断る",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "se_l_admit",
+     "name": "入学の決定",
+     "need": [
+      [
+       "フルタイムで通学する留学が確認できる、入学の決定が必要。大学の学習は1学期30単位。遠隔授業は対象外",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学から入学の決定を受け、申請にその書類を添える",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    },
+    {
+     "id": "se_l_tuition",
+     "name": "学費の支払い",
+     "need": [
+      [
+       "学費がある場合は、滞在許可を申請する前に払う",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "払ったあとは、学校が移民局に知らせる",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    },
+    {
+     "id": "se_l_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "有効なパスポートが必要。滞在許可は、パスポートの有効期間より長くならない",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "必要な情報が載ったページのコピーを、申請に添える",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    },
+    {
+     "id": "se_l_insurance",
+     "name": "医療保険",
+     "need": [
+      [
+       "留学が1年未満の場合は、医療保険が必要。保険か、保険の申請の書類を添える",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "保険は、滞在の全期間をカバーし、急な診療などの医療、入院、急な歯科治療、医療のための搬送を含む",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "留学が1年以上の場合は、保険の代わりに、スウェーデンの住民登録に登録する",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "滞在の全期間をカバーする保険に入り、その書類を申請に添える",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    },
+    {
+     "id": "se_l_funds",
+     "name": "生活費の証明",
+     "need": [
+      [
+       "許可の全期間の生活費を証明する。2026年の申請では、月に最低10,656スウェーデン・クローナ（SEK）",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "無料の食事がある場合は月2,960 SEK、無料の住まいがある場合は月4,736 SEKを減らせる",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "使える資金は、本人の預金、奨学金、母国の学生の給付や貸与、スポンサー（個人は不可）、収入。組み合わせてもよい",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "銀行の残高証明は、希望する許可の開始日の4か月前より新しい日付のものにする",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "銀行の残高証明、奨学金の通知、スポンサーの書類など、資金の種類に合う書類を申請に添える",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    },
+    {
+     "id": "se_l_apply",
+     "name": "オンライン申請",
+     "need": [
+      [
+       "e-serviceの利用には、18歳以上、有効なメールアドレス、VisaかMastercardの決済カード、書類をスキャンか撮影できる環境が必要",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "書類はスウェーデン語か英語。翻訳は認証されたものにして、原本のコピーも添える",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ],
+     "get": [
+      [
+       "移民局のe-serviceで申請する。結果はメールで届き、決定は選んだ大使館か代理人あてに郵送される",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ],
+      [
+       "受け取りに大使館の予約が要る場合がある",
+       "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  },
+  {
+   "id": "se_register",
+   "name": "スウェーデンでの住民登録",
+   "short": "着いてから。1年以上なら住民登録",
+   "phase": "スウェーデンに着いてから",
+   "first": [
+    "「Moving to Sweden」のe-serviceで、引っ越しの届出を出す",
+    "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+   ],
+   "where": [
+    [
+     "届出の後、到着してから、選んだ行政サービスセンター（state service centre）で本人確認の予約をとる。本人が出向く",
+     "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "スウェーデンに1年以上住む場合は、原則として住民登録に登録する。登録の条件を満たすかどうかは、税務庁が決める",
+     "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "EU・EEA以外の国籍の人は、引っ越しを税務庁に届けるときに、有効なスウェーデンの滞在許可を示す",
+     "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+    ],
+    [
+     "留学が1年未満の場合は、住民登録の代わりに、医療保険が必要",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "se_r_notify",
+     "name": "引っ越しの届出",
+     "need": [
+      [
+       "EU・EEA以外の国籍の人は、有効なスウェーデンの滞在許可を示す",
+       "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+      ]
+     ],
+     "get": [
+      [
+       "「Moving to Sweden」のe-serviceで届出を出す。英語、アラビア語、ウクライナ語、スウェーデン語で使える",
+       "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+      ]
+     ]
+    },
+    {
+     "id": "se_r_idcheck",
+     "name": "本人確認の窓口",
+     "need": [
+      [
+       "パスポートなどの旅行証明書、スウェーデンの滞在許可カード、引っ越しの理由の証明、住所を持っていく",
+       "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+      ]
+     ],
+     "get": [
+      [
+       "到着後に、行政サービスセンターで本人確認の予約をとり、本人が出向く",
+       "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 12
+  }
+ ]
+}

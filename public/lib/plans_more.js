@@ -1198,6 +1198,630 @@ export const MORE_PLANS = {
    }
   ]
  },
+ "ch-study": {
+  "route": "ch-study",
+  "goals": [
+   {
+    "id": "ch_short",
+    "name": "スイスの短期留学（90日以内）",
+    "short": "出発の前。90日以内の入国",
+    "phase": "出発の前",
+    "first": [
+     "パスポートの有効期限と発行日を確かめる",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+    ],
+    "where": [
+     [
+      "日本国籍の人は、スイスに入国するためのビザが要らない",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+     ]
+    ],
+    "deadline": [
+     [
+      "シェンゲン圏には、180日の間で90日まで滞在できる。ほかのシェンゲン諸国での滞在も、この日数に数える",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+     ]
+    ],
+    "notes": [
+     [
+      "パスポートは、シェンゲン圏を出る予定日から少なくとも3か月先まで有効で、発行から10年以内のものが必要",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+     ],
+     [
+      "90日を超えて滞在する場合は、入国の前に、州の移民局から滞在許可の保証を受ける必要がある",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+     ]
+    ],
+    "items": [
+     {
+      "id": "ch-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "ch_s_passport",
+      "name": "パスポート",
+      "need": [
+       [
+        "出国予定日から少なくとも3か月先まで有効で、発行から10年以内のパスポートが必要",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ],
+      "get": [
+       [
+        "手元のパスポートの期限と発行日を確かめる。足りなければ更新する",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ]
+     },
+     {
+      "id": "ch_s_etias",
+      "name": "ETIASの確認",
+      "need": [
+       [
+        "ETIAS は2026年第4四半期から段階的に始まる予定。始まると、日本国籍の人もビザなしで入る前に渡航認証が要る",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ],
+      "get": [
+       [
+        "渡航の前に、公式の情報で開始時期と申請方法を確かめる。ページには、詐欺サイトを避けるため公式の情報だけを見るよう書かれている",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ]
+     }
+    ],
+    "stayUpTo": 3,
+    "video": {
+     "src": "/videos/ch-study.mp4",
+     "title": "解説動画：90日を超える留学の手続き（約1分28秒）"
+    }
+   },
+   {
+    "id": "ch_prep",
+    "name": "スイスの長期留学の準備（90日超）",
+    "short": "出発の前。滞在許可の保証をとる",
+    "phase": "出発の前",
+    "first": [
+     "入国の前に、住む州の移民局から「滞在許可の保証」を受ける。留学では、大学が州の移民局に申請を出す",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ],
+    "where": [
+     [
+      "滞在許可の保証は、住む州の移民局（Office of Migration）が出す",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ],
+     [
+      "留学では、大学が、学ぶ場所のある州の移民局に、保証の申請を直接出す。大使館はこの手続きに関わらない",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ],
+     [
+      "州の移民局の一覧は、スイス連邦移民局（SEM）のページにある",
+      "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities"
+     ]
+    ],
+    "deadline": [
+     [
+      "90日を超えて滞在する場合は、スイスに入国する前に、滞在許可の保証を受ける",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ]
+    ],
+    "notes": [
+     [
+      "日本国籍の人は、スイスに入国するためのビザが要らない",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ],
+     [
+      "州によっては、必要な書類をウェブサイトに載せ、申請書を配っている",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ],
+     [
+      "ETIAS は2026年第4四半期から段階的に始まる予定。始まると、日本国籍の人も入国の前に渡航認証が要る",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+     ]
+    ],
+    "items": [
+     {
+      "id": "ch-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "ch_l_assurance",
+      "name": "滞在許可の保証",
+      "need": [
+       [
+        "90日を超える滞在では、入国の前に、州の移民局の滞在許可の保証が必要",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ],
+      "get": [
+       [
+        "大学が、学ぶ場所のある州の移民局に申請を出す。大学に、手続きの進み具合と必要な書類を確かめる",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+       ]
+      ]
+     },
+     {
+      "id": "ch_l_canton",
+      "name": "州の移民局の確認",
+      "need": [
+       [
+        "州によって、必要な書類と申請書が違う。ウェブサイトに載せている州もある",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+       ]
+      ],
+      "get": [
+       [
+        "住む州の移民局のサイトを、SEMの一覧から探して読む",
+        "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities"
+       ]
+      ]
+     },
+     {
+      "id": "ch_l_passport",
+      "name": "パスポート",
+      "need": [
+       [
+        "出国予定日から少なくとも3か月先まで有効で、発行から10年以内のパスポートが必要",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ],
+      "get": [
+       [
+        "手元のパスポートの期限と発行日を確かめる。足りなければ更新する",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 3,
+    "video": {
+     "src": "/videos/ch-study.mp4",
+     "title": "解説動画：90日を超える留学の手続き（約1分28秒）"
+    }
+   },
+   {
+    "id": "ch_register",
+    "name": "スイスでの到着後の登録",
+    "short": "着いてから。居住地で登録する",
+    "phase": "スイスに着いてから",
+    "first": [
+     "到着から14日以内に、住む場所の州の当局に登録する",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ],
+    "where": [
+     [
+      "登録先は、住む場所の州の当局。窓口と必要な書類は、住む市町村の住民登録の窓口か州に問い合わせる",
+      "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration"
+     ]
+    ],
+    "deadline": [
+     [
+      "ビザが要らない国籍の人は、到着から14日以内に、住む場所の州の当局に登録する",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ]
+    ],
+    "notes": [
+     [
+      "14日の期限は、ビザの要らない国籍の人向けの案内。住む州に確かめる",
+      "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+     ]
+    ],
+    "items": [
+     {
+      "id": "ch_r_register",
+      "name": "居住地での登録",
+      "need": [
+       [
+        "ビザが要らない国籍の人は、到着から14日以内に、住む場所の州の当局に登録する",
+        "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+       ]
+      ],
+      "get": [
+       [
+        "到着後すぐ、住む市町村の住民登録の窓口か州の移民局に、手続きと必要な書類を確かめて登録する",
+        "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 3
+   }
+  ]
+ },
+ "cn-study": {
+  "route": "cn-study",
+  "goals": [
+   {
+    "id": "cn_x2",
+    "name": "中国の短期留学のビザ（X2・180日以内）",
+    "short": "出発の前。X2ビザを申請する",
+    "phase": "出発の前",
+    "first": [
+     "中国の受け入れ機関から「录取通知书」をもらう",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+    ],
+    "where": [
+     [
+      "申請先は東京中国ビザ申請サービスセンター。住所は東京都江東区有明3-7-26 有明フロンティアビルB棟12階",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+     ],
+     [
+      "申請は代理店を通すか、センターに本人が行く",
+      "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+     ]
+    ],
+    "deadline": [
+     [
+      "入国予定日のおよそ1か月前に申請する。3か月より前には申請しない",
+      "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+     ],
+     [
+      "申請と支払いの受付は、月〜金曜日の9時〜15時（祝日を除く）",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+     ]
+    ],
+    "booking": [
+     [
+      "2025年6月30日から、センターのサイトでオンライン申請表を作り、書類をアップロードする。オンライン審査に通ったあと、パスポートなどをセンターに出して料金を払う。予約は要らない",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ]
+    ],
+    "notes": [
+     [
+      "領事が追加の書類や面接を求めることがある",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ],
+     [
+      "ビザを出すかどうか、有効期間、入国回数、滞在期間は領事が決める",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ],
+     [
+      "問い合わせは電話03-3599-5515（平日9時〜15時）かメールtokyocenter@visaforchina.org",
+      "https://www.visaforchina.cn/TYO4_EN"
+     ],
+     [
+      "DQ表（短期来華留学生信息表）は、持っている場合に一緒に出す",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "cn-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://pdf.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503640.html"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "cn_x2_adm",
+      "name": "入学通知書",
+      "need": [
+       [
+        "中国の受け入れ機関が出す「录取通知书」（入学通知書）が必要",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ大学に発行してもらう",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x2_dq",
+      "name": "DQ表",
+      "need": [
+       [
+        "「短期来華留学生信息表」（DQ表）を、持っている場合は出す",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ大学に、DQ表があるか確かめる",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x2_pass",
+      "name": "パスポート",
+      "need": [
+       [
+        "申請日から6か月以上有効で、査証欄の空白が2ページ以上あるパスポートが必要",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ],
+       [
+        "過去5年以内の旧パスポートや他国籍のパスポートがあれば、あわせて出す",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ],
+      "get": [
+       [
+        "手元のパスポートの残り期間と空白ページを確かめる。足りなければ先に更新する",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x2_photo",
+      "name": "顔写真",
+      "need": [
+       [
+        "6か月以内に撮った正面のカラー写真が必要。白背景・無帽・48mm×33mm",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ],
+       [
+        "オンライン申請でアップロードが通らなければ、条件に合う紙の写真を持っていく",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ],
+      "get": [
+       [
+        "条件に合う写真を撮る",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x2_online",
+      "name": "オンライン申請",
+      "need": [
+       [
+        "センターのサイトで申請表を作り、書類をアップロードする",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ],
+      "get": [
+       [
+        "オンライン審査に通ってから、パスポートなどをセンターに出す。予約は要らない",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ]
+     }
+    ],
+    "stayUpTo": 6,
+    "video": {
+     "src": "/videos/cn-x1.mp4",
+     "title": "解説動画：X1 ビザのオンライン申請（約2分）"
+    }
+   },
+   {
+    "id": "cn_x1",
+    "name": "中国の長期留学のビザ（X1・180日超）",
+    "short": "出発の前。X1ビザを申請する",
+    "phase": "出発の前",
+    "first": [
+     "中国の受け入れ機関から「录取通知书」とJW201またはJW202をもらう",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    "where": [
+     [
+      "申請先は東京中国ビザ申請サービスセンター。住所は東京都江東区有明3-7-26 有明フロンティアビルB棟12階",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+     ],
+     [
+      "申請は代理店を通すか、センターに本人が行く",
+      "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+     ]
+    ],
+    "deadline": [
+     [
+      "入国予定日のおよそ1か月前に申請する。3か月より前には申請しない",
+      "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti"
+     ],
+     [
+      "申請と支払いの受付は、月〜金曜日の9時〜15時（祝日を除く）",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+     ]
+    ],
+    "booking": [
+     [
+      "2025年6月30日から、センターのサイトでオンライン申請表を作り、書類をアップロードする。オンライン審査に通ったあと、パスポートなどをセンターに出して料金を払う。予約は要らない",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ]
+    ],
+    "notes": [
+     [
+      "領事が追加の書類や面接を求めることがある",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ],
+     [
+      "ビザを出すかどうか、有効期間、入国回数、滞在期間は領事が決める",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ],
+     [
+      "問い合わせは電話03-3599-5515（平日9時〜15時）かメールtokyocenter@visaforchina.org",
+      "https://www.visaforchina.cn/TYO4_EN"
+     ],
+     [
+      "在籍校の在学証明書を求められることがある",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ],
+     [
+      "入国後30日以内に、滞在許可証の申請が必要",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "cn-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://pdf.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503640.html"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "cn_x1_adm",
+      "name": "入学通知書",
+      "need": [
+       [
+        "中国の受け入れ機関が出す「录取通知书」（入学通知書）が必要",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ大学に発行してもらう",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x1_jw",
+      "name": "JW201・JW202",
+      "need": [
+       [
+        "「外国留学人员来华确认表」（JW201またはJW202）が必要",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ大学に発行してもらう",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x1_pass",
+      "name": "パスポート",
+      "need": [
+       [
+        "申請日から6か月以上有効で、査証欄の空白が2ページ以上あるパスポートが必要",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ],
+       [
+        "過去5年以内の旧パスポートや他国籍のパスポートがあれば、あわせて出す",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ],
+      "get": [
+       [
+        "手元のパスポートの残り期間と空白ページを確かめる。足りなければ先に更新する",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x1_photo",
+      "name": "顔写真",
+      "need": [
+       [
+        "6か月以内に撮った正面のカラー写真が必要。白背景・無帽・48mm×33mm",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ],
+       [
+        "オンライン申請でアップロードが通らなければ、条件に合う紙の写真を持っていく",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html"
+       ]
+      ],
+      "get": [
+       [
+        "条件に合う写真を撮る",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ]
+     },
+     {
+      "id": "cn_x1_online",
+      "name": "オンライン申請",
+      "need": [
+       [
+        "センターのサイトで申請表を作り、書類をアップロードする",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ],
+      "get": [
+       [
+        "オンライン審査に通ってから、パスポートなどをセンターに出す。予約は要らない",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 6,
+    "video": {
+     "src": "/videos/cn-x1.mp4",
+     "title": "解説動画：X1 ビザのオンライン申請（約2分）"
+    }
+   },
+   {
+    "id": "cn_resident",
+    "name": "中国での滞在許可証の申請（X1）",
+    "short": "着いてから。30日以内に申請する",
+    "phase": "中国に着いてから",
+    "first": [
+     "入国後30日以内に、住む予定の地の公安機関の出入国管理部門で、滞在許可証を申請する",
+     "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+    ],
+    "where": [
+     [
+      "申請先は、住む予定の地の県級以上の人民政府の公安機関の出入国管理部門",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ]
+    ],
+    "deadline": [
+     [
+      "ビザを持つ人は、中国に入国してから30日以内に申請する",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ]
+    ],
+    "notes": [
+     [
+      "持っていく書類は、受け入れ大学か公安機関に確かめる",
+      "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "cn_r_apply",
+      "name": "滞在許可証の申請",
+      "need": [
+       [
+        "入国後30日以内の申請が必要",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ],
+      "get": [
+       [
+        "住む予定の地の公安機関の出入国管理部門に行く。持っていく書類は大学か窓口に確かめる",
+        "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 6
+   }
+  ]
+ },
  "de-study": {
   "route": "de-study",
   "goals": [
@@ -1575,6 +2199,535 @@ export const MORE_PLANS = {
      ]
     ],
     "items": []
+   }
+  ]
+ },
+ "fi-study": {
+  "route": "fi-study",
+  "goals": [
+   {
+    "id": "fi_short",
+    "name": "フィンランドの短期留学（90日以内）",
+    "short": "出発の前。90日以内の滞在",
+    "phase": "出発の前",
+    "first": [
+     "90日以内の滞在なら、学ぶための滞在許可は要らない",
+     "https://migri.fi/en/information-for-students"
+    ],
+    "where": [
+     [
+      "日本のパスポートは、シェンゲン圏とフィンランドへビザなしで入れる",
+      "https://finlandabroad.fi/web/jpn/find-out-if-you-need-a-visa"
+     ]
+    ],
+    "deadline": [
+     [
+      "滞在が90日を超えるなら、期間全体の滞在許可が必要",
+      "https://migri.fi/en/information-for-students"
+     ]
+    ],
+    "notes": [
+     [
+      "ビザは、90日を超えない短期か一時の滞在のための入国許可",
+      "https://migri.fi/en/visiting-finland"
+     ],
+     [
+      "留学が90日を超える場合は、日本にいるうちに最初の滞在許可を申請する",
+      "https://migri.fi/en/visiting-finland"
+     ]
+    ],
+    "items": [
+     {
+      "id": "fi_s_passport",
+      "name": "パスポート",
+      "need": [
+       [
+        "フィンランドの当局は、日本の通常のパスポートを受け付ける",
+        "https://finlandabroad.fi/web/jpn/find-out-if-you-need-a-visa"
+       ]
+      ],
+      "get": [
+       [
+        "手元の有効なパスポートを使う",
+        "https://finlandabroad.fi/web/jpn/find-out-if-you-need-a-visa"
+       ]
+      ]
+     },
+     {
+      "id": "fi_s_permit",
+      "name": "滞在許可の要否",
+      "need": [
+       [
+        "90日以内の滞在には、留学のための滞在許可は要らない",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "90日を超える留学には、留学期間全体の滞在許可が必要",
+        "https://migri.fi/en/information-for-students"
+       ]
+      ],
+      "get": [
+       [
+        "予定の滞在日数を数え、90日を超えるなら「長期留学の申請」に進む",
+        "https://migri.fi/en/information-for-students"
+       ]
+      ]
+     }
+    ],
+    "stayUpTo": 3
+   },
+   {
+    "id": "fi_apply",
+    "name": "フィンランドの長期留学の滞在許可を申請する（90日超）",
+    "short": "出発の前。留学の滞在許可を申請",
+    "phase": "出発の前",
+    "first": [
+     "滞在許可は日本にいるうちにEnter Finlandで申請する",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    "where": [
+     [
+      "オンラインの申請は Enter Finland（enterfinland.fi）で行う。紙の申請書もある",
+      "https://migri.fi/en/residence-permit-for-studies"
+     ],
+     [
+      "最初の滞在許可は、ふつう国外から申請する。フィンランドに着いてから申請する形ではない",
+      "https://migri.fi/en/residence-permit-for-studies"
+     ]
+    ],
+    "deadline": [
+     [
+      "処理期間は、ほとんどの場合1か月",
+      "https://migri.fi/en/processing-times"
+     ],
+     [
+      "一部の場合は6か月。法律で決まる上限は3か月",
+      "https://migri.fi/en/processing-times"
+     ],
+     [
+      "許可の開始日は、学ぶ権利と保険が始まる日より前にはならない",
+      "https://migri.fi/en/residence-permit-for-studies"
+     ]
+    ],
+    "booking": [
+     [
+      "オンラインで申請を入力したあと、本人確認の予約をとる",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ]
+    ],
+    "notes": [
+     [
+      "交換留学生にも、留学のための滞在許可が必要",
+      "https://migri.fi/en/information-for-students"
+     ],
+     [
+      "交換留学生にはB許可が出る。B許可は一時的な許可",
+      "https://migri.fi/en/residence-permit-for-studies"
+     ],
+     [
+      "交換プログラムでの留学では、授業料を払わなくてよい",
+      "https://migri.fi/en/information-for-students"
+     ],
+     [
+      "許可の期間中は、平均で週30時間まで働ける",
+      "https://migri.fi/en/residence-permit-for-studies"
+     ],
+     [
+      "申請に有料の代理人は要らない",
+      "https://migri.fi/en/residence-permit-for-studies"
+     ]
+    ],
+    "items": [
+     {
+      "id": "fi-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "fi_a_place",
+      "name": "受け入れの証明",
+      "need": [
+       [
+        "受け入れ機関が出す、入学または在籍の証明書が必要",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ機関に証明書を出してもらい、申請に添付する",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ]
+     },
+     {
+      "id": "fi_a_money",
+      "name": "資金の証明",
+      "need": [
+       [
+        "生活費として、自由に使える額が月800ユーロ以上必要",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "留学が1年未満なら、留学の月数ぶん（月800ユーロ）が必要。1年以上なら、申請時に口座に9,600ユーロが必要",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "銀行の取引明細は、過去6か月ぶんが必要",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "親族や知人、雇い主との援助の合意書は、受け付けない",
+        "https://migri.fi/en/information-for-students"
+       ]
+      ],
+      "get": [
+       [
+        "親や保護者との共同口座も使える。ただし、明細で本人に使う権利があると分かる必要がある",
+        "https://migri.fi/en/information-for-students"
+       ]
+      ]
+     },
+     {
+      "id": "fi_a_ins",
+      "name": "保険",
+      "need": [
+       [
+        "私的な保険は、滞在の全期間で有効で、医療費と薬代をカバーする必要がある",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "自己負担額は300ユーロまで",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "2年未満の留学は、医療費を120,000ユーロまでカバーする保険が必要",
+        "https://migri.fi/en/information-for-students"
+       ],
+       [
+        "90日までの旅行しかカバーしない旅行保険は、条件を満たさない",
+        "https://migri.fi/en/information-for-students"
+       ]
+      ],
+      "get": [
+       [
+        "保険の証明書を申請に添付する",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ],
+       [
+        "Kelaカード、EHIC、英国のGHICがあれば、別の保険は要らない",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ]
+     },
+     {
+      "id": "fi_a_pass",
+      "name": "パスポートと写真",
+      "need": [
+       [
+        "有効なパスポートが必要。顔写真のページと、印のあるすべてのページのカラーコピーを添付する",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ],
+       [
+        "警察の条件に合う証明写真が必要。撮影から6か月以内のもの",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ],
+      "get": [
+       [
+        "写真屋の写真コードも使える",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ]
+     },
+     {
+      "id": "fi_a_fee",
+      "name": "申請料",
+      "need": [
+       [
+        "オンライン申請は600ユーロ。紙の申請は750ユーロ",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ],
+      "get": [
+       [
+        "オンラインでは、申請のときにクレジットカードかフィンランドのネットバンキングで払う",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ]
+     },
+     {
+      "id": "fi_a_trans",
+      "name": "翻訳と認証",
+      "need": [
+       [
+        "必要な書類は、翻訳や認証（legalisation）が要ることがある",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ],
+      "get": [
+       [
+        "Migriの翻訳・認証の案内を確かめる",
+        "https://migri.fi/en/residence-permit-for-studies"
+       ]
+      ]
+     },
+     {
+      "id": "fi_a_dvisa",
+      "name": "D査証",
+      "need": [
+       [
+        "ビザが要らない国の国籍の人は、D査証が要らない。日本はビザなしの国",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ],
+      "get": [
+       [
+        "D査証を申請する必要はない",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 3,
+    "video": {
+     "src": "/videos/fi-study.mp4",
+     "title": "解説動画：Enter Finland で滞在許可を申請（約1分35秒）"
+    }
+   },
+   {
+    "id": "fi_id",
+    "name": "フィンランドの滞在許可の本人確認（VFS東京）",
+    "short": "出発の前。本人確認に行く",
+    "phase": "出発の前",
+    "first": [
+     "Enter Finlandで申請を入力したあと、本人確認の予約をとる",
+     "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+    ],
+    "where": [
+     [
+      "東京のVFS Globalの申請センターで、滞在許可を申請する",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ],
+     [
+      "在日フィンランド大使館の窓口は予約制。所在地は 3-5-39 Minami-Azabu, Minato-ku, Tokyo 106-8561",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ],
+     [
+      "国外では、フィンランドの公館かVFS Globalの申請センターで本人確認をする",
+      "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+     ]
+    ],
+    "booking": [
+     [
+      "本人確認の予約は、申請の入力のあとにとる。詳しい案内は予約のときに届く",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ],
+     [
+      "大使館の窓口の受付日時は、月・火・木・金の9時から12時と、水の13時から17時",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ]
+    ],
+    "notes": [
+     [
+      "申請料は、本人確認のときに払うか、Enter Finlandでオンライン払いにする。VFSのサービス料が別にかかることもある",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ],
+     [
+      "申請料は、取り下げても却下されても返らない",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ],
+     [
+      "許可が出ると、許可証カードは、申請を出した場所に届く",
+      "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+     ],
+     [
+      "VFSの職員にだけ本人確認をした場合は、フィンランドの住民情報システムに自動では登録されない。個人識別番号は、あとでDVVに頼む",
+      "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+     ]
+    ],
+    "items": [
+     {
+      "id": "fi_i_pass",
+      "name": "パスポート",
+      "need": [
+       [
+        "本人確認では、有効なパスポートか、ほかの有効な渡航書類を見せる",
+        "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+       ]
+      ],
+      "get": [
+       [
+        "予約の案内に、ほかに求められる書類が書かれる。確かめる",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ]
+     },
+     {
+      "id": "fi_i_book",
+      "name": "本人確認の予約",
+      "need": [
+       [
+        "申請者本人が申請する。本人確認の予約が必要",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ],
+      "get": [
+       [
+        "Enter Finlandでの入力が終わったあとに予約する",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ]
+     },
+     {
+      "id": "fi_i_pay",
+      "name": "支払い",
+      "need": [
+       [
+        "申請料と、VFSのサービス料がかかることがある",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ],
+      "get": [
+       [
+        "オンライン払いか、本人確認の場で払う",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ]
+     },
+     {
+      "id": "fi_i_card",
+      "name": "許可証カード",
+      "need": [
+       [
+        "許可が出ると、カードは申請を出した場所に届く",
+        "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
+       ]
+      ],
+      "get": [
+       [
+        "決定のお知らせを待ち、届いたカードを受け取る",
+        "https://migri.fi/en/information-for-students"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 3
+   },
+   {
+    "id": "fi_dvv",
+    "name": "フィンランドで個人識別番号と住民登録をとる",
+    "short": "着いてから。DVVで番号と登録",
+    "phase": "フィンランドに着いてから",
+    "first": [
+     "個人識別番号は、DVVのオンライン書式で申請する",
+     "https://dvv.fi/en/foreigner-registration"
+    ],
+    "where": [
+     [
+      "番号の申請には、オンライン書式を使う。認証は要らない。紙の書式もある",
+      "https://dvv.fi/en/foreigner-registration"
+     ],
+     [
+      "番号を頼む人は、全員が窓口へ行く",
+      "https://dvv.fi/en/foreigner-registration"
+     ]
+    ],
+    "deadline": [
+     [
+      "書式を出してから1か月以内に、窓口で面会する",
+      "https://dvv.fi/en/foreigner-registration"
+     ],
+     [
+      "処理期間は、仕事か留学の場合は面会から2〜3週間",
+      "https://dvv.fi/en/foreigner-registration"
+     ]
+    ],
+    "booking": [
+     [
+      "窓口の面会は予約が必要",
+      "https://dvv.fi/en/foreigner-registration"
+     ]
+    ],
+    "notes": [
+     [
+      "個人識別番号があると、学校が成績証明書を出せる。フィンランドの行政サービスも使える",
+      "https://dvv.fi/en/foreigner-registration"
+     ],
+     [
+      "費用はかからない",
+      "https://dvv.fi/en/foreigner-registration"
+     ],
+     [
+      "市町村登録（municipality of residence）は、1年以上フィンランドに住むつもりであることなどが条件",
+      "https://dvv.fi/en/municipality-of-residence"
+     ]
+    ],
+    "items": [
+     {
+      "id": "fi_d_code",
+      "name": "個人識別番号",
+      "need": [
+       [
+        "フィンランドに合法的に住んでいて、留学などの理由があることが必要",
+        "https://dvv.fi/en/foreigner-registration"
+       ],
+       [
+        "窓口には、有効なパスポート、滞在許可証カード、留学の証明を持っていく",
+        "https://dvv.fi/en/foreigner-registration"
+       ]
+      ],
+      "get": [
+       [
+        "オンライン書式を出し、1か月以内に窓口へ行く",
+        "https://dvv.fi/en/foreigner-registration"
+       ]
+      ]
+     },
+     {
+      "id": "fi_d_muni",
+      "name": "市町村登録",
+      "need": [
+       [
+        "フィンランドに着いていて、少なくとも1年住むつもりで、合法的に滞在していることが必要",
+        "https://dvv.fi/en/municipality-of-residence"
+       ],
+       [
+        "B許可（一時の許可）は、期間が1年以上あることに加えて、追加の条件を満たす必要がある",
+        "https://dvv.fi/en/municipality-of-residence"
+       ]
+      ],
+      "get": [
+       [
+        "オンライン書式で申請する。条件を満たせない間は、一時の住所変更の届けを郵便局に出せる。この場合、個人識別番号が必要",
+        "https://dvv.fi/en/municipality-of-residence"
+       ]
+      ]
+     },
+     {
+      "id": "fi_d_vfs",
+      "name": "VFSだけで確認",
+      "need": [
+       [
+        "VFSの職員にだけ本人確認をした人は、番号が自動では出ない",
+        "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+       ]
+      ],
+      "get": [
+       [
+        "DVVのウェブサイトで、登録を頼む",
+        "https://migri.fi/en/handling-your-matters-at-a-finnish-mission"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 3
    }
   ]
  },
@@ -1981,6 +3134,276 @@ export const MORE_PLANS = {
       ]
      }
     ]
+   }
+  ]
+ },
+ "hk-study": {
+  "route": "hk-study",
+  "goals": [
+   {
+    "id": "hk_visa",
+    "name": "香港の留学ビザ（入境許可）",
+    "short": "出発の前。留学ビザを申請する",
+    "phase": "出発の前",
+    "first": [
+     "香港の受け入れ機関から入学許可書（school acceptance letter）をもらい、現地の保証人（sponsor）を決める",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ],
+    "where": [
+     [
+      "申請は入境事務処（Immigration Department）に出す。申請者が保証人を指名する。保証人は受け入れ機関でも個人でもよい",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ]
+    ],
+    "deadline": [
+     [
+      "審査は、書類がそろってから通常およそ6週間かかる",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ]
+    ],
+    "notes": [
+     [
+      "承認は入境事務処の裁量で決まる",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ],
+     [
+      "授業料・生活費・住居の費用を、働かず公的資金も使わずに払えることが必要",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ],
+     [
+      "中国語か英語以外の書類は、認証された翻訳が必要",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "hk-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "hk_v_letter",
+      "name": "入学許可書",
+      "need": [
+       [
+        "受け入れ機関の入学許可書が必要",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ機関に出してもらう",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     },
+     {
+      "id": "hk_v_form",
+      "name": "申請書ID995A",
+      "need": [
+       [
+        "申請書 Form ID 995A が必要",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "入境事務処のサイトから入手して記入する",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     },
+     {
+      "id": "hk_v_sponsor",
+      "name": "保証人",
+      "need": [
+       [
+        "保証人が個人の場合は、Form ID 995B・保証人の香港IDカードの写し・経済力の証明と扶養の誓約が必要",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ],
+       [
+        "保証人が受け入れ機関の場合は、これらは要らない",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ機関が保証人になるか、大学に確かめる",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     },
+     {
+      "id": "hk_v_docs",
+      "name": "写真と渡航書類",
+      "need": [
+       [
+        "最近の写真と、有効な渡航書類（パスポート）の写しが必要",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "手元のパスポートをコピーする",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     },
+     {
+      "id": "hk_v_funds",
+      "name": "資金の証明",
+      "need": [
+       [
+        "保証人が受け入れ機関の場合は、申請者の資金援助の証明が必要",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "使える書類は、受け入れ機関か入境事務処に確かめる",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     },
+     {
+      "id": "hk_v_evisa",
+      "name": "e-Visaの受け取り",
+      "need": [
+       [
+        "承認されると、支払いのリンクつきの通知が届く",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "オンラインで払ったあと、e-Visaを自分でダウンロードか印刷する。入境事務処の窓口で払うと、A4の紙に印刷されたe-Visaをその場でもらえる",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     }
+    ],
+    "video": {
+     "src": "/videos/hk-study.mp4",
+     "title": "解説動画：学生のビザ（入境許可）の申請（約1分42秒）"
+    }
+   },
+   {
+    "id": "hk_arrive",
+    "name": "香港への入境",
+    "short": "着いてから。e-Visaで入境する",
+    "phase": "香港に着いてから",
+    "first": [
+     "入境時に、渡航書類とe-Visaを出し、入境カウンターでQRコードをスキャンする",
+     "https://www.immd.gov.hk/eng/services/visas/study.html"
+    ],
+    "where": [
+     [
+      "香港の入境カウンター",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ]
+    ],
+    "notes": [
+     [
+      "ビザ（入境許可）はe-Visaの形で出される",
+      "https://www.immd.gov.hk/eng/services/visas/study.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "hk_a_evisa",
+      "name": "e-Visaの提示",
+      "need": [
+       [
+        "渡航書類とe-Visaが必要",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ],
+      "get": [
+       [
+        "e-Visaを印刷するか端末に入れて持っていく",
+        "https://www.immd.gov.hk/eng/services/visas/study.html"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hk_hkid",
+    "name": "香港IDカードの登録（HKID）",
+    "short": "着いてから。180日超なら30日以内",
+    "phase": "香港に着いてから",
+    "first": [
+     "180日を超えて滞在を許された11歳以上の人は、到着から30日以内にIDカードを登録する",
+     "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+    ],
+    "where": [
+     [
+      "登録は入境事務処の人物登記所（Registration of Persons Office）で行う",
+      "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+     ]
+    ],
+    "deadline": [
+     [
+      "到着から30日以内に登録する",
+      "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+     ],
+     [
+      "滞在を許された期間が180日以内の人は、申請しなくてよい",
+      "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+     ]
+    ],
+    "booking": [
+     [
+      "予約は、インターネット、入境事務処のアプリ、電話（2598 0888）でとる",
+      "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+     ],
+     [
+      "予約は96営業日先までとれる",
+      "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "hk_h_docs",
+      "name": "登録の書類",
+      "need": [
+       [
+        "香港の外で生まれた人は、出生証明書、入境許可やパスポートなどの在留資格の証明、以前のIDカードがあればそのカードが必要",
+        "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+       ]
+      ],
+      "get": [
+       [
+        "出生証明書とパスポート、入境許可（e-Visa）を持っていく",
+        "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+       ]
+      ]
+     },
+     {
+      "id": "hk_h_appt",
+      "name": "登録の予約",
+      "need": [
+       [
+        "予約をとる",
+        "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+       ]
+      ],
+      "get": [
+       [
+        "gov.hk/icbookingのオンライン予約か、アプリ、電話2598 0888でとる",
+        "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 6
    }
   ]
  },
@@ -2651,6 +4074,1382 @@ export const MORE_PLANS = {
        [
         "滞在地を変えたら、14日以内に転入届を出す",
         "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ph-study": {
+  "route": "ph-study",
+  "goals": [
+   {
+    "id": "ph_9f",
+    "name": "フィリピンの大学の留学ビザ（9(f)）",
+    "short": "出発の前。9(f)学生ビザを申請する",
+    "phase": "出発の前",
+    "first": [
+     "志望するフィリピンの学校に直接申し込み、入学通知書（Notice of Admission）をもらう",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+    ],
+    "where": [
+     [
+      "9(f)は、高校より上の課程を学ぶ、18歳以上の人が対象。入国を許可された学校で学ぶ場合に限る",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+     ],
+     [
+      "学校が書類をフィリピンの高等教育委員会（CHED）に送り、CHEDが外務省（DFA）に回し、DFAが在日フィリピン大使館に伝える。大使館がビザを出して本人に知らせる",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+     ],
+     [
+      "9(f)は、在日フィリピン大使館に、本人が行く・代理人が出す・郵送のいずれかで申請する。郵送は、先にメールで事前審査を受ける",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "deadline": [
+     [
+      "ビザが要る人は、出発の予定日の少なくとも3週間前に申請する",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "booking": [
+     [
+      "本人か代理人が大使館に出す場合は、予約が必要。予約は tokyopeconsularappointment.setmore.com/bookappointment でとる",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ],
+     [
+      "郵送の場合は、必要書類を1つのPDFにして tokyope.visa@dfa.gov.ph にメールする。件名は「氏名 Visa-Pre-Evaluation」。担当官が5営業日以内に返信する",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "notes": [
+     [
+      "在日フィリピン大使館は、学校への入学申し込みを取り次がない",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+     ],
+     [
+      "ビザは、受け取り用の返信用レターパック（600円）に入れて、日本国内の住所へ郵送される。海外の住所は使えない",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ],
+     [
+      "書類は英語か、公式の英訳つきにする。書類がそろっていない申請は返される",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ],
+     [
+      "申込書のうそや偽造書類は、ビザが出ない理由になる",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ],
+     [
+      "ビザの料金は、大使館の料金表（Schedule of Fees）を見る",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+     ],
+     [
+      "日本人は、観光・商用なら30日以内のビザなし入国ができる。ただし、ビザなし入国の対象に留学は書かれていない。留学は9(f)の区分",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-free-entry-for-temporary-visits/"
+     ]
+    ],
+    "items": [
+     {
+      "id": "ph-study_ph_visa",
+      "name": "フィリピンの査証申請書（FA Form No. 2）",
+      "doc": "ph_visa",
+      "need": [
+       [
+        "公式の様式：非移民査証申請書 FA Form No. 2（在京フィリピン大使館）",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "Sello で答えると、公式の様式に書き込んだ PDF ができる。印刷して日付と署名を手書きする",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_noa",
+      "name": "入学通知書",
+      "need": [
+       [
+        "受け入れ先の学校の入学通知書（Notice of Admission）の原本とコピーが必要",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "フィリピンの学校に直接申し込んでもらう",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_cae",
+      "name": "CHEDの入学適格証明",
+      "need": [
+       [
+        "医学・歯学などの制限のある課程だけ、CHEDが出すCAE（Certificate of Admission and Eligibility）の原本とコピーが必要",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "自分の課程が制限のある課程か、受け入れ先の学校に確かめる",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_passport",
+      "name": "パスポート",
+      "need": [
+       [
+        "パスポートの原本と、顔写真のページのコピーが必要",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ],
+       [
+        "有効期間が、フィリピンに滞在する予定の期間より6か月以上長く残っている必要がある",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "残りの有効期間が足りなければ、先にパスポートを更新する",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_form",
+      "name": "申込書と誓約書",
+      "need": [
+       [
+        "記入して署名したFA Form No. 2と、記入したUndertaking for Visa（誓約書）が必要。署名はパスポートと同じにする",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ],
+       [
+        "A4で印刷し、空欄を作らず、当てはまらない欄には「NA」と書く",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ],
+      "get": [
+       [
+        "大使館の「Downloadable Forms」のページから申込書をダウンロードする",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_photo",
+      "name": "顔写真",
+      "need": [
+       [
+        "直近3か月以内に撮ったパスポートサイズのカラー写真が必要。背景は白かオフホワイト、無表情で、眼鏡や装飾品はつけない",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "条件に合う写真を撮り、申込書の枠に貼る",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_police",
+      "name": "無犯罪証明",
+      "need": [
+       [
+        "日本の警察が出す無犯罪証明（police clearance）が必要。アポスティーユ（Apostille）の認証つき",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "日本の警察から証明を取り、アポスティーユの認証を受ける。取り方は、このページには書かれていない",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_medical",
+      "name": "健康診断書",
+      "need": [
+       [
+        "医師（General Practitioner）が記入したMedical Certificate（FA Form No. 11）の原本とコピーが必要。X線の結果（CD）と検査報告書もつける。アポスティーユの認証つき",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ],
+       [
+        "診断書は、検査の日から6か月以内のものだけ受け付ける",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "FA Form No. 11を持って医療機関で受診し、アポスティーユの認証を受ける",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_f_letterpack",
+      "name": "返信用レターパック",
+      "need": [
+       [
+        "宛先を書いた600円のレターパックが必要",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+       ]
+      ],
+      "get": [
+       [
+        "日本国内の住所を書いたレターパックを、書類といっしょに出す",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ]
+     }
+    ],
+    "video": {
+     "src": "/videos/ph-study.mp4",
+     "title": "解説動画：学生ビザ 9(f) の申請（約1分39秒）"
+    }
+   },
+   {
+    "id": "ph_short",
+    "name": "フィリピンの短期・非学位コースのビザ（9(a)）",
+    "short": "出発の前。短期・学位でないコースはこちら",
+    "phase": "出発の前",
+    "first": [
+     "受け入れ先の学校から、在籍証明書（certificate of enrollment）をもらう",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+    ],
+    "where": [
+     [
+      "短期コースや非学位コース（英語コースを含む）で学ぶ人は、在日フィリピン大使館に、本人が行く・代理人が出す・郵送のいずれかで9(a)を申請する",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+     ],
+     [
+      "9(a)、9(b)、9(f)などの申請は、本人が行く・代理人が出す・郵送のどれか。本人が行くのが原則で、担当官が免除することもある",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "deadline": [
+     [
+      "出発の予定日の少なくとも3週間前に申請する",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "booking": [
+     [
+      "本人か代理人が出す場合は、予約が必要。予約は tokyopeconsularappointment.setmore.com/bookappointment でとる",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "notes": [
+     [
+      "9(a)のビザは、フィリピン入国管理局（BI）の許可なしに、フィリピンで学ぶことはできない。許可は「Study Permit」か「Special Work Permit」",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+     ],
+     [
+      "e-Visaは、ほかの種類のビザへの切り替えも、滞在の延長もできない",
+      "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+     ],
+     [
+      "日本人は、観光・商用なら30日以内のビザなし入国ができる。ただし、ビザなし入国の対象に留学は書かれていない",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-free-entry-for-temporary-visits/"
+     ],
+     [
+      "9(a)のビザシールの処理は、通常12営業日、急ぎなら7営業日。急ぎは追加で1,500円。ビザは日本国内の住所へ郵送される",
+      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+     ]
+    ],
+    "items": [
+     {
+      "id": "ph_s_enrol",
+      "name": "在籍証明書",
+      "need": [
+       [
+        "学校のレターヘッドつきの在籍証明書が必要。本人の情報、コースの期間、必要なら宿泊の情報が載る",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ先の学校に出してもらう",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_s_permit",
+      "name": "学校の営業許可",
+      "need": [
+       [
+        "学校の有効なフィリピンの営業許可（business permit）のコピーが必要",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ先の学校に、コピーを出してもらう",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_s_student",
+      "name": "日本の在学証明",
+      "need": [
+       [
+        "日本で学生の人は、学校が出す在学証明書（Certificate of Enrollment）が必要",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+       ]
+      ],
+      "get": [
+       [
+        "自分の大学に在学証明書を出してもらう",
+        "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_s_form",
+      "name": "申込書",
+      "need": [
+       [
+        "大使館の申込書を、A4で印刷して記入する。空欄を作らず、当てはまらない欄には「NA」と書く。署名はパスポートと同じにする",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ],
+      "get": [
+       [
+        "大使館の「Downloadable Forms」のページから、申込書をダウンロードする",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_s_letterpack",
+      "name": "返信用レターパック",
+      "need": [
+       [
+        "ビザの受け取り用に、宛先を書いた600円のレターパックが必要。宛先は日本国内の住所",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ],
+      "get": [
+       [
+        "日本国内の住所を書いたレターパックを、書類といっしょに出す",
+        "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ph_bi",
+    "name": "フィリピンの入国管理局（BI）の手続き",
+    "short": "着いてから。ACR I-Cardと学習許可",
+    "phase": "フィリピンに着いてから",
+    "first": [
+     "学生ビザ（9(f)）の場合は、BIの学生ビザのページで、ビザの手続きとACR I-Cardの申請の流れを確かめる",
+     "https://immigration.gov.ph/student-visa-9f"
+    ],
+    "where": [
+     [
+      "BIの本庁（Main Office）か、この手続きを扱う入国管理事務所に申請する",
+      "https://immigration.gov.ph/student-visa-9f"
+     ],
+     [
+      "学生ビザの対象外の人は、特別学習許可（Special Study Permit）を、BIの本庁に申請する",
+      "https://immigration.gov.ph/special-study-permit/"
+     ]
+    ],
+    "deadline": [
+     [
+      "ACR I-Cardは、ビザの申請といっしょに出す",
+      "https://immigration.gov.ph/acr-i-card-issuance/"
+     ],
+     [
+      "観光ビザなどの訪問者ビザの人でフィリピンに59日を超えて滞在する人は、ACR I-Cardの申請の対象",
+      "https://immigration.gov.ph/acr-i-card-issuance/"
+     ]
+    ],
+    "notes": [
+     [
+      "大使館で9(f)を受けた人の、着いてからの手続きは、受け入れ先の学校かBIに確かめる",
+      "https://immigration.gov.ph/student-visa-9f"
+     ],
+     [
+      "料金は、BIの各ページの料金表を見る",
+      "https://immigration.gov.ph/special-study-permit/"
+     ]
+    ],
+    "items": [
+     {
+      "id": "ph_b_ssp",
+      "name": "特別学習許可",
+      "need": [
+       [
+        "学生ビザの対象外の人は、特別学習許可（SSP）を申請できる。必要書類のチェックリストと申込書（CGAF）が要る",
+        "https://immigration.gov.ph/special-study-permit/"
+       ]
+      ],
+      "get": [
+       [
+        "BI本庁の窓口（PIAU）か公式サイトで申込書をもらう。書類の事前審査（CRU）を受け、支払い票をもらって料金を払い、領収書のコピーを出す",
+        "https://immigration.gov.ph/special-study-permit/"
+       ],
+       [
+        "領収書に書かれた日時と場所で、聴聞と顔写真・指紋の撮影を受ける。承認されたら、許可とACR I-Cardを受け取る",
+        "https://immigration.gov.ph/special-study-permit/"
+       ]
+      ]
+     },
+     {
+      "id": "ph_b_9f",
+      "name": "学生ビザへの切り替え",
+      "need": [
+       [
+        "高校より上の課程を学ぶ18歳以上の外国人は、BIで学生ビザへの切り替えを申請できる。チェックリストと申込書（CGAF）が要る",
+        "https://immigration.gov.ph/student-visa-9f"
+       ]
+      ],
+      "get": [
+       [
+        "BI本庁で申込書をもらい、事前審査を受け、料金を払い、領収書のコピーを出す。そのあと顔写真・指紋の撮影の窓口でACR I-Cardを申請する",
+        "https://immigration.gov.ph/student-visa-9f"
+       ],
+       [
+        "承認されたかどうかはBIのサイトで確かめる。承認されたらパスポートを出してビザを実施してもらい、ACR I-Cardを受け取る",
+        "https://immigration.gov.ph/student-visa-9f"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "se-study": {
+  "route": "se-study",
+  "goals": [
+   {
+    "id": "se_short",
+    "name": "スウェーデンの短期留学（3か月未満）",
+    "short": "出発の前。3か月未満の留学",
+    "phase": "出発の前",
+    "first": [
+     "3か月未満の留学では、滞在許可は申請しない。入国のビザが要るかを確かめる",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    "where": [
+     [
+      "3か月未満の留学では、滞在許可を申請しない。ビザが要る場合がある",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ],
+     [
+      "ビザが要らない人は、滞在許可もビザもなしで、3か月まで学べる",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "notes": [
+     [
+      "ビザが要るかは、移民局のビザが要る国籍の一覧で確かめる",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "se-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/apply.html"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "se_s_visa",
+      "name": "ビザの要否の確認",
+      "need": [
+       [
+        "3か月未満の留学では、滞在許可は申請しない。国籍によっては入国のビザが要る",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "渡航の前に、移民局の「入国ビザが要る国籍」の一覧で、日本が載っているかを確かめる",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     }
+    ],
+    "stayUpTo": 3,
+    "video": {
+     "src": "/videos/se-study.mp4",
+     "title": "解説動画：移民庁の e サービスで滞在許可を申請（約1分20秒）"
+    }
+   },
+   {
+    "id": "se_prep",
+    "name": "スウェーデンの長期留学の準備（3か月以上）",
+    "short": "出発の前。留学の滞在許可を申請",
+    "phase": "出発の前",
+    "first": [
+     "入学の決定を受け、学費がある場合は払ってから、移民局に滞在許可を申請する",
+     "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+    ],
+    "where": [
+     [
+      "申請はオンライン（e-service）。紙の申請は、居住国にあるスウェーデンの大使館か総領事館に出す",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "deadline": [
+     [
+      "滞在許可は、スウェーデンに行く前に出ている必要がある",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ],
+     [
+      "入学の決定を受け、学費を払ったら、すぐ申請する。申請は届いた順に処理され、優先はできない",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ],
+     [
+      "最近の決定のうち、75%は3か月以内に決まった",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "booking": [
+     [
+      "大使館の予約が要るのは、移民局がパスポートの提示を求めたとき、面接に呼ばれたとき、ビザが要って指紋と写真を出すときだけ",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "notes": [
+     [
+      "申請手数料は、日本国籍の人は免除される",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ],
+     [
+      "交換留学と移動学習の学生は、すでに別のEU国の移動の許可で滞在をカバーしている場合、スウェーデンの滞在許可は要らない。移民局に通知すればよい",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ],
+     [
+      "申請の後、多くの人にアプリでのパスポート確認のメールが届く。できないときや望まないときは、メールのリンクから断る",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "se-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/apply.html"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "se_l_admit",
+      "name": "入学の決定",
+      "need": [
+       [
+        "フルタイムで通学する留学が確認できる、入学の決定が必要。大学の学習は1学期30単位。遠隔授業は対象外",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "受け入れ大学から入学の決定を受け、申請にその書類を添える",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     },
+     {
+      "id": "se_l_tuition",
+      "name": "学費の支払い",
+      "need": [
+       [
+        "学費がある場合は、滞在許可を申請する前に払う",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "払ったあとは、学校が移民局に知らせる",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     },
+     {
+      "id": "se_l_passport",
+      "name": "パスポート",
+      "need": [
+       [
+        "有効なパスポートが必要。滞在許可は、パスポートの有効期間より長くならない",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "必要な情報が載ったページのコピーを、申請に添える",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     },
+     {
+      "id": "se_l_insurance",
+      "name": "医療保険",
+      "need": [
+       [
+        "留学が1年未満の場合は、医療保険が必要。保険か、保険の申請の書類を添える",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "保険は、滞在の全期間をカバーし、急な診療などの医療、入院、急な歯科治療、医療のための搬送を含む",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "留学が1年以上の場合は、保険の代わりに、スウェーデンの住民登録に登録する",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "滞在の全期間をカバーする保険に入り、その書類を申請に添える",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     },
+     {
+      "id": "se_l_funds",
+      "name": "生活費の証明",
+      "need": [
+       [
+        "許可の全期間の生活費を証明する。2026年の申請では、月に最低10,656スウェーデン・クローナ（SEK）",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "無料の食事がある場合は月2,960 SEK、無料の住まいがある場合は月4,736 SEKを減らせる",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "使える資金は、本人の預金、奨学金、母国の学生の給付や貸与、スポンサー（個人は不可）、収入。組み合わせてもよい",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "銀行の残高証明は、希望する許可の開始日の4か月前より新しい日付のものにする",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "銀行の残高証明、奨学金の通知、スポンサーの書類など、資金の種類に合う書類を申請に添える",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     },
+     {
+      "id": "se_l_apply",
+      "name": "オンライン申請",
+      "need": [
+       [
+        "e-serviceの利用には、18歳以上、有効なメールアドレス、VisaかMastercardの決済カード、書類をスキャンか撮影できる環境が必要",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "書類はスウェーデン語か英語。翻訳は認証されたものにして、原本のコピーも添える",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ],
+      "get": [
+       [
+        "移民局のe-serviceで申請する。結果はメールで届き、決定は選んだ大使館か代理人あてに郵送される",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ],
+       [
+        "受け取りに大使館の予約が要る場合がある",
+        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 3,
+    "video": {
+     "src": "/videos/se-study.mp4",
+     "title": "解説動画：移民庁の e サービスで滞在許可を申請（約1分20秒）"
+    }
+   },
+   {
+    "id": "se_register",
+    "name": "スウェーデンでの住民登録",
+    "short": "着いてから。1年以上なら住民登録",
+    "phase": "スウェーデンに着いてから",
+    "first": [
+     "「Moving to Sweden」のe-serviceで、引っ越しの届出を出す",
+     "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+    ],
+    "where": [
+     [
+      "届出の後、到着してから、選んだ行政サービスセンター（state service centre）で本人確認の予約をとる。本人が出向く",
+      "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+     ]
+    ],
+    "deadline": [
+     [
+      "スウェーデンに1年以上住む場合は、原則として住民登録に登録する。登録の条件を満たすかどうかは、税務庁が決める",
+      "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+     ]
+    ],
+    "notes": [
+     [
+      "EU・EEA以外の国籍の人は、引っ越しを税務庁に届けるときに、有効なスウェーデンの滞在許可を示す",
+      "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+     ],
+     [
+      "留学が1年未満の場合は、住民登録の代わりに、医療保険が必要",
+      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
+     ]
+    ],
+    "items": [
+     {
+      "id": "se_r_notify",
+      "name": "引っ越しの届出",
+      "need": [
+       [
+        "EU・EEA以外の国籍の人は、有効なスウェーデンの滞在許可を示す",
+        "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+       ]
+      ],
+      "get": [
+       [
+        "「Moving to Sweden」のe-serviceで届出を出す。英語、アラビア語、ウクライナ語、スウェーデン語で使える",
+        "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+       ]
+      ]
+     },
+     {
+      "id": "se_r_idcheck",
+      "name": "本人確認の窓口",
+      "need": [
+       [
+        "パスポートなどの旅行証明書、スウェーデンの滞在許可カード、引っ越しの理由の証明、住所を持っていく",
+        "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+       ]
+      ],
+      "get": [
+       [
+        "到着後に、行政サービスセンターで本人確認の予約をとり、本人が出向く",
+        "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html"
+       ]
+      ]
+     }
+    ],
+    "stayOver": 12
+   }
+  ]
+ },
+ "sg-study": {
+  "route": "sg-study",
+  "goals": [
+   {
+    "id": "sg_apply",
+    "name": "シンガポールの学生パス（Student's Pass）を申請する",
+    "short": "出発の前。学生パスの申請",
+    "phase": "出発の前",
+    "first": [
+     "コースが始まる2〜3か月前に、ICAのオンライン窓口で学生パスを申請する",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+    ],
+    "where": [
+     [
+      "外国人は、フルタイムの留学のために学生パスの申請が必要",
+      "https://www.ica.gov.sg/reside/STP/apply"
+     ],
+     [
+      "パートタイム、夜間、週末のコースでは、学生パスを申請できない",
+      "https://www.ica.gov.sg/reside/STP/apply"
+     ],
+     [
+      "高等教育機関（IHL）の学生は、ICAのオンライン窓口で新規申請と状況確認をする",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ]
+    ],
+    "deadline": [
+     [
+      "コースの開始の2〜3か月前に申請する",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ],
+     [
+      "処理は1週間以内。ビザが要る場合は2週間以内。もっと長くかかることもある",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ],
+     [
+      "申請中は、シンガポールで滞在を延ばせない。ICAは、到着の前に申請することを勧める",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ]
+    ],
+    "notes": [
+     [
+      "申請中は、日本にいてよい",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ],
+     [
+      "学生パスは、学校が受け入れても、ICAが発行する",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ],
+     [
+      "それぞれの申請は、個別に審査される",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+     ],
+     [
+      "日本は、ビザが要る国の一覧に載っていない",
+      "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+     ]
+    ],
+    "items": [
+     {
+      "id": "sg-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "sg_a_pass",
+      "name": "パスポートの情報",
+      "need": [
+       [
+        "旅券の顔写真ページが必要。出生証明書は、該当する場合に必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ],
+      "get": [
+       [
+        "原本を用意する。英語でない書類は、公式の翻訳が必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ]
+     },
+     {
+      "id": "sg_a_info",
+      "name": "個人の情報",
+      "need": [
+       [
+        "過去の居住国、学歴、職歴、経済的な支援の情報が必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ],
+       [
+        "親、配偶者、きょうだいの個人情報が必要。該当する場合のみ",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ],
+       [
+        "シンガポールの住所と連絡先、メールアドレスが必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ],
+      "get": [
+       [
+        "オンラインの申請フォームに入力する。入力は15〜20分ほど",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ]
+     },
+     {
+      "id": "sg_a_photo",
+      "name": "顔写真",
+      "need": [
+       [
+        "パスポートサイズのカラーの電子写真で、撮影から3か月以内のものが必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ],
+      "get": [
+       [
+        "ICAの写真の基準（Photo Guidelines）に合わせて撮る",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ]
+     },
+     {
+      "id": "sg_a_trans",
+      "name": "翻訳",
+      "need": [
+       [
+        "英語でない書類は、公式の翻訳が必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ],
+      "get": [
+       [
+        "翻訳は、発行国の大使館か、シンガポールまたはその国の公証人から受けられる。ICAは、民間の翻訳会社を推薦しない",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ]
+     },
+     {
+      "id": "sg_a_fee",
+      "name": "申請料",
+      "need": [
+       [
+        "返金されない申請料が45シンガポールドル",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ],
+      "get": [
+       [
+        "Visa、Mastercard、AMEX、インターネット・ダイレクトデビット、PayNowで払える",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+       ]
+      ]
+     }
+    ],
+    "video": {
+     "src": "/videos/sg-student.mp4",
+     "title": "解説動画：SOLAR で学生パスを申請（約1分25秒）"
+    }
+   },
+   {
+    "id": "sg_ipa",
+    "name": "シンガポールの入国前に、IPAの手続きを終える",
+    "short": "出発の前。IPAのあとの手続き",
+    "phase": "出発の前",
+    "first": [
+     "IPA（In-Principle Approval）の手紙を受け取ったら、ICAのオンライン窓口で必要な手続きを進める",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    "where": [
+     [
+      "高等教育機関（IHL）の学生は、ICAのオンライン窓口にログインして進める",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ]
+    ],
+    "deadline": [
+     [
+      "手続きは、すべてIPAの有効期間内に終える。切れたら新しく申請し直す",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "コースが始まる日の1か月前より早くは入国できない",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ]
+    ],
+    "notes": [
+     [
+      "IPAは入国や滞在の許可ではない。滞在の法的な根拠にはならない",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "入国審査でIPAの手紙を見せる。見せても入国が保証されるわけではない",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "入国審査官が審査し、Visit Passを出す",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "Visit Passの期限を確かめる。手続きが終わらないまま切れそうなら、延長を申請する",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ]
+    ],
+    "items": [
+     {
+      "id": "sg_i_tasks",
+      "name": "IPAのあとの作業",
+      "need": [
+       [
+        "必要な作業を終え、学生パスの利用条件に同意する。必要な場合は健康診断も受ける。これはIPAの期限内に行う",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "IPAの手紙を受け取ったら、ICAのオンライン窓口にログインする",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_i_med",
+      "name": "健康診断",
+      "need": [
+       [
+        "必要な場合のみ、健康診断を受ける",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "ICAの健康診断の記入ガイドを見る",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_i_arrive",
+      "name": "入国日",
+      "need": [
+       [
+        "入国は、コースの開始日の1か月前より後にする",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "例として、8月1日開始のコースなら、7月1日より前には入国できない",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_i_card",
+      "name": "SGアライバルカード",
+      "need": [
+       [
+        "入国する人はSGアライバルカード（SGAC）を出す。陸路のウッドランズかトゥアスを通る長期パス所持者は除く",
+        "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+       ]
+      ],
+      "get": [
+       [
+        "到着の日を含めて3日前から、オンラインか、MyICAモバイルアプリで出す。無料",
+        "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+       ]
+      ]
+     },
+     {
+      "id": "sg_i_pass",
+      "name": "IPAの手紙",
+      "need": [
+       [
+        "入国審査で、IPAの手紙を見せる",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "入国審査官に、IPAの手紙を見せる",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sg_arrive",
+    "name": "シンガポールで学生パスの手続きを終える",
+    "short": "着いてから。パスの発行と住所の届け",
+    "phase": "シンガポールに着いてから",
+    "first": [
+     "手数料を払い、ICAのオンライン窓口で、来所が要るかを知らせる手紙をダウンロードする",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    "where": [
+     [
+      "来所が要る場合は、ICAのサービスセンターで指紋などの登録と手続きを行う",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "学校が現地での登録をまとめて手配する場合は、学校が知らせる日時と場所に行く",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ]
+    ],
+    "deadline": [
+     [
+      "手続きは、すべてIPAの有効期間内に終える",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "手数料は、期限までに払う。遅れると申請が取り下げられる",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "住所が変わったら、14日以内にICAに届ける",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+     ]
+    ],
+    "booking": [
+     [
+      "学校が手配しない場合は、ICAサービスセンターのeアポイントメントを予約する",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "予約には、申請者のFINと、IPAの1ページ目の申請IDの下3桁が要る",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ]
+    ],
+    "notes": [
+     [
+      "来所が要らない場合は、予約なしでデジタルの学生パスをダウンロードできる",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "パスが発行されると、ICAがFileSG経由でメールを送る。受け取り方の案内がある",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "Singpassのアカウントは、ICAがパスを正式に発行した3営業日後から登録できる",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ],
+     [
+      "学生パスの所持者は、人材開発省（MOM）の条件を満たせば働ける",
+      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+     ]
+    ],
+    "items": [
+     {
+      "id": "sg_r_fee",
+      "name": "発行料",
+      "need": [
+       [
+        "学生パスの発行料が60シンガポールドル。必要なら、複数回査証（Multiple Journey Visa）が30シンガポールドル",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "ICAが申請を「Completed」にしたあとに払う。Visa、Mastercard、AMEX、インターネット・ダイレクトデビット、PayNowが使える",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_r_visit",
+      "name": "来所の要否",
+      "need": [
+       [
+        "払ったあとダウンロードする手紙に、来所が要るかどうかが書かれる",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "手紙を確かめる。来所が要るなら、必要な書類をすべて持っていく。どの書類かはページに書かれていない",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_r_appt",
+      "name": "ICAの予約",
+      "need": [
+       [
+        "来所が要り、学校の手配がない場合は、eアポイントメントが必要",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "予約ページで、FINと予約ID（IPAの申請IDの下3桁）を入れて予約する",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_r_pass",
+      "name": "デジタル学生パス",
+      "need": [
+       [
+        "発行後、ICAがFileSG経由でメールを送る",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ],
+      "get": [
+       [
+        "メールの案内に従って、デジタルの学生パスを受け取る。Singpassのアプリからも見られる",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+       ]
+      ]
+     },
+     {
+      "id": "sg_r_addr",
+      "name": "住所の届け",
+      "need": [
+       [
+        "住所が変わったら、14日以内にICAに届ける",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+       ],
+       [
+        "賃貸契約書、通信・インターネットの請求書、公共料金の請求書を用意する。原本とコピーを求められることがある",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+       ]
+      ],
+      "get": [
+       [
+        "SingpassでICAの「Update Address」を開き、オンラインで更新する。ICAは、書類がそろえば5営業日以内に処理する",
+        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "th-study": {
+  "route": "th-study",
+  "goals": [
+   {
+    "id": "th_visa",
+    "name": "タイの交換留学のビザ（Non-Immigrant ED）",
+    "short": "出発の前。留学ビザの書類をそろえる",
+    "phase": "出発の前",
+    "first": [
+     "タイのe-Visaの公式サイトで「Studying Visas」を開き、「Internship (Curricular internship) or Exchange student」の必要書類を確かめる",
+     "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+    ],
+    "where": [
+     [
+      "申請はタイのe-Visaの公式サイトで行う。アカウントを作り、申込書を入力し、書類をアップロードし、ビザ料金を払う",
+      "https://www.thaievisa.go.th/"
+     ],
+     [
+      "ビザの結果は、e-Visaの確認書類としてメールで届く",
+      "https://www.thaievisa.go.th/"
+     ]
+    ],
+    "notes": [
+     [
+      "必要書類の細かい点は、申請先の大使館・領事館のサイトで確かめるよう公式ページに書かれている",
+      "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+     ],
+     [
+      "大使館・領事館は、面接や追加の書類を求めることがある。申請しても必ず発給されるとは限らない",
+      "https://www.thaievisa.go.th/"
+     ],
+     [
+      "ビザ料金は返金されない",
+      "https://www.thaievisa.go.th/"
+     ],
+     [
+      "交換留学・インターンのビザは、入国回数が1回で、ビザの有効期間は3か月",
+      "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+     ],
+     [
+      "学位課程（学士以上）で学ぶ場合や、短期コース（タイ語・英語）で学ぶ場合は、別の区分があり、必要書類が違う。大学に区分を確かめる",
+      "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+     ]
+    ],
+    "items": [
+     {
+      "id": "th-study_sheet",
+      "name": "申請の記入シート",
+      "doc": "sheet",
+      "need": [
+       [
+        "申請で聞かれる主な項目を、答えから作る（公式の申請書・申請画面に写す）",
+        "https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf"
+       ]
+      ],
+      "get": []
+     },
+     {
+      "id": "th_v_passport",
+      "name": "パスポート",
+      "need": [
+       [
+        "パスポートの顔写真のページ（biodata page）が必要",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ],
+      "get": [
+       [
+        "手元のパスポートの該当ページを用意する",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ]
+     },
+     {
+      "id": "th_v_photo",
+      "name": "顔写真",
+      "need": [
+       [
+        "直近6か月以内に撮った写真が必要",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ],
+      "get": [
+       [
+        "6か月以内に撮った写真を用意する",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ]
+     },
+     {
+      "id": "th_v_location",
+      "name": "現在地の書類",
+      "need": [
+       [
+        "現在どこにいるかを示す書類が必要。例は、有効なビザ、航空券や宿泊の支払いの領収書・証明",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ],
+      "get": [
+       [
+        "航空券や宿泊の支払いの証明などを用意する",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ]
+     },
+     {
+      "id": "th_v_funds",
+      "name": "資金の証明",
+      "need": [
+       [
+        "生活費をまかなえることを示す資金の証拠が必要。例は、直近3か月の銀行の取引明細、スポンサーの手紙",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ],
+      "get": [
+       [
+        "銀行の取引明細（直近3か月分）かスポンサーの手紙を用意する",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ]
+     },
+     {
+      "id": "th_v_univ",
+      "name": "大学の手紙",
+      "need": [
+       [
+        "交換留学・インターンの場合は、申請者の大学・教育機関が出す、実習（交換留学）を確認する手紙が必要",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ],
+       [
+        "インターンの場合は、受け入れ先の企業・国際機関が出す、参加を確認する手紙も必要",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ],
+      "get": [
+       [
+        "自分の大学と受け入れ先に、手紙を出してもらう",
+        "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+       ]
+      ]
+     },
+     {
+      "id": "th_v_apply",
+      "name": "e-Visaで申請",
+      "need": [
+       [
+        "アカウントの作成、申込書の入力、書類のアップロード、ビザ料金の支払いの順に進める",
+        "https://www.thaievisa.go.th/"
+       ]
+      ],
+      "get": [
+       [
+        "タイのe-Visaの公式サイトで申請し、処理を待つ。結果はメールで届く",
+        "https://www.thaievisa.go.th/"
        ]
       ]
      }

@@ -1,0 +1,217 @@
+{
+ "route": "ch-study",
+ "goals": [
+  {
+   "id": "ch_short",
+   "name": "スイスの短期留学（90日以内）",
+   "short": "出発の前。90日以内の入国",
+   "phase": "出発の前",
+   "first": [
+    "パスポートの有効期限と発行日を確かめる",
+    "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+   ],
+   "where": [
+    [
+     "日本国籍の人は、スイスに入国するためのビザが要らない",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+    ]
+   ],
+   "deadline": [
+    [
+     "シェンゲン圏には、180日の間で90日まで滞在できる。ほかのシェンゲン諸国での滞在も、この日数に数える",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "パスポートは、シェンゲン圏を出る予定日から少なくとも3か月先まで有効で、発行から10年以内のものが必要",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+    ],
+    [
+     "90日を超えて滞在する場合は、入国の前に、州の移民局から滞在許可の保証を受ける必要がある",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ch_s_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "出国予定日から少なくとも3か月先まで有効で、発行から10年以内のパスポートが必要",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの期限と発行日を確かめる。足りなければ更新する",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ]
+    },
+    {
+     "id": "ch_s_etias",
+     "name": "ETIASの確認",
+     "need": [
+      [
+       "ETIAS は2026年第4四半期から段階的に始まる予定。始まると、日本国籍の人もビザなしで入る前に渡航認証が要る",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ],
+     "get": [
+      [
+       "渡航の前に、公式の情報で開始時期と申請方法を確かめる。ページには、詐欺サイトを避けるため公式の情報だけを見るよう書かれている",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 3
+  },
+  {
+   "id": "ch_prep",
+   "name": "スイスの長期留学の準備（90日超）",
+   "short": "出発の前。滞在許可の保証をとる",
+   "phase": "出発の前",
+   "first": [
+    "入国の前に、住む州の移民局から「滞在許可の保証」を受ける。留学では、大学が州の移民局に申請を出す",
+    "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+   ],
+   "where": [
+    [
+     "滞在許可の保証は、住む州の移民局（Office of Migration）が出す",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ],
+    [
+     "留学では、大学が、学ぶ場所のある州の移民局に、保証の申請を直接出す。大使館はこの手続きに関わらない",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ],
+    [
+     "州の移民局の一覧は、スイス連邦移民局（SEM）のページにある",
+     "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities"
+    ]
+   ],
+   "deadline": [
+    [
+     "90日を超えて滞在する場合は、スイスに入国する前に、滞在許可の保証を受ける",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "日本国籍の人は、スイスに入国するためのビザが要らない",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ],
+    [
+     "州によっては、必要な書類をウェブサイトに載せ、申請書を配っている",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ],
+    [
+     "ETIAS は2026年第4四半期から段階的に始まる予定。始まると、日本国籍の人も入国の前に渡航認証が要る",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ch_l_assurance",
+     "name": "滞在許可の保証",
+     "need": [
+      [
+       "90日を超える滞在では、入国の前に、州の移民局の滞在許可の保証が必要",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ],
+     "get": [
+      [
+       "大学が、学ぶ場所のある州の移民局に申請を出す。大学に、手続きの進み具合と必要な書類を確かめる",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+      ]
+     ]
+    },
+    {
+     "id": "ch_l_canton",
+     "name": "州の移民局の確認",
+     "need": [
+      [
+       "州によって、必要な書類と申請書が違う。ウェブサイトに載せている州もある",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+      ]
+     ],
+     "get": [
+      [
+       "住む州の移民局のサイトを、SEMの一覧から探して読む",
+       "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities"
+      ]
+     ]
+    },
+    {
+     "id": "ch_l_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "出国予定日から少なくとも3か月先まで有効で、発行から10年以内のパスポートが必要",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの期限と発行日を確かめる。足りなければ更新する",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  },
+  {
+   "id": "ch_register",
+   "name": "スイスでの到着後の登録",
+   "short": "着いてから。居住地で登録する",
+   "phase": "スイスに着いてから",
+   "first": [
+    "到着から14日以内に、住む場所の州の当局に登録する",
+    "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+   ],
+   "where": [
+    [
+     "登録先は、住む場所の州の当局。窓口と必要な書類は、住む市町村の住民登録の窓口か州に問い合わせる",
+     "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration"
+    ]
+   ],
+   "deadline": [
+    [
+     "ビザが要らない国籍の人は、到着から14日以内に、住む場所の州の当局に登録する",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "14日の期限は、ビザの要らない国籍の人向けの案内。住む州に確かめる",
+     "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ch_r_register",
+     "name": "居住地での登録",
+     "need": [
+      [
+       "ビザが要らない国籍の人は、到着から14日以内に、住む場所の州の当局に登録する",
+       "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa"
+      ]
+     ],
+     "get": [
+      [
+       "到着後すぐ、住む市町村の住民登録の窓口か州の移民局に、手続きと必要な書類を確かめて登録する",
+       "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  }
+ ]
+}

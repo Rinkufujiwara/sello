@@ -172,3 +172,22 @@ const ROUTE_SRC = (r, kind) => {
   return n ? n[1] : null;
 };
 export { iso };
+
+// The same format rules, for one answer as it is given in a question card (before 次へ).
+// hard: the answer cannot be right (it stops 次へ). soft: it is probably wrong; 次へ again keeps it
+// (a name registered in hiragana in the koseki is right as typed).
+const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・\s]+$/u;
+export function formatProblem(f, value) {
+  const s = String(value ?? '').trim();
+  if (!s || typeof value !== 'string') return null;
+  if (/_kanji$/.test(f.id)) {
+    if (/[A-Za-zＡ-Ｚａ-ｚ0-9０-９]/.test(s)) return { hard: true, msg: '漢字で入れてください（戸籍どおり）' };
+    if (KANA_ONLY.test(s)) return { hard: false, msg: '漢字で入れてください（戸籍どおり）。戸籍の名前がひらがな・カタカナなら、このまま「次へ」で進めます' };
+  }
+  if (f.type === 'kana' && !isKana(s)) return { hard: true, msg: 'カタカナで入れてください' };
+  if (f.type === 'roman' && !/^[\p{Script=Latin}0-9ºª .,'/()&\-]+$/u.test(s)) return { hard: true, msg: 'ローマ字（英字）で入れてください' };
+  if (f.type === 'email' && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(s)) return { hard: true, msg: 'メールアドレスの形が正しくありません' };
+  if (f.type === 'zip_jp' && !/^\d{3}-?\d{4}$/.test(s)) return { hard: true, msg: '郵便番号は7桁の数字です（例：231-0021）' };
+  if (f.type === 'number' && num(s) == null) return { hard: true, msg: '数字で入れてください' };
+  return null;
+}

@@ -1,0 +1,151 @@
+{
+ "route": "th-study",
+ "goals": [
+  {
+   "id": "th_visa",
+   "name": "タイの交換留学のビザ（Non-Immigrant ED）",
+   "short": "出発の前。留学ビザの書類をそろえる",
+   "phase": "出発の前",
+   "first": [
+    "タイのe-Visaの公式サイトで「Studying Visas」を開き、「Internship (Curricular internship) or Exchange student」の必要書類を確かめる",
+    "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+   ],
+   "where": [
+    [
+     "申請はタイのe-Visaの公式サイトで行う。アカウントを作り、申込書を入力し、書類をアップロードし、ビザ料金を払う",
+     "https://www.thaievisa.go.th/"
+    ],
+    [
+     "ビザの結果は、e-Visaの確認書類としてメールで届く",
+     "https://www.thaievisa.go.th/"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "必要書類の細かい点は、申請先の大使館・領事館のサイトで確かめるよう公式ページに書かれている",
+     "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+    ],
+    [
+     "大使館・領事館は、面接や追加の書類を求めることがある。申請しても必ず発給されるとは限らない",
+     "https://www.thaievisa.go.th/"
+    ],
+    [
+     "ビザ料金は返金されない",
+     "https://www.thaievisa.go.th/"
+    ],
+    [
+     "交換留学・インターンのビザは、入国回数が1回で、ビザの有効期間は3か月",
+     "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+    ],
+    [
+     "学位課程（学士以上）で学ぶ場合や、短期コース（タイ語・英語）で学ぶ場合は、別の区分があり、必要書類が違う。大学に区分を確かめる",
+     "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+    ]
+   ],
+   "items": [
+    {
+     "id": "th_v_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "パスポートの顔写真のページ（biodata page）が必要",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの該当ページを用意する",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ]
+    },
+    {
+     "id": "th_v_photo",
+     "name": "顔写真",
+     "need": [
+      [
+       "直近6か月以内に撮った写真が必要",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ],
+     "get": [
+      [
+       "6か月以内に撮った写真を用意する",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ]
+    },
+    {
+     "id": "th_v_location",
+     "name": "現在地の書類",
+     "need": [
+      [
+       "現在どこにいるかを示す書類が必要。例は、有効なビザ、航空券や宿泊の支払いの領収書・証明",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ],
+     "get": [
+      [
+       "航空券や宿泊の支払いの証明などを用意する",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ]
+    },
+    {
+     "id": "th_v_funds",
+     "name": "資金の証明",
+     "need": [
+      [
+       "生活費をまかなえることを示す資金の証拠が必要。例は、直近3か月の銀行の取引明細、スポンサーの手紙",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ],
+     "get": [
+      [
+       "銀行の取引明細（直近3か月分）かスポンサーの手紙を用意する",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ]
+    },
+    {
+     "id": "th_v_univ",
+     "name": "大学の手紙",
+     "need": [
+      [
+       "交換留学・インターンの場合は、申請者の大学・教育機関が出す、実習（交換留学）を確認する手紙が必要",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ],
+      [
+       "インターンの場合は、受け入れ先の企業・国際機関が出す、参加を確認する手紙も必要",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ],
+     "get": [
+      [
+       "自分の大学と受け入れ先に、手紙を出してもらう",
+       "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      ]
+     ]
+    },
+    {
+     "id": "th_v_apply",
+     "name": "e-Visaで申請",
+     "need": [
+      [
+       "アカウントの作成、申込書の入力、書類のアップロード、ビザ料金の支払いの順に進める",
+       "https://www.thaievisa.go.th/"
+      ]
+     ],
+     "get": [
+      [
+       "タイのe-Visaの公式サイトで申請し、処理を待つ。結果はメールで届く",
+       "https://www.thaievisa.go.th/"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
