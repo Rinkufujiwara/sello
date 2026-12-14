@@ -1,0 +1,394 @@
+{
+ "route": "ie-study",
+ "goals": [
+  {
+   "id": "ie_short",
+   "name": "アイルランドの短期留学（90日以内）",
+   "short": "出発の前。90日以内の入国",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ大学の入学許可の手紙（letter of enrolment）をもらい、学費を払う",
+    "https://www.irishimmigration.ie/coming-to-study-in-ireland/"
+   ],
+   "where": [
+    [
+     "日本は「ビザが要らない国籍（Non-Visa Required）」の一覧に載っている。短期留学でも事前のビザ申請は要らない",
+     "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf"
+    ],
+    [
+     "ビザが要る国籍の人だけが、90日以内の留学で短期Cビザを申請する",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国時に、パスポートに上陸スタンプが押される。スタンプの日付が滞在できる期限になる",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/before-and-after-you-arrive/what-do-i-need-to-do-after-arriving/"
+    ],
+    [
+     "上陸スタンプの通常の期限は3か月。それより短いこともある",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/before-and-after-you-arrive/what-do-i-need-to-do-after-arriving/"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "EU・EEA・スイス以外の国籍の人は、入学許可の手紙と学費の支払いが必要",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/"
+    ],
+    [
+     "90日を超えて滞在する場合は、到着後に登録も必要",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/"
+    ],
+    [
+     "有効なビザを持っていても、書類や説明に納得してもらえなければ入国を断られることがある",
+     "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ie_s_enrol",
+     "name": "入学許可と学費",
+     "need": [
+      [
+       "入学許可の手紙（letter of enrolment）と、学費の支払いが必要",
+       "https://www.irishimmigration.ie/coming-to-study-in-ireland/"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学に手紙を出してもらい、学費を払う",
+       "https://www.irishimmigration.ie/coming-to-study-in-ireland/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_s_border",
+     "name": "入国審査の書類",
+     "need": [
+      [
+       "入国審査官に、パスポートと搭乗券を見せる。ビザが必要な人はビザも見せる",
+       "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/"
+      ],
+      [
+       "あると役立つ書類は、旅程、十分な資金の証明、滞在期間をカバーする健康保険の証明、宿泊先の情報、訪問目的を説明する手紙",
+       "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/"
+      ]
+     ],
+     "get": [
+      [
+       "これらの書類をすべて手荷物に入れる。必要な書類をそろえるのは本人の責任",
+       "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_s_visa",
+     "name": "ビザの要否の確認",
+     "need": [
+      [
+       "ビザが要るかどうかは国籍で決まる",
+       "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/"
+      ],
+      [
+       "日本は「ビザが要らない国籍」の一覧に載っている",
+       "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "渡航の前に、アイルランド移民局の最新の案内でも要否を確かめる",
+       "https://www.irishimmigration.ie/coming-to-study-in-ireland/before-and-after-you-arrive/what-do-i-need-to-do-before-arriving/"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 3
+  },
+  {
+   "id": "ie_prep",
+   "name": "アイルランドの長期留学の準備（90日超）",
+   "short": "出発の前。90日を超える留学の準備",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ大学の入学許可の手紙（letter of enrolment）をもらい、学費を払う",
+    "https://www.irishimmigration.ie/coming-to-study-in-ireland/"
+   ],
+   "where": [
+    [
+     "ビザが要る国籍の人だけが、90日を超える留学で長期Dビザを申請する。日本はビザが要らない国籍の一覧に載っている",
+     "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf"
+    ],
+    [
+     "90日を超えて滞在する場合は、到着後に登録が必要",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国時の上陸スタンプの通常の期限は3か月。滞在を延ばすには、期限が切れる前に登録する",
+     "https://www.irishimmigration.ie/coming-to-study-in-ireland/before-and-after-you-arrive/what-do-i-need-to-do-after-arriving/"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "学ぶコースは、公式の Interim List of Eligible Programmes（ILEP）に載っているコースに限る",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+    ],
+    [
+     "登録の時点で、コースがすでに始まっている必要がある",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ie_l_enrol",
+     "name": "入学許可",
+     "need": [
+      [
+       "コースの開始日以降の日付で、フルタイムの高等教育コースへの在籍を確認する大学の手紙が必要",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学に手紙を出してもらう。コースがILEPに載っているか、大学に確かめる",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_l_fees",
+     "name": "学費の支払い",
+     "need": [
+      [
+       "学費が6,000ユーロ未満の場合は、登録の前に全額を払う",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "学費が6,000ユーロを超える場合は、登録の前に少なくとも6,000ユーロを払う。この額は移民局の最低条件",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "支払いの証拠は入学許可の手紙に載る。ただし大学が全額の支払いを求めることもある",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_l_funds",
+     "name": "資金の証明",
+     "need": [
+      [
+       "ビザが要らなかった人は、到着後に生活費を払えることを自分で証明する必要がある",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "入国時に自由に使える資金として、8か月を超えるコースは10,000ユーロ、8か月以下のコースは月833ユーロまたは合計6,665ユーロを示す",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "必要な証明書類は、ビザが要る国籍の人と同じ。詳しくは「Information on Student Finances」のページにある",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_l_insurance",
+     "name": "医療保険",
+     "need": [
+      [
+       "事故や病気の入院までカバーする民間の医療保険か、医療補償つきの旅行保険が必要。期間は12か月、12か月未満なら滞在期間",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "保険は本人名義で、滞在の全期間をカバーし、病院でのカバーを含む",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "現金が戻るタイプ（cash-back）の保険は受け付けない",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "登録の予約には、保険の原本の証券を持っていく",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_l_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "有効なパスポートの、顔写真・パスポート番号・生年月日が載ったページが必要",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートを使う",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_l_scholarship",
+     "name": "奨学金の証明",
+     "need": [
+      [
+       "奨学金を受ける場合は、その資金の証明が必要",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "該当する場合だけ、奨学金の証明書を用意する",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  },
+  {
+   "id": "ie_register",
+   "name": "アイルランドでの滞在許可の登録（IRP）",
+   "short": "着いてから。90日以内に登録する",
+   "phase": "アイルランドに着いてから",
+   "first": [
+    "到着から90日以内に、Burgh Quay の登録事務所で滞在許可を登録する。予約は到着後にオンラインアカウントでとる",
+    "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+   ],
+   "where": [
+    [
+     "登録事務所の住所は 13-14 Burgh Quay, Dublin 2, D02 XK70",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ],
+    [
+     "予約はCustomer Serviceのアカウントにログインしてとる",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+    ]
+   ],
+   "deadline": [
+    [
+     "EU・EEA・英国・スイス以外から90日を超えて滞在する場合は、到着から90日以内に登録する",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ],
+    [
+     "90日以内に予約がとれなくても、滞在許可は取り消されず、出国も求められない。ただし、90日以内に予約を探したことと、できるだけ早く登録しようとしたことを示す必要がある",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ]
+   ],
+   "booking": [
+    [
+     "予約は到着後にしかとれない",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+    ],
+    [
+     "初めての登録では、予約に料金はかからない",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ]
+   ],
+   "notes": [
+    [
+     "予約の当日は、受付の機械で番号札を受け取り、呼ばれるまで待つ",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ],
+    [
+     "当日は、書類の確認、顔写真と指紋の撮影、必要なら支払いを行う。所要時間は30分以内",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ],
+    [
+     "登録が終わると、Irish Residence Permit（IRP）カードが郵送される。10営業日以内に届く見込み",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ],
+    [
+     "学生の滞在許可は、Stamp 2 などの区分で登録される。区分ごとに滞在の条件が決まる",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ie_r_docs",
+     "name": "登録の書類",
+     "need": [
+      [
+       "必要な書類の原本をそろえる。書類が欠けていると登録は完了しない",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "Stamp 2 の学位課程の学生は、パスポート、入学許可の手紙、学費の支払いの証明、保険の証券を持っていく。奨学金がある人はその証明も持っていく",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "入国時の上陸スタンプも必要",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "入学許可の手紙は、コースの開始日以降の日付のものを大学に出してもらう",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_r_address",
+     "name": "住所の証明",
+     "need": [
+      [
+       "登録には住所の証明が必要",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "どの書類が住所の証明として使えるかは、ページに書かれていない。予約の案内か移民局に確かめる",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_r_appt",
+     "name": "登録の予約",
+     "need": [
+      [
+       "登録事務所に予約をとる",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+      ]
+     ],
+     "get": [
+      [
+       "Customer Serviceのアカウントを作るか、ログインして予約する。予約は到着後にとる",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ]
+    },
+    {
+     "id": "ie_r_fee",
+     "name": "登録料",
+     "need": [
+      [
+       "登録料は許可の種類で変わり、300ユーロになることがある。払いはクレジットカードかデビットカードだけ",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ]
+     ],
+     "get": [
+      [
+       "金額は登録のときに案内される。予約の当日にカードで払う",
+       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 3
+  }
+ ]
+}

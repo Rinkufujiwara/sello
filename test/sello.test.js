@@ -262,14 +262,14 @@ test('the roman-letter check accepts the hints Sello gives', () => {
   }
 });
 
-test('researched country plans: official sources, Sello sheet kept, UK route by stay length', async () => {
+test('researched country plans: official sources, Sello documents kept, UK route by stay length', async () => {
   const { goalsFor } = await import('../public/lib/plans.js');
   const { MORE_PLANS } = await import('../public/lib/plans_more.js');
   for (const [id, p] of Object.entries(MORE_PLANS)) {
     assert.ok(ROUTES.some(r => r.id === id), id);
     const urls = JSON.stringify(p).match(/https?:\/\/[^"]+/g) || [];
     for (const u of urls) assert.ok(OFFICIAL.some(d => new URL(u).hostname.endsWith(d)), `${id}: ${u}`);
-    assert.ok(p.goals.some(g => g.items.some(i => i.doc === 'sheet')), `${id} keeps the answer sheet`);
+    for (const d of ROUTES.find(r => r.id === id).docs) assert.ok(p.goals.some(g => g.items.some(i => i.doc === d)), `${id} keeps ${d}`);
   }
   const uk = m => goalsFor({ ...SAMPLE, c_country: 'uk', c_stay_months: String(m) }).map(g => g.id);
   assert.ok(uk(4).includes('uk_short') && !uk(4).includes('uk_visa'));

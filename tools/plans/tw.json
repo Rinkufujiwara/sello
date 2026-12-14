@@ -1,0 +1,399 @@
+{
+ "route": "tw-study",
+ "goals": [
+  {
+   "id": "tw_visa",
+   "name": "台湾の居留ビザ（交換留学）",
+   "short": "出発の前。6か月以上の交換留学",
+   "phase": "出発の前",
+   "first": [
+    "台北駐日経済文化代表処のページで、交換留学（6か月以上）の居留ビザの書類を確認し、申請する",
+    "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+   ],
+   "where": [
+    [
+     "現住所を担当する台北駐日経済文化代表処か弁事処で申請する。管轄外の申請は受け付けない",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "申請は本人か代理人が窓口で行う。郵送は不可",
+     "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "審査にかかる日数は約1週間。状況によってはそれ以上かかる",
+     "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+    ],
+    [
+     "発給に日数がかかることがあるので、時間に余裕を持って行く",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ]
+   ],
+   "booking": [
+    [
+     "月曜日から木曜日は予約なしで行ける。金曜日は完全予約制で、予約がない人は入館できない",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "毎週金曜日の午前8時から、翌週金曜日の予約ができる",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "受け取りには、申請時に出る領収書の原本が必要",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ]
+   ],
+   "notes": [
+    [
+     "就学の目的の人は、渡航前に目的に合ったビザを取る。ノービザなどで入国すると、台湾でビザを切り替えられない。その場合は一度出国して、在外公館で申請し直す",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "申請費用は代表処の手数料のページを見る。現金のみ",
+     "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+    ],
+    [
+     "提出した書類は返されない。受理後のキャンセルと返金はできない",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "正規留学（大学、修士、博士課程）は必要書類が違う。そのページは別にある",
+     "https://www.roc-taiwan.org/jp_ja/post/117303.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "tw_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "パスポートの原本とコピーが必要。申請時に残りの有効期間が6か月以上必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの有効期限を確認する",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_form",
+     "name": "ビザ申請書",
+     "need": [
+      [
+       "ビザ申請書が必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "申請書の注意事項は、代表処のページで確認する",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_photo",
+     "name": "証明写真",
+     "need": [
+      [
+       "証明写真2枚が必要。3.5cm×4.5cm、申請日前6か月以内に撮ったもの",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "1枚は申請書に貼り、1枚は貼らずに出す",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_accept",
+     "name": "入学許可書",
+     "need": [
+      [
+       "留学先の学校の入学許可書の原本とコピーが必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "原本は見せたあとで返される",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_enroll",
+     "name": "在学証明書",
+     "need": [
+      [
+       "今の大学の在学証明書の原本が必要。発行日から3か月以内のもの",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "台湾と日本以外の学校が発行した場合は、先に台湾の在外公館で認証を受ける",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_health",
+     "name": "健康診断書",
+     "need": [
+      [
+       "健康診断書が必要。検査を受けて3か月以内のもの。病院のフルネーム印が必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ],
+      [
+       "指定の様式を使う",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "日本で受ける場合は、指定の病院はない",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ],
+      [
+       "台湾で受ける場合は、行政院衛生福利部が指定した病院で受ける",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ],
+      [
+       "年齢、国籍、体調によって、一部の検査が免除されることがある",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_juminhyo",
+     "name": "住民票",
+     "need": [
+      [
+       "住民票が必要。すべての記載事項を省略せずに申請する。1か月以内に発行されたもの",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "マイナンバーと住民票コードの記載は不要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  },
+  {
+   "id": "tw_short",
+   "name": "台湾の停留ビザ（交換留学）",
+   "short": "出発の前。180日以下の交換留学",
+   "phase": "出発の前",
+   "first": [
+    "台北駐日経済文化代表処のページで、交換留学（180日以下）の停留ビザの書類を確認し、申請する",
+    "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+   ],
+   "where": [
+    [
+     "現住所を担当する台北駐日経済文化代表処か弁事処で申請する。管轄外の申請は受け付けない",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "申請は本人か代理人が窓口で行う。郵送は不可",
+     "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "審査にかかる日数は約1週間。状況によってはそれ以上かかる",
+     "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+    ]
+   ],
+   "booking": [
+    [
+     "月曜日から木曜日は予約なしで行ける。金曜日は完全予約制で、予約がない人は入館できない",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "毎週金曜日の午前8時から、翌週金曜日の予約ができる",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ],
+    [
+     "受け取りには、申請時に出る領収書の原本が必要",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ]
+   ],
+   "notes": [
+    [
+     "交換留学は、180日以下が停留ビザ、6か月以上が居留ビザ",
+     "https://www.roc-taiwan.org/jp_ja/post/25154.html"
+    ],
+    [
+     "就学の目的の人は、渡航前に目的に合ったビザを取る。ノービザなどで入国すると、台湾でビザを切り替えられない",
+     "https://www.roc-taiwan.org/jp_ja/post/25154.html"
+    ],
+    [
+     "申請費用は代表処の手数料のページを見る。現金のみ",
+     "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "tw_v_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "パスポートの原本とコピーが必要。申請時に残りの有効期間が6か月以上必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの有効期限を確認する",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_v_form",
+     "name": "ビザ申請書",
+     "need": [
+      [
+       "ビザ申請書が必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "申請書の注意事項は、代表処のページで確認する",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_v_photo",
+     "name": "証明写真",
+     "need": [
+      [
+       "証明写真2枚が必要。3.5cm×4.5cm、申請日前6か月以内に撮ったもの",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "1枚は申請書に貼り、1枚は貼らずに出す",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_v_accept",
+     "name": "入学許可書",
+     "need": [
+      [
+       "留学先の学校の入学許可書の原本とコピーが必要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "原本は見せたあとで返される",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_v_enroll",
+     "name": "在学証明書",
+     "need": [
+      [
+       "今の大学の在学証明書の原本が必要。発行日から3か月以内のもの",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "台湾と日本以外の学校が発行した場合は、先に台湾の在外公館で認証を受ける",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    },
+    {
+     "id": "tw_v_juminhyo",
+     "name": "住民票",
+     "need": [
+      [
+       "住民票が必要。すべての記載事項を省略せずに申請する。1か月以内に発行されたもの",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ],
+     "get": [
+      [
+       "マイナンバーと住民票コードの記載は不要",
+       "https://www.roc-taiwan.org/jp_ja/post/117330.html"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 6
+  },
+  {
+   "id": "tw_after",
+   "name": "台湾の外僑居留證（ARC）",
+   "short": "台湾に着いてから。30日以内に切り替え",
+   "phase": "台湾に着いてから",
+   "first": [
+    "居留ビザで入国したら、30日以内に外僑居留證（ARCカード）に切り替える",
+    "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+   ],
+   "where": [
+    [
+     "切り替えの手続きの案内は、代表処の居留ビザのページから、移民署のARCのページへ進める",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "台湾に入国してから30日以内",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "居留ビザは、シングルエントリーのみの申請になる",
+     "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "tw_arc",
+     "name": "外僑居留證（ARC）",
+     "need": [
+      [
+       "居留ビザで入国後、30日以内にARCへの切り替えが必要",
+       "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+      ]
+     ],
+     "get": [
+      [
+       "切り替えたあとの出入国は、ARCがあればマルチプルエントリー（再入国扱い）になる",
+       "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+      ],
+      [
+       "ARCの期限内は、別にビザを申請する必要がない",
+       "https://www.roc-taiwan.org/jp_ja/post/25157.html"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  }
+ ]
+}

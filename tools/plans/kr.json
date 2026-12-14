@@ -1,0 +1,231 @@
+{
+ "route": "kr-study",
+ "goals": [
+  {
+   "id": "kr_visa",
+   "name": "韓国の留学ビザ（D-2）",
+   "short": "出発の前。91日以上の留学。日本国籍者",
+   "phase": "出発の前",
+   "first": [
+    "韓国大使館のビザのページで、日本国籍者向けのD-2の案内を読み、書類を用意して申請する",
+    "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+   ],
+   "where": [
+    [
+     "駐日本国大韓民国大使館の「一般研修、留学」のページに、日本国籍者向けのD-2の案内がある",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+    ],
+    [
+     "日本国籍者の留学査証に関する問い合わせは、2026年7月22日から一般社団法人KOENが受ける。連絡先は gks@koen.or.jp",
+     "https://jp.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758605&page=1"
+    ]
+   ],
+   "deadline": [
+    [
+     "D-2は滞在期間が91日以上の場合の区分。ビザの有効期限は3か月以内",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+    ],
+    [
+     "審査にかかる期間は勤務日で1週間から2週間前後。追加の書類を求められると長引くことがある",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ],
+    [
+     "不許可になった場合、不許可の日から3か月たってから再申請できる",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ]
+   ],
+   "booking": [
+    [
+     "査証の受付は予約制。予約していない人は申請できない",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ],
+    [
+     "受付は平日の午前9時から12時（個人申請）",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ]
+   ],
+   "notes": [
+    [
+     "D-2は滞在期間が91日以上の場合の区分。90日以内の留学は、大使館の案内で入国の方法を確かめる",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+    ],
+    [
+     "ビザが出ても、入国審査で入国できないことがある",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ],
+    [
+     "査証の交付は廃止された。申請者本人が審査結果を確認し、査証発給確認書を印刷して、持って韓国に入国する",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ],
+    [
+     "代理で申請する場合も、申請書の署名欄には本人の署名が必要",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+    ]
+   ],
+   "items": [
+    {
+     "id": "kr_form",
+     "name": "査証発給申請書",
+     "need": [
+      [
+       "査証発給申請書が必要",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "様式と作成要領は、大使館のビザのページの「査証発給申請書の様式及び作成要領」にある",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ]
+    },
+    {
+     "id": "kr_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "パスポートと、パスポートのコピー（人的事項面）が必要",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ],
+      [
+       "パスポートは6か月以上の有効期限が残っていること",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの有効期限を確認する",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_20134/contents.do"
+      ]
+     ]
+    },
+    {
+     "id": "kr_photo",
+     "name": "写真",
+     "need": [
+      [
+       "写真（3.5×4.5、カラー、周りは白）が必要",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "上の大きさと色の写真を用意する",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ]
+    },
+    {
+     "id": "kr_juminhyo",
+     "name": "住民票",
+     "need": [
+      [
+       "住民票が必要。すべての記載事項と家族事項を省略せずに発行する",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "住民票は、すべての記載事項と家族事項を省略せずに発行してもらう",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ]
+    },
+    {
+     "id": "kr_admission",
+     "name": "標準入学許可書",
+     "need": [
+      [
+       "標準入学許可書が必要。コピーでよい",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ],
+      [
+       "有効期間は発効日から3か月以内",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "発効日から3か月以内かを確認し、そのうちに申請する",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ]
+    },
+    {
+     "id": "kr_univ",
+     "name": "受け入れ大学の確認",
+     "need": [
+      [
+       "日本国籍者は、ビザ制限大学を除くすべての大学が対象",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ],
+      [
+       "ビザ制限大学の可否は毎年3月ごろ変わる",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "各大学に聞くか、教育部国立国際教育院で確認する",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ],
+      [
+       "ビザ制限大学の場合は、大使館にメールで問い合わせる",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr_after",
+   "name": "韓国の外国人登録",
+   "short": "韓国に着いてから。90日以内に登録",
+   "phase": "韓国に着いてから",
+   "first": [
+    "91日以上滞在する場合は、入国日から90日以内に、滞在地の出入国管理事務所か出張所で外国人登録をする",
+    "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+   ],
+   "where": [
+    [
+     "滞在地を管轄する出入国管理事務所か出張所で登録する",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国日から90日以内",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+    ],
+    [
+     "滞在地を変えたら14日以内に、新しい滞在地の出入国管理事務所か出張所、または市・郡・区の長に転入届を出す",
+     "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+    ]
+   ],
+   "booking": [],
+   "notes": [],
+   "items": [
+    {
+     "id": "kr_alien",
+     "name": "外国人登録",
+     "need": [
+      [
+       "91日以上滞在する場合は、外国人登録が必要",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ],
+     "get": [
+      [
+       "入国日から90日以内に、滞在地の管轄の出入国管理事務所か出張所へ行く",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ],
+      [
+       "滞在地を変えたら、14日以内に転入届を出す",
+       "https://overseas.mofa.go.kr/jp-ja/wpge/m_1111/contents.do"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

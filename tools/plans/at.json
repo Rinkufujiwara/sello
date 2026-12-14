@@ -1,0 +1,493 @@
+{
+ "route": "at-study",
+ "goals": [
+  {
+   "id": "at_short",
+   "name": "オーストリアの6か月以内の留学",
+   "short": "出発の前。6か月以内の入国方法",
+   "phase": "出発の前",
+   "first": [
+    "6か月以内の留学は在留許可が要らない。入国の方法（ビザなし・ビザC・ビザD）は OeAD の案内で確かめる",
+    "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+   ],
+   "where": [
+    [
+     "ビザが必要な国籍の人は、居住国のオーストリア大使館か領事館でビザCかビザDを申請する。ビザなしで入国できる人は申請しない",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ]
+   ],
+   "deadline": [
+    [
+     "ビザCは90日以内の滞在、ビザDは91日から最長6か月の滞在に使う",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "ビザの申請は、渡航の6か月前から受け付ける。遅くとも滞在の15暦日前までに出す",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "90日未満の滞在なら、資格がある人はビザなしで入国できる",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "ビザなしの滞在中は、働くことができない。無給のボランティアやインターンも同じ",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "ビザの申請料はかからない",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "6か月を超える留学は、在留許可「Aufenthaltsbewilligung Student」が必要",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt"
+    ]
+   ],
+   "items": [
+    {
+     "id": "at_v_work",
+     "name": "働けないことの確認",
+     "need": [
+      [
+       "ビザなしの滞在中や、ビザCかビザDでの滞在中は、雇われて働くことも自営で働くこともできない",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+      ]
+     ],
+     "get": [
+      [
+       "働く場合は専用のビザが要る。ビザCかビザDに「Erwerb」の付記がつく",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 6
+  },
+  {
+   "id": "at_permit",
+   "name": "オーストリアの在留許可（学生）",
+   "short": "出発の前。6か月を超える留学。協定留学",
+   "phase": "出発の前",
+   "first": [
+    "6か月を超える留学は、在留許可「Aufenthaltsbewilligung Student」が必要。協定留学の学生は、受け入れ大学の入学許可が届いたら申請の準備を始める",
+    "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+   ],
+   "where": [
+    [
+     "多くの場合、居住国のオーストリア大使館か領事館（ビザの権限がある館）に、本人が出向いて申請する",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "ビザなしで入国できる学生は、代わりにオーストリアの滞在先を管轄する在留担当の役所へ直接申請してもよい。ウィーンはMA 35が担当する",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ],
+    [
+     "入国後の申請は、適法に入国して適法に滞在している間に、役所で本人が出す",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ]
+   ],
+   "deadline": [
+    [
+     "申請の時期に法律上の期限はない",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ],
+    [
+     "初めての申請は、できれば6か月前に出すことをすすめている",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "役所の審査期間は90日。追加の書類を出すと、さらに90日延びる",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "ビザなしの滞在期間やビザの有効期間内に決定が出ない場合は、居住国で決定を待つ。在留担当の役所へ新しい連絡先を知らせる",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "許可の決定の連絡を受けたら、3か月以内にビザDを申請し、合計6か月以内に許可証を受け取る",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ]
+   ],
+   "booking": [
+    [
+     "大使館や領事館での申請は、事前にオンラインで予約が必要。空きが出るまで数週間かかることがある",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "在留担当の役所は、予約が取れるところと、予約が必ず必要なところがある。各役所のサイトで確かめる",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ]
+   ],
+   "notes": [
+    [
+     "申請料は218ユーロ。申請のときに払う。申請を取り下げても、却下されても戻らない",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "大使館に申請して許可が出たら、同じ大使館でビザDを申請する。ビザDの有効期間は4か月で、この間に入国して許可証を受け取る",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "ビザなしで入国できる人は、ビザなしで入国して許可証を役所で受け取れる",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ],
+    [
+     "協定留学や大学間協定の学生は、許可が2年間で出る",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ],
+    [
+     "許可証はカードの形で出て、身分証にもなる。いつも持ち歩くようすすめている",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ],
+    [
+     "働くには、雇う側が労働市場サービス（AMS）で就労許可を申請する。週20時間までの仕事は、労働市場の事前審査なしで出る",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+    ]
+   ],
+   "items": [
+    {
+     "id": "at_form",
+     "name": "申請書",
+     "need": [
+      [
+       "本人が署名した申請書に、書類のコピーを付け、原本も見せる",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "内務省のサイトから申請書をとり、記入して署名する。記入の手引きも同じサイトにある",
+       "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+      ]
+     ]
+    },
+    {
+     "id": "at_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "有効な渡航書類が必要",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "最初の申請では、パスポートの全ページのコピーも付ける",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートを使う。全ページをコピーする",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_photo",
+     "name": "顔写真",
+     "need": [
+      [
+       "ICAOの基準に合うカラー写真が必要。大きさは3.5×4.5cmで、撮影から6か月以内のもの",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "ICAOの基準を満たす写真を撮る。大使館や役所の基準は、案内のページで確かめる",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_admission",
+     "name": "受け入れの証明",
+     "need": [
+      [
+       "オーストリアの大学の入学許可（Zulassungsbescheid）か受け入れ確認が必要",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "協定留学や交換プログラムに受け入れられている確認も必要",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学と、日本の在籍大学の留学担当から受け取る",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_funds",
+     "name": "生活費の証明",
+     "need": [
+      [
+       "2026年時点の月額は、24歳まで722.58ユーロ、24歳から1,308.39ユーロ",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "この資金を2年分あらかじめ示す。本人名義の口座や貯蓄で、オーストリアからアクセスできるものにする",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "住居費が月386.43ユーロを超える分と、医療保険の費用は、別に示す",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "口座の残高証明のほか、保証書、トラベラーズチェック、奨学金の証明でも示せる",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_origin",
+     "name": "資金の出どころ",
+     "need": [
+      [
+       "役所に求められたら、資金の出どころを説明できるようにする",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "本人の説明書、過去6か月の口座の明細、親や支援者の説明書と口座の明細などを用意する",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_expenses",
+     "name": "定期的な支出の申告",
+     "need": [
+      [
+       "ローンの返済、扶養の支払い、ほかの経済的な負担を申告する書類が必要",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "OeAD のページにある所定の書式を使って書く",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_housing",
+     "name": "住居の証明",
+     "need": [
+      [
+       "オーストリアで少なくとも3か月分の住居の証明が必要。賃貸契約、学生寮の利用契約、居住権の合意書などが使える",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "生活費の計算は、示した住居費をもとに行う",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "学生寮や賃貸の契約書を、申請の前に用意する",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_insurance",
+     "name": "医療保険",
+     "need": [
+      [
+       "入国には、オーストリアで有効な旅行医療保険が必要。保証額は30,000ユーロを大きく超え、搬送費用の保証もつける",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "在留許可には、あらゆるリスクをカバーする医療保険の証明も必要。旅行保険は入国後に切り替えるまでのつなぎだけに使える",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "入国後に、オーストリア健康保険機構（ÖGK）の学生自己加入に入る方法がある。月額は78.84ユーロ（2026年時点）",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "加入する予定は、申請書の「Krankenversicherung」の欄か、書面の説明で伝える",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_police",
+     "name": "無犯罪証明",
+     "need": [
+      [
+       "最初の申請では、居住国の無犯罪証明（Führungszeugnis）が必要。申請の時点で3か月以内に出たもの",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "証明書は、認証を受けてから翻訳する",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_translate",
+     "name": "認証と翻訳",
+     "need": [
+      [
+       "外国の書類は、ドイツ語で出すようすすめている",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "外国の書類は、決まりに従って認証を受けてから、宣誓した裁判所認定の通訳に翻訳してもらう。役所がドイツ語訳を求めることがある",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "英語の書類は、通常は翻訳が要らない",
+       "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+      ]
+     ],
+     "get": [
+      [
+       "認証には、発行国によって数か月かかることがある。早めに始める",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_fee",
+     "name": "申請料",
+     "need": [
+      [
+       "申請料は218ユーロで、申請のときに払う。払い戻しはない",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "申請の窓口で払う。払い方は、申請先に確かめる",
+       "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  },
+  {
+   "id": "at_after",
+   "name": "オーストリアに着いてからの手続き",
+   "short": "着いてから。住民登録と許可証の受け取り",
+   "phase": "オーストリアに着いてから",
+   "first": [
+    "入国から3営業日以内に、住んでいる地域の住民登録の窓口（Meldebehörde）で住民登録をする",
+    "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+   ],
+   "where": [
+    [
+     "住民登録は、居住地を管轄する住民登録の窓口で行う",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "在留許可証は、居住地を管轄する在留担当の役所で、本人が受け取る。ウィーンはMA 35",
+     "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121"
+    ]
+   ],
+   "deadline": [
+    [
+     "住民登録は、入国から3営業日以内",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "ホテルなどの宿泊施設に最長2か月泊まる場合は、住民登録が要らない",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ],
+    [
+     "宿泊が2か月を超える場合は、宿泊者名簿に載っていても住民登録が必要",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "許可証の受け取りは、ビザDの有効期間内に行う",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"
+    ],
+    [
+     "許可証の受け取りで、あらゆるリスクをカバーする医療保険の証明を出す",
+     "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"
+    ]
+   ],
+   "items": [
+    {
+     "id": "at_meldezettel",
+     "name": "住民登録",
+     "need": [
+      [
+       "入国から3営業日以内に、住んでいる地域の住民登録の窓口で登録する",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d"
+      ]
+     ],
+     "get": [
+      [
+       "住民登録の窓口で手続きをする。登録票は Meldezettel と呼ばれる",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"
+      ]
+     ]
+    },
+    {
+     "id": "at_pickup",
+     "name": "許可証の受け取り",
+     "need": [
+      [
+       "ビザDで入国した人は、有効期間のうちに、在留担当の役所で許可証を本人が受け取る",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "入国後の申請では、大学の受け入れ確認が要る",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "受け取りまでに、あらゆるリスクをカバーする医療保険の証明をそろえる",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm"
+      ]
+     ],
+     "stayOver": 6
+    },
+    {
+     "id": "at_selfins",
+     "name": "学生自己加入の保険",
+     "need": [
+      [
+       "加入には、オーストリアの居住地と、大学の入学許可か継続確認が必要",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "加入の条件には、これまでの在学期間や収入の上限などがある",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ],
+     "get": [
+      [
+       "入国して大学に登録したあと、オーストリア健康保険機構（ÖGK）で自己加入する。月額は78.84ユーロ（2026年時点）",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ],
+      [
+       "民間の保険を使う場合は、あらゆるリスクをカバーすることを保険会社が書面で確認したものにする",
+       "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "docsOn": [
+  "at_permit"
+ ]
+}
