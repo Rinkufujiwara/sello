@@ -1,0 +1,478 @@
+{
+ "route": "uk-study",
+ "goals": [
+  {
+   "id": "uk_visa",
+   "name": "イギリスの学生ビザ（Student visa）",
+   "short": "出発の前。6か月を超える留学。日本から申請",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ大学から CAS（受け入れ確認の番号）が届いたら、オンラインで学生ビザを申請する",
+    "https://www.gov.uk/student-visa/course"
+   ],
+   "where": [
+    [
+     "オンラインで申請する。日本からは英国外からの申請になる",
+     "https://www.gov.uk/student-visa/apply-online"
+    ],
+    [
+     "申請ページはGOV.UKの「Apply from outside the UK」から開く",
+     "https://www.gov.uk/student-visa"
+    ]
+   ],
+   "deadline": [
+    [
+     "英国外から申請する場合、コース開始の6か月前から申請できる",
+     "https://www.gov.uk/student-visa"
+    ],
+    [
+     "CAS を受け取ってから6か月以内に申請する",
+     "https://www.gov.uk/student-visa/course"
+    ],
+    [
+     "英国外からの申請は通常3週間以内に結果が出る",
+     "https://www.gov.uk/student-visa/apply-online"
+    ]
+   ],
+   "booking": [
+    [
+     "本人確認は「UK Immigration: ID Check」アプリでの読み取りか、ビザ申請センターでの指紋と写真のどちらか。申請時に案内される",
+     "https://www.gov.uk/student-visa/apply-online"
+    ],
+    [
+     "予約が必要な場合は、パスポートを持ってビザ申請センターへ行く",
+     "https://www.gov.uk/student-visa/apply-online"
+    ],
+    [
+     "ほとんどのビザ申請センターは5営業日以内の無料予約がある。一部の場所では通常予約が£76.50",
+     "https://www.gov.uk/student-visa/apply-online"
+    ]
+   ],
+   "notes": [
+    [
+     "申請料は£558（英国外から申請する場合）",
+     "https://www.gov.uk/student-visa"
+    ],
+    [
+     "健康サーチャージ（IHS）も払う。額はビザの期間で変わる",
+     "https://www.gov.uk/student-visa"
+    ],
+    [
+     "追加の書類を求められることがある。詳しい一覧はGOV.UKのガイダンスにある",
+     "https://www.gov.uk/student-visa/documents-you-must-provide"
+    ]
+   ],
+   "items": [
+    {
+     "id": "uk_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "有効なパスポートか、それに代わる渡航書類が必要",
+       "https://www.gov.uk/student-visa/documents-you-must-provide"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートを使う。申請後にこの渡航書類をUKVIアカウントに結びつける",
+       "https://www.gov.uk/student-visa/documents-you-must-provide"
+      ]
+     ]
+    },
+    {
+     "id": "uk_cas",
+     "name": "CAS",
+     "need": [
+      [
+       "CAS（受け入れ確認の番号）が必要。申請フォームにこの番号を入力する",
+       "https://www.gov.uk/student-visa/course"
+      ],
+      [
+       "受け入れ先は、ライセンスを持つ学生スポンサーでなければならない",
+       "https://www.gov.uk/student-visa/course"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学が入学許可を出したあとに、大学がCASの番号を送る。届いたら6か月以内に申請する",
+       "https://www.gov.uk/student-visa/course"
+      ]
+     ]
+    },
+    {
+     "id": "uk_funds",
+     "name": "資金の証明",
+     "need": [
+      [
+       "コースの学費を1学年分（最長9か月）払える金額が必要。金額はCASに書かれている",
+       "https://www.gov.uk/student-visa/money"
+      ],
+      [
+       "生活費は、ロンドンのコースで月£1,570、ロンドン外のコースで月£1,203（最長9か月分）",
+       "https://www.gov.uk/student-visa/money"
+      ],
+      [
+       "この金額を28日間続けて持っている必要がある。28日の最終日は申請日から31日以内",
+       "https://www.gov.uk/student-visa/money"
+      ],
+      [
+       "日本はこのページの「differential evidence requirement」の国に入っている。生活費の証明は提出不要だが、申請後に求められることがある",
+       "https://www.gov.uk/student-visa/money"
+      ]
+     ],
+     "get": [
+      [
+       "留学費用を払える口座の残高を28日間保つ。奨学金や学生ローンがある場合は、その会社の証明書を用意する",
+       "https://www.gov.uk/student-visa/money"
+      ],
+      [
+       "求められたら、財務証明のガイダンスに従って証明する",
+       "https://www.gov.uk/guidance/financial-evidence-for-student-and-child-student-route-applicants"
+      ]
+     ]
+    },
+    {
+     "id": "uk_english",
+     "name": "英語力の証明",
+     "need": [
+      [
+       "原則として英語力の証明が必要",
+       "https://www.gov.uk/student-visa/knowledge-of-english"
+      ],
+      [
+       "日本はこのページの免除の国に入っていない",
+       "https://www.gov.uk/student-visa/knowledge-of-english"
+      ],
+      [
+       "学位レベル以上のコースはCEFRのB2相当、学位未満のコースはB1が必要",
+       "https://www.gov.uk/student-visa/knowledge-of-english"
+      ]
+     ],
+     "get": [
+      [
+       "英国の学校資格や英国の大学の学位がない場合は、承認された会社のSELT（Secure English Language Test）に合格する",
+       "https://www.gov.uk/student-visa/knowledge-of-english"
+      ],
+      [
+       "高等教育機関のコースなら、大学が英語力を自分で確認することもある。受け入れ大学に聞く",
+       "https://www.gov.uk/student-visa/knowledge-of-english"
+      ]
+     ]
+    },
+    {
+     "id": "uk_tb",
+     "name": "結核検査の要否",
+     "need": [
+      [
+       "6か月以上英国に行き、かつ対象国に6か月以上住んでいた人だけ結核検査が必要",
+       "https://www.gov.uk/tb-test-visa"
+      ],
+      [
+       "対象国の一覧に日本は載っていない",
+       "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk"
+      ]
+     ],
+     "get": [
+      [
+       "一覧を確認し、日本が載っていないので検査は不要。他の対象国に6か月以上住んでいた場合だけ承認クリニックで胸部X線を受ける",
+       "https://www.gov.uk/tb-test-visa"
+      ]
+     ]
+    },
+    {
+     "id": "uk_atas",
+     "name": "ATAS証明書",
+     "need": [
+      [
+       "修士以上（RQFレベル7以上）で、特定の技術分野を学ぶ場合にATAS証明書が必要になることがある",
+       "https://www.gov.uk/student-visa/course"
+      ]
+     ],
+     "get": [
+      [
+       "対象かどうかはATASのガイダンスで調べ、必要ならそこから申請する",
+       "https://www.gov.uk/guidance/academic-technology-approval-scheme"
+      ]
+     ]
+    },
+    {
+     "id": "uk_sponsor_consent",
+     "name": "スポンサーの同意書",
+     "need": [
+      [
+       "過去12か月に学費や生活費の援助を受けた場合は、その金融スポンサーの書面での同意が必要",
+       "https://www.gov.uk/student-visa/documents-you-must-provide"
+      ]
+     ],
+     "get": [
+      [
+       "該当する場合だけ、スポンサーから書面の同意をもらう",
+       "https://www.gov.uk/student-visa/documents-you-must-provide"
+      ]
+     ]
+    },
+    {
+     "id": "uk_ihs",
+     "name": "健康サーチャージ",
+     "need": [
+      [
+       "健康サーチャージ（IHS）を申請の中で払う。額はビザの期間で変わる",
+       "https://www.gov.uk/student-visa"
+      ]
+     ],
+     "get": [
+      [
+       "申請のオンライン画面で支払う。払うとビザの開始日からNHSを無料で使える",
+       "https://www.gov.uk/healthcare-immigration-application"
+      ]
+     ]
+    },
+    {
+     "id": "uk_biometrics",
+     "name": "本人確認",
+     "need": [
+      [
+       "申請の中で本人確認が必要。ID Checkアプリでの読み取りか、ビザ申請センターでの指紋と写真になる",
+       "https://www.gov.uk/student-visa/apply-online"
+      ]
+     ],
+     "get": [
+      [
+       "申請時に案内された方法に従う。センターへ行く場合は予約し、パスポートを持っていく",
+       "https://www.gov.uk/student-visa/apply-online"
+      ]
+     ]
+    }
+   ],
+   "stayOver": 6
+  },
+  {
+   "id": "uk_short",
+   "name": "6か月以内の留学（Standard Visitor）",
+   "short": "出発の前。6か月以内の留学の入国方法",
+   "phase": "出発の前",
+   "first": [
+    "国籍でETAかビザのどちらが要るかを、GOV.UKの「Check if you need a UK visa」で調べる",
+    "https://www.gov.uk/standard-visitor"
+   ],
+   "where": [
+    [
+     "ビザが要る場合は、Standard Visitor visaをオンラインで申請する",
+     "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+    ],
+    [
+     "ETAが要る場合は、UK ETAアプリかオンラインで申請する",
+     "https://www.gov.uk/eta/apply"
+    ]
+   ],
+   "deadline": [
+    [
+     "Standard Visitor visaは、渡航の3か月前から申請できる",
+     "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+    ],
+    [
+     "ETAは通常1日以内、最長3営業日で結果が出る。メールが届くまで渡航しない",
+     "https://www.gov.uk/eta/apply"
+    ]
+   ],
+   "booking": [
+    [
+     "ビザが要る場合は、ビザ申請センターの予約に行く必要がある",
+     "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+    ]
+   ],
+   "notes": [
+    [
+     "6か月以内の学習は学生ビザではなく、Standard Visitorの「study」として入国できる。認定された英国の教育機関のコースで、6か月以内に限る",
+     "https://www.gov.uk/standard-visitor/visit-to-study"
+    ],
+    [
+     "Short-term study visaは英語コース専用で、コースが6か月超11か月以内の場合のもの。6か月以内の英語コースはVisitor visaを使う",
+     "https://www.gov.uk/study-visit-visa"
+    ],
+    [
+     "コースが6か月を超える場合は学生ビザを使う",
+     "https://www.gov.uk/standard-visitor/visit-to-study"
+    ],
+    [
+     "Standard Visitor visaの料金は£135（最長6か月）。ETAは£20",
+     "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+    ],
+    [
+     "ETAでもStandard Visitorでも、働くことはできない",
+     "https://www.gov.uk/eta/what-you-can-cannot-do"
+    ]
+   ],
+   "items": [
+    {
+     "id": "uk_v_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "滞在の全期間で有効なパスポートが必要",
+       "https://www.gov.uk/standard-visitor"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの有効期限を確認する",
+       "https://www.gov.uk/standard-visitor"
+      ]
+     ]
+    },
+    {
+     "id": "uk_v_accept",
+     "name": "受け入れの証明",
+     "need": [
+      [
+       "認定された英国の教育機関のコースに受け入れられている証明が必要",
+       "https://www.gov.uk/standard-visitor/visit-to-study"
+      ],
+      [
+       "コースは6か月以内でなければならない",
+       "https://www.gov.uk/standard-visitor/visit-to-study"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ大学から受け入れを証明する書類をもらう",
+       "https://www.gov.uk/standard-visitor/visit-to-study"
+      ]
+     ]
+    },
+    {
+     "id": "uk_v_funds",
+     "name": "滞在費と帰りの旅費",
+     "need": [
+      [
+       "滞在中の生活費を払えること、帰りか次の渡航先への旅費を払えることを示す必要がある",
+       "https://www.gov.uk/standard-visitor"
+      ],
+      [
+       "英国を出る予定であることも示す必要がある",
+       "https://www.gov.uk/standard-visitor"
+      ]
+     ],
+     "get": [
+      [
+       "自分の資金か、他の人からの資金で払えることを示す",
+       "https://www.gov.uk/standard-visitor"
+      ]
+     ]
+    },
+    {
+     "id": "uk_v_eta",
+     "name": "ETAまたはビザ",
+     "need": [
+      [
+       "ETAは最長6か月の短期学習に使える",
+       "https://www.gov.uk/eta/what-you-can-cannot-do"
+      ],
+      [
+       "ETAの申請にはパスポート、メールアドレス、支払い手段、顔写真が必要",
+       "https://www.gov.uk/eta/apply"
+      ]
+     ],
+     "get": [
+      [
+       "UK ETAアプリかオンラインで申請する。料金は£20",
+       "https://www.gov.uk/eta/apply"
+      ],
+      [
+       "ETAが使えない場合は、Standard Visitor visaを申請する",
+       "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+      ]
+     ]
+    },
+    {
+     "id": "uk_v_atas",
+     "name": "ATAS証明書",
+     "need": [
+      [
+       "大学院以上で特定の分野を学ぶ場合は、ATAS証明書が必要になることがある",
+       "https://www.gov.uk/standard-visitor/visit-to-study"
+      ]
+     ],
+     "get": [
+      [
+       "対象か確認し、必要ならATASから申請する",
+       "https://www.gov.uk/guidance/academic-technology-approval-scheme"
+      ]
+     ]
+    }
+   ],
+   "stayUpTo": 6
+  },
+  {
+   "id": "uk_after",
+   "name": "UKVIアカウントとeVisa",
+   "short": "到着後と到着前。eVisaを確認する",
+   "phase": "イギリスに着いてから",
+   "first": [
+    "ビザが下りたら、決定のメールか手紙の案内に従って UKVI アカウントを作り、eVisa にアクセスする",
+    "https://www.gov.uk/get-access-evisa"
+   ],
+   "where": [
+    [
+     "UKVIアカウントはGOV.UKの案内から作る",
+     "https://www.gov.uk/get-access-evisa"
+    ]
+   ],
+   "deadline": [
+    [
+     "アカウントにeVisaが結びついていれば、通常すぐ、遅くとも24時間以内に見られる",
+     "https://www.gov.uk/get-access-evisa"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "eVisaはオンラインの在留記録",
+     "https://www.gov.uk/student-visa/apply-online"
+    ],
+    [
+     "UKに来る時に使う渡航書類を、UKVIアカウントに結びつける",
+     "https://www.gov.uk/student-visa/documents-you-must-provide"
+    ],
+    [
+     "住居や医療などで在留資格を示す時は、共有コード（90日有効）を取る",
+     "https://www.gov.uk/view-prove-immigration-status"
+    ]
+   ],
+   "items": [
+    {
+     "id": "uk_evisa",
+     "name": "eVisa",
+     "need": [
+      [
+       "ビザが認められると、eVisaがもらえる",
+       "https://www.gov.uk/student-visa/apply-online"
+      ],
+      [
+       "UKVIアカウントの作成には、電話番号、メールアドレス、有効なパスポート、申請番号が要る",
+       "https://www.gov.uk/get-access-evisa"
+      ],
+      [
+       "本人確認のため、アプリを入れるスマートフォンが要る",
+       "https://www.gov.uk/get-access-evisa"
+      ]
+     ],
+     "get": [
+      [
+       "決定の連絡に書かれた手順で、UKVIアカウントを作り、eVisaに結びつける",
+       "https://www.gov.uk/get-access-evisa"
+      ],
+      [
+       "すでにUKVIアカウントを持っている場合は、新しく作らない",
+       "https://www.gov.uk/get-access-evisa"
+      ],
+      [
+       "共有コードは「View your eVisa」のページから取る",
+       "https://www.gov.uk/view-prove-immigration-status"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

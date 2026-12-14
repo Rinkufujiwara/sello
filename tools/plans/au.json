@@ -1,0 +1,379 @@
+{
+ "route": "au-study",
+ "goals": [
+  {
+   "id": "au_visa",
+   "name": "オーストラリアの学生ビザ（subclass 500）",
+   "short": "出発の前。日本からオンライン申請",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ校から CoE（入学確認書）を受け取り、書類チェックリストで必要な書類を確認する",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+   ],
+   "where": [
+    [
+     "ImmiAccountからオンラインで申請する",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "2026年10月2日から、ほとんどの学生ビザは豪州の外から申請する",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ]
+   ],
+   "deadline": [
+    [
+     "コース開始に十分間に合うよう、早めに申請する。混む時期は審査が長くなる",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "処理期間の目安は、公式の処理期間ツールで確認できる",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ]
+   ],
+   "booking": [
+    [
+     "生体情報（バイオメトリクス）を求められた場合は、結果の通知から14日以内に案内の手順で予約する",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "生体情報は豪州へ行く前に出す",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ]
+   ],
+   "notes": [
+    [
+     "ビザ申請料は主申請者でAUD2,500から。ほかに健康診断や警察証明、生体情報の費用がかかることがある",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "CoE がないと申請は無効になる",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "書類チェックリストは、パスポートの国と受け入れ校を入れて確認し、申請直前にもう一度確認する",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "書類チェックリストの更新は年2回で、3月31日と9月30日。それ以外の時にも更新されることがある",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "書類は申請と一緒に添付する。添付できるのは最大60点",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ]
+   ],
+   "items": [
+    {
+     "id": "au_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "有効なパスポートが必要",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "写真、個人情報、発行日と有効期限のページを出す。国民ID（あれば）と氏名変更の証明も出す",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "手元のパスポートの該当ページを用意する。氏名が変わっている場合は、婚姻証明書などを用意する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_coe",
+     "name": "CoE（入学確認書）",
+     "need": [
+      [
+       "CRICOSに登録された、フルタイムのコースの CoE が必要",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "CoEがない申請は無効になる",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "ビザの審査が終わる時にも CoE が有効でなければならない",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ校が CoE を発行する。受け入れ校に出してもらう",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "コースを複数申し込む場合は、すべてのCoEの番号をフォームに入れる",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_oshc",
+     "name": "OSHC（留学生保険）",
+     "need": [
+      [
+       "在留期間全体で、承認された保険会社のOSHCに入る必要がある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "OSHCの開始日は、コースの開始日ではなく、豪州に着く日にする",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "申請時に保険の会社名や証券番号などを入力する。ない場合は申請が却下される",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "承認された保険会社を探し、保険料を払う。受け入れ校が手配することもある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "自分で手配した場合は、証券番号を申請に入れる",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_funds",
+     "name": "資金の証明",
+     "need": [
+      [
+       "書類チェックリストが求める場合は、資金の証明を添付する。チェックリストが求めなくても、後で求められることがある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "旅費、コース費用の12か月分（12か月未満なら日割り）、生活費の12か月分が要る",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "生活費は学生本人で12か月 AUD29,710",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "旅費の目安は、日本を含むアフリカ以外の国から申請する場合 AUD2,000",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "預金、教育ローン、奨学金のいずれかで証明する。預金は、資金のたまり方がわかる取引履歴を付ける",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "親の年収で示す場合は、本人の申請で親の個人年収が12か月で AUD87,856 以上。政府の税の証明書類が要る",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_gs",
+     "name": "GS（本物の学生）の回答",
+     "need": [
+      [
+       "オンライン申請に、英語で答える質問がある。1問150語まで",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement"
+      ],
+      [
+       "現在の事情、このコースとこの大学を選んだ理由、修了の利益、その他の情報を書く",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement"
+      ],
+      [
+       "回答を裏づける書類も ImmiAccount に添付する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement"
+      ]
+     ],
+     "get": [
+      [
+       "申請フォームの質問に直接英語で書く。成績証明書、在職の情報、母国での家族とのつながりなどを書類で添える",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement"
+      ]
+     ]
+    },
+    {
+     "id": "au_english",
+     "name": "英語力の証明",
+     "need": [
+      [
+       "必要かどうかは書類チェックリストで決まる",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "必要な場合は、承認された英語テストの最低点が要る。IELTSは通常 6.0、TOEFL iBT は67（2025年8月7日以降のテスト）",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "テストは申請の前2年以内に受ける。自宅受験・オンライン受験のテストは認められない",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "承認されたテストを会場で受ける",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "日本の免除は見つからない。英国、米国、カナダ、ニュージーランド、アイルランドのパスポートが免除になる",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_health",
+     "name": "健康診断",
+     "need": [
+      [
+       "本人は健康の要件を満たす必要がある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "申請前に受けてもよい。受けていなければ ImmiAccount で必要かを確認する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "必要な診察は公式の健康のページで確認する。ImmiAccountに紹介状とHAP IDが表示される",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_character",
+     "name": "人格要件",
+     "need": [
+      [
+       "16歳以上の申請者は人格要件を満たす必要がある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "警察証明の費用がかかることがある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "求められた場合に、公式の案内に従って警察証明を用意する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_values",
+     "name": "豪州の価値観の署名",
+     "need": [
+      [
+       "18歳以上の申請者は、Life in Australiaの小冊子を読んで価値観の声明に署名する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "申請の中で署名する。小冊子を読む",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_bio",
+     "name": "生体情報",
+     "need": [
+      [
+       "求められる場合がある。申請後すぐに通知される",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "豪州に行く前に出す",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "通知の手紙の手順で14日以内に予約する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au_after",
+   "name": "到着後の確認",
+   "short": "ビザの条件とOSHCを確認する",
+   "phase": "オーストラリアに着いてから",
+   "first": [
+    "VEVOでビザの条件と期限を確認する",
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+   ],
+   "where": [
+    [
+     "Visa Entitlement Verification Online (VEVO)で確認する",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "ビザは電子的にパスポートに結びつく。パスポートにラベルは貼られない",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "OSHCは豪州を出るまで続ける",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ],
+    [
+     "電話番号、住所、パスポートが変わったら届ける",
+     "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+    ]
+   ],
+   "items": [
+    {
+     "id": "au_vevo",
+     "name": "ビザの条件の確認",
+     "need": [
+      [
+       "自分の条件、勉強と仕事の範囲、期限は、ビザの決定通知かVEVOで確認できる",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "学生ビザでは、授業のある期間は2週間で48時間まで働ける",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "VEVOを開いて自分のビザの詳細を見る",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    },
+    {
+     "id": "au_keep",
+     "name": "在籍と保険の維持",
+     "need": [
+      [
+       "CoEが有効な学籍を保つ必要がある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ],
+      [
+       "OSHCを豪州を出るまで続ける必要がある",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ],
+     "get": [
+      [
+       "コースを変える時などは、ビザの条件を確認する",
+       "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

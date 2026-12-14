@@ -1,21 +1,21 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=50';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=50';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=50';
-import { check } from './lib/checks.js?v=50';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=50';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=50';
-import { nextCard as chooseNext } from './lib/agent.js?v=50';
-import { SAMPLE } from './sample.js?v=50';
-import { PRIVATE } from './lib/private.js?v=50';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=50';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=50';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=50';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=50';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=50';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=50';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=50';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=51';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=51';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=51';
+import { check } from './lib/checks.js?v=51';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=51';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=51';
+import { nextCard as chooseNext } from './lib/agent.js?v=51';
+import { SAMPLE } from './sample.js?v=51';
+import { PRIVATE } from './lib/private.js?v=51';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=51';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=51';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=51';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=51';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=51';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=51';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=51';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };

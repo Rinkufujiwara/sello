@@ -1,0 +1,388 @@
+{
+ "route": "fr-study",
+ "goals": [
+  {
+   "id": "fr_eef",
+   "name": "Études en France の手続き",
+   "short": "ビザ申請の前に、オンラインで行う",
+   "phase": "出発の前",
+   "first": [
+    "Études en France のアカウントを作成する",
+    "https://etudesenfrance.diplomatie.gouv.fr/inscription"
+   ],
+   "where": [
+    [
+     "Études en France のサイトでオンラインフォームを提出し、Campus France Japon が確認する",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ],
+    [
+     "問い合わせ先は Campus France Japon の問い合わせページ",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ]
+   ],
+   "deadline": [
+    [
+     "提出後、5業務日以内に Campus France が確認する",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ],
+    [
+     "手続き料金の受領のお知らせから1〜3日以内に、手続き完了のお知らせのメールが届く",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "この手続きを完了していないと、ビザセクションはビザ申請を受理できない",
+     "https://www.japon.campusfrance.org/ja/la-demande-de-visa-etudiant"
+    ],
+    [
+     "交換留学生は Campus France の面接が免除され、手続き料金は15,600円に減額される",
+     "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree"
+    ],
+    [
+     "日本の大学に在学したまま、または休学して個人で留学する場合は交換留学生とみなされない",
+     "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree"
+    ],
+    [
+     "振り込みは返金されない。誤った金額を払っても返金はない",
+     "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree"
+    ],
+    [
+     "おすすめのブラウザは Mozilla Firefox。添付ファイルは JPEG か PNG にする",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ],
+    [
+     "登録のリンクの有効期間は24時間。大学や携帯会社のアドレスではメールが届かないことがある",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fr_eef_photo",
+     "name": "証明写真",
+     "need": [
+      [
+       "オンラインフォームに証明写真を添付する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "写真を用意し、JPEG か PNG で添付する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_eef_pass",
+     "name": "パスポートの顔写真ページ",
+     "need": [
+      [
+       "オンラインフォームにパスポートの顔写真のページを添付する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "パスポートの顔写真のページを撮影かスキャンして、JPEG か PNG で添付する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_eef_accept",
+     "name": "受入許可証",
+     "need": [
+      [
+       "フランスの教育機関が発行した受入許可証を添付する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "許可証に書かれているべき内容は、パスポートと同じ表記の氏名、教育機関の正式なレターヘッド、登録期間（年度・開始日・終了日）、教育機関の印鑑（直印）、担当者の直筆のサイン",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "主となるプログラムの前に別の教育機関で語学研修を受ける場合は、その語学研修の受入許可証も必要。同じ教育機関での研修なら、日程だけ書かれていればよい",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "留学先の大学から受入許可証を受け取る。開始日と終了日は、渡仏希望日ではなく許可証の記載どおりに入力する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "交換・ダブルディグリーの場合は、その項目を必ず選び、受入許可証を添付する。選ばないと一部手続きの免除が反映されない",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_eef_fee",
+     "name": "手続き料金",
+     "need": [
+      [
+       "交換留学の手続き料金は15,600円。オンラインフォームの認証後に銀行振り込みで払い、支払いの申告をする",
+       "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree"
+      ]
+     ],
+     "get": [
+      [
+       "認証後に届く「手続き料金支払いのご案内」のメールに従い、銀行店舗、ネットバンク、コンビニATMなどで振り込む。手数料は自分で負担する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "別名義の口座から振り込む場合は、振込名義を本人の名前にする。変更できなければ、口座名義人の名前を申告の「支払者名」に入力する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr_visa",
+   "name": "長期学生ビザ（VLS-TS）",
+   "short": "EEF 完了後、東京の大使館で申請",
+   "phase": "出発の前",
+   "first": [
+    "France-Visas で、自分の場合の必要書類の一覧を確認し、申請書をオンラインで最後まで登録する",
+    "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+   ],
+   "where": [
+    [
+     "東京の在日フランス大使館の領事部（ビザセクション）",
+     "https://www.japon.campusfrance.org/ja/la-demande-de-visa-etudiant"
+    ],
+    [
+     "ビザの質問は Campus France ではなく、ビザセクションに直接問い合わせる",
+     "https://www.japon.campusfrance.org/ja/la-demande-de-visa-etudiant"
+    ]
+   ],
+   "deadline": [
+    [
+     "ビザ申請は、出発の6か月前から受け付けられる",
+     "https://jp.diplomatie.gouv.fr/ja/demander-un-visa"
+    ],
+    [
+     "予約日が、Études en France の手続き完了より後になるようにする",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ]
+   ],
+   "booking": [
+    [
+     "ビザ申請には事前の予約が必要。予約は大使館の「ビザを申請する」ページから行う",
+     "https://jp.diplomatie.gouv.fr/ja/demander-un-visa"
+    ],
+    [
+     "予約は Études en France の進み具合にかかわらず取れる",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ]
+   ],
+   "notes": [
+    [
+     "書類は窓口で確認される。ファックス、郵送、メールでは出せない",
+     "https://jp.diplomatie.gouv.fr/ja/demander-un-visa"
+    ],
+    [
+     "France-Visas で申請書の作成が終わっていないと、予約日に行っても受理されない",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ],
+    [
+     "どれか1つでも不足していると、別の日に予約を取り直す",
+     "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+    ],
+    [
+     "料金と必要書類は France-Visas に表示される。大使館のページには金額の記載がない",
+     "https://jp.diplomatie.gouv.fr/ja/demander-un-visa"
+    ],
+    [
+     "4か月以上1年未満の滞在には、長期学生ビザ（VLS-TS）を使う",
+     "https://www.japon.campusfrance.org/ja/la-demande-de-visa-etudiant"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fr_v_form",
+     "name": "ビザ申請書（印刷）",
+     "need": [
+      [
+       "France-Visas で作成した申請書を印刷したものが必須。手書きや自作は不可",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "申請書1枚目の左上に、JP から始まる Campus France の番号（EEF番号）を書く",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "France-Visas で登録を最後まで完了させて印刷する。「BROUILLON」「DRAFT」と書かれた状態は下書きなので、完了させて印刷し直す",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_v_pass",
+     "name": "パスポートのコピー",
+     "need": [
+      [
+       "パスポートのコピーが必須",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "パスポートをコピーして持参する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_v_school",
+     "name": "登録証明書・残高証明書・住居証明",
+     "need": [
+      [
+       "フランスの学校の登録証明書、残高証明書、住居証明を一緒に出す",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "残高証明書は、自分名義か親の名義のもの",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ],
+      [
+       "住居が未定の場合は、決まっていない理由とこれからどう決めるかを書いた、フランス語か英語の手紙が必要。日付を書き、パスポートと同じサインをする",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "France-Visas の自分の場合の必要書類の一覧と照らし合わせて用意する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_v_pack",
+     "name": "返送用レターパック",
+     "need": [
+      [
+       "レターパックプラス（赤）が必須。宛先を書き、控えのシールは剥がさず、追跡番号だけ控える",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "レターパックプラス（赤）を用意し、宛先を書く",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "fr_v_fee",
+     "name": "ビザ手数料（現金）",
+     "need": [
+      [
+       "支払いは現金のみ。料金は France-Visas で申請書の作成が終わると表示される。お釣りは出ない",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ],
+     "get": [
+      [
+       "表示された金額を、すぐ出せるように用意して持参する",
+       "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr_ofii",
+   "name": "ビザの有効化（オンライン）",
+   "short": "フランス入国後3か月以内にオンライン",
+   "phase": "フランスに着いてから",
+   "first": [
+    "administration-etrangers-en-france.interieur.gouv.fr で、長期学生ビザ（VLS-TS）の有効化を登録する",
+    "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+   ],
+   "where": [
+    [
+     "administration-etrangers-en-france.interieur.gouv.fr（2019年2月18日から、すべてオンラインで完結。郵送や県庁の予約は不要）",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国日から3か月以内に登録する。期限を過ぎると、ビザに付いた滞在許可の効力が失効し、不法滞在とみなされることがある",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "ビザに「ETUDIANT/ETUDIANT MOBILITE」とある場合は、「CESEDA R431-16 13」を選ぶ",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ],
+    [
+     "VLS-T（一時滞在長期ビザ）の人は、この手続きは不要",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ]
+   ],
+   "items": []
+  },
+  {
+   "id": "fr_arrival",
+   "name": "到着後の登録と保険",
+   "short": "留学先での登録、社会保険など",
+   "phase": "フランスに着いてから",
+   "first": [
+    "留学先の登録部署で登録を完了し、学費を払い、在学証明書と学生証を受け取る",
+    "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+   ],
+   "where": [
+    [
+     "社会保険の登録は etudiant-etranger.ameli.fr",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "CVEC負担金は2026-2027年度で年額105ユーロ。cvec.etudiant.gouv.fr で払う。協定校間の交換留学生（ダブルディグリーを除く）は対象外",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ],
+    [
+     "社会保険の登録は義務で無料。登録後に carte vitale を受け取る",
+     "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+    ]
+   ],
+   "items": [
+    {
+     "id": "fr_a_birth",
+     "name": "出生証明書（アポスティーユ付き）",
+     "need": [
+      [
+       "社会保険の登録に、アポスティーユ付きの出生証明書が必要。発行から1年以内のもの",
+       "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+      ],
+      [
+       "そのほか、メールアドレス、電話番号、パスポート、フランス国内の住所証明、有効な長期学生ビザが必要",
+       "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+      ]
+     ],
+     "get": [
+      [
+       "区役所等で戸籍謄本（推奨）か戸籍抄本を取り、外務省でアポスティーユを取る。それをフランスへ持参し、CPAMへ出す",
+       "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+      ],
+      [
+       "翻訳は各CPAMで対応するため、法定翻訳を事前に用意する必要はない",
+       "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

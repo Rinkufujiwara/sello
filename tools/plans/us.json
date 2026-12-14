@@ -1,0 +1,241 @@
+{
+ "route": "us-study",
+ "goals": [
+  {
+   "id": "us_visa",
+   "name": "学生ビザ（F-1 / J-1）",
+   "short": "渡航前に I-20 を受け、大使館等で申請",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ校から I-20（F-1）または DS-2019（J-1）を受け取る",
+    "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+   ],
+   "where": [
+    [
+     "米国大使館または領事館でビザを申請する",
+     "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states"
+    ]
+   ],
+   "deadline": [
+    [
+     "F-1 ビザは、プログラム開始日の365日前から発給できる",
+     "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
+    ],
+    [
+     "ビザの申請は、SEVP認定校に受け入れられ、I-901 の領収書を受け取ったあとに行う",
+     "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states"
+    ]
+   ],
+   "notes": [
+    [
+     "交換留学は、学校から I-20（F-1）ではなく DS-2019（J-1）を受け取ることもある。届いた書類の種類に合わせて申請する",
+     "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+    ],
+    [
+     "I-20 の種類（F または M）が、申請するビザと合っているか確かめる",
+     "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
+    ],
+    [
+     "面接で指紋の読み取りがある場合がある",
+     "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+    ],
+    [
+     "ビザ発給手数料は、承認後に払う。払うかどうかは国籍で決まる",
+     "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+    ],
+    [
+     "ビザを受け取ったら、種類が正しいか、名前と生年月日がパスポートと合っているか確かめる",
+     "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states"
+    ]
+   ],
+   "items": [
+    {
+     "id": "us_i20",
+     "name": "Form I-20",
+     "need": [
+      [
+       "面接に署名入りの I-20 の原本を持っていく",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ],
+      [
+       "F・M の学生は全員 I-20 が必要。本人と DSO の両方が署名する",
+       "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ校の DSO（指定学校職員）から I-20 を受け取る",
+       "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
+      ]
+     ]
+    },
+    {
+     "id": "us_sevis",
+     "name": "SEVIS 費の領収書",
+     "need": [
+      [
+       "面接で I-901 SEVIS 費の支払いの証明を示す",
+       "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee"
+      ]
+     ],
+     "get": [
+      [
+       "I-20 を受け取ってから FMJfee.com で I-901 を支払い、領収書を印刷する。入力に I-20 の School Code と SEVIS ID が要る",
+       "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee"
+      ]
+     ]
+    },
+    {
+     "id": "us_ds160",
+     "name": "DS-160 確認ページ",
+     "need": [
+      [
+       "面接に DS-160（非移民ビザ申請書）の確認ページを印刷して持っていく",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ],
+     "get": [
+      [
+       "DS-160 を入力して提出し、確認ページを印刷する",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ]
+    },
+    {
+     "id": "us_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "面接にパスポートを持っていく",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ],
+     "get": [
+      [
+       "パスポートを用意する",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ]
+    },
+    {
+     "id": "us_photo",
+     "name": "ビザ用の写真",
+     "need": [
+      [
+       "面接に、米国ビザの写真の条件を満たす写真を持っていく",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ],
+     "get": [
+      [
+       "米国ビザの写真の条件を確かめて、合う写真を用意する",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ]
+    },
+    {
+     "id": "us_visafee",
+     "name": "ビザ申請料の領収書",
+     "need": [
+      [
+       "面接前の支払いが必要な場合だけ、国務省へのビザ申請料の領収書を持っていく",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ],
+     "get": [
+      [
+       "面接前の支払いが必要な場合は、先に払って領収書を印刷する",
+       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_arrival",
+   "name": "入国と学校への報告",
+   "short": "入国は開始日の30日前から。学校へ報告",
+   "phase": "米国に着いてから",
+   "first": [
+    "パスポート・ビザ・I-20 を手荷物に入れて入国する",
+    "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+   ],
+   "where": [
+    [
+     "入国する空港・港で CBP の審査を受ける",
+     "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+    ]
+   ],
+   "deadline": [
+    [
+     "プログラム開始日の30日前から入国できる",
+     "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+    ],
+    [
+     "I-20 に書かれた開始日までに学校へ報告する",
+     "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+    ]
+   ],
+   "notes": [
+    [
+     "書類が足りないと、二次審査に回されたり Form I-515A を渡されたりすることがある",
+     "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+    ],
+    [
+     "入国が遅れる場合や学期に間に合わない場合は、すぐに DSO へ連絡する",
+     "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+    ]
+   ],
+   "items": [
+    {
+     "id": "us_carry",
+     "name": "入国時の原本書類",
+     "need": [
+      [
+       "パスポート・ビザ・I-20 の原本を持つ。預け荷物には入れない",
+       "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+      ]
+     ],
+     "get": [
+      [
+       "原本を手荷物に入れ、コピーを2組（家族用・学校用）用意する",
+       "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+      ]
+     ]
+    },
+    {
+     "id": "us_i94",
+     "name": "I-94 記録",
+     "need": [
+      [
+       "空路・海路の入国では、CBP が電子 I-94 を作る。記録の内容が正しいか確かめる",
+       "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+      ]
+     ],
+     "get": [
+      [
+       "cbp.gov/I94 で電子記録を取得して確かめる",
+       "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+      ]
+     ]
+    },
+    {
+     "id": "us_dso",
+     "name": "DSO への報告",
+     "need": [
+      [
+       "I-20 の開始日までに学校へ報告する",
+       "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+      ]
+     ],
+     "get": [
+      [
+       "入国したらすぐに学校の DSO に連絡する",
+       "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

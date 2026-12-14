@@ -1,0 +1,373 @@
+{
+ "route": "de-study",
+ "goals": [
+  {
+   "id": "de_entry",
+   "name": "入国方法の確認（ビザ不要）",
+   "short": "出発前に入国方法を決める",
+   "phase": "出発の前",
+   "first": [
+    "日本国籍は、ビザ無しでドイツに入国した後に滞在許可を申請できると確認する",
+    "https://japan.diplo.de/ja-de/service/study-908722"
+   ],
+   "where": [
+    [
+     "滞在許可は、ビザ無しで入国したあと、ドイツの外国人局で申請する（大使館の学生ビザの案内ページに記載）",
+     "https://japan.diplo.de/ja-de/service/0-longterm-908716"
+    ],
+    [
+     "入国直後から大学や語学学校の授業に参加できる",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ]
+   ],
+   "deadline": [
+    [
+     "90日を超えて滞在する場合は、滞在許可が必要",
+     "https://japan.diplo.de/ja-ja/service/0-visa/899238"
+    ],
+    [
+     "パスポートは、ドイツを出国する日から3か月以上の残存期間が必要",
+     "https://japan.diplo.de/ja-ja/service/0-visa/899238"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "日本人はビザ無しで入国してから滞在許可を申請できるが、入国前に大使館でビザを取る方法も日本人に開かれている",
+     "https://japan.diplo.de/ja-de/service/0-longterm-908716"
+    ],
+    [
+     "大学留学のビザ申請は、外務省の領事サービスポータルで行う",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ]
+   ],
+   "items": []
+  },
+  {
+   "id": "de_funds",
+   "name": "資金証明（閉鎖口座など）",
+   "short": "出発前に資金証明を用意する",
+   "phase": "出発の前",
+   "first": [
+    "奨学金の証明書か、ドイツの閉鎖口座（Sperrkonto）の開設証明書を用意する",
+    "https://japan.diplo.de/ja-ja/service/studium-992854"
+   ],
+   "where": [
+    [
+     "閉鎖口座は、銀行などの提供元で開設する。提供元は自由に選べ、多くはオンラインで開設できる",
+     "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "閉鎖口座では、毎月引き出せる金額に上限がある",
+     "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+    ],
+    [
+     "口座を開くとき、口座の受益者として在外公館か外国人局を指定する。受益者は預金を引き出せない",
+     "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+    ],
+    [
+     "口座の維持には、預け入れ額のほかに銀行手数料がかかる",
+     "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+    ],
+    [
+     "外国人局の多くは、残高証明書だけの資金証明を受理しない",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de_funds_proof",
+     "name": "資金証明",
+     "need": [
+      [
+       "1年間で11,904.00ユーロ以上、1か月あたり992.00ユーロ以上の資金を証明する（2024年9月1日以降の額）",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ],
+      [
+       "交換留学は、滞在予定期間に合わせて必要十分な資金を証明する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ],
+      [
+       "証明の方法は、奨学金の支給証明書、閉鎖口座の開設証明書、本人名義の口座の残高証明書のいずれか。原本とコピー1部",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "奨学金の証明書は、大学または基金などがドイツ語か英語で発行したものを用意する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ],
+      [
+       "閉鎖口座は、提供元を調べて選び、開設する。必要額は在外公館のサイトか領事サービスポータルで確認する",
+       "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de_docs",
+   "name": "大使館でビザを取る場合の書類",
+   "short": "入国前にビザを取る人だけ。大使館の一覧",
+   "phase": "出発の前",
+   "first": [
+    "大使館の学生ビザのページで、必要書類をすべて読む",
+    "https://japan.diplo.de/ja-ja/service/studium-992854"
+   ],
+   "where": [
+    [
+     "領事サービスポータルでオンライン申請し、書類の完備を確認してもらう。居住地を管轄する在外公館を選ぶ",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ],
+    [
+     "東京の大使館は新潟・長野・静岡より東の都道県、大阪・神戸の総領事館は富山・岐阜・愛知より西の府県が管轄",
+     "https://japan.diplo.de/ja-ja/service/0-visa/899238"
+    ]
+   ],
+   "deadline": [],
+   "booking": [
+    [
+     "書類の完備が確認されたあと、窓口の予約ができる。窓口では原本の提示、指紋と写真の提供、手数料の支払いを行う",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ]
+   ],
+   "notes": [
+    [
+     "書類は決められた順に並べ、必要なコピーを付ける。ホッチキスで止めず、A4にそろえ、付箋は外す",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ],
+    [
+     "上記のほかに追加書類を求められることがある",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ],
+    [
+     "この一覧は大使館の学生ビザの書類。ビザ無しで入国して外国人局で申請する場合の書類は、確認できたページに記載がない",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ]
+   ],
+   "items": [
+    {
+     "id": "de_decl",
+     "name": "誓約書",
+     "need": [
+      [
+       "記入・署名した誓約書を1部。署名はパスポートと同じにする",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "大使館の学生ビザのページの案内に従って用意する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_form",
+     "name": "ビザ申請書（大阪のみ）",
+     "need": [
+      [
+       "大阪の総領事館に申請する場合だけ、すべて記入したWeb版長期ビザ申請書を1部。東京では不要",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "Web版の申請書に記入して用意する。署名はパスポートと同じにする",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "原本と、顔写真と個人情報のページのコピー1部",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ],
+      [
+       "査証用の余白が2ページ以上あり、発行から10年以内のもの",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "条件に合わないときは、パスポートを取り直す。出国日から3か月以上の残存期間も必要",
+       "https://japan.diplo.de/ja-ja/service/0-visa/899238"
+      ]
+     ]
+    },
+    {
+     "id": "de_photo",
+     "name": "パスポート用写真",
+     "need": [
+      [
+       "パスポート用写真を1枚。詳しい規定は「ビザ用写真例」を見る",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "規定に合う写真を撮る",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_resid",
+     "name": "住民票",
+     "need": [
+      [
+       "日本国籍の人は、住民票を提出する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "住民票を用意する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_admit",
+     "name": "入学許可通知",
+     "need": [
+      [
+       "ドイツの大学・語学学校などの入学許可通知のコピー1部。講義で使う言語が書かれていること",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "留学先から受け取った入学許可通知のコピーを用意する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_enrol",
+     "name": "在学証明書",
+     "need": [
+      [
+       "交換留学の場合は、日本の大学の在学証明書の原本とコピー1部",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "在籍する日本の大学で在学証明書を発行してもらう",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_lang",
+     "name": "語学力の証明",
+     "need": [
+      [
+       "入学許可通知に語学力の証明がない場合は、講義で使う言語の語学能力の証明の原本とコピー1部",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "入学許可通知を見て、証明が書かれていなければ別に用意する",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_health",
+     "name": "医療保険の証明",
+     "need": [
+      [
+       "ドイツ入国時点で有効な医療保険の加入証明書の原本とコピー1部",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ],
+      [
+       "ドイツの公的または民間の健康保険事業者の保険が必要。海外旅行者用保険は入学の条件として認められない",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "ドイツの健康保険事業者に早めに確認して加入する。ドイツ入国時点から保険が有効になるようにする",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ],
+      [
+       "入国時点から途切れず続く、学生向けのインカミング健康保険パッケージへの加入が推奨されている",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_pack",
+     "name": "返送用レターパック",
+     "need": [
+      [
+       "パスポート返送用のレターパックプラス（600円）。宛先を書く。パスポートは郵送でのみ受け取れる",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "レターパックプラスを用意し、自分の宛先を書く",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    },
+    {
+     "id": "de_fee",
+     "name": "ビザ申請手数料",
+     "need": [
+      [
+       "ビザ申請手数料は75ユーロ。規定為替レートに基づく相当額を、申請時に日本円で支払う",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ],
+     "get": [
+      [
+       "窓口での申請時に支払う",
+       "https://japan.diplo.de/ja-ja/service/studium-992854"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "de_permit",
+   "name": "滞在許可の申請（外国人局）",
+   "short": "ドイツ到着後、外国人局で申請",
+   "phase": "ドイツに着いてから",
+   "first": [
+    "ドイツに着いたあと、外国人局で滞在許可を申請する",
+    "https://japan.diplo.de/ja-de/service/study-908722"
+   ],
+   "where": [
+    [
+     "ドイツの外国人局（口座の受益者の説明に「管轄の外国人局」と記載）",
+     "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+    ]
+   ],
+   "deadline": [],
+   "booking": [],
+   "notes": [
+    [
+     "閉鎖口座を使う場合、到着後の口座の受益者は管轄の外国人局になる",
+     "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
+    ],
+    [
+     "外国人局の多くは、残高証明書だけの資金証明を受理しない",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ]
+   ],
+   "items": []
+  }
+ ]
+}

@@ -8,6 +8,7 @@
 // The same rule as catalog.js: every line carries an official source, and test/sello.test.js checks the domains.
 // Spain (study) first. Checked in November 2026.
 import { SOURCES as S, DOCS, routeOf } from './catalog.js';
+import { MORE_PLANS } from './plans_more.js';
 
 export const SRC = {
   ...S,
@@ -233,7 +234,7 @@ const JP_LEAVE = {
   ],
 };
 
-export const PLANS = { 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
+export const PLANS = { ...MORE_PLANS, 'es-study': ES_STUDY, 'hu-study': HU_STUDY };
 export const planFor = a => PLANS[`${a.c_country}-study`] || null;
 
 // ---------------------------------------------------------------- dates: each step's deadline, from the user's own dates
@@ -258,7 +259,7 @@ export function goalsFor(a) {
   const r = routeOf(a);
   if (!r) return [];
   const p = planFor(a);
-  let goals = p ? p.goals.filter(g => !g.when || g.when(a)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) })) : [{
+  let goals = p ? p.goals.filter(g => (!g.when || g.when(a)) && (g.stayOver == null || months(a) > g.stayOver) && (g.stayUpTo == null || months(a) <= g.stayUpTo)).map(g => ({ ...g, items: g.items.filter(i => !i.when || i.when(a)) })) : [{
     id: r.id, name: r.visa, short: { form: '申請書を書いて出す', paper: '書類を窓口・郵送で出す', online: 'オンラインで申請', school: '学校を通して手続き', after: '入国してから現地で申請' }[r.method] || '',
     phase: PHASE[r.method] || '出発の前', where: r.steps, generic: true, video: r.video || null, first: r.steps[0],
     items: [

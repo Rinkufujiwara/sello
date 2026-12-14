@@ -1,0 +1,280 @@
+{
+ "route": "ca-study",
+ "goals": [
+  {
+   "id": "ca_permit",
+   "name": "留学許可証（Study Permit）",
+   "short": "渡航前にオンラインで申請する",
+   "phase": "出発の前",
+   "first": [
+    "受け入れ校から入学許可書（Letter of Acceptance）を受け取る",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+   ],
+   "where": [
+    [
+     "IRCC のオンラインで申請する。学生許可証はオンライン申請が必須",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "カナダへ渡航する前に申請する",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html"
+    ],
+    [
+     "生体認証は、通知の手紙の日から30日以内に行う",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+    ]
+   ],
+   "booking": [
+    [
+     "生体認証（指紋と顔写真）の予約は、できるだけ早く取る",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html"
+    ]
+   ],
+   "notes": [
+    [
+     "6か月以内の課程は、多くの場合スタディパーミットが要らない（eTA で入国）",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility/study-without-permit.html"
+    ],
+    [
+     "申請料は $CAN 150",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html"
+    ],
+    [
+     "書類の提出が遅れると審査が遅れる。出せる書類は申請時にそろえて出す",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+    ],
+    [
+     "承認されると、eTA またはビザが許可証と同時に発行される。追加の費用はかからない",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+    ],
+    [
+     "日本向けの追加書類は、申請ページで国を選んで確かめる",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ca_loa",
+     "name": "入学許可書（LOA）",
+     "need": [
+      [
+       "必ず必要。学校が発行し、オンライン申請にアップロードする",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ校に発行してもらう。大学以上の学校は書類の検証が必要",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_pal",
+     "name": "州の証明書（PAL/TAL）",
+     "need": [
+      [
+       "ほとんどの場合に必要。ケベック州では CAQ が必要",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ],
+      [
+       "交換留学で、受け入れ校に学費を払わないなら、PAL/TAL は要らない。そのときは交換留学であることの証明を出す",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html"
+      ]
+     ],
+     "get": [
+      [
+       "受け入れ校から受け取る。多くは入学の承諾と学費の一部または全額の支払いのあとに出る",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_passport",
+     "name": "パスポート",
+     "need": [
+      [
+       "有効なパスポートの情報ページのコピーをアップロードする",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ],
+     "get": [
+      [
+       "パスポートの情報ページをコピーまたはスキャンする",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_funds",
+     "name": "資金証明",
+     "need": [
+      [
+       "必ず必要。本人と同行家族の生活費を示す。1人の最低生活費（学費・交通費を除く）は、2026年9月1日以降の申請で $23,448",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+      ]
+     ],
+     "get": [
+      [
+       "1年目の学費と住居費の支払い領収書、教育ローン、奨学金、保護者の支援の手紙、銀行の6か月分の明細などを用意する。全部は要らないが、条件を満たす額を示す",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_letter",
+     "name": "説明書（推奨）",
+     "need": [
+      [
+       "カナダで学ぶ理由と、留学生としての責任を理解していることを書く。推奨されている",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ],
+     "get": [
+      [
+       "理由と責任の理解を書いた説明書を作り、申請にアップロードする",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_biometrics",
+     "name": "生体認証",
+     "need": [
+      [
+       "14〜79歳は、指紋と顔写真が必要になることが多い。手数料は CAD $85。一度行えば、通常10年は不要",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+      ]
+     ],
+     "get": [
+      [
+       "申請時に手数料を払い、手紙が届いたら予約して指紋と写真を取る",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_medical",
+     "name": "健康診断（必要な場合）",
+     "need": [
+      [
+       "6か月を超えて滞在する場合などに必要。受けて不合格だと申請が却下されることがある",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ],
+     "get": [
+      [
+       "必要かどうかは、申請ガイドか現地のビザ事務所の案内で確かめる。費用は検査機関に直接払う",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_police",
+     "name": "無犯罪証明（求められた場合）",
+     "need": [
+      [
+       "IRCC が求めた場合に出す",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ],
+     "get": [
+      [
+       "必要になりそうなら、できるだけ早く申請する",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ca_arrival",
+   "name": "入国と許可証の発行",
+   "short": "入国時に紹介状などを見せる",
+   "phase": "カナダに着いてから",
+   "first": [
+    "入国審査で、紹介状（LOI）とパスポートなどを見せる",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+   ],
+   "where": [
+    [
+     "カナダの入国地点（空港など）で国境サービス官の審査を受ける",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+    ]
+   ],
+   "deadline": [
+    [
+     "入国の時期に決まった日数はない。準備のため余裕を持って着く",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+    ]
+   ],
+   "booking": [],
+   "notes": [
+    [
+     "留学許可証は、入国地点で発行される",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html"
+    ],
+    [
+     "紹介状は許可証そのものではない",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html"
+    ],
+    [
+     "学校が入国の証明を求める場合は、出る前にパスポートへ入国のスタンプを押してもらう。入国用キオスクを使える場合もある",
+     "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+    ]
+   ],
+   "items": [
+    {
+     "id": "ca_loi",
+     "name": "入国用の紹介状（LOI）",
+     "need": [
+      [
+       "入国時に見せる。許可証の参照番号が書かれており、許可証の発行に使われる",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+      ]
+     ],
+     "get": [
+      [
+       "許可が承認されると、ビザ事務所から届く。印刷して持っていく",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_eta",
+     "name": "eTA（必要な場合）",
+     "need": [
+      [
+       "国が必要とする場合、eTA は紹介状に書かれる。申請時と同じパスポートで渡航する",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html"
+      ]
+     ],
+     "get": [
+      [
+       "許可の承認と同時に発行される。紹介状の記載を確かめる",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html"
+      ]
+     ]
+    },
+    {
+     "id": "ca_entrydocs",
+     "name": "入国時に持つ書類",
+     "need": [
+      [
+       "有効なパスポート、入学許可書のコピー、資金証明、必要な場合は健康診断の結果（取得から12か月有効）を持つ",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+      ]
+     ],
+     "get": [
+      [
+       "申請で使った書類を印刷して手荷物に入れる",
+       "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
