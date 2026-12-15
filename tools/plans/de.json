@@ -355,7 +355,12 @@
      "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
     ]
    ],
-   "deadline": [],
+   "deadline": [
+    [
+     "ビザなしで入国した場合、滞在許可は入国から90日以内に申請する（滞在許可令41条3項）",
+     "https://www.gesetze-im-internet.de/aufenthv/__41.html"
+    ]
+   ],
    "booking": [],
    "notes": [
     [
@@ -365,9 +370,46 @@
     [
      "外国人局の多くは、残高証明書だけの資金証明を受理しない",
      "https://japan.diplo.de/ja-ja/service/studium-992854"
+    ],
+    [
+     "日本国籍の人は、ビザなしでドイツに入国したあとに滞在許可を申請できる。入国直後から授業に出られる",
+     "https://japan.diplo.de/ja-ja/service/studium-992854"
     ]
    ],
-   "items": []
+   "items": [
+    {
+     "id": "de_anmeldung",
+     "name": "住民登録（Anmeldung）",
+     "need": [
+      [
+       "住む部屋に入居してから2週間以内に、住む市町村の住民登録の窓口（Meldebehörde）で登録する（連邦住民登録法17条）",
+       "https://www.gesetze-im-internet.de/bmg/__17.html"
+      ]
+     ],
+     "get": [
+      [
+       "窓口・予約・持っていく物は、住む市町村のサイトで確かめる",
+       "https://www.gesetze-im-internet.de/bmg/__17.html"
+      ]
+     ]
+    },
+    {
+     "id": "de_aufenthalt",
+     "name": "滞在許可の申請",
+     "need": [
+      [
+       "ビザなしで入国した場合は、入国から90日以内に、住む地域の外国人局（Ausländerbehörde）に申請する（滞在許可令41条）",
+       "https://www.gesetze-im-internet.de/aufenthv/__41.html"
+      ]
+     ],
+     "get": [
+      [
+       "予約の方法と必要な書類は、住む地域の外国人局のサイトで確かめる",
+       "https://www.gesetze-im-internet.de/aufenthv/__41.html"
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -2188,6 +2188,12 @@ export const MORE_PLANS = {
       "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite"
      ]
     ],
+    "deadline": [
+     [
+      "ビザなしで入国した場合、滞在許可は入国から90日以内に申請する（滞在許可令41条3項）",
+      "https://www.gesetze-im-internet.de/aufenthv/__41.html"
+     ]
+    ],
     "notes": [
      [
       "閉鎖口座を使う場合、到着後の口座の受益者は管轄の外国人局になる",
@@ -2196,9 +2202,46 @@ export const MORE_PLANS = {
      [
       "外国人局の多くは、残高証明書だけの資金証明を受理しない",
       "https://japan.diplo.de/ja-ja/service/studium-992854"
+     ],
+     [
+      "日本国籍の人は、ビザなしでドイツに入国したあとに滞在許可を申請できる。入国直後から授業に出られる",
+      "https://japan.diplo.de/ja-ja/service/studium-992854"
      ]
     ],
-    "items": []
+    "items": [
+     {
+      "id": "de_anmeldung",
+      "name": "住民登録（Anmeldung）",
+      "need": [
+       [
+        "住む部屋に入居してから2週間以内に、住む市町村の住民登録の窓口（Meldebehörde）で登録する（連邦住民登録法17条）",
+        "https://www.gesetze-im-internet.de/bmg/__17.html"
+       ]
+      ],
+      "get": [
+       [
+        "窓口・予約・持っていく物は、住む市町村のサイトで確かめる",
+        "https://www.gesetze-im-internet.de/bmg/__17.html"
+       ]
+      ]
+     },
+     {
+      "id": "de_aufenthalt",
+      "name": "滞在許可の申請",
+      "need": [
+       [
+        "ビザなしで入国した場合は、入国から90日以内に、住む地域の外国人局（Ausländerbehörde）に申請する（滞在許可令41条）",
+        "https://www.gesetze-im-internet.de/aufenthv/__41.html"
+       ]
+      ],
+      "get": [
+       [
+        "予約の方法と必要な書類は、住む地域の外国人局のサイトで確かめる",
+        "https://www.gesetze-im-internet.de/aufenthv/__41.html"
+       ]
+      ]
+     }
+    ]
    }
   ]
  },
@@ -5450,6 +5493,61 @@ export const MORE_PLANS = {
        [
         "タイのe-Visaの公式サイトで申請し、処理を待つ。結果はメールで届く",
         "https://www.thaievisa.go.th/"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "th_after",
+    "name": "90日ごとの滞在の届け出",
+    "short": "タイに着いてから。90日を超えて住む人",
+    "phase": "タイに着いてから",
+    "stayOver": 3,
+    "first": [
+     "タイに90日を超えて住む人は、90日ごとに入国管理局に届け出る",
+     "https://thailand.go.th/public/issue-focus-detail/001_01_084"
+    ],
+    "where": [
+     [
+      "住む地域の入国管理局（バンコクはチェーンワッタナーの90日報告の窓口）",
+      "https://thailand.go.th/public/issue-focus-detail/001_01_084"
+     ]
+    ],
+    "deadline": [
+     [
+      "90日目の7日前から7日後までに届け出る",
+      "https://thaiconsulatela.thaiembassy.org/en/publicservice/foreigners-staying-in-thailand-more-than-90-days?cate=61946819dd15fb11740c1f62"
+     ]
+    ],
+    "notes": [
+     [
+      "届け出は延長ではない。出国して入り直すと、日数は0から数え直しになる",
+      "https://thaiconsulatela.thaiembassy.org/en/publicservice/foreigners-staying-in-thailand-more-than-90-days?cate=61946819dd15fb11740c1f62"
+     ],
+     [
+      "届け出なかったり遅れたりすると罰金がある。金額は入国管理局に確かめる",
+      "https://thaiconsulatela.thaiembassy.org/en/publicservice/foreigners-staying-in-thailand-more-than-90-days?cate=61946819dd15fb11740c1f62"
+     ]
+    ],
+    "items": [
+     {
+      "id": "th_90day",
+      "name": "90日報告（TM.47）",
+      "need": [
+       [
+        "届け出の方法は4つ：本人が窓口へ・代理人・書留郵便・インターネット",
+        "https://thailand.go.th/public/issue-focus-detail/001_01_084"
+       ],
+       [
+        "書留で送るときは、パスポートの写し・TM.6の写し・前回の届け出（あれば）・署名したTM.47・返信用封筒を、期限の15日前までに送る",
+        "https://thailand.go.th/public/issue-focus-detail/001_01_084"
+       ]
+      ],
+      "get": [
+       [
+        "TM.47 の用紙とオンラインの届け出は、入国管理局のサイトから",
+        "https://thailand.go.th/public/issue-focus-detail/001_01_084"
        ]
       ]
      }
