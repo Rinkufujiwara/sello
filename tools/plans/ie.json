@@ -133,11 +133,23 @@
    "booking": [],
    "notes": [
     [
-     "学ぶコースは、公式の Interim List of Eligible Programmes（ILEP）に載っているコースに限る",
+     "Stamp 2（フルタイムの学生）のコースは、公式の Interim List of Eligible Programmes（ILEP）に載っているものに限る",
      "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
     ],
     [
      "登録の時点で、コースがすでに始まっている必要がある",
+     "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+    ],
+    [
+     "1学期だけの訪問・交換留学生には、ふつう Stamp 2A が出る（トリニティ・カレッジ・ダブリンの案内）",
+     "https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/FAQ/"
+    ],
+    [
+     "Stamp 2A では働けない。交換留学（Study Abroad）の学生も働けない",
+     "https://www.ul.ie/global/incoming-students/after-you-arrive/immigration-employment/immigration"
+    ],
+    [
+     "この下の書類と金額は、移民局が学位課程の Stamp 2 の学生向けに出している一覧。交換・1学期の学生に何が要るかは、受け入れ大学に確かめる",
      "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
     ]
    ],
@@ -153,14 +165,14 @@
      ],
      "get": [
       [
-       "受け入れ大学に手紙を出してもらう。コースがILEPに載っているか、大学に確かめる",
-       "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+       "受け入れ大学に手紙を出してもらう。自分が Stamp 2 と Stamp 2A のどちらになるかも、大学に確かめる",
+       "https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/FAQ/"
       ]
      ]
     },
     {
      "id": "ie_l_fees",
-     "name": "学費の支払い",
+     "name": "学費の支払い（学位課程の場合）",
      "need": [
       [
        "学費が6,000ユーロ未満の場合は、登録の前に全額を払う",
@@ -180,7 +192,7 @@
     },
     {
      "id": "ie_l_funds",
-     "name": "資金の証明",
+     "name": "資金の証明（学位課程の場合）",
      "need": [
       [
        "ビザが要らなかった人は、到着後に生活費を払えることを自分で証明する必要がある",
@@ -284,6 +296,10 @@
     [
      "90日以内に予約がとれなくても、滞在許可は取り消されず、出国も求められない。ただし、90日以内に予約を探したことと、できるだけ早く登録しようとしたことを示す必要がある",
      "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/information-on-registering-your-immigration-permission-for-the-first-time/"
+    ],
+    [
+     "受け入れ大学（リムリック大学）も、到着から90日以内に移民局へ登録するよう案内している",
+     "https://www.ul.ie/global/incoming-students/after-you-arrive/immigration-employment/immigration"
     ]
    ],
    "booking": [
@@ -324,8 +340,12 @@
        "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
       ],
       [
-       "Stamp 2 の学位課程の学生は、パスポート、入学許可の手紙、学費の支払いの証明、保険の証券を持っていく。奨学金がある人はその証明も持っていく",
+       "移民局の一覧で、学位課程の Stamp 2 の学生が持っていくのは、パスポート、入学許可の手紙、学費の支払いの証明、保険の証券。奨学金がある人はその証明も",
        "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "トリニティ・カレッジ・ダブリンは、留学生全員に同じ書類を案内している：コース開始日以降の日付の入学許可の手紙、学費の支払いの証明、12か月有効の民間医療保険か医療つき旅行保険",
+       "https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/FAQ/"
       ],
       [
        "入国時の上陸スタンプも必要",
@@ -336,6 +356,14 @@
       [
        "入学許可の手紙は、コースの開始日以降の日付のものを大学に出してもらう",
        "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/"
+      ],
+      [
+       "交換・1学期の学生は、どの書類が要るかを受け入れ大学の留学生窓口に確かめる",
+       "https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/FAQ/"
+      ],
+      [
+       "書類は印刷したものを持っていく。電子のコピーは受け付けられない（リムリック大学の案内）",
+       "https://www.ul.ie/global/incoming-students/after-you-arrive/immigration-employment/immigration"
       ]
      ]
     },

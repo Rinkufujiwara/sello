@@ -1,23 +1,23 @@
 // Sello's screen. Answers live only in this browser (lib/store.js: encrypted, or kept only for this tab). Sello is a static
 // site: the next question, the checks and the PDFs are all worked out here, and no request carries anything about the user.
-import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=55';
-import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=55';
-import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=55';
-import { check, formatProblem } from './lib/checks.js?v=55';
-import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=55';
-import { getBlanks, forgetBlanks } from './lib/blanks.js?v=55';
-import { nextCard as chooseNext } from './lib/agent.js?v=55';
-import { SAMPLE } from './sample.js?v=55';
-import { PRIVATE } from './lib/private.js?v=55';
-import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=55';
-import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=55';
-import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=55';
-import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=55';
-import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=55';
-import { MRZ_IDS, scanButton } from './lib/scan.js?v=55';
-import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=55';
-import { toKatakana } from './lib/hepburn.js?v=55';
-import { tipsFor } from './lib/tips.js?v=55';
+import { renderSurface, setInvalid, controlOf, rovingRadio } from './lib/a2ui.js?v=56';
+import { FIELDS, BY_ID, GROUPS, view, progress, labelOf, pending, forDoc } from './lib/fields.js?v=56';
+import { COUNTRIES, DOCS, NU, OFF_NOTE, offline, routeOf } from './lib/catalog.js?v=56';
+import { check, formatProblem } from './lib/checks.js?v=56';
+import { fillOfficial, buildSheet, buildLetter } from './lib/fill.js?v=56';
+import { getBlanks, forgetBlanks } from './lib/blanks.js?v=56';
+import { nextCard as chooseNext } from './lib/agent.js?v=56';
+import { SAMPLE } from './sample.js?v=56';
+import { PRIVATE } from './lib/private.js?v=56';
+import { suggestAddress, suggestAddressParts, suggestName, suggestPref } from './lib/romaji.js?v=56';
+import { goalsFor, planFor, PROCESSES, dueOf } from './lib/plans.js?v=56';
+import { citaMail, DAYS, apostilleAsk } from './lib/mail.js?v=56';
+import { vault, found, wipe, seal, unseal, deriveKey, newSalt, isBox, saltOf } from './lib/store.js?v=56';
+import { gateStart, gateUnlock, askPass } from './lib/gate.js?v=56';
+import { MRZ_IDS, scanButton } from './lib/scan.js?v=56';
+import { POLICE, policeFor, prefOf, NPA_LIST } from './lib/police.js?v=56';
+import { toKatakana } from './lib/hepburn.js?v=56';
+import { tipsFor } from './lib/tips.js?v=56';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
@@ -324,7 +324,7 @@ function renderRoute() {
     box.append(el('h3', 'route-h', '日本大学の協定校（2026年度）'));
     const u = el('ul', 'links'); for (const [n, s] of NU[r.country]) { const li = el('li'); li.append(el('span', '', `${n}　`), link(s, '募集ページ')); u.append(li); } box.append(u);
   }
-  box.append(el('p', 'sub note', '手順と条件は、公式ページに書いてあることだけを載せています。書いていないこと（金額など）は載せず、リンク先で確かめてもらう形にしています。'));
+  box.append(el('p', 'sub note', '手順・条件・金額は、公式ページに書いてあることだけを載せています。変わることがあるので、申請の前にリンク先で確かめてください。'));
   // when it was last confirmed, and a way to say it is wrong (the issue carries the route only, never an answer)
   const foot = el('p', 'sub note route-checked', `公式ページで確かめた日：${r.checked.replace(/-/g, '/')}　`);
   const q = new URLSearchParams({ title: `[${r.id}] 情報の誤り`,
@@ -550,7 +550,10 @@ function askApostille(id) {
 // a tip from a student who went before: kept apart from the official lines, and says it is not official
 function tipBox(t) {
   const box = el('aside', 'tip'); box.setAttribute('aria-label', '先輩の tips');
-  box.append(el('div', 'tip-h', '先輩の tips（公式の情報ではありません）'), el('p', 'tip-t', t.text), el('p', 'tip-who', `— ${t.who}`));
+  box.append(el('div', 'tip-h', t.url ? '体験談（公式の情報ではありません）' : '先輩の tips（公式の情報ではありません）'), el('p', 'tip-t', t.text));
+  const who = el('p', 'tip-who', `— ${t.who}${t.date ? `（${t.date}）` : ''}`);
+  if (t.url) { const a = el('a', '', '記事を読む ↗'); a.href = t.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; who.append(' ', a); }
+  box.append(who);
   return box;
 }
 function taskRow(it) {
@@ -606,7 +609,7 @@ function policeBox() {
   if (hit) {
     const a = link(hit[3] || hit[2], `${hit[1]}「犯罪経歴証明書」のページを開く ↗`); a.className = 'src big'; a.dataset.focusKey = 'police-link';
     box.append(a);
-    if (hit[4]) box.append(el('p', 'sub', `${hit[5] === '必ず' ? '行く前に必ず電話する' : hit[5] === 'できれば' ? '行く前に電話で確かめると安心' : '問い合わせ'}：${hit[4]}`));
+    if (hit[4]) box.append(el('p', 'sub', `${hit[5] === '必ず' ? '行く前に必ず電話する' : hit[5] === 'できれば' ? '行く前に電話で確かめる' : '問い合わせ'}：${hit[4]}`));
   }
   const n = el('p', 'sub'); n.append(document.createTextNode('一覧の出典：'), link(NPA_LIST, '警察庁「都道府県警察本部リンク」 ↗')); box.append(n);
   return box;
@@ -772,6 +775,7 @@ $('btn-export').onclick = async () => {
 };
 $('file-import').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (f.size > 2e6) return alert('Sello で書き出したファイルではないようです。');
   let d;
   try { d = JSON.parse(await f.text()); } catch (_) { return alert('Sello で書き出したファイルではないようです。'); }
   if (isBox(d)) {

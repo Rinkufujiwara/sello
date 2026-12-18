@@ -1,175 +1,446 @@
 {
+  "https://assets.ireland.ie/documents/List_of_Visa_Required_Non_Visa_Required_Nationalities_-_May_2025.pdf": {
+    "status": 200,
+    "hash": "430c1c750f53210d",
+    "confirmed": "2026-12-18"
+  },
   "https://bmi.gv.at/312_EN/33/start.aspx": {
     "status": 200,
     "final": "https://www.bmi.gv.at/312_en/33/start.html",
     "hash": "aa93b3ca622bb327",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://dvv.fi/en/foreigner-registration": {
+    "status": 200,
+    "hash": "199f08935ded2b02",
+    "confirmed": "2026-12-18"
+  },
+  "https://dvv.fi/en/municipality-of-residence": {
+    "status": 200,
+    "hash": "8d2ec0c8deae3360",
+    "confirmed": "2026-12-18"
   },
   "https://english.beijing.gov.cn/studyinginbeijing/visaapplications/202306/t20230614_3134241.html": {
     "status": 200,
     "hash": "31f4f789f660c561",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://etudesenfrance.diplomatie.gouv.fr/inscription": {
     "status": 200,
     "hash": "5d03324acdd5ac17",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en": {
     "status": 200,
     "hash": "0240c85d5cebdcec",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-ireland_en": {
+    "status": 200,
+    "hash": "6f3a11a92359662f",
+    "confirmed": "2026-12-18"
   },
   "https://icp.administracionelectronica.gob.es/icpplus/index.html": {
     "status": 200,
     "hash": "1ff4b2aec17f4930",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://image.mfa.go.th/mfa/0/YLjhuT4Hho/Consular_Service/Visa/9._JP_Non_ED_Visa.pdf": {
     "status": 200,
     "hash": "9d6769405c2f670a",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://immi.homeaffairs.gov.au/check-twice-submit-once-subsite/Pages/applying-student-visa.aspx": {
     "status": 200,
     "hash": "6d693bf2adc3d16e",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500": {
+    "status": 200,
+    "hash": "387e952cca991168",
+    "confirmed": "2026-12-18"
+  },
+  "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement": {
+    "status": 200,
+    "hash": "c920e12930f1d84f",
+    "confirmed": "2026-12-18"
+  },
+  "https://immigration.gov.ph/services/acr-i-card-issuance/": {
+    "status": 200,
+    "hash": "4b6b3835300dfd74",
+    "confirmed": "2026-12-18"
+  },
+  "https://immigration.gov.ph/services/special-study-permit/": {
+    "status": 200,
+    "hash": "cad3c424b8d5000f",
+    "confirmed": "2026-12-18"
+  },
+  "https://immigration.gov.ph/special-study-permit/": {
+    "status": 200,
+    "final": "https://immigration.gov.ph/services/special-study-permit/",
+    "hash": "cad3c424b8d5000f",
+    "confirmed": "2026-12-18"
+  },
+  "https://immigration.gov.ph/student-visa-9f/": {
+    "status": 200,
+    "hash": "c093f0e011b5d235",
+    "confirmed": "2026-12-18"
+  },
+  "https://japan.diplo.de/ja-de/service/0-longterm-908716": {
+    "status": 200,
+    "hash": "060cc0730b14a9ed",
+    "confirmed": "2026-12-18"
+  },
+  "https://japan.diplo.de/ja-de/service/study-908722": {
+    "status": 200,
+    "hash": "3b6e5f8ebeac1c29",
+    "confirmed": "2026-12-18"
+  },
+  "https://japan.diplo.de/ja-ja/service/0-visa/899238": {
+    "status": 200,
+    "hash": "0713b32b16b6de4f",
+    "confirmed": "2026-12-18"
+  },
+  "https://japan.diplo.de/ja-ja/service/studium-992854": {
+    "status": 200,
+    "hash": "db2c45cf8debc610",
+    "confirmed": "2026-12-18"
+  },
+  "https://japan.diplo.de/resource/blob/944882/6e3eee9fd4d86e16aaefe0e92d809332/visafoto-data.pdf": {
+    "status": 200,
+    "hash": "ee63652d5e8050a3",
+    "confirmed": "2026-12-18"
   },
   "https://jp.diplomatie.gouv.fr/ja/demander-un-visa": {
     "status": 200,
     "hash": "b163502ea6592656",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://jp.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758605&page=1": {
     "status": 200,
     "hash": "8c1d911d6addc38d",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://konzinfobooking.mfa.gov.hu/home": {
     "status": 200,
     "hash": "e2f31f87c0e854e8",
     "confirmed": "2026-12-09"
   },
+  "https://migri.fi/en/handling-your-matters-at-a-finnish-mission": {
+    "status": 200,
+    "hash": "5c7fbb3a11d56729",
+    "confirmed": "2026-12-18"
+  },
   "https://migri.fi/en/information-for-students": {
     "status": 200,
-    "hash": "48975a7e0d18bbe6",
-    "confirmed": "2026-12-09"
+    "hash": "612aba472b09313f",
+    "confirmed": "2026-12-18"
+  },
+  "https://migri.fi/en/processing-times": {
+    "status": 200,
+    "hash": "0f4596af39944f7c",
+    "confirmed": "2026-12-18"
   },
   "https://migri.fi/en/residence-permit-for-studies": {
     "status": 200,
-    "hash": "b436f6f20909adc5",
-    "confirmed": "2026-12-09"
+    "hash": "27c8f7808600255e",
+    "confirmed": "2026-12-18"
+  },
+  "https://migri.fi/en/visiting-finland": {
+    "status": 200,
+    "hash": "06905f432405df3f",
+    "confirmed": "2026-12-18"
+  },
+  "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt": {
+    "status": 200,
+    "hash": "89a0c4b23cd8750e",
+    "confirmed": "2026-12-18"
+  },
+  "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-kein-mobilitaetsprogramm": {
+    "status": 200,
+    "hash": "d72c04762603615c",
+    "confirmed": "2026-12-18"
+  },
+  "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/aufenthaltsbewilligung-student-teilnahme-mobilitaetsprogramm": {
+    "status": 200,
+    "hash": "78b285e30e33aad1",
+    "confirmed": "2026-12-18"
+  },
+  "https://oead.at/de/nach-oesterreich/einreise-und-aufenthalt/visum-c-oder-visum-d": {
+    "status": 200,
+    "hash": "8747c09eb68beb19",
+    "confirmed": "2026-12-18"
   },
   "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-mobility-programme": {
     "status": 200,
     "hash": "988df571664839b6",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme": {
+    "status": 200,
+    "hash": "3584aae7ef1fa8f1",
+    "confirmed": "2026-12-18"
   },
   "https://oead.at/en/to-austria/entry-and-residence/visa-c-or-visa-d": {
     "status": 200,
     "hash": "85854e35fab28fff",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://oif.gov.hu/tajekoztato-a-hallgato-tanulo-tartozkodasa": {
     "status": 200,
-    "hash": "51e560612d876b02",
-    "confirmed": "2026-12-09"
+    "hash": "d202340d8ee53018",
+    "confirmed": "2026-12-18"
+  },
+  "https://overseas.mofa.go.kr/jp-fukuoka-ja/brd/m_20723/view.do?seq=2&page=1": {
+    "status": 200,
+    "hash": "7b2e15d1037c38fd",
+    "confirmed": "2026-12-18"
   },
   "https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758476&page=1": {
     "status": 200,
     "hash": "00e32d9b84ed99fe",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://overseas.mofa.go.kr/jp-ja/brd/m_1106/view.do?seq=758587": {
     "status": 200,
     "hash": "2352b56b112ef3dd",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://overseas.mofa.go.kr/jp-kobe-ja/brd/m_36/view.do?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&company_cd=&company_nm=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&page=2&seq=741072&srchFr=&srchTo=&srchWord=": {
+    "status": 200,
+    "hash": "a33c5a5d4ab8aae2",
+    "confirmed": "2026-12-18"
+  },
+  "https://overseas.mofa.go.kr/jp-kobe-ja/brd/m_36/view.do?seq=760607&page=1": {
+    "status": 200,
+    "hash": "67be1397b13fbb5a",
+    "confirmed": "2026-12-18"
   },
   "https://pdf.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/banliliucheng/552373952811503640.html": {
     "status": 200,
     "hash": "8eb3a8701c8e9c1a",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://police.pref.toyama.jp/6109/anzen/seikatsuanzen/kj00010217.html": {
+    "status": 200,
+    "hash": "7d7ab12e6411a530",
+    "confirmed": "2026-12-18"
   },
   "https://sede.policia.gob.es/Tasa790_012/ImpresoRellenar": {
     "status": 200,
     "hash": "ce0befb4663b2954",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tramite_tarjetaestudiantesextranjeros_inicial_renovacion.php": {
     "status": 200,
-    "hash": "a5c885c00f51a708",
-    "confirmed": "2026-12-09"
+    "hash": "6ed93372db745772",
+    "confirmed": "2026-12-18"
   },
   "https://service.berlin.de/dienstleistung/120686/": {
     "status": 200,
     "hash": "b6bc83b60ce7a730",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://service.berlin.de/dienstleistung/305244/": {
     "status": 200,
     "hash": "9f98173533047b34",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://service.berlin.de/terminvereinbarung/hinweise/": {
     "status": 200,
     "hash": "c342510d68fce5ea",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://stadt.muenchen.de/service/info/studenten/1089339/": {
     "status": 200,
-    "hash": "2aebc17d5805c766",
-    "confirmed": "2026-12-09"
+    "hash": "2d3149bbb183a56a",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/2015/01/which-visa-classification-right-me": {
+    "status": 200,
+    "hash": "dbb4c72209fdd86c",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/2015/06/five-ways-prepare-your-visa-interview": {
+    "status": 200,
+    "hash": "e05dd6c87369b033",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/2018/08/students-prepare-your-visa-interview": {
+    "status": 200,
+    "hash": "63ac1c1b788e3b04",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview": {
+    "status": 200,
+    "hash": "03a8c41a790712f4",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/guide/f-1/f-1-english-language-training": {
+    "status": 200,
+    "hash": "9232dee2dda9e6e3",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee": {
+    "status": 200,
+    "hash": "44f267a1f2183914",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20": {
+    "status": 200,
+    "hash": "5415be12f4777ef6",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states": {
+    "status": 200,
+    "hash": "3597c4d96315ed4f",
+    "confirmed": "2026-12-18"
+  },
+  "https://studyinthestates.dhs.gov/students/travel/getting-to-the-united-states": {
+    "status": 200,
+    "hash": "23448939395a4219",
+    "confirmed": "2026-12-18"
+  },
+  "https://thaiconsulatela.thaiembassy.org/en/publicservice/foreigners-staying-in-thailand-more-than-90-days?cate=61946819dd15fb11740c1f62": {
+    "status": 200,
+    "hash": "7129e80b210d3e06",
+    "confirmed": "2026-12-18"
+  },
+  "https://thailand.go.th/public/issue-focus-detail/001_01_084": {
+    "status": 200,
+    "hash": "99525b2b6c612fbd",
+    "confirmed": "2026-12-18"
   },
   "https://tokio.mfa.gov.hu/ja/ryugaku%20application": {
     "status": 200,
-    "hash": "ab1560fe2de14719",
-    "confirmed": "2026-12-09"
+    "hash": "e3b9b172d927faf4",
+    "confirmed": "2026-12-18"
   },
   "https://tokio.mfa.gov.hu/ja/ryugaku-visa": {
     "status": 200,
-    "hash": "ab1560fe2de14719",
-    "confirmed": "2026-12-09"
+    "hash": "1242c50db575d365",
+    "confirmed": "2026-12-18"
   },
   "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/": {
     "status": 200,
-    "hash": "90611ac37813cd0c",
-    "confirmed": "2026-12-09"
+    "hash": "63e2bdd20a8d01da",
+    "confirmed": "2026-12-18"
+  },
+  "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-temporary-visitors-to-the-philippines-9a/": {
+    "status": 200,
+    "hash": "da0727e84b7735a1",
+    "confirmed": "2026-12-18"
+  },
+  "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/": {
+    "status": 200,
+    "hash": "bd4a066414410c31",
+    "confirmed": "2026-12-18"
+  },
+  "https://tokyo.philembassy.net/consular-section/services/visa/visa-free-entry-for-temporary-visits/": {
+    "status": 200,
+    "hash": "521a10e710fa68ca",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.anzen.mofa.go.jp/": {
+    "status": 200,
+    "hash": "f913495154322592",
+    "confirmed": "2026-12-18"
   },
   "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_168.html": {
     "status": 200,
     "hash": "4133cbab725fa99f",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.auswaertiges-amt.de/de/08-studentenvisum/606218": {
     "status": 200,
     "final": "https://www.auswaertiges-amt.de/de/service/fragenkatalog-node/08-studentenvisum-606218?isLocal=false&isPreview=false",
-    "hash": "c1dd77bc399983e3",
-    "confirmed": "2026-12-09"
+    "hash": "e0dae1ec5a86d11a",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.auswaertiges-amt.de/de/service/fragenkatalog-node/08-studentenvisum-606218": {
+    "status": 200,
+    "hash": "e0dae1ec5a86d11a",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite": {
+    "status": 200,
+    "hash": "d2aae45cc4e68039",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html": {
+    "status": 200,
+    "hash": "414db1f3791c2d12",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/after-apply-next-steps.html": {
+    "status": 200,
+    "hash": "d036bc1c1e269a92",
+    "confirmed": "2026-12-18"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html": {
     "status": 200,
     "hash": "295d46d40afc0e1b",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility/study-without-permit.html": {
     "status": 200,
     "hash": "032510c8617720bb",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html": {
+    "status": 200,
+    "hash": "b303bfeac5ad942b",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html": {
+    "status": 200,
+    "hash": "fd7eda593d390542",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html": {
+    "status": 200,
+    "hash": "3ca88a0b772463fb",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/prepare-arrival.html": {
+    "status": 200,
+    "hash": "501650cb29d6e25b",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration/": {
+    "status": 200,
+    "hash": "34e5c5c1e8ce6006",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.city.osaka.lg.jp/shimin/page/0000369823.html": {
+    "status": 200,
+    "hash": "751e7a1a3ee7ec2e",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.digital.go.jp/news/e376e049-4756-46b6-807f-ec02fd62a0a3": {
+    "status": 200,
+    "hash": "6161adaa1ce88f11",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.digital.go.jp/policies/mynumber_faq_03": {
+    "status": 200,
+    "hash": "846216a151b744f7",
+    "confirmed": "2026-12-18"
   },
   "https://www.eco.nihon-u.ac.jp/studentlife/global/college_list/": {
     "status": 200,
     "hash": "116fcbfffccf459b",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.exteriores.gob.es/Embajadas/tokio/ja/Comunicacion/Noticias/Paginas/Articulos/20240708_NOT03.aspx": {
     "status": 200,
     "hash": "62b983bbb988f5fd",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.exteriores.gob.es/Embajadas/tokio/ja/Embajada/Paginas/Consulado-Osaka.aspx": {
     "status": 200,
     "hash": "cf24d7e4baa87a21",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Legalizacion-y-Apostilla-de-La-Haya.aspx": {
     "status": 200,
@@ -179,58 +450,196 @@
   "https://www.exteriores.gob.es/Embajadas/tokio/ja/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx": {
     "status": 200,
     "hash": "8db44be12d80bdb1",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Buscador-STIJ.aspx": {
     "status": 200,
-    "hash": "92d1fa9c5a593b94",
-    "confirmed": "2026-12-09"
+    "hash": "b16aca782ca6d515",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ezairyu.mofa.go.jp/RRnet/index.html": {
+    "status": 200,
+    "hash": "ac2399680512319c",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ezairyu.mofa.go.jp/tabireg/index.html": {
+    "status": 200,
+    "hash": "53ad92054db62e55",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gesetze-im-internet.de/aufenthv/__41.html": {
+    "status": 200,
+    "hash": "3812127d765a9847",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gesetze-im-internet.de/bmg/__17.html": {
+    "status": 200,
+    "hash": "e9df295276d5ec51",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/eta/apply": {
+    "status": 200,
+    "hash": "deeb05c8f785817c",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/eta/what-you-can-cannot-do": {
+    "status": 200,
+    "hash": "2c7441b44ddfcbce",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/get-access-evisa": {
+    "status": 200,
+    "final": "https://www.gov.uk/evisa/set-up-ukvi-account",
+    "hash": "fb161749bd523fe6",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/guidance/academic-technology-approval-scheme": {
+    "status": 200,
+    "hash": "93756aaf168e06b4",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/guidance/financial-evidence-for-student-and-child-student-route-applicants": {
+    "status": 200,
+    "hash": "a6eb44811b29f7fa",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/healthcare-immigration-application": {
+    "status": 200,
+    "hash": "53cdc01743216d70",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/standard-visitor": {
+    "status": 200,
+    "hash": "63d42f2ac3331e9c",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa": {
+    "status": 200,
+    "hash": "16fd12d01355a751",
+    "confirmed": "2026-12-18"
   },
   "https://www.gov.uk/standard-visitor/visit-to-study": {
     "status": 200,
     "hash": "7a8c3204ff0e3fb2",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.gov.uk/student-visa": {
     "status": 200,
     "hash": "214b601a8c4a5f58",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.gov.uk/student-visa/apply": {
     "status": 200,
     "final": "https://www.gov.uk/student-visa",
     "hash": "214b601a8c4a5f58",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/student-visa/apply-online": {
+    "status": 200,
+    "hash": "1379111108c768ef",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/student-visa/course": {
+    "status": 200,
+    "hash": "8ab82698792c6dfb",
+    "confirmed": "2026-12-18"
   },
   "https://www.gov.uk/student-visa/documents-you-must-provide": {
     "status": 200,
     "hash": "139d603c2765692c",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/student-visa/knowledge-of-english": {
+    "status": 200,
+    "hash": "acb8d3783810f8ea",
+    "confirmed": "2026-12-18"
   },
   "https://www.gov.uk/student-visa/money": {
     "status": 200,
     "hash": "aedb4880c1accdf5",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/study-visit-visa": {
+    "status": 200,
+    "final": "https://www.gov.uk/visa-to-study-english",
+    "hash": "335cd8e77cb3d6fe",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/tb-test-visa": {
+    "status": 200,
+    "hash": "680bcc4aa88944f8",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk": {
+    "status": 200,
+    "hash": "b4706c996619c4b2",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.gov.uk/view-prove-immigration-status": {
+    "status": 200,
+    "final": "https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status",
+    "hash": "cd4c7f0fb298ce8f",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration": {
+    "status": 200,
+    "hash": "18cfe195d0fec7d1",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines": {
+    "status": 200,
+    "hash": "30e3f545122aa347",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass": {
+    "status": 200,
+    "hash": "b8aaeffb278ba698",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder": {
+    "status": 200,
+    "hash": "967f97a120eace17",
+    "confirmed": "2026-12-18"
   },
   "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass": {
     "status": 200,
-    "hash": "98984572626525e0",
-    "confirmed": "2026-12-09"
+    "hash": "ee56ca5f588f77d1",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal": {
+    "status": 200,
+    "hash": "b8aaeffb278ba698",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/approved-private-education-institutions": {
+    "status": 200,
+    "hash": "ef785a126b245081",
+    "confirmed": "2026-12-18"
   },
   "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning": {
     "status": 200,
-    "hash": "64e55dc8effb5af3",
-    "confirmed": "2026-12-09"
+    "hash": "b25e8bd7b8be6575",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ice.gov/sevis/i901": {
+    "status": 200,
+    "hash": "9e64f83768da5a70",
+    "confirmed": "2026-12-18"
   },
   "https://www.immd.gov.hk/eng/forms/forms/id995a.html": {
     "status": 200,
     "hash": "4c77a4fc2be29e19",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.immd.gov.hk/eng/services/hkid/reg_replace.html": {
+    "status": 200,
+    "hash": "6143dca61a6efcdb",
+    "confirmed": "2026-12-18"
   },
   "https://www.immd.gov.hk/eng/services/visas/study.html": {
     "status": 200,
     "hash": "e5186811ab100192",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/": {
     "status": 200,
@@ -240,169 +649,517 @@
   "https://www.japon.campusfrance.org/": {
     "status": 200,
     "final": "https://www.japon.campusfrance.org/ja",
-    "hash": "dc8432e4b8c00175",
-    "confirmed": "2026-12-09"
+    "hash": "493486558ba085b7",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.japon.campusfrance.org/ja/a-l-arrivee-en-france": {
+    "status": 200,
+    "hash": "fb916c31ce6821d5",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.japon.campusfrance.org/ja/la-demande-de-visa-etudiant": {
+    "status": 200,
+    "hash": "4b18c4ff1ffcf187",
+    "confirmed": "2026-12-18"
   },
   "https://www.japon.campusfrance.org/ja/qu-est-ce-que-la-procedure-etudes-en-france": {
     "status": 200,
-    "hash": "10e8230bd9812e2d",
-    "confirmed": "2026-12-09"
+    "hash": "a863fed9ea243b49",
+    "confirmed": "2026-12-18"
   },
   "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-encadree": {
     "status": 200,
-    "hash": "127272963ad22fa8",
-    "confirmed": "2026-12-09"
+    "hash": "70efc0a057c8f644",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.japon.campusfrance.org/ja/titulaires-d-une-attestation-d-admission-etudiants-en-mobilite-individuelle": {
+    "status": 200,
+    "hash": "7a9c81653bd38a1d",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.japon.campusfrance.org/system/files/medias/documents/2026-11/Echanges_JP%202027.pdf": {
+    "status": 200,
+    "hash": "dd8ff5c79bdcfdf8",
+    "confirmed": "2026-12-18"
   },
   "https://www.keishicho.metro.tokyo.lg.jp/": {
     "status": 200,
-    "hash": "1e2fbe95a1bb3fa6",
-    "confirmed": "2026-12-09"
+    "hash": "5136b9fc33e790bc",
+    "confirmed": "2026-12-18"
   },
   "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/toko.html": {
     "status": 200,
-    "hash": "94eb504175d3d364",
-    "confirmed": "2026-12-09"
+    "hash": "5ee42f25d3380f2d",
+    "confirmed": "2026-12-18"
   },
   "https://www.lg-waps.go.jp/": {
     "status": 200,
     "hash": "91815d021fdc695b",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html": {
+    "status": 200,
+    "hash": "1b590da72741fd1f",
+    "confirmed": "2026-12-18"
   },
   "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/apply.html": {
     "status": 200,
     "hash": "908613cfb8f7a091",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education/flikar/important-to-know.html": {
     "status": 200,
-    "hash": "031b43cb29c24e66",
-    "confirmed": "2026-12-09"
+    "hash": "d69a379095fd811a",
+    "confirmed": "2026-12-18"
   },
   "https://www.moj.go.jp/MINJI/minji04_00082.html": {
     "status": 200,
     "hash": "93a9b36976f81ab1",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-02.html": {
+    "status": 200,
+    "hash": "2540d466fbce62ef",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html": {
+    "status": 200,
+    "hash": "b48ee31c276ab61b",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/kyojuyoken.html": {
+    "status": 200,
+    "hash": "e1dfa2a91b0cf339",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.nihon-u.ac.jp/assets/202604148236591.pdf": {
+    "status": 200,
+    "hash": "5943a7e974ea1c55",
+    "confirmed": "2026-12-18"
   },
   "https://www.nihon-u.ac.jp/international/study_abroad/chinese/": {
     "status": 200,
     "final": "https://www.nihon-u.ac.jp/international/chinese/",
     "hash": "1b7ae25fd355ca67",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.nihon-u.ac.jp/international/study_abroad/english/": {
     "status": 200,
     "final": "https://www.nihon-u.ac.jp/international/english/",
     "hash": "368c780e64e76c53",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.nihon-u.ac.jp/international/study_abroad/france/": {
     "status": 200,
     "final": "https://www.nihon-u.ac.jp/international/france/",
     "hash": "cf958c147cf5585b",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.nihon-u.ac.jp/international/study_abroad/german/": {
     "status": 200,
     "final": "https://www.nihon-u.ac.jp/international/german/",
     "hash": "e8c6b84ed589be9d",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.nihon-u.ac.jp/international/study_abroad/korea/": {
     "status": 200,
     "final": "https://www.nihon-u.ac.jp/international/korea/",
     "hash": "2ad758dc34af7012",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
   },
   "https://www.npa.go.jp/link/prefectural.html": {
     "status": 200,
     "hash": "1c6475286ea0d5c2",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/1/1/Seite.120121": {
+    "status": 200,
+    "hash": "ec59161a9405dc05",
+    "confirmed": "2026-12-18"
   },
   "https://www.police.pref.akita.lg.jp/kenkei": {
     "status": 200,
-    "hash": "89df02c73c6f2adc",
-    "confirmed": "2026-12-09"
+    "hash": "31ccc654f25b4df6",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.akita.lg.jp/kenkei/procedure/p3542/criminal-record": {
+    "status": 200,
+    "hash": "9f03a2ff26106455",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.aomori.jp/keijibu/kansiki/syoumei_j.html": {
+    "status": 200,
+    "hash": "93d4bfc1902125b6",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.chiba.jp/kanshikika/window_crime_record.html": {
+    "status": 200,
+    "hash": "d3a019b2740b5d54",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.ehime.jp/kansiki/shomei/shomei.htm": {
+    "status": 200,
+    "hash": "3e52717b90421504",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.fukuoka.jp/keiji/kanshiki/010.html": {
+    "status": 200,
+    "hash": "b6fc916e1beeaae9",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.fukushima.jp/03.tetuduki/-keiji/t_6.html": {
+    "status": 200,
+    "hash": "309025e9aa6672e8",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.gunma.jp/28502.html": {
+    "status": 200,
+    "hash": "79f953860bb9ef2a",
+    "confirmed": "2026-12-18"
   },
   "https://www.police.pref.hokkaido.lg.jp/": {
     "status": 200,
-    "hash": "9c9cb939ac0660fe",
-    "confirmed": "2026-12-09"
+    "hash": "2406aecb01e0bcfa",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.hokkaido.lg.jp/guide/syoumei/syoumei.html": {
+    "status": 200,
+    "hash": "93d11be060a87371",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.hyogo.lg.jp/tetuduki/hanzaikeireki/index.htm": {
+    "status": 200,
+    "hash": "b3c930e924ebd1e7",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.kanagawa.jp/tetsuzuki/hanzai_keireki/mesc5004.html": {
+    "status": 200,
+    "hash": "35fa79d07ad6a896",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.kochi.lg.jp/docs/2023103100017/": {
+    "status": 200,
+    "hash": "2459f8e1884beb96",
+    "confirmed": "2026-12-18"
   },
   "https://www.police.pref.mie.jp/": {
     "status": 200,
-    "hash": "ebc9ce4f5046e6ba",
-    "confirmed": "2026-12-09"
+    "hash": "7738f37d752f9b82",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.mie.jp/procedures/hanzaikeireki_sinsei.html": {
+    "status": 200,
+    "hash": "44cb6bedf2b20d17",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.miyagi.jp/kansiki/japanese.html": {
+    "status": 200,
+    "hash": "9e9994fe72418665",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.nara.jp/0000003457.html": {
+    "status": 200,
+    "hash": "4484abb393c02c4f",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.okinawa.jp/docs/2024030800032/": {
+    "status": 200,
+    "hash": "b7181dfb9df31706",
+    "confirmed": "2026-12-18"
   },
   "https://www.police.pref.osaka.lg.jp/": {
     "status": 200,
-    "hash": "e9b2e70632b23a1f",
-    "confirmed": "2026-12-09"
+    "hash": "485e2f9744078fe2",
+    "confirmed": "2026-12-18"
   },
   "https://www.police.pref.osaka.lg.jp/tetsuduki/hanzaikeireki/index.html": {
     "status": 200,
     "hash": "1487616ff0834816",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.saga.jp/shinsei/form_sonota/_7504/_2123.html": {
+    "status": 200,
+    "hash": "bc1995fa78d2a21e",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.saitama.lg.jp/e0050/shinse/hanzai-keireki2.html": {
+    "status": 200,
+    "hash": "b99849119ff833e3",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.tokushima.jp/07tetuduki/p10130/index.html": {
+    "status": 200,
+    "hash": "3d663864dcf61ef9",
+    "confirmed": "2026-12-18"
   },
   "https://www.police.pref.wakayama.lg.jp/": {
     "status": 200,
-    "hash": "f5ed8ca257512f86",
-    "confirmed": "2026-12-09"
+    "hash": "0dc3a6b766453db6",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.police.pref.wakayama.lg.jp/03_soudan/koutsu_todokede/hanzaikeireki/index.html": {
+    "status": 200,
+    "hash": "5fb678da83f186f8",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.aichi.jp/police/": {
+    "status": 200,
+    "hash": "85aedb8bed6d23bf",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.aichi.jp/police/shinsei/kanshiki/keireki-shinsei.html": {
+    "status": 200,
+    "hash": "08de0de6f0ac0525",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.aichi.jp/site/passport/kinyurei.html": {
+    "status": 200,
+    "hash": "ad3cd4f6db823083",
+    "confirmed": "2026-12-18"
   },
   "https://www.pref.fukui.lg.jp/kenkei/": {
     "status": 200,
-    "hash": "21167e0ed7377951",
-    "confirmed": "2026-12-09"
+    "hash": "29318ec24e39d748",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.fukui.lg.jp/kenkei/doc/kenkei/police-20certificate.html": {
+    "status": 200,
+    "hash": "6e5e963c0ff78b82",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.gifu.lg.jp/site/police/1126.html": {
+    "status": 200,
+    "hash": "2908773b342fe55a",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.hiroshima.lg.jp/site/police/026-hanreki.html": {
+    "status": 200,
+    "hash": "10f83cf32b1e76d6",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.ibaraki.jp/kenkei/a06_shinsei/criminal_record/japanese.html": {
+    "status": 200,
+    "hash": "1ab600501d23dc84",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.ishikawa.lg.jp/kenkei/": {
+    "status": 200,
+    "hash": "dba308686bc84319",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.ishikawa.lg.jp/kenkei/p023/tetsuzuki/hanzai/kerekishome.html": {
+    "status": 200,
+    "hash": "97251411cdcaa659",
+    "confirmed": "2026-12-18"
   },
   "https://www.pref.iwate.jp/kenkei/": {
     "status": 200,
-    "hash": "7ed7a2ae8d7fd445",
-    "confirmed": "2026-12-09"
+    "hash": "c0a389d82d627be8",
+    "confirmed": "2026-12-18"
   },
-  "https://www.pref.niigata.lg.jp/site/kenkei": {
+  "https://www.pref.iwate.jp/kenkei/shinsei/shomei/3000597.html": {
     "status": 200,
-    "final": "https://www.pref.niigata.lg.jp/site/kenkei/",
-    "hash": "f804ca1b4de931b0",
-    "confirmed": "2026-12-09"
+    "hash": "da974719ce483876",
+    "confirmed": "2026-12-18"
   },
-  "https://www.pref.okayama.jp/site/kenkei/": {
+  "https://www.pref.kagawa.lg.jp/police/kskanshiki/tetuzuki/hanreki.html": {
     "status": 200,
-    "final": "https://www.pref.okayama.lg.jp/site/kenkei/",
-    "hash": "214efa584faa42d8",
-    "confirmed": "2026-12-09"
+    "hash": "ec5fc92745eedc67",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.kagoshima.jp/ja17/police/shinsei/hanzaikeirekishoumei/hanzaikeireki.html": {
+    "status": 200,
+    "hash": "1a64efeb4a8250b5",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.kumamoto.jp/site/police/51955.html": {
+    "status": 200,
+    "hash": "a6c8857cb147c0ca",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.kyoto.jp/fukei/site/kansiki_t/shomei/index.html": {
+    "status": 200,
+    "hash": "476b32209c9130a5",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.miyazaki.lg.jp/police/consul/kaigaitokou.html": {
+    "status": 200,
+    "hash": "54c7a1a0d37520f8",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.nagano.lg.jp/police/shinsei/etc/keireki/shinseiannai.html": {
+    "status": 200,
+    "hash": "a5d4c7e4190b7f65",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.niigata.lg.jp/site/kenkei/": {
+    "status": 200,
+    "hash": "fe08792857826fa9",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.niigata.lg.jp/site/kenkei/tetuzuki-policecertificate-index.html": {
+    "status": 200,
+    "hash": "8e1cb59fc2322e3d",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.oita.jp/site/keisatu/keirekishomei.html": {
+    "status": 200,
+    "hash": "2d406a805fa54a22",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.okayama.lg.jp/page/detail-74630.html": {
+    "status": 200,
+    "hash": "5a2c32a7b7a7a807",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.okayama.lg.jp/site/kenkei/": {
+    "status": 200,
+    "hash": "75763083815e59bf",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.shiga.lg.jp/police/pa09/24568.html": {
+    "status": 200,
+    "hash": "c30c34dfda78f5f5",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.shimane.lg.jp/police/05_application_and_procedures/police_certificate/": {
+    "status": 200,
+    "hash": "7432c34d8f45ce3d",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.shizuoka.jp/police/shinse/sonota/toko/shomesho.html": {
+    "status": 200,
+    "hash": "4999673caa4ea8c3",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.tochigi.lg.jp/keisatu/n24/tetuzuki/tokou.html": {
+    "status": 200,
+    "hash": "5e9ae2821365a63a",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.tottori.lg.jp/295321.htm": {
+    "status": 200,
+    "hash": "e09fafc01ba53b03",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.yamagata.jp/800013/kensei/police/procedures/hanzaikeireki.html": {
+    "status": 200,
+    "hash": "fd2049ba8604920c",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.yamaguchi.lg.jp/site/police/170397.html": {
+    "status": 200,
+    "hash": "0584415a9ec443b2",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.pref.yamanashi.jp/police/p_kansiki/tokou/hanzaikeirekishomeisho1.html": {
+    "status": 200,
+    "hash": "11dc417a84ad2553",
+    "confirmed": "2026-12-18"
   },
   "https://www.roc-taiwan.org/jp_ja/post/117303.html": {
     "status": 200,
-    "hash": "473651f091a33e3b",
-    "confirmed": "2026-12-09"
+    "hash": "f981190578ad1dcc",
+    "confirmed": "2026-12-18"
   },
   "https://www.roc-taiwan.org/jp_ja/post/117330.html": {
     "status": 200,
-    "hash": "7606eb2787925cde",
-    "confirmed": "2026-12-09"
+    "hash": "cc334635216b99b7",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.roc-taiwan.org/jp_ja/post/117343.html": {
+    "status": 200,
+    "hash": "3efacf07e2195a4f",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.roc-taiwan.org/jp_ja/post/25154.html": {
+    "status": 200,
+    "hash": "07c0a0db0e752a97",
+    "confirmed": "2026-12-18"
   },
   "https://www.roc-taiwan.org/jp_ja/post/25157.html": {
     "status": 200,
-    "hash": "f3ffb7a416a02253",
-    "confirmed": "2026-12-09"
+    "hash": "0412f2fe16faad0f",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.roc-taiwan.org/jp_ja/post/492.html": {
+    "status": 200,
+    "hash": "834cd564cbb34635",
+    "confirmed": "2026-12-18"
   },
   "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-national-visa": {
     "status": 200,
     "hash": "b6713f9980ebda1d",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.schweiz-japan.eda.admin.ch/en/do-i-need-a-schengen-visa": {
+    "status": 200,
+    "hash": "87c98389b0e9c92f",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities": {
+    "status": 200,
+    "hash": "bdae38f7637b83d9",
+    "confirmed": "2026-12-18"
   },
   "https://www.sepe.es/HomeSepe/en/prestaciones-desempleo/Cuantias-anuales.html": {
     "status": 200,
-    "hash": "16c59a8da44f47ed",
-    "confirmed": "2026-12-09"
+    "hash": "ff39ece384401f80",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.service-public.gouv.fr/particuliers/vosdroits/F16162?lang=en": {
+    "status": 200,
+    "hash": "42053bb6c122c174",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden/citizenofanoneueeacountry.4.5a85666214dbad743ffff54.html": {
+    "status": 200,
+    "hash": "2bbb5be246421e1b",
+    "confirmed": "2026-12-18"
   },
   "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500": {
     "status": 200,
     "hash": "e976636fa157122c",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/FAQ/": {
+    "status": 200,
+    "hash": "ea63f7a84ffd4793",
+    "confirmed": "2026-12-18"
   },
   "https://www.thaievisa.go.th/": {
     "status": 200,
     "hash": "7202550682ff10f6",
-    "confirmed": "2026-12-09"
+    "confirmed": "2026-12-18"
+  },
+  "https://www.thaievisa.go.th/visa/non-immigrant-ed": {
+    "status": 200,
+    "hash": "7202550682ff10f6",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.ul.ie/global/incoming-students/after-you-arrive/immigration-employment/immigration": {
+    "status": 200,
+    "hash": "c4b954fc2e937f25",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/exchange-visitors": {
+    "status": 200,
+    "hash": "956b96577707df7b",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.visaforchina.cn/TYO4_EN/qianzhengyewu/jichuzhishi/changjianwenti": {
+    "status": 200,
+    "hash": "20085130df42cc2b",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070923104277.html": {
+    "status": 200,
+    "hash": "48f4a133c44d0007",
+    "confirmed": "2026-12-18"
+  },
+  "https://www.visaforchina.cn/TYO4_JP/qianzhengyewu/jichuzhishi/banliliucheng/552374070931492869.html": {
+    "status": 200,
+    "hash": "cb5810b2c29065b0",
+    "confirmed": "2026-12-18"
   }
 }

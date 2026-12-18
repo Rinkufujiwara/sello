@@ -132,6 +132,10 @@
     [
      "申請に有料の代理人は要らない",
      "https://migri.fi/en/residence-permit-for-studies"
+    ],
+    [
+     "2027年10月4日以降に申請する人（それまでに決定が出ていない人も）は、学ぶための語学力の証明を申請に添える。例：受け入れ大学の証明、語学試験の証明書",
+     "https://migri.fi/en/information-for-students"
     ]
    ],
    "items": [
@@ -174,7 +178,7 @@
      ],
      "get": [
       [
-       "親や保護者との共同口座も使える。ただし、明細で本人に使う権利があると分かる必要がある",
+       "18歳未満か交換留学生なら、親や保護者との共同口座も使える。ただし、明細で本人に使う権利があると分かる必要がある",
        "https://migri.fi/en/information-for-students"
       ]
      ]
@@ -395,7 +399,7 @@
      "get": [
       [
        "決定のお知らせを待ち、届いたカードを受け取る",
-       "https://migri.fi/en/information-for-students"
+       "https://finlandabroad.fi/web/jpn/residence-permits-to-finland"
       ]
      ]
     }

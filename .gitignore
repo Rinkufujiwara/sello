@@ -4,3 +4,6 @@ node_modules/
 *.log
 video/out/
 variants/carbon/
+
+# 体験談の候補（個人の投稿の一覧。本人が確かめるまで公開しない）
+docs/体験談の候補.md

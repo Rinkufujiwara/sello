@@ -7,7 +7,7 @@
 // Checked in November 2026. Rules change: the app tells the user to confirm on the linked page.
 
 export const OFFICIAL = [
-  'gob.es', 'go.jp', 'state.gov', 'dhs.gov', 'oesterreich.gv.at', 'www.ch.ch', 'finlandabroad.fi', 'dvv.fi', 'gesetze-im-internet.de', 'thailand.go.th', 'thaiembassy.org', 'skatteverket.se', 'usembassy.gov', 'canada.ca', 'gov.uk', 'gov.au', 'ireland.ie',
+  'gob.es', 'go.jp', 'state.gov', 'dhs.gov', 'oesterreich.gv.at', 'www.ch.ch', 'finlandabroad.fi', 'dvv.fi', 'uscis.gov', 'ice.gov', 'service-public.gouv.fr', 'tcd.ie', 'ul.ie', 'gesetze-im-internet.de', 'thailand.go.th', 'thaiembassy.org', 'skatteverket.se', 'usembassy.gov','ustraveldocs.com', 'canada.ca', 'gov.uk', 'gov.au', 'ireland.ie',
   'irishimmigration.ie', 'dfa.ie', 'diplo.de', 'auswaertiges-amt.de', 'berlin.de', 'muenchen.de', 'gouv.fr',
   'campusfrance.org', 'oif.gov.hu', 'europa.eu', 'oead.at', 'bmi.gv.at', 'admin.ch', 'migrationsverket.se', 'migri.fi',
   'ica.gov.sg', 'visaforchina.cn', 'immd.gov.hk', 'roc-taiwan.org', 'mofa.go.kr', 'mfa.go.th', 'thaievisa.go.th',
@@ -34,7 +34,7 @@ const S = {
   auStudyHA: 'https://immi.homeaffairs.gov.au/check-twice-submit-once-subsite/Pages/applying-student-visa.aspx',
   auStudySA: 'https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500',
   ieIrp: 'https://www.irishimmigration.ie/registering-your-immigration-permission/how-to-register-your-immigration-permission-for-the-first-time/required-documents/',
-  deAA: 'https://www.auswaertiges-amt.de/de/08-studentenvisum/606218',
+  deAA: 'https://www.auswaertiges-amt.de/de/service/fragenkatalog-node/08-studentenvisum-606218',
   deMuc: 'https://stadt.muenchen.de/service/info/studenten/1089339/',
   deBerAnm: 'https://service.berlin.de/dienstleistung/120686/',
   deBerTermin: 'https://service.berlin.de/terminvereinbarung/hinweise/',
@@ -114,7 +114,7 @@ export const NU = {
 // method: form = a PDF form filled here · online = the authority's website · school = the school starts it ·
 //         after = enter, then apply in the country
 // the day every step of every route was last read again against its official pages (a route may set its own `checked`)
-export const CHECKED = '2026-12-09';
+export const CHECKED = '2026-12-18';
 const R = (country, purpose, o) => ({ id: `${country}-${purpose}`, country, purpose, docs: [], rules: {}, checked: CHECKED, ...o });
 
 export const ROUTES = [
@@ -132,7 +132,7 @@ export const ROUTES = [
       ['ビザ申請書（署名）、写真、パスポート（滞在期間中有効・空白2ページ・発行10年以内）', S.esVisa],
       ['受け入れ校の入学許可（原本とコピー）', S.esVisa],
       ['滞在費の証明：月額 IPREM の100%以上（留学期間の月数分）', S.esVisa],
-      ['IPREM は2026年、月600ユーロ', S.iprem],
+      ['IPREM の月額は600ユーロ（SEPE の表）', S.iprem],
       ['スペインで営業を認められた保険会社の医療保険で、スペインの公的医療と同じリスクを補償するもの', S.esVisa],
       ['180日を超える滞在：健康診断書。成人はさらに無犯罪証明書（どちらもアポスティーユ＋スペイン語訳）', S.esVisa],
       ['学費に使うお金は、滞在費の証明に数えない', S.hoja1],
@@ -205,7 +205,7 @@ export const ROUTES = [
     visa: '入国後の滞在許可（Aufenthaltserlaubnis）', method: 'after',
     steps: [
       ['日本国籍は、留学でもビザなしで入国できる', S.deAA],
-      ['入国後、勉強を始める前に、住む町の外国人局で滞在許可を申請する。大学などの入学許可が要る', S.deMuc],
+      ['日本国籍の人は、入国から90日以内に、住む町の外国人局で滞在許可を申請する（ミュンヘン市の例）。大学などの入学許可が要る', S.deMuc],
       ['ベルリンでは、入居から14日以内に区の窓口（Bürgeramt）で住所を登録する。予約制で、手数料はかからない', S.deBerAnm],
       ['ベルリンの予約は「Vorzugstermine」の窓口も誰でも使える。空きは朝早くに増えることが多い', S.deBerTermin],
       ['ベルリンの滞在許可は、オンラインで申請する（手数料は先払い、初めての電子カードは100ユーロ）', S.deBerAT],
@@ -214,7 +214,7 @@ export const ROUTES = [
     needs: [['要る書類は町ごとに違う（例：ミュンヘン市のページ）', S.deMuc],
       ['ベルリンの住所登録：記入した登録用紙、パスポート、大家の入居証明（Wohnungsgeberbestätigung）。賃貸契約書では代わりにならない', S.deBerAnm],
       ['ベルリンの滞在許可：入学許可、月992ユーロの生活費（2026年）、ドイツの健康保険（外国の保険はふつう不可）、ベルリンに住む証明（住所登録の証明、または賃貸契約書＋大家の入居証明）', S.deBerAT],
-      ['ミュンヘン：先に住所を登録する。封鎖口座に11,904ユーロ以上、健康保険は1年以上有効なもの', S.deMuc]],
+      ['ミュンヘン：先に住所を登録する。お金の証明は、封鎖口座（11,904ユーロ以上）のほか、奨学金・保証の書類などでもよい。健康保険は1年以上有効なもの', S.deMuc]],
     docs: ['sheet'],
   }),
   R('fr', 'study', {

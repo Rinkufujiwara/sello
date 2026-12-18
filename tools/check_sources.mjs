@@ -22,7 +22,7 @@ function collect() {
   for (const f of files) {
     const text = readFileSync(new URL(f, ROOT), 'utf8');
     // a URL inside a single-quoted JS string may hold an escaped apostrophe (student\'s-pass)
-    for (const m of text.matchAll(/https:\/\/(?:[^'"`\s)<>\\]|\\')+/g)) {
+    for (const m of text.matchAll(/https:\/\/(?:[^'"`\s)<>\\]|\\'|'(?=s-))+/g)) {
       const url = m[0].replace(/\\'/g, "'").replace(/[.,;]+$/, '');
       if (/^https:\/\/(github\.com|a2ui\.org|sello-b1z\.pages\.dev|sello\.rinkufujiwara\.com)/.test(url)) continue;
       if (!where.has(url)) where.set(url, new Set());
@@ -62,6 +62,8 @@ const lock = existsSync(LOCK) ? JSON.parse(readFileSync(LOCK, 'utf8')) : {};
 const today = new Date().toISOString().slice(0, 10);
 const urls = [...where.keys()].sort();
 const out = { gone: [], blocked: [], moved: [], changed: [], same: [], new: [] };
+// Sites that answer 404 to every page but draw the page in the browser (checked by hand 2026-12-18)
+const JS_ONLY = ['https://ustraveldocs.com/'];
 
 // a few at a time, to be polite to the sites
 for (let i = 0; i < urls.length; i += 6) {
@@ -70,7 +72,8 @@ for (let i = 0; i < urls.length; i += 6) {
   part.forEach((url, k) => {
     const now = res[k], was = lock[url];
     const row = { url, files: [...where.get(url)], now, was };
-    if (now.status === 404 || now.status === 410) out.gone.push(row);
+    if (JS_ONLY.some(h => url.startsWith(h))) out.blocked.push(row);
+    else if (now.status === 404 || now.status === 410) out.gone.push(row);
     else if (now.status === 0 || now.status >= 400) out.blocked.push(row);   // 403/5xx/timeouts: often bot protection, read by hand
     else if (!was) out.new.push(row);
     else if (now.final && now.final !== was.final) out.moved.push(row);

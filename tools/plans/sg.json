@@ -13,11 +13,11 @@
    "where": [
     [
      "外国人は、フルタイムの留学のために学生パスの申請が必要",
-     "https://www.ica.gov.sg/reside/STP/apply"
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal"
     ],
     [
      "パートタイム、夜間、週末のコースでは、学生パスを申請できない",
-     "https://www.ica.gov.sg/reside/STP/apply"
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal"
     ],
     [
      "高等教育機関（IHL）の学生は、ICAのオンライン窓口で新規申請と状況確認をする",
@@ -55,6 +55,10 @@
     [
      "日本は、ビザが要る国の一覧に載っていない",
      "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines"
+    ],
+    [
+     "書類が足りないと、申請が受け付けられないことがある。追加の書類を求められることもある",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
     ]
    ],
    "items": [
@@ -111,6 +115,10 @@
       [
        "ICAの写真の基準（Photo Guidelines）に合わせて撮る",
        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
+      ],
+      [
+       "白い無地の背景で、加工や反転をしない。前の申請やパスで使った写真は使えない",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
       ]
      ]
     },
@@ -125,7 +133,7 @@
      ],
      "get": [
       [
-       "翻訳は、発行国の大使館か、シンガポールまたはその国の公証人から受けられる。ICAは、民間の翻訳会社を推薦しない",
+       "受け付ける翻訳は、発行国の大使館の翻訳、シンガポールかその国の公証人の翻訳、または自分で作った翻訳に大使館の証明か公証人の認証を受けたもの。ICAは、民間の翻訳会社を推薦しない",
        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning"
       ]
      ]
@@ -189,6 +197,10 @@
     ],
     [
      "Visit Passの期限を確かめる。手続きが終わらないまま切れそうなら、延長を申請する",
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+    ],
+    [
+     "シンガポールの入国にビザが要る人は、IPAの手紙にビザが自動で含まれる",
      "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
     ]
    ],
@@ -305,7 +317,7 @@
     ],
     [
      "住所が変わったら、14日以内にICAに届ける",
-     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+     "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder"
     ]
    ],
    "booking": [
@@ -366,6 +378,10 @@
       [
        "手紙を確かめる。来所が要るなら、必要な書類をすべて持っていく。どの書類かはページに書かれていない",
        "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
+      ],
+      [
+       "指紋などの登録の日は、色や柄のついたコンタクトレンズをつけない",
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/completion-of-formalities-and-issuance-of-student's-pass"
       ]
      ]
     },
@@ -407,17 +423,17 @@
      "need": [
       [
        "住所が変わったら、14日以内にICAに届ける",
-       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder"
       ],
       [
        "賃貸契約書、通信・インターネットの請求書、公共料金の請求書を用意する。原本とコピーを求められることがある",
-       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder"
       ]
      ],
      "get": [
       [
        "SingpassでICAの「Update Address」を開き、オンラインで更新する。ICAは、書類がそろえば5営業日以内に処理する",
-       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport-or-residential-address-for-student-s-pass-holder"
+       "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/change-of-passport--residential-address--and-personal-particulars-for-student-s-pass-holder"
       ]
      ]
     }

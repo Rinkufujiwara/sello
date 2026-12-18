@@ -24,7 +24,7 @@
    "booking": [],
    "notes": [
     [
-     "ビザが要るかは、移民局のビザが要る国籍の一覧で確かめる",
+     "ビザが要るかは、移民局のページから開ける、スウェーデン政府の「入国ビザが要る国籍」の一覧で確かめる",
      "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
     ]
    ],
@@ -40,7 +40,7 @@
      ],
      "get": [
       [
-       "渡航の前に、移民局の「入国ビザが要る国籍」の一覧で、日本が載っているかを確かめる",
+       "渡航の前に、スウェーデン政府の「入国ビザが要る国籍」の一覧（移民局のページにリンクがある）で、日本が載っているかを確かめる",
        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
       ]
      ]
@@ -155,7 +155,7 @@
        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
       ],
       [
-       "保険は、滞在の全期間をカバーし、急な診療などの医療、入院、急な歯科治療、医療のための搬送を含む",
+       "保険は、滞在の全期間をカバーし、急な診療などの医療、入院、急な歯科治療、医療上の理由での帰国の搬送を含む",
        "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html"
       ],
       [

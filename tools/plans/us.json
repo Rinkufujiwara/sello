@@ -7,8 +7,8 @@
    "short": "渡航前に I-20 を受け、大使館等で申請",
    "phase": "出発の前",
    "first": [
-    "受け入れ校から I-20（F-1）または DS-2019（J-1）を受け取る",
-    "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+    "受け入れ校から I-20（F-1）を受け取る。交換留学の J-1 は、受け入れ団体（スポンサー）から DS-2019 を受け取る",
+    "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
    ],
    "where": [
     [
@@ -26,10 +26,24 @@
      "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states"
     ]
    ],
+   "booking": [
+    [
+     "日本では、大使館が案内する予約サイト（ustraveldocs）で面接を予約し、本人が大使館・領事館へ行く",
+     "https://ustraveldocs.com/jp/ja/step-4"
+    ],
+    [
+     "渡米の予定日の少なくとも3か月前に申請するよう勧めている。早く予約するほど希望の日時を取りやすい",
+     "https://ustraveldocs.com/jp/ja/step-4"
+    ],
+    [
+     "I-20 が届く見込みの日に合わせて面接を予約する",
+     "https://ustraveldocs.com/jp/ja/student-visa"
+    ]
+   ],
    "notes": [
     [
-     "交換留学は、学校から I-20（F-1）ではなく DS-2019（J-1）を受け取ることもある。届いた書類の種類に合わせて申請する",
-     "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+     "J-1 は、国務省が指定した交換プログラムの受け入れ団体から DS-2019 を受け取り、それから大使館・領事館でビザを申請する",
+     "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/exchange-visitors"
     ],
     [
      "I-20 の種類（F または M）が、申請するビザと合っているか確かめる",
@@ -46,6 +60,10 @@
     [
      "ビザを受け取ったら、種類が正しいか、名前と生年月日がパスポートと合っているか確かめる",
      "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states"
+    ],
+    [
+     "大使館・領事館に持ち込めるのは、携帯電話1台、25cm四方以下のバッグ1つ、書類を入れた透明なクリアフォルダーなど。パソコンや大きなかばんは持ち込めない",
+     "https://ustraveldocs.com/jp/ja/step-5"
     ]
    ],
    "items": [
@@ -76,6 +94,10 @@
       [
        "面接で I-901 SEVIS 費の支払いの証明を示す",
        "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee"
+      ],
+      [
+       "I-901 SEVIS 費は F・M が $350、J が $220。ビザ申請料とは別",
+       "https://www.ice.gov/sevis/i901"
       ]
      ],
      "get": [
@@ -106,14 +128,18 @@
      "name": "パスポート",
      "need": [
       [
-       "面接にパスポートを持っていく",
-       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+       "米国での滞在予定期間に加えて6か月以上の残存期間があるパスポート（国別の協定で免除される場合を除く）",
+       "https://ustraveldocs.com/jp/ja/student-visa"
+      ],
+      [
+       "過去10年間に発行された古いパスポートも持っていく",
+       "https://ustraveldocs.com/jp/ja/student-visa"
       ]
      ],
      "get": [
       [
-       "パスポートを用意する",
-       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+       "残存期間が足りなければ、先にパスポートを更新する",
+       "https://ustraveldocs.com/jp/ja/student-visa"
       ]
      ]
     },
@@ -122,14 +148,14 @@
      "name": "ビザ用の写真",
      "need": [
       [
-       "面接に、米国ビザの写真の条件を満たす写真を持っていく",
-       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+       "写真1枚。5cm×5cm、撮影から6か月以内、背景が白のカラー写真。眼鏡をかけた写真と加工した写真は使えない",
+       "https://ustraveldocs.com/jp/ja/student-visa"
       ]
      ],
      "get": [
       [
-       "米国ビザの写真の条件を確かめて、合う写真を用意する",
-       "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+       "上の条件で写真を撮り、DS-160 の確認ページの左上に留める",
+       "https://ustraveldocs.com/jp/ja/student-visa"
       ]
      ]
     },
@@ -140,12 +166,32 @@
       [
        "面接前の支払いが必要な場合だけ、国務省へのビザ申請料の領収書を持っていく",
        "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ],
+      [
+       "学生ビザ（F・M）と交流訪問者ビザ（J）の申請料は185ドル",
+       "https://ustraveldocs.com/jp/ja/step-1/"
       ]
      ],
      "get": [
       [
        "面接前の支払いが必要な場合は、先に払って領収書を印刷する",
        "https://studyinthestates.dhs.gov/2019/07/students-read-these-tips-your-visa-interview"
+      ]
+     ]
+    },
+    {
+     "id": "us_support",
+     "name": "面接で求められうる書類",
+     "need": [
+      [
+       "面接で、学歴（成績証明書・卒業証書など）、課程のあとに米国を離れる意思、学費・生活費・渡航費を払える資金の証明を求められることがある",
+       "https://studyinthestates.dhs.gov/2018/08/students-prepare-your-visa-interview"
+      ]
+     ],
+     "get": [
+      [
+       "学校に出した資金の書類（銀行の残高証明など）の写し、入学許可書、成績証明書や卒業証書の写しを持っていくよう勧めている。偽造でない本物の書類を出す",
+       "https://studyinthestates.dhs.gov/2015/06/five-ways-prepare-your-visa-interview"
       ]
      ]
     }

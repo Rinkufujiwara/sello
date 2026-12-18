@@ -150,3 +150,7 @@ button.gloss[aria-expanded="true"] { background: var(--ink); color: #fff; border
 .tip-h { font-size: 12px; letter-spacing: .32px; color: #6929c4; margin-bottom: 4px; }
 .tip-t { margin: 0; font-size: 14px; line-height: 1.6; }
 .tip-who { margin: 4px 0 0; font-size: 12px; color: var(--sub); }
+/* contrast (axe, 2026-12-18): home steps keep a light hover; the "Sello で記入" tag uses blue-70 on grey (≥ 4.5:1) */
+.h-steps button:hover { background: #e8e8e8; }
+.h-steps button:hover .h-name { color: #0043ce; }
+.chip.fill { color: #0043ce; border-color: #0043ce; }

@@ -58,12 +58,16 @@
      "https://tokyo.philembassy.net/consular-section/services/visa/visa-application-process/"
     ],
     [
-     "ビザの料金は、大使館の料金表（Schedule of Fees）を見る",
-     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
+     "学生ビザ（9f）の料金は37,500円（大使館の料金表）",
+     "https://tokyo.philembassy.net/docs/Schedule-of-Fees.pdf"
     ],
     [
      "日本人は、観光・商用なら30日以内のビザなし入国ができる。ただし、ビザなし入国の対象に留学は書かれていない。留学は9(f)の区分",
      "https://tokyo.philembassy.net/consular-section/services/visa/visa-free-entry-for-temporary-visits/"
+    ],
+    [
+     "9(f)のビザは、フィリピン外務省（DFA）の事前の承認がないと出ない",
+     "https://tokyo.philembassy.net/consular-section/services/visa/non-immigrant-visa-requirements/non-immigrant-visa-requirements-for-long-term-regular-academic-programs-9f/"
     ]
    ],
    "items": [
@@ -348,37 +352,37 @@
    "phase": "フィリピンに着いてから",
    "first": [
     "学生ビザ（9(f)）の場合は、BIの学生ビザのページで、ビザの手続きとACR I-Cardの申請の流れを確かめる",
-    "https://immigration.gov.ph/student-visa-9f"
+    "https://immigration.gov.ph/student-visa-9f/"
    ],
    "where": [
     [
      "BIの本庁（Main Office）か、この手続きを扱う入国管理事務所に申請する",
-     "https://immigration.gov.ph/student-visa-9f"
+     "https://immigration.gov.ph/student-visa-9f/"
     ],
     [
      "学生ビザの対象外の人は、特別学習許可（Special Study Permit）を、BIの本庁に申請する",
-     "https://immigration.gov.ph/special-study-permit/"
+     "https://immigration.gov.ph/services/special-study-permit/"
     ]
    ],
    "deadline": [
     [
      "ACR I-Cardは、ビザの申請といっしょに出す",
-     "https://immigration.gov.ph/acr-i-card-issuance/"
+     "https://immigration.gov.ph/services/acr-i-card-issuance/"
     ],
     [
      "観光ビザなどの訪問者ビザの人でフィリピンに59日を超えて滞在する人は、ACR I-Cardの申請の対象",
-     "https://immigration.gov.ph/acr-i-card-issuance/"
+     "https://immigration.gov.ph/services/acr-i-card-issuance/"
     ]
    ],
    "booking": [],
    "notes": [
     [
      "大使館で9(f)を受けた人の、着いてからの手続きは、受け入れ先の学校かBIに確かめる",
-     "https://immigration.gov.ph/student-visa-9f"
+     "https://immigration.gov.ph/student-visa-9f/"
     ],
     [
      "料金は、BIの各ページの料金表を見る",
-     "https://immigration.gov.ph/special-study-permit/"
+     "https://immigration.gov.ph/services/special-study-permit/"
     ]
    ],
    "items": [
@@ -388,17 +392,17 @@
      "need": [
       [
        "学生ビザの対象外の人は、特別学習許可（SSP）を申請できる。必要書類のチェックリストと申込書（CGAF）が要る",
-       "https://immigration.gov.ph/special-study-permit/"
+       "https://immigration.gov.ph/services/special-study-permit/"
       ]
      ],
      "get": [
       [
        "BI本庁の窓口（PIAU）か公式サイトで申込書をもらう。書類の事前審査（CRU）を受け、支払い票をもらって料金を払い、領収書のコピーを出す",
-       "https://immigration.gov.ph/special-study-permit/"
+       "https://immigration.gov.ph/services/special-study-permit/"
       ],
       [
        "領収書に書かれた日時と場所で、聴聞と顔写真・指紋の撮影を受ける。承認されたら、許可とACR I-Cardを受け取る",
-       "https://immigration.gov.ph/special-study-permit/"
+       "https://immigration.gov.ph/services/special-study-permit/"
       ]
      ]
     },
@@ -408,17 +412,17 @@
      "need": [
       [
        "高校より上の課程を学ぶ18歳以上の外国人は、BIで学生ビザへの切り替えを申請できる。チェックリストと申込書（CGAF）が要る",
-       "https://immigration.gov.ph/student-visa-9f"
+       "https://immigration.gov.ph/student-visa-9f/"
       ]
      ],
      "get": [
       [
        "BI本庁で申込書をもらい、事前審査を受け、料金を払い、領収書のコピーを出す。そのあと顔写真・指紋の撮影の窓口でACR I-Cardを申請する",
-       "https://immigration.gov.ph/student-visa-9f"
+       "https://immigration.gov.ph/student-visa-9f/"
       ],
       [
        "承認されたかどうかはBIのサイトで確かめる。承認されたらパスポートを出してビザを実施してもらい、ACR I-Cardを受け取る",
-       "https://immigration.gov.ph/student-visa-9f"
+       "https://immigration.gov.ph/student-visa-9f/"
       ]
      ]
     }

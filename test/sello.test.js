@@ -295,3 +295,12 @@ test('tips: each is about an item that exists, says whose experience, and names 
     for (const t of list) { assert.ok(t.text && t.who, id); assert.ok(!/@|\d{3}-\d{4}/.test(t.who + t.text), `${id}: no contact details`); }
   }
 });
+
+test('tips: links are https, carry a date, and the university switch exists', async () => {
+  const { TIPS, SHOW_TIPS, tipsFor } = await import('../public/lib/tips.js');
+  assert.equal(typeof SHOW_TIPS, 'boolean');
+  for (const [id, list] of Object.entries(TIPS)) for (const t of list) if (t.url) {
+    assert.ok(/^https:\/\//.test(t.url), id); assert.ok(t.date, `${id}: a linked post needs its date`);
+  }
+  assert.ok(Array.isArray(tipsFor('no_such_item')));
+});

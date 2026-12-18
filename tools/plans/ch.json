@@ -176,8 +176,8 @@
    ],
    "where": [
     [
-     "登録先は、住む場所の州の当局。窓口と必要な書類は、住む市町村の住民登録の窓口か州に問い合わせる",
-     "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration"
+     "転入の登録は、新しく住む市町村で行う。必要な書類は、住む市町村の住民登録の窓口に確かめる",
+     "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration/"
     ]
    ],
    "deadline": [
@@ -205,8 +205,8 @@
      ],
      "get": [
       [
-       "到着後すぐ、住む市町村の住民登録の窓口か州の移民局に、手続きと必要な書類を確かめて登録する",
-       "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration"
+       "住む市町村の住民登録の窓口で登録する。手続きと必要な書類は、その窓口に確かめる",
+       "https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration/"
       ]
      ]
     }
