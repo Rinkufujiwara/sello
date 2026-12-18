@@ -1,0 +1,40 @@
+# The end-to-end test in WebKit (Safari's engine) on Linux, against the live site.
+# Run by hand from the Actions tab, after each release. (On the owner's Windows PC, WebKit's renderer crashes inside the
+# AMD graphics driver, AMDXN64.DLL, so the WebKit run is done here instead.)
+name: E2E in WebKit
+on:
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: 'Routes (comma-separated), empty for all 20'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and WebKit
+        run: |
+          pip install playwright==1.59.0 pypdf
+          python -m playwright install --with-deps webkit
+      - name: Run
+        env:
+          E2E_SHEET_IF_NO_BLANK: '1'
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.routes }}" ]; then ARGS="--routes ${{ inputs.routes }}"; fi
+          python e2e/run.py https://sello.rinkufujiwara.com --browser webkit --no-view-transitions --tag ci $ARGS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: e2e-webkit
+          path: |
+            e2e/results-webkit-ci.json
+            e2e/REPORT.md

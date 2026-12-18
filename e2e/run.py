@@ -23,6 +23,7 @@ import argparse
 import datetime as dt
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -448,6 +449,14 @@ def handle_blanks(page: Page, res: dict, label: str, choose: str = '記入する
         return False
     rows = dlg.locator('li')
     info = {'label': label, 'forms': []}
+    # CI has no copy of the blanks that sit behind changing links (Hungary, Korea): with E2E_SHEET_IF_NO_BLANK=1 those
+    # papers are made as the answer sheet instead, and the run notes it (the official fill is tested where the blank is)
+    if choose == '記入する' and os.environ.get('E2E_SHEET_IF_NO_BLANK'):
+        titles = [rows.nth(i).locator('b').first.inner_text().strip() for i in range(rows.count())]
+        missing = [t for t in titles if BLANKS['by_title'].get(t) not in BLANKS['files']]
+        if missing:
+            res.setdefault('notes', []).append(f'{label}: no blank on this machine for {missing}; made the answer sheet')
+            choose = '回答シートにする'
     for i in range(rows.count()):
         row = rows.nth(i)
         title = row.locator('b').first.inner_text().strip()
