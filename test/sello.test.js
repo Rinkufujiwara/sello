@@ -304,3 +304,13 @@ test('tips: links are https, carry a date, and the university switch exists', as
   }
   assert.ok(Array.isArray(tipsFor('no_such_item')));
 });
+
+test('contact e-mail in the HTML pages is kept out of Cloudflare e-mail obfuscation (its decoder is blocked by our CSP)', () => {
+  for (const f of ['public/privacy.html', 'public/terms.html']) {
+    const html = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    for (const m of html.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)) {
+      const before = html.lastIndexOf('<!--email_off-->', m.index), after = html.indexOf('<!--/email_off-->', m.index);
+      assert.ok(before >= 0 && after > m.index && html.lastIndexOf('<!--/email_off-->', m.index) < before, `${f}: ${m[0]} not inside email_off`);
+    }
+  }
+});

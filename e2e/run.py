@@ -148,6 +148,7 @@ class Recorder:
     def __init__(self, base: str):
         self.base = base
         self.console_errors: list[str] = []
+        self.cf_injected: list[str] = []
         self.console_warnings: list[str] = []
         self.page_errors: list[str] = []
         self.failed_requests: list[dict] = []
@@ -169,7 +170,14 @@ class Recorder:
         t = msg.type
         text = msg.text[:500]
         if t == 'error':
-            self.console_errors.append(text)
+            # Cloudflare's edge sometimes adds its own scripts (Web Analytics beacon, e-mail decoder under /cdn-cgi/)
+            # and a sampled Report-Only policy (script monitor). Sello's CSP refusing them is the intended result, so
+            # they are kept apart (log.cf_injected) and do not fail the run; anything else still does.
+            if (text.startswith('[Report Only]') or 'static.cloudflareinsights.com' in text or '/cdn-cgi/' in text) \
+                    and 'Refused to' in text:
+                self.cf_injected.append(text)
+            else:
+                self.console_errors.append(text)
         elif t == 'warning':
             self.console_warnings.append(text)
 
@@ -210,7 +218,7 @@ class Recorder:
 
     def dump(self):
         return {
-            'console_errors': self.console_errors, 'console_warnings': self.console_warnings[:20], 'page_errors': self.page_errors,
+            'console_errors': self.console_errors, 'cf_injected': self.cf_injected[:20], 'console_warnings': self.console_warnings[:20], 'page_errors': self.page_errors,
             'failed_requests': self.failed_requests, 'bad_responses': self.bad_responses, 'dialogs': self.dialogs,
             'pii_leaks': self.pii_leaks, 'api_next_calls': self.api_calls,
         }
